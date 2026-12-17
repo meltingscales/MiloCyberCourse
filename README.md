@@ -267,3 +267,8 @@ Everything is built from scratch, and the grader counts operations to check Big-
   - apk code is used from a previous lesson
 - walkthrough of MITRE CWE
   - task: classify 20 different code snippets as either SQL injection, command injection, buffer overflow, or XML XXE
+- cryptopals challenges?
+- Tls and ssl basics
+  - c program: init handshake to webserver
+  - what are certs? self signed certs?
+  - why TLS is secure
