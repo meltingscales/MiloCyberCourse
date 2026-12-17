@@ -20,18 +20,12 @@ jobs:
           repository: meltingscales/MiloCyberCourse-solutions
           path: .solutions
 
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-
-      - name: Install tools (gcc, virtual display for tkinter)
+      - name: Install tools (same script learners run: gcc, Python, Java + Logisim)
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq build-essential xvfb
-          # AddressSanitizer needs this on recent Ubuntu kernels
-          sudo sysctl -w vm.mmap_rnd_bits=28
-
-      - run: pip install -r requirements.txt
+          bash scripts/bootstrap-linux.sh --headless
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+          sudo apt-get install -y -qq xvfb      # virtual display for the tkinter items
+          sudo sysctl -w vm.mmap_rnd_bits=28    # AddressSanitizer needs this on recent Ubuntu kernels
 
       - name: Grade
         run: xvfb-run -a pytest -rN

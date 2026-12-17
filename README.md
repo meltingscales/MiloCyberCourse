@@ -11,6 +11,8 @@ fork or clone it (and then push to a remote github repository) and start working
 
 commit and push with `git` to trigger the auto grader.
 
+**Stuck? Skip it.** If a course item is too difficult right now, move on to another one and come back later. Items mostly don't need to be done in order, and neither do courses. Each one is graded on its own, and TODO items never break the build. (A few build on each other, like 2c→2d→2e and 2g→2h→2k. Each item's instructions say when it needs an earlier one.)
+
 > **Please do NOT read the answers if you clone the solutions repo, it defeats the purpose of learning through research and trial/error.**
 
 Use a real code editor: [Zed](https://zed.dev/) or [VS Code](https://code.visualstudio.com/). Open the whole repo folder, not single files. The file explorer and editor tabs are ultra useful for jumping between a course README, the file you are editing, and the grader output. VS Code is also what the debugger lesson (course1, 1d) uses.
@@ -70,9 +72,12 @@ Tip: you can have several terminals open: one running your program, one for `git
 ### quick start
 
 1. **Fork** this repo on GitHub, then open your fork's **Actions** tab and click *"I understand my workflows, go ahead and enable them"*. Forks have Actions turned off by default.
-2. Clone your fork (course0 teaches you to do this over SSH) and install the grader:
+2. Clone your fork (course0 teaches you to do this over SSH) and install the tools.
+   The bootstrap scripts install everything (Python, Java, Logisim, LC3Tools, plus gcc on Linux/WSL) and need admin / sudo:
    ```bash
-   pip install -r requirements.txt
+   bash scripts/bootstrap-linux.sh           # Linux or WSL (uses sudo), then: source .venv/bin/activate
+   .\scripts\bootstrap-windows.ps1           # Windows, in an Administrator PowerShell
+   pip install -r requirements.txt           # (or just the grader, if you already have Python)
    pytest                    # grade everything
    pytest -k course1         # grade one course
    pytest -k 1e              # grade one item
@@ -140,11 +145,23 @@ encouraged to commit and push with `git` CLI as this is what industry uses
 - **1g.** Basic GUI: yes/no buttons, close the window (tkinter)
 - **1h.** Basic GUI calculator (tkinter)
 
-### 🚧 course2-LC3
+### ✅ course2-LC3-and-logisim
 
-- TBD. Need an easy-to-CI-test toy microprocessor implementation. See //drakonix.systems/pages/projects or the resume for more info.
-- Candidate material: https://github.com/meltingscales/cs-350/tree/master/Logisim (Logisim circuits from IIT ARC LC-3/C tutoring)
-- A CI-friendly way to grade LC-3: run learner `.asm` files through a headless LC-3 assembler and simulator in Python and compare registers and memory after N instructions.
+- **2a.** Logic gates in Logisim: AND, OR, NOT, XOR, NOR, NAND
+- **2b.** Rebuild NOT, AND, OR, NOR and XOR from NAND gates only (NAND is universal)
+- **2c.** Half adder
+- **2d.** Full adder (two half adders + OR)
+- **2e.** 4-bit ripple-carry adder (four full adders, splitters)
+- **2f.** Binary, hex, two's complement, and hand-assembling LC-3 machine code
+- **2g.** LC-3: add two registers
+- **2h.** LC-3: subtract (no SUB instruction: NOT + 1)
+- **2i.** LC-3: multiply with a loop
+- **2j.** LC-3: hello world (`.STRINGZ` + `PUTS`)
+- **2k.** LC-3: largest number in an array (`LDR`, comparisons)
+- **2l.** LC-3: SHOUT (keyboard input with `GETC`, uppercase, `OUT`)
+- Graded with headless Logisim-evolution (truth tables) and a small Python LC-3 assembler/simulator (`grader/lc3.py`).
+- Background material: https://github.com/meltingscales/cs-350/tree/master/Logisim (Logisim circuits from IIT ARC LC-3/C tutoring)
+- Ideas for later: subroutines + the stack (`JSR`/`RET`), a 4-bit ALU (ADD/AND/NOT + mux), building an LC-3 datapath in Logisim.
 
 ### ✅ course3-C
 
@@ -181,3 +198,13 @@ encouraged to commit and push with `git` CLI as this is what industry uses
 ### 🚧 course8-bWAPP
 
 - TBD
+
+### courses in the future WIP
+- docker
+- docker-compose
+- virtualbox
+- vagrant
+- packer(and why we avoid it like the plague)
+- htb labs
+- ARTEX
+- ollama/localAI
