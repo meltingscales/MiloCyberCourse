@@ -20,7 +20,7 @@ jobs:
           repository: meltingscales/MiloCyberCourse-solutions
           path: .solutions
 
-      - name: Install tools (same script learners run: gcc, Python, Java + Logisim)
+      - name: "Install tools (same script learners run: gcc, Python, Java + Logisim)"
         run: |
           bash scripts/bootstrap-linux.sh --headless
           echo "$PWD/.venv/bin" >> "$GITHUB_PATH"

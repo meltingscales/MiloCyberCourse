@@ -199,7 +199,10 @@ encouraged to commit and push with `git` CLI as this is what industry uses
 
 - TBD
 
-### courses in the future WIP
+### 🚧 courses in the future WIP
+- android button toggle app (simple, shows/hides a picture of a cat)
+- basic android text editor app (simple to moderate)
+- basic android "todo list" app (actually moderately complex)
 - docker
 - docker-compose
 - virtualbox
@@ -208,3 +211,5 @@ encouraged to commit and push with `git` CLI as this is what industry uses
 - htb labs
 - ARTEX
 - ollama/localAI
+- dockerized jenkins to assemble a simple android apk and publish a release on jenkins
+  - apk code is used from a previous lesson
