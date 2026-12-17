@@ -11,6 +11,8 @@ fork or clone it (and then push to a remote github repository) and start working
 
 commit and push with `git` to trigger the auto grader.
 
+> **Please do NOT read the answers if you clone the solutions repo, it defeats the purpose of learning through research and trial/error.**
+
 ### quick start
 
 1. **Fork** this repo on GitHub, then open your fork's **Actions** tab and click *"I understand my workflows, go ahead and enable them"*. Forks have Actions turned off by default.
