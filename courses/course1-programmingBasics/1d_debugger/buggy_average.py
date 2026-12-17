@@ -1,4 +1,4 @@
-"""1c2: this function has a bug. Use the debugger to find it, then fix it.
+"""1d: this function has a bug. Use the debugger to find it, then fix it.
 
 average([2, 4, 6]) should be 4.0, and average([]) should be 0.0.
 """

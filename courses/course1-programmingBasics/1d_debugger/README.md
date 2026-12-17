@@ -1,4 +1,4 @@
-# 1c2: using a debugger (this one really matters)
+# 1d: using a debugger (this one really matters)
 
 `print()` debugging gets you surprisingly far, but a **debugger** lets you pause a program
 on any line and *look around*: every local variable, the call stack (which function called which),

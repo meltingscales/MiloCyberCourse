@@ -9,19 +9,19 @@ from helpers import compile_c, last_line, learner, load_module, reference, run_b
 
 C = "course3-C"
 P = "courses/course3-C"
-HELLO = f"{P}/3a1_hello/hello.c"
-ALLOC = f"{P}/3a_alloc/alloc.c"
-MEMCPY = f"{P}/3a2_memcpy/memcpy_demo.c"
-SORT_C = f"{P}/3b_speed/sort.c"
-SORT_PY = f"{P}/3b_speed/sort.py"
-VULN = f"{P}/3c_dangerous/vuln.c"
-PAYLOAD = f"{P}/3c_dangerous/payload.py"
-VULN_FIXED = f"{P}/3c_dangerous/vuln_fixed.c"
-LOOKUP = f"{P}/3c_dangerous/lookup.c"
-INJECTION = f"{P}/3c_dangerous/injection.py"
-LOOKUP_FIXED = f"{P}/3c_dangerous/lookup_fixed.c"
-PHONEBOOK = f"{P}/3c_dangerous/phonebook.txt"
-STUDENT = f"{P}/3d_structs/student.c"
+HELLO = f"{P}/3a_hello/hello.c"
+ALLOC = f"{P}/3b_alloc/alloc.c"
+MEMCPY = f"{P}/3c_memcpy/memcpy_demo.c"
+SORT_C = f"{P}/3d_speed/sort.c"
+SORT_PY = f"{P}/3d_speed/sort.py"
+VULN = f"{P}/3e_dangerous/vuln.c"
+PAYLOAD = f"{P}/3e_dangerous/payload.py"
+VULN_FIXED = f"{P}/3e_dangerous/vuln_fixed.c"
+LOOKUP = f"{P}/3e_dangerous/lookup.c"
+INJECTION = f"{P}/3e_dangerous/injection.py"
+LOOKUP_FIXED = f"{P}/3e_dangerous/lookup_fixed.c"
+PHONEBOOK = f"{P}/3e_dangerous/phonebook.txt"
+STUDENT = f"{P}/3f_structs/student.c"
 
 ASAN = ("-fsanitize=address", "-fno-omit-frame-pointer")
 UNSAFE = ("-O0", "-fno-stack-protector", "-U_FORTIFY_SOURCE")
@@ -49,9 +49,9 @@ def assert_clean(proc, what):
     assert proc.returncode == 0, f"{what} exited with code {proc.returncode}: {err.strip()[:200]}"
 
 
-# ---------- 3a ----------
-@pytest.mark.item(C, "3a-1", "hello + printf", files=[HELLO])
-def test_3a1_hello(tmp_path):
+# ---------- 3a-3c ----------
+@pytest.mark.item(C, "3a", "hello + printf", files=[HELLO])
+def test_3a_hello(tmp_path):
     mine, ref = build_pair(HELLO, tmp_path)
     expected, got = out(run_bin(ref)).splitlines(), out(run_bin(mine)).splitlines()
     for i, line in enumerate(expected):
@@ -64,8 +64,8 @@ def test_3a1_hello(tmp_path):
             f"don't hard-code {literal!r} in a printf string; print the variable with a format specifier"
 
 
-@pytest.mark.item(C, "3a", "malloc/calloc/free", files=[ALLOC])
-def test_3a_alloc(tmp_path):
+@pytest.mark.item(C, "3b", "malloc/calloc/free", files=[ALLOC])
+def test_3b_alloc(tmp_path):
     mine, ref = build_pair(ALLOC, tmp_path, ASAN)
     expected = out(run_bin(ref)).splitlines()
     proc = run_bin(mine)
@@ -76,17 +76,17 @@ def test_3a_alloc(tmp_path):
     assert lines[1] == expected[1], f"calloc line should be {expected[1]!r}, got {lines[1]!r}"
 
 
-@pytest.mark.item(C, "3a+2", "memcpy demo (freebie)", files=[MEMCPY])
-def test_3a2_memcpy(tmp_path):
+@pytest.mark.item(C, "3c", "memcpy demo (freebie)", files=[MEMCPY])
+def test_3c_memcpy(tmp_path):
     mine, ref = build_pair(MEMCPY, tmp_path, ASAN)
     proc = run_bin(mine)
     assert_clean(proc, "memcpy_demo")
     assert out(proc) == out(run_bin(ref)), "output differs from the reference. Did you change the freebie?"
 
 
-# ---------- 3b ----------
-@pytest.mark.item(C, "3b", "qsort 1M numbers (speed)", files=[SORT_C])
-def test_3b_sort(tmp_path, note):
+# ---------- 3d ----------
+@pytest.mark.item(C, "3d", "qsort 1M numbers (speed)", files=[SORT_C])
+def test_3d_sort(tmp_path, note):
     mine, ref = build_pair(SORT_C, tmp_path, ("-O2",))
     n = 1_000_000
     expected = last_line(out(run_bin(ref, args=[n])))
@@ -105,7 +105,7 @@ def test_3b_sort(tmp_path, note):
     note(f"C {c_time:.2f}s vs Python {py_time:.2f}s ({py_time / max(c_time, 1e-3):.0f}x)")
 
 
-# ---------- 3c ----------
+# ---------- 3e ----------
 def lookup_dir(tmp_path, flag):
     work = tmp_path / "work"
     work.mkdir(exist_ok=True)
@@ -114,8 +114,8 @@ def lookup_dir(tmp_path, flag):
     return work
 
 
-@pytest.mark.item(C, "3c", "exploit the buffer overflow", files=[PAYLOAD])
-def test_3c_overflow_exploit(tmp_path):
+@pytest.mark.item(C, "3e", "exploit the buffer overflow", files=[PAYLOAD])
+def test_3e_overflow_exploit(tmp_path):
     vuln = compile_c(reference(VULN), tmp_path, "vuln", UNSAFE)
     data = load_module(learner(PAYLOAD)).payload()
     assert isinstance(data, bytes), "payload() must return bytes, e.g. b'AAAA'"
@@ -124,8 +124,8 @@ def test_3c_overflow_exploit(tmp_path):
     assert "ACCESS GRANTED" in text, f"not granted. vuln said: {last_line(text.split('Message')[0])!r}"
 
 
-@pytest.mark.item(C, "3c", "fix the buffer overflow", files=[VULN_FIXED])
-def test_3c_overflow_fixed(tmp_path):
+@pytest.mark.item(C, "3e", "fix the buffer overflow", files=[VULN_FIXED])
+def test_3e_overflow_fixed(tmp_path):
     mine, ref = build_pair(VULN_FIXED, tmp_path, UNSAFE)
     attacks = [b"Milo\n", b"A" * 16 + (0x1337).to_bytes(4, "little"), b"B" * 64, b"0123456789abcdefghij\n"]
     for data in attacks:
@@ -134,8 +134,8 @@ def test_3c_overflow_fixed(tmp_path):
         assert got == expected, f"input {data[:24]!r}: expected {expected!r}, got {got!r}"
 
 
-@pytest.mark.item(C, "3c", "exploit the command injection", files=[INJECTION])
-def test_3c_injection_exploit(tmp_path):
+@pytest.mark.item(C, "3e", "exploit the command injection", files=[INJECTION])
+def test_3e_injection_exploit(tmp_path):
     lookup = compile_c(reference(LOOKUP), tmp_path, "lookup")
     flag = "FLAG{" + secrets.token_hex(8) + "}"
     work = lookup_dir(tmp_path, flag)
@@ -146,8 +146,8 @@ def test_3c_injection_exploit(tmp_path):
     assert flag in text, f"secret.txt was not printed. lookup said: {text.strip()[-120:]!r}"
 
 
-@pytest.mark.item(C, "3c", "fix the command injection", files=[LOOKUP_FIXED])
-def test_3c_injection_fixed(tmp_path):
+@pytest.mark.item(C, "3e", "fix the command injection", files=[LOOKUP_FIXED])
+def test_3e_injection_fixed(tmp_path):
     mine, ref = build_pair(LOOKUP_FIXED, tmp_path)
     flag = "FLAG{" + secrets.token_hex(8) + "}"
     work = lookup_dir(tmp_path, flag)
@@ -161,9 +161,9 @@ def test_3c_injection_fixed(tmp_path):
             f"input {line!r}: expected {out(expected)!r} (exit {expected.returncode}), got {out(got)!r} (exit {got.returncode})"
 
 
-# ---------- 3d ----------
-@pytest.mark.item(C, "3d", "structs", files=[STUDENT])
-def test_3d_structs(tmp_path):
+# ---------- 3f ----------
+@pytest.mark.item(C, "3f", "structs", files=[STUDENT])
+def test_3f_structs(tmp_path):
     mine, ref = build_pair(STUDENT, tmp_path, ASAN)
     proc = run_bin(mine)
     assert_clean(proc, "student")

@@ -1,4 +1,4 @@
-"""1d: basic addition program.
+"""1e: basic addition program.
 
 Read two whole numbers from stdin (one per input() call) and print their sum.
 The LAST line printed must be exactly:   Sum: <a + b>

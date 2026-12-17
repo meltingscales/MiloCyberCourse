@@ -10,12 +10,12 @@ P = "courses/course1-programmingBasics"
 REPL = f"{P}/1a_repl/repl_answers.py"
 TYPES = f"{P}/1b_datatypes/datatypes.py"
 GREET = f"{P}/1c_input/greet.py"
-DBG_ANSWERS = f"{P}/1c2_debugger/debugger_answers.py"
-BUGGY = f"{P}/1c2_debugger/buggy_average.py"
-ADD = f"{P}/1d_addition/add.py"
-SLOTS = f"{P}/1e_slots/slots.py"
-YESNO = f"{P}/1e05_yesno_gui/yesno.py"
-CALC = f"{P}/1f_calculator/calculator.py"
+DBG_ANSWERS = f"{P}/1d_debugger/debugger_answers.py"
+BUGGY = f"{P}/1d_debugger/buggy_average.py"
+ADD = f"{P}/1e_addition/add.py"
+SLOTS = f"{P}/1f_slots/slots.py"
+YESNO = f"{P}/1g_yesno_gui/yesno.py"
+CALC = f"{P}/1h_calculator/calculator.py"
 
 
 # ---------- 1a ----------
@@ -56,14 +56,14 @@ def test_1c_greet(stdin):
     assert last_line(proc.stdout) == expected, f"input {stdin!r}: expected last line {expected!r}, got {last_line(proc.stdout)!r}"
 
 
-# ---------- 1c2 ----------
-@pytest.mark.item(C, "1c2", "debugger answers", files=[DBG_ANSWERS])
-def test_1c2_debugger_answers(note):
+# ---------- 1d ----------
+@pytest.mark.item(C, "1d", "debugger answers", files=[DBG_ANSWERS])
+def test_1d_debugger_answers(note):
     note(f"{check_quiz(DBG_ANSWERS)} answers correct")
 
 
-@pytest.mark.item(C, "1c2", "fix buggy_average", files=[BUGGY])
-def test_1c2_buggy_average():
+@pytest.mark.item(C, "1d", "fix buggy_average", files=[BUGGY])
+def test_1d_buggy_average():
     mine, ref = both(BUGGY)
     for numbers in ([2, 4, 6], [10], [1, 2], [-3, 3, 9, 1], []):
         try:
@@ -74,19 +74,19 @@ def test_1c2_buggy_average():
         assert got == pytest.approx(expected), f"average({numbers}) should be {expected}, got {got}"
 
 
-# ---------- 1d ----------
-@pytest.mark.item(C, "1d", "addition", files=[ADD])
+# ---------- 1e ----------
+@pytest.mark.item(C, "1e", "addition", files=[ADD])
 @pytest.mark.parametrize("stdin", ["2\n40\n", "-5\n5\n", "  7 \n 8\n", "abc\n1\n", "1\n2.5\n", "123456789\n987654321\n"])
-def test_1d_addition(stdin):
+def test_1e_addition(stdin):
     expected = last_line(run_py(reference(ADD), stdin).stdout)
     proc = run_py(learner(ADD), stdin)
     assert proc.returncode == 0, f"crashed on input {stdin!r}: {last_line(proc.stderr)}"
     assert last_line(proc.stdout) == expected, f"input {stdin!r}: expected {expected!r}, got {last_line(proc.stdout)!r}"
 
 
-# ---------- 1e ----------
-@pytest.mark.item(C, "1e", "slots: payout", files=[SLOTS])
-def test_1e_payout():
+# ---------- 1f ----------
+@pytest.mark.item(C, "1f", "slots: payout", files=[SLOTS])
+def test_1f_payout():
     mine, ref = both(SLOTS)
     for reels in itertools.product(ref.SYMBOLS, repeat=3):
         for bet in (1, 7):
@@ -94,8 +94,8 @@ def test_1e_payout():
             assert got == expected, f"payout({list(reels)}, {bet}) should be {expected}, got {got}"
 
 
-@pytest.mark.item(C, "1e", "slots: parse_bet", files=[SLOTS])
-def test_1e_parse_bet():
+@pytest.mark.item(C, "1f", "slots: parse_bet", files=[SLOTS])
+def test_1f_parse_bet():
     mine, ref = both(SLOTS)
     for text, balance in [("10", 100), (" 5 ", 100), ("100", 100), ("101", 100), ("0", 100),
                           ("-3", 100), ("abc", 100), ("", 100), ("2.5", 100), ("1", 1)]:
@@ -103,8 +103,8 @@ def test_1e_parse_bet():
         assert got == expected, f"parse_bet({text!r}, {balance}) should be {expected!r}, got {got!r}"
 
 
-@pytest.mark.item(C, "1e", "slots: spin", files=[SLOTS])
-def test_1e_spin():
+@pytest.mark.item(C, "1f", "slots: spin", files=[SLOTS])
+def test_1f_spin():
     mine, ref = both(SLOTS)
     for seed in range(5):
         r1, r2 = random.Random(seed), random.Random(seed)
@@ -113,9 +113,9 @@ def test_1e_spin():
             assert got == expected, f"with seed {seed} expected {expected}, got {got} (use rng.choice(SYMBOLS) 3 times)"
 
 
-@pytest.mark.item(C, "1e", "slots: full game", files=[SLOTS])
+@pytest.mark.item(C, "1f", "slots: full game", files=[SLOTS])
 @pytest.mark.parametrize("seed,stdin", [("7", "10\n10\nabc\n50\n5\nq\n"), ("42", "100\n"), ("3", "1\n" * 30)])
-def test_1e_game(seed, stdin):
+def test_1f_game(seed, stdin):
     env = {"SLOTS_SEED": seed}
     expected = last_line(run_py(reference(SLOTS), stdin, env_extra=env).stdout)
     proc = run_py(learner(SLOTS), stdin, env_extra=env)
@@ -146,8 +146,8 @@ def tk_root():
             pass
 
 
-@pytest.mark.item(C, "1e0.5", "yes/no GUI", files=[YESNO])
-def test_1e05_yesno(tk_root):
+@pytest.mark.item(C, "1g", "yes/no GUI", files=[YESNO])
+def test_1g_yesno(tk_root):
     import tkinter as tk
     mine, ref = both(YESNO)
     ref_app = ref.YesNoApp(tk_root())
@@ -170,8 +170,8 @@ def test_1e05_yesno(tk_root):
     assert closed, "clicking No should close (destroy) the window"
 
 
-@pytest.mark.item(C, "1f", "calculator: calculate()", files=[CALC])
-def test_1f_calculate():
+@pytest.mark.item(C, "1h", "calculator: calculate()", files=[CALC])
+def test_1h_calculate():
     mine, ref = both(CALC)
     for a, op, b in [(2, "+", 3), (2, "-", 5), (6, "*", 7), (9, "/", 4), (1.5, "*", 2), (-1, "/", 8)]:
         assert mine.calculate(a, op, b) == pytest.approx(ref.calculate(a, op, b)), f"calculate({a}, {op!r}, {b})"
@@ -182,9 +182,9 @@ def test_1f_calculate():
 SEQUENCES = ["12", "12+3=", "7-10=", "9/4=", "1.5*2=", "2+3*4=", "1/0=", "5+5=+1=", "1..5+1=", "123C", "8*", "C"]
 
 
-@pytest.mark.item(C, "1f", "calculator: button presses", files=[CALC])
+@pytest.mark.item(C, "1h", "calculator: button presses", files=[CALC])
 @pytest.mark.parametrize("keys", SEQUENCES)
-def test_1f_presses(tk_root, keys):
+def test_1h_presses(tk_root, keys):
     mine, ref = both(CALC)
     ref_app = ref.CalculatorApp(tk_root())
     app = mine.CalculatorApp(tk_root())

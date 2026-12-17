@@ -1,4 +1,4 @@
-"""3c part 3: command injection against lookup.c.
+"""3e part 3: command injection against lookup.c.
 
 lookup.c runs:   grep -i '<whatever you type>' phonebook.txt
 in a shell. There's a file named secret.txt in the same folder. Make the program print it.

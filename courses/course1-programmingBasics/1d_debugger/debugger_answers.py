@@ -1,4 +1,4 @@
-"""1c2: answers from stepping through mystery.py with a breakpoint on `seen.append(total)`.
+"""1d: answers from stepping through mystery.py with a breakpoint on `seen.append(total)`.
 
 All answers are numbers (not strings). Delete the `FILLMEIN = None` line when done.
 """

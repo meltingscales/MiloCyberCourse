@@ -19,7 +19,7 @@ commit and push with `git` to trigger the auto grader.
    pip install -r requirements.txt
    pytest                    # grade everything
    pytest -k course1         # grade one course
-   pytest -k 1d              # grade one item
+   pytest -k 1e              # grade one item
    ```
    To grade locally, clone https://github.com/meltingscales/MiloCyberCourse-solutions **next to** this repo
    (or set `MILO_SOLUTIONS=/path/to/it`). CI does this for you.
@@ -31,9 +31,9 @@ The grader prints a table like this:
 ```
 | Course              | Item | Title         | Test                 | Status | Details / hint                        |
 |---------------------|------|---------------|----------------------|--------|---------------------------------------|
-| course1-programming | 1d   | addition      | test_1d_addition[..] | PASS   |                                       |
-| course1-programming | 1e   | slots: payout | test_1e_payout       | FAIL   | payout(['SEVEN', ...], 1) should be 50 |
-| course3-C           | 3b   | qsort 1M ...  | test_3b_sort         | TODO   | FILLMEIN left: sort.c does not compile |
+| course1-programming | 1e   | addition      | test_1e_addition[..] | PASS   |                                       |
+| course1-programming | 1f   | slots: payout | test_1f_payout       | FAIL   | payout(['SEVEN', ...], 1) should be 50 |
+| course3-C           | 3d   | qsort 1M ...  | test_3d_sort         | TODO   | FILLMEIN left: sort.c does not compile |
 ```
 
 **PASS**: matches the reference. **FAIL**: you finished it (no `FILLMEIN` left) but it's wrong.
@@ -64,61 +64,64 @@ course (this repo) has skeleton methods/classes/filenames with light hints and #
 
 encouraged to commit and push with `git` CLI as this is what industry uses
 
-### course0-git
+## courses
 
-0a. link to https://ohmygit.org/ , recommend for learner to test with their own github repos
-0b. how to `ssh-keygen` and use git over SSH properly, not recommended to use HTTPS unless corporate firewalls demand its
+✅ = ready, with an auto-grader · 🚧 = planned
 
-### course1-programmingBasics
+### ✅ course0-git
 
-1a. what is a REPL (python)
-1b. what are basic data types
-1c. reading input from a user
-1c2. how to use a debugger (REALLY IMPORTANT)- This is foundational because stepping through program execution and reading stack/local vars is important. Make a few examples and suggest VSCode as the IDE. Possibly also give a youtube video link.
-1d. basic addition program (stdin/out)
-1e. basic slot machine game (stdin/outs)
-1e0.5. basic GUI (yes/no button and close with tkinter)
-1f. basic GUI calculator (tkinter or similar)
+- **0a.** Play https://ohmygit.org/, then practice on your own throwaway GitHub repos
+- **0b.** How to `ssh-keygen` and use git over SSH properly. HTTPS is not recommended unless a corporate firewall demands it.
 
-### course2-LC3
+### ✅ course1-programmingBasics (Python)
 
-TBD-Need to find easy to CICD test toy microprocessor implementation-see my //drakonix.systems/pages/projects or resume for more info
+- **1a.** What is a REPL
+- **1b.** Basic data types
+- **1c.** Reading input from a user
+- **1d.** How to use a debugger (REALLY IMPORTANT). This is foundational: stepping through program execution and reading the stack and local variables. VS Code, with a few examples and video links.
+- **1e.** Basic addition program (stdin/stdout)
+- **1f.** Basic slot machine game (stdin/stdout)
+- **1g.** Basic GUI: yes/no buttons, close the window (tkinter)
+- **1h.** Basic GUI calculator (tkinter)
 
-Candidate material: https://github.com/meltingscales/cs-350/tree/master/Logisim (Logisim circuits from IIT ARC LC-3/C tutoring).
-A CI-friendly way to grade LC-3: run learner `.asm` files through a headless LC-3 assembler and simulator in Python and compare registers and memory after N instructions.
+### 🚧 course2-LC3
 
-### course3-C
+- TBD. Need an easy-to-CI-test toy microprocessor implementation. See //drakonix.systems/pages/projects or the resume for more info.
+- Candidate material: https://github.com/meltingscales/cs-350/tree/master/Logisim (Logisim circuits from IIT ARC LC-3/C tutoring)
+- A CI-friendly way to grade LC-3: run learner `.asm` files through a headless LC-3 assembler and simulator in Python and compare registers and memory after N instructions.
 
-3a-1. hello world program with printf examples
-3a. malloc and calloc - give me a few bytes and printf them (expect random garbage due to uninitialized memory)
-3a-+2. memcpy example (freebie) with printf before and after. mention null byte and show it printed - it's how strcpy and memcpy operate and know when to stop.
-3b. why people use C (speed test versus Python for sorting 1 million numbers)
-3c. why C is dangerous (popen or similar unsafe operator with a buffer check missing, vulnerability example)
-3d. structs and the precursor to objects (student.id, student.grade, student.class examples with printf)
+### ✅ course3-C
 
-### course4-pythonExcel
+- **3a.** Hello world with `printf` examples
+- **3b.** `malloc` and `calloc`: get a few bytes and `printf` them (uninitialized memory)
+- **3c.** `memcpy` example (freebie) with `printf` before and after, showing the null byte: it's how `strcpy` and `memcpy` know when to stop
+- **3d.** Why people use C: sorting 1 million numbers, C vs Python
+- **3e.** Why C is dangerous: a buffer overflow and a `popen` command injection, each exploited and then fixed
+- **3f.** Structs, the precursor to objects (`student.id`, `student.grade`, `student.class_name`)
 
-4a. dummy .csv file with apple harvest yields and rainfall, free no-work example of how to read a csv file and calculate some basic statistics (stdlib, no pandas yet)
-4b. read a .csv file with student grades over time and calculate average grades per student, then sort by top avg grade
-4c. tbd
+### ✅ course4-pythonExcel
 
-### course5-TBD
+- **4a.** A CSV of apple harvest yields and rainfall: a free, no-work example of reading a CSV and calculating basic statistics (stdlib, no pandas yet)
+- **4b.** A CSV of student grades over time: average grades per student, then sort by top average
+- 🚧 **4c.** TBD
 
-### course6-dataStructures
+### 🚧 course5-TBD
 
-(python)
+### 🚧 course6-dataStructures (Python)
+
 - list
 - tuple
 - singly linked lists
 - doubly linked lists
 - trees
 - b-trees
-- project: Video Game where one or more data structures are needed for it to run (keep it somewhat easy)
-- saelee iocaine powder challenge
+- project: a video game where one or more data structures are needed for it to run (keep it somewhat easy)
+- saelee IIT iocaine powder challenge
 
-### course7-DjangoGirls tutorials
-- go through djangogirls tutorials and sites
+### 🚧 course7-DjangoGirls
 
-### coursse8-BWAPP
+- Go through the Django Girls tutorial and sites: https://tutorial.djangogirls.org/
 
-TBD
+### 🚧 course8-bWAPP
+
+- TBD

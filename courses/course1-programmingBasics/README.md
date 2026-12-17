@@ -6,7 +6,7 @@ Then, from the repo root:
 ```bash
 pip install -r requirements.txt
 pytest grader/test_course1_programming_basics.py     # just this course
-pytest -k 1d                                          # just one item
+pytest -k 1e                                          # just one item
 ```
 
 The loop is always the same: **read the file → write code → run it yourself → run the grader → commit → push.**
@@ -16,11 +16,11 @@ The loop is always the same: **read the file → write code → run it yourself 
 | 1a | `1a_repl/` | the Python REPL: try code one line at a time |
 | 1b | `1b_datatypes/` | int, float, str, bool, None, list, tuple, dict |
 | 1c | `1c_input/` | reading input from a user (stdin), printing (stdout) |
-| 1c2 | `1c2_debugger/` | **breakpoints, stepping, inspecting variables and the call stack.** Read its README. |
-| 1d | `1d_addition/` | a complete little program with error handling |
-| 1e | `1e_slots/` | a game: functions, randomness, loops |
-| 1e0.5 | `1e05_yesno_gui/` | your first GUI window (tkinter) |
-| 1f | `1f_calculator/` | a GUI calculator: state + events |
+| 1d | `1d_debugger/` | **breakpoints, stepping, inspecting variables and the call stack.** Read its README. |
+| 1e | `1e_addition/` | a complete little program with error handling |
+| 1f | `1f_slots/` | a game: functions, randomness, loops |
+| 1g | `1g_yesno_gui/` | your first GUI window (tkinter) |
+| 1h | `1h_calculator/` | a GUI calculator: state + events |
 
 Where to learn:
 * The official tutorial: <https://docs.python.org/3/tutorial/>
