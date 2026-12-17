@@ -15,6 +15,58 @@ commit and push with `git` to trigger the auto grader.
 
 Use a real code editor: [Zed](https://zed.dev/) or [VS Code](https://code.visualstudio.com/). Open the whole repo folder, not single files. The file explorer and editor tabs are ultra useful for jumping between a course README, the file you are editing, and the grader output. VS Code is also what the debugger lesson (course1, 1d) uses.
 
+### editor mini-tutorial (VS Code / Zed)
+
+Open the repo: **File → Open Folder…** and pick your `MiloCyberCourse` folder.
+(Or, from a terminal inside the repo: `code .` for VS Code, `zed .` for Zed.)
+
+**1. The Command Palette: the one shortcut to remember**
+
+`Ctrl+Shift+P` (macOS: `Cmd+Shift+P`) in both editors. It's a search box for *every* command the editor has.
+Can't remember a shortcut or a menu? Open the palette and type what you want: "terminal", "run python", "format", "toggle".
+`Ctrl+P` (macOS: `Cmd+P`) is its sibling: type part of a file name to jump to that file.
+
+**2. The terminal panel**
+
+`` Ctrl+` `` (that's the backtick key, left of `1`) toggles a terminal at the bottom of the editor, in both VS Code and Zed.
+It's a real shell, already in the repo folder, so this is where you run `git`, `pytest`, and your programs.
+Menu way: **View → Terminal** (VS Code), or the Command Palette → "terminal panel: toggle" (Zed).
+Tip: you can have several terminals open: one running your program, one for `git`.
+
+**3. Running Python in VS Code**
+
+1. Install the **Python** extension (Extensions icon on the left, or `Ctrl+Shift+X`, search "Python", publisher Microsoft).
+   This repo also suggests it automatically when you open the folder.
+2. Pick your Python: Command Palette → **Python: Select Interpreter** → choose the Python 3.12+ you installed.
+3. Open any `.py` file and click the **▶ Run Python File** button in the top-right corner.
+   It runs in the terminal panel, so you can type input into it (needed for `input()` in 1c, 1e and 1f).
+4. Select a line or a few lines and press `Shift+Enter`: they run in a Python REPL, the same thing as 1a.
+5. `F5` runs the file **under the debugger** instead (see 1d; it's worth it).
+6. Run the grader in the terminal: `pytest -k 1e`. Or use the **Testing** panel (the beaker icon):
+   Command Palette → **Python: Configure Tests** → pytest → root folder, and every grader test gets its own ▶ button.
+
+**Running Python in Zed:** Zed supports Python out of the box. Run your files from the terminal panel
+(`python courses/course1-programmingBasics/1e_addition/add.py`), and the grader the same way (`pytest -k 1e`).
+
+**Vendor tutorials (official, kept up to date)**
+
+* VS Code UI tour, including the Command Palette: <https://code.visualstudio.com/docs/getstarted/userinterface>
+* VS Code keyboard shortcuts: <https://code.visualstudio.com/docs/getstarted/keybindings>
+* VS Code integrated terminal: <https://code.visualstudio.com/docs/terminal/basics>
+* Python in VS Code, step by step: <https://code.visualstudio.com/docs/python/python-tutorial>
+* Running Python code in VS Code: <https://code.visualstudio.com/docs/python/run>
+* Testing (pytest) in VS Code: <https://code.visualstudio.com/docs/python/testing>
+* Debugging Python in VS Code: <https://code.visualstudio.com/docs/python/debugging>
+* Zed docs: <https://zed.dev/docs/> · Zed terminal: <https://zed.dev/docs/terminal> · Zed + Python: <https://zed.dev/docs/languages/python> · Zed key bindings: <https://zed.dev/docs/key-bindings>
+
+**Videos**
+
+* Official VS Code YouTube channel, with short "tips" videos for most features: <https://www.youtube.com/@code>
+* Searches for good walkthroughs (pick a recent, well-liked one):
+  [VS Code Python setup](https://www.youtube.com/results?search_query=vscode+python+setup+tutorial) ·
+  [VS Code command palette + terminal](https://www.youtube.com/results?search_query=vscode+command+palette+integrated+terminal+tutorial) ·
+  [Zed editor for beginners](https://www.youtube.com/results?search_query=zed+editor+tutorial+beginners)
+
 ### quick start
 
 1. **Fork** this repo on GitHub, then open your fork's **Actions** tab and click *"I understand my workflows, go ahead and enable them"*. Forks have Actions turned off by default.
