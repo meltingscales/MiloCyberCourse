@@ -28,6 +28,8 @@ fi
 say "apt packages (asks for your password: that's sudo)"
 sudo apt-get update -qq
 sudo apt-get install -y -qq git curl python3 python3-pip python3-venv python3-tk build-essential gdb openjdk-21-jre
+JAVA21="$(ls -d /usr/lib/jvm/java-21-openjdk-*/bin/java | head -n1)"
+ln -sf "$JAVA21" "$MILO_DIR/java"   # pinned: other Java versions on PATH are too old for Logisim 5
 
 say "Logisim-evolution $LOGISIM_VERSION jar (used by the grader) -> $MILO_DIR/logisim-evolution.jar"
 curl -fsSL -o "$MILO_DIR/logisim-evolution.jar" \
@@ -36,7 +38,7 @@ curl -fsSL -o "$MILO_DIR/logisim-evolution.jar" \
 if [[ $HEADLESS == 0 ]]; then
   say "Logisim-evolution launcher -> ~/.local/bin/logisim-evolution (+ applications menu entry)"
   mkdir -p "$HOME/.local/bin" "$HOME/.local/share/applications"
-  printf '#!/bin/sh\nexec java -jar "%s" "$@"\n' "$MILO_DIR/logisim-evolution.jar" > "$HOME/.local/bin/logisim-evolution"
+  printf '#!/bin/sh\nexec "%s" -jar "%s" "$@"\n' "$MILO_DIR/java" "$MILO_DIR/logisim-evolution.jar" > "$HOME/.local/bin/logisim-evolution"
   chmod +x "$HOME/.local/bin/logisim-evolution"
   cat > "$HOME/.local/share/applications/logisim-evolution.desktop" <<DESKTOP
 [Desktop Entry]

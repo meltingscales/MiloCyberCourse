@@ -48,6 +48,11 @@ foreach ($id in $packages) {
 $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [Environment]::GetEnvironmentVariable("Path", "User")
 
 New-Item -ItemType Directory -Force $Milo | Out-Null
+
+# Remember which java.exe is Java 21, so an older Java elsewhere on PATH can't break Logisim
+$java21 = Get-ChildItem "C:\Program Files\Eclipse Adoptium" -Filter java.exe -Recurse -ErrorAction SilentlyContinue |
+    Where-Object { $_.FullName -match "\\(jre|jdk)-21" } | Select-Object -First 1
+if ($java21) { Set-Content -Encoding utf8 (Join-Path $Milo "java-path.txt") $java21.FullName }
 $ProgressPreference = "SilentlyContinue"   # makes Invoke-WebRequest much faster
 
 Say "Logisim-evolution jar (used by the grader) -> $Milo\logisim-evolution.jar"

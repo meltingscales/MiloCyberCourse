@@ -1,10 +1,11 @@
 """Run Logisim-evolution headless and read circuit files, for grading course2.
 
-Finds Java via PATH or JAVA_HOME, and the Logisim jar via $LOGISIM_JAR or ~/.milo/logisim-evolution.jar
-(that's where scripts/bootstrap-*.{sh,ps1} put it).
+Finds Java 21+ ($MILO_JAVA, the ~/.milo/java pin made by the bootstrap scripts, known install dirs, JAVA_HOME, PATH)
+and the Logisim jar via $LOGISIM_JAR or ~/.milo/logisim-evolution.jar (also put there by scripts/bootstrap-*).
 """
 from __future__ import annotations
 
+import glob
 import os
 import shutil
 import subprocess
@@ -13,20 +14,25 @@ from pathlib import Path
 
 import pytest
 
-DEFAULT_JAR = Path.home() / ".milo" / "logisim-evolution.jar"
+MILO_DIR = Path.home() / ".milo"
+DEFAULT_JAR = MILO_DIR / "logisim-evolution.jar"
 
 
 def _java() -> str | None:
-    java = shutil.which("java")
-    if java:
-        return java
+    """Prefer a known Java 21+: Logisim-evolution 5 won't start on older Java versions."""
+    candidates = [os.environ.get("MILO_JAVA"), str(MILO_DIR / "java"), str(MILO_DIR / "java.exe")]
+    pinned = MILO_DIR / "java-path.txt"  # written by bootstrap-windows.ps1
+    if pinned.exists():
+        candidates.append(pinned.read_text(encoding="utf-8-sig").strip())
+    for pattern in ("C:/Program Files/Eclipse Adoptium/jre-2*/bin/java.exe",
+                    "C:/Program Files/Eclipse Adoptium/jdk-2*/bin/java.exe",
+                    "/usr/lib/jvm/java-2*-openjdk-*/bin/java"):
+        candidates.extend(sorted(glob.glob(pattern), reverse=True))
     home = os.environ.get("JAVA_HOME")
     if home:
-        for name in ("java", "java.exe"):
-            candidate = Path(home) / "bin" / name
-            if candidate.exists():
-                return str(candidate)
-    return None
+        candidates += [str(Path(home) / "bin" / "java"), str(Path(home) / "bin" / "java.exe")]
+    candidates.append(shutil.which("java"))
+    return next((c for c in candidates if c and Path(c).is_file()), None)
 
 
 def require_logisim() -> list[str]:
@@ -75,6 +81,9 @@ def truth_table(circ: Path) -> dict[tuple, dict[str, str]]:
     cmd = require_logisim() + ["--tty", "table", str(circ)]
     proc = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
     lines = [l for l in proc.stdout.splitlines() if l.strip()]
+    if "UnsupportedClassVersionError" in proc.stderr or "LinkageError" in proc.stderr:
+        raise AssertionError(f"{cmd[0]} is too old for Logisim-evolution 5: install Java 21+ (the bootstrap script does), "
+                             "or point MILO_JAVA at a Java 21 java executable")
     if proc.returncode != 0 or not lines:
         raise AssertionError(f"Logisim could not simulate {circ.name}: {(proc.stderr or proc.stdout).strip()[:200]}")
     inputs, outputs = pins(circ)
