@@ -1,0 +1,4 @@
+# 0a: replace each FILLMEIN, then commit and push.
+# github_username must be YOUR GitHub username (the owner of your fork).
+github_username: FILLMEIN
+favorite_ohmygit_level: FILLMEIN

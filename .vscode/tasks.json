@@ -1,0 +1,13 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "gcc build current file",
+      "type": "shell",
+      "command": "gcc",
+      "args": ["-g", "-O0", "-Wall", "-std=c11", "${file}", "-o", "${fileDirname}/${fileBasenameNoExtension}.out"],
+      "group": "build",
+      "problemMatcher": ["$gcc"]
+    }
+  ]
+}

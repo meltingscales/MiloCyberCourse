@@ -1,0 +1,37 @@
+name: autograder
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  grade:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out your work
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check out the reference solutions
+        uses: actions/checkout@v4
+        with:
+          repository: meltingscales/MiloCyberCourse-solutions
+          path: .solutions
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install tools (gcc, virtual display for tkinter)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq build-essential xvfb
+          # AddressSanitizer needs this on recent Ubuntu kernels
+          sudo sysctl -w vm.mmap_rnd_bits=28
+
+      - run: pip install -r requirements.txt
+
+      - name: Grade
+        run: xvfb-run -a pytest -rN
