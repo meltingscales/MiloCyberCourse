@@ -213,20 +213,20 @@ encouraged to commit and push with `git` CLI as this is what industry uses
 - **3e.** Why C is dangerous: a buffer overflow and a `popen` command injection, each exploited and then fixed
 - **3f.** Structs, the precursor to objects (`student.id`, `student.grade`, `student.class_name`)
 
-### 🚧 course4-pythonExcel
+### ✅ course4-pythonExcel
 
 - **4a.** ✅ A CSV of apple harvest yields and rainfall: a free, no-work example of reading a CSV and calculating basic statistics (stdlib, no pandas yet)
 - **4b.** ✅ A CSV of student grades over time: average grades per student, then sort by top average
 - **4c.** ✅ "Who's attacking my server?": parse a web server access log for top IPs, top URLs, 404 storms and requests per minute, then flag brute-force login attempts
 - **4d.** ✅ SSH brute-force detector: failed logins per IP/username in a Linux `auth.log`, find the attacker who got in, and build an incident timeline
-- **4e.** Leaked password analysis: most common passwords, lengths, username reuse, how many pass a 12-character rule (synthetic breach data)
-- **4f.** Spot the fraud with Benford's law: find the employee whose expense amounts are made up
+- **4e.** ✅ Leaked password analysis: most common passwords, lengths, username reuse, how many pass a 12-character rule (synthetic breach data)
+- **4f.** ✅ Spot the fraud with Benford's law: find the employee whose expense amounts are made up
 - **4g.** ✅ Pandas: redo 4b in a few lines (`groupby`, `sort_values`), then explore a video-game stats dataset
-- **4h.** Charts with matplotlib: grades over time, attacks per hour from 4c
-- **4i.** Real Excel with openpyxl: read a multi-sheet `.xlsx`, write a formatted report with formulas and colours
-- **4j.** Messy data cleanup: mixed date formats, blanks, duplicates, inconsistent names, "N/A"
-- **4k.** Your own data: analyze a Spotify / YouTube / Discord data export (graded on a sample file; your real export is the bonus)
-- **4l.** Phishing triage: score emails with simple rules from their metadata, then measure your accuracy against labels
+- **4h.** ✅ Charts with matplotlib: grades over time, attacks per hour from 4c
+- **4i.** ✅ Real Excel with openpyxl: read a multi-sheet `.xlsx`, write a formatted report with formulas and colours
+- **4j.** ✅ Messy data cleanup: mixed date formats, blanks, duplicates, inconsistent names, "N/A"
+- **4k.** ✅ Your own data: analyze a Spotify / YouTube / Discord data export (graded on a sample file; your real export is the bonus)
+- **4l.** ✅ Phishing triage: score emails with simple rules from their metadata, then measure your accuracy against labels
 
 ### 🚧 course5-TBD
 

@@ -243,3 +243,371 @@ def test_4g_critters(tmp_path, seed):
 @pytest.mark.item(C, "4g", "pandas_intro.py output", files=[PANDAS])
 def test_4g_main():
     check_main(PANDAS)
+
+
+# ---------------- 4e passwords ----------------
+PASSWORDS = f"{P}/4e_passwords/passwords.py"
+BREACH_CSV = f"{P}/4e_passwords/breach.csv"
+BENFORD = f"{P}/4f_benford/benford.py"
+EXPENSES_CSV = f"{P}/4f_benford/expenses.csv"
+
+TRICKY_PASSWORDS = ["", "a", "Password", "password1", "Tr0ub4dor&3", "correcthorsebatterystaple", "CorrectHorse!",
+                    "aaaaaaaaaaaa", "AAAAAAAAAAA1", "abcdefghijk1!", "ABCDEFGHIJKL1", "hunter2", "日本語のパスワード12",
+                    "with space 12A", "!!!!!!!!!!!!", "Summer2026", "summer2026!", "1234567890ab"]
+
+
+@pytest.mark.item(C, "4e", "password checks", files=[PASSWORDS])
+def test_4e_checks():
+    mine, ref = both(PASSWORDS)
+    for pw in TRICKY_PASSWORDS:
+        assert mine.is_strong(pw) == ref.is_strong(pw), f"is_strong({pw!r}) should be {ref.is_strong(pw)}"
+        assert mine.entropy_bits(pw) == pytest.approx(ref.entropy_bits(pw)), f"entropy_bits({pw!r}) should be {ref.entropy_bits(pw)}"
+    for user, pw in [("Jamie_42", "jamie2026"), ("jamie_42", "JAMIE!"), ("sam.7", "password"), ("123", "123"),
+                     ("riley", "myrileypass"), ("Al", "alpha"), ("x_y", "xy")]:
+        row = {"username": user, "email": "", "password": pw}
+        assert mine.reuses_username(row) == ref.reuses_username(row), f"reuses_username({user!r}, {pw!r}) should be {ref.reuses_username(row)}"
+    for word in ("dragon", "abc123", "x"):
+        assert set(mine.mutations(word)) == ref.mutations(word), f"mutations({word!r}) should be {sorted(ref.mutations(word))}"
+
+
+@pytest.mark.item(C, "4e", "breach analysis", files=[PASSWORDS, BREACH_CSV])
+@pytest.mark.parametrize("seed", [None, 1])
+def test_4e_analysis(tmp_path, seed):
+    mine, ref = both(PASSWORDS)
+    path = learner(BREACH_CSV)
+    if seed is not None:
+        rows = ref.load_breach(reference(BREACH_CSV))
+        rng = random.Random(seed)
+        rows = rng.sample(rows, 400) + [{"username": f"u{i}", "email": "", "password": pw} for i, pw in enumerate(TRICKY_PASSWORDS)]
+        path = tmp_path / "b.csv"
+        with open(path, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, ["username", "email", "password"])
+            w.writeheader()
+            w.writerows(rows)
+    rows = ref.load_breach(path)
+    assert mine.load_breach(path) == rows, "load_breach() should return the CSV rows as dicts"
+    for n in (1, 5, 12):
+        assert mine.most_common(rows, n) == ref.most_common(rows, n), f"most_common(rows, {n}) is wrong"
+    assert mine.length_counts(rows) == ref.length_counts(rows), "length_counts() is wrong"
+    for words in (ref.WORDLIST, ["dragon"], [], ["iloveyou", "Password"]):
+        expected = ref.dictionary_attack(rows, words)
+        assert mine.dictionary_attack(rows, words) == expected, f"dictionary_attack(rows, {words[:3]}...) cracked the wrong accounts"
+
+
+@pytest.mark.item(C, "4e", "passwords.py output", files=[PASSWORDS])
+def test_4e_main():
+    check_main(PASSWORDS)
+
+
+# ---------------- 4f Benford ----------------
+@pytest.mark.item(C, "4f", "Benford basics", files=[BENFORD])
+def test_4f_basics():
+    mine, ref = both(BENFORD)
+    for amount in ["521.46", "0.07", "12", "9", "100.00", "0.000301", "7000000", "1.5"]:
+        assert mine.first_digit(amount) == ref.first_digit(amount), f"first_digit({amount!r}) should be {ref.first_digit(amount)}"
+    assert mine.benford() == pytest.approx(ref.benford()), "benford() should be {d: log10(1 + 1/d)} for d in 1..9"
+    rng = random.Random(4)
+    for amounts in (["1.00", "2", "19.99", "0.5"], [f"{rng.uniform(1, 999):.2f}" for _ in range(200)]):
+        d = mine.distribution(amounts)
+        assert sorted(d) == list(range(1, 10)), "distribution() needs a key for every digit 1..9"
+        assert d == pytest.approx(ref.distribution(amounts)), "distribution() fractions are wrong"
+        assert mine.mad(amounts) == pytest.approx(ref.mad(amounts)), "mad() is wrong"
+
+
+def random_expenses(path, seed):
+    rng = random.Random(seed)
+    names = rng.sample(["Ana Ruiz", "Ben Ito", "Cy Moss", "Dee Park", "Eli Vance", "Fay Lund"], 5)
+    cheats = set(rng.sample(names, rng.randint(1, 2)))
+    with open(path, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["date", "employee", "vendor", "amount"])
+        for name in names:
+            for _ in range(rng.randint(80, 120)):
+                amount = rng.uniform(300, 999) if name in cheats else 10 ** rng.uniform(0.5, 3.5)
+                w.writerow(["2026-05-01", name, "Hotel", f"{amount:.2f}"])
+
+
+@pytest.mark.item(C, "4f", "find the fraudster", files=[BENFORD, EXPENSES_CSV])
+@pytest.mark.parametrize("seed", [None, 1, 2])
+def test_4f_suspects(tmp_path, seed):
+    mine, ref = both(BENFORD)
+    path = learner(EXPENSES_CSV)
+    if seed is not None:
+        path = tmp_path / "e.csv"
+        random_expenses(path, seed)
+    by = ref.amounts_by_employee(path)
+    assert mine.amounts_by_employee(path) == by, "amounts_by_employee() is wrong"
+    for t in (0.06, 0.03, 0.2):
+        expected = ref.suspects(by, t)
+        got = mine.suspects(by, t)
+        assert [n for n, _ in got] == [n for n, _ in expected], f"suspects(by_employee, {t}) should be {[n for n, _ in expected]}"
+        assert [m for _, m in got] == pytest.approx([m for _, m in expected]), "the MAD scores in suspects() are wrong"
+
+
+@pytest.mark.item(C, "4f", "benford.py output", files=[BENFORD])
+def test_4f_main():
+    check_main(BENFORD)
+
+
+# ---------------- 4h charts ----------------
+CHARTS = f"{P}/4h_charts/charts.py"
+EXCEL = f"{P}/4i_excel/excel_report.py"
+SALES_XLSX = f"{P}/4i_excel/sales.xlsx"
+CLEANUP = f"{P}/4j_cleanup/cleanup.py"
+MESSY_CSV = f"{P}/4j_cleanup/signups_messy.csv"
+MYDATA = f"{P}/4k_my_data/my_data.py"
+STREAMING_JSON = f"{P}/4k_my_data/sample_streaming_history.json"
+PHISHING = f"{P}/4l_phishing/phishing.py"
+EMAILS_CSV = f"{P}/4l_phishing/emails.csv"
+
+
+@pytest.mark.item(C, "4h", "chart data", files=[CHARTS])
+@pytest.mark.parametrize("seed", [None, 1])
+def test_4h_data(tmp_path, seed):
+    mine, ref = both(CHARTS)
+    grades, log = learner(GRADES_CSV), learner(ACCESS_LOG)
+    if seed is not None:
+        grades = tmp_path / "g.csv"
+        random_csv(grades, seed)
+        log = access_variant(tmp_path, seed)
+    assert mine.grades_over_time(grades) == ref.grades_over_time(grades), "grades_over_time() is wrong"
+    assert list(mine.failed_logins_per_hour(log)) == ref.failed_logins_per_hour(log), "failed_logins_per_hour() is wrong"
+
+
+@pytest.mark.item(C, "4h", "the charts", files=[CHARTS])
+def test_4h_charts(tmp_path):
+    import matplotlib
+    matplotlib.use("Agg")
+    mine, ref = both(CHARTS)
+    random_csv(tmp_path / "g.csv", 5)
+    series = ref.grades_over_time(tmp_path / "g.csv")
+    counts = [random.Random(h).randint(0, 30) for h in range(24)]
+    for name, fig, path in [("plot_grades", mine.plot_grades(series, tmp_path / "g.png"), tmp_path / "g.png"),
+                            ("plot_attacks", mine.plot_attacks(counts, tmp_path / "a.png"), tmp_path / "a.png")]:
+        assert fig is not None and hasattr(fig, "axes"), f"{name}() must return the figure (fig)"
+        assert path.exists() and path.read_bytes()[:4] == b"\x89PNG", f"{name}() must save a PNG to out_path"
+        ax = fig.axes[0]
+        assert ax.get_title() and ax.get_xlabel() and ax.get_ylabel(), f"{name}(): give the chart a title and axis labels"
+        if name == "plot_grades":
+            lines = {line.get_label(): [float(y) for y in line.get_ydata()] for line in ax.get_lines()}
+            expected = {n: [g for _, g in pts] for n, pts in series.items()}
+            assert lines == expected, f"plot_grades(): expected one line per student labeled with their name, y = their grades"
+            assert ax.get_legend() is not None, "plot_grades(): add a legend (ax.legend()) so colors aren't the only clue"
+        else:
+            heights = [p.get_height() for p in ax.patches]
+            assert heights == counts, "plot_attacks(): bar heights should be the 24 counts, in hour order"
+
+
+@pytest.mark.item(C, "4h", "charts.py output", files=[CHARTS])
+def test_4h_main():
+    check_main(CHARTS)
+
+
+# ---------------- 4i Excel ----------------
+def random_sales(path, seed):
+    from openpyxl import Workbook
+    rng = random.Random(seed)
+    reps = rng.sample(["Ana Ruiz", "Ben Ito", "Cy Moss", "Dee Park", "Eli Vance", "Fay Lund", "Gus Ward"], 5)
+    wb = Workbook()
+    wb.remove(wb.active)
+    for q in ("Q1", "Q2", "Q3", "Q4"):
+        ws = wb.create_sheet(q)
+        ws.append(["rep", "region", "product", "units", "unit_price"])
+        for _ in range(rng.randint(5, 25)):
+            rep = rng.choice(reps[:-1] if q == "Q2" else reps)
+            ws.append([rep, "North", "Thing", rng.randint(1, 500), rng.choice([9.99, 100, 250.5])])
+    wb.save(path)
+
+
+@pytest.mark.item(C, "4i", "read the workbook", files=[EXCEL])
+@pytest.mark.parametrize("seed", [None, 1, 2])
+def test_4i_read(tmp_path, seed):
+    mine, ref = both(EXCEL)
+    path = learner(SALES_XLSX)
+    if seed is not None:
+        path = tmp_path / "s.xlsx"
+        random_sales(path, seed)
+    rows = ref.load_sales(path)
+    assert mine.load_sales(path) == rows, f"load_sales() should give {len(rows)} rows; first should be {rows[0]}"
+    expected = ref.revenue_table(rows)
+    got = mine.revenue_table(rows)
+    assert sorted(got) == sorted(expected), f"revenue_table() reps should be {sorted(expected)}"
+    for rep in expected:
+        assert got[rep] == pytest.approx(expected[rep]), f"revenue_table()[{rep!r}] should be {expected[rep]}"
+
+
+@pytest.mark.item(C, "4i", "write the formatted report", files=[EXCEL])
+@pytest.mark.parametrize("seed", [None, 1])
+def test_4i_report(tmp_path, seed):
+    from openpyxl import load_workbook
+    mine, ref = both(EXCEL)
+    path = learner(SALES_XLSX)
+    if seed is not None:
+        path = tmp_path / "s.xlsx"
+        random_sales(path, seed)
+    table = ref.revenue_table(ref.load_sales(path))
+    out = tmp_path / "report.xlsx"
+    mine.write_report(table, out)
+    wb = load_workbook(out)
+    assert wb.sheetnames == ["Summary"], f"the report should have one sheet named 'Summary', not {wb.sheetnames}"
+    ws = wb["Summary"]
+    reps = sorted(table)
+    last = len(reps) + 1
+    header = [c.value for c in ws[1]]
+    assert header == ["Rep", "Q1", "Q2", "Q3", "Q4", "Total"], f"row 1 should be the header, got {header}"
+    assert all(c.font.bold for c in ws[1]), "the header row should be bold"
+    for i, rep in enumerate(reps, start=2):
+        row = [c.value for c in ws[i]]
+        assert row[0] == rep, f"A{i} should be {rep!r} (reps A-Z), got {row[0]!r}"
+        assert row[1:5] == pytest.approx([table[rep][q] for q in ("Q1", "Q2", "Q3", "Q4")]), f"B{i}:E{i} should be {rep}'s quarters"
+        assert str(row[5]).replace(" ", "").upper() == f"=SUM(B{i}:E{i})", f"F{i} should be the formula =SUM(B{i}:E{i}), got {row[5]!r}"
+        hit = sum(table[rep].values()) >= ref.TARGET
+        fill = ws[f"A{i}"].fill
+        green = fill.fill_type == "solid" and str(fill.fgColor.rgb).upper().endswith("C6EFCE")
+        assert green == hit, f"A{i} ({rep}): {'fill it green, they hit' if hit else 'no green fill, they missed'} the target"
+    total = [str(c.value).replace(" ", "").upper() for c in ws[last + 1]]
+    assert total == ["TOTAL"] + [f"=SUM({c}2:{c}{last})" for c in "BCDEF"], f"row {last + 1} should be the Total row of =SUM formulas, got {total}"
+    assert all(c.font.bold for c in ws[last + 1]), "the Total row should be bold"
+    for row in ws.iter_rows(min_row=2, max_row=last + 1, min_col=2, max_col=6):
+        for c in row:
+            assert c.number_format == "#,##0.00", f"{c.coordinate} should have number format '#,##0.00'"
+    assert ws.freeze_panes == "A2", "freeze the header row: ws.freeze_panes = 'A2'"
+    assert (ws.column_dimensions["A"].width or 0) >= 14, "make column A wider so names fit"
+
+
+@pytest.mark.item(C, "4i", "excel_report.py output", files=[EXCEL])
+def test_4i_main():
+    check_main(EXCEL)
+
+
+# ---------------- 4j cleanup ----------------
+@pytest.mark.item(C, "4j", "the cleaners", files=[CLEANUP])
+def test_4j_cleaners():
+    mine, ref = both(CLEANUP)
+    with open(learner(MESSY_CSV), newline="", encoding="utf-8") as f:
+        raw = list(csv.DictReader(f))
+    extra = {
+        "name": ["", "   ", "a", "ÉMILE zola", "mary ann o'neil", "X\tY"],
+        "email": ["", "@x.com", "a@", "a@b@c", " A@B.C ", "no-at-sign", "a@b"],
+        "signup_date": ["", "2026-02-30", "02/30/2026", "1 Jan 2026", "January 1, 2026", " 2026/12/31 ", "2026-1-5"],
+        "age": ["", "0", "120", "121", "-0", "37.5", "1e1", "  8  ", "abc"],
+        "country": ["", "U.S.A.", "Deutschland ", "France", "u k", "GB"],
+    }
+    func = {"name": "clean_name", "email": "clean_email", "signup_date": "clean_date", "age": "clean_age", "country": "clean_country"}
+    for column, fname in func.items():
+        for value in sorted({r[column] for r in raw}) + extra[column]:
+            expected = getattr(ref, fname)(value)
+            got = getattr(mine, fname)(value)
+            assert got == expected and type(got) is type(expected), f"{fname}({value!r}) should be {expected!r}, got {got!r}"
+
+
+@pytest.mark.item(C, "4j", "clean_rows", files=[CLEANUP, MESSY_CSV])
+@pytest.mark.parametrize("seed", [None, 1, 2])
+def test_4j_rows(seed):
+    mine, ref = both(CLEANUP)
+    with open(learner(MESSY_CSV), newline="", encoding="utf-8") as f:
+        raw = list(csv.DictReader(f))
+    if seed is not None:
+        random.Random(seed).shuffle(raw)
+    expected = ref.clean_rows(raw)
+    got = mine.clean_rows(raw)
+    assert len(got) == len(expected), f"clean_rows() should keep {len(expected)} rows, kept {len(got)}"
+    for i, (g, e) in enumerate(zip(got, expected)):
+        assert g == e, f"row {i} should be {e}, got {g}"
+
+
+@pytest.mark.item(C, "4j", "cleanup.py output", files=[CLEANUP])
+def test_4j_main():
+    check_main(CLEANUP)
+
+
+# ---------------- 4k my data ----------------
+@pytest.mark.item(C, "4k", "streaming history", files=[MYDATA])
+@pytest.mark.parametrize("seed", [None, 1, 2])
+def test_4k_history(tmp_path, seed):
+    import json
+    mine, ref = both(MYDATA)
+    path = learner(STREAMING_JSON)
+    if seed is not None:
+        plays = json.loads(path.read_text(encoding="utf-8"))
+        rng = random.Random(seed)
+        rng.shuffle(plays)
+        path = tmp_path / "export"
+        path.mkdir()
+        cut = rng.randint(100, 800)
+        (path / "Streaming_History_Audio_2026_1.json").write_text(json.dumps(plays[cut:]), encoding="utf-8")
+        (path / "Streaming_History_Audio_2025_0.json").write_text(json.dumps(plays[:cut]), encoding="utf-8")
+        (path / "Streaming_History_Video_2026.json").write_text(json.dumps(plays[:5]), encoding="utf-8")
+    plays = ref.load_history(path)
+    assert mine.load_history(path) == plays, (
+        "load_history() is wrong" + (" (folder: read Streaming_History_Audio_*.json sorted by name, nothing else)" if seed else ""))
+    for n in (1, 5, 10):
+        assert mine.top_artists(plays, n) == ref.top_artists(plays, n), f"top_artists(plays, {n}) should be {ref.top_artists(plays, n)}"
+    for n in (1, 3, 8):
+        assert mine.most_skipped(plays, n) == ref.most_skipped(plays, n), f"most_skipped(plays, {n}) should be {ref.most_skipped(plays, n)}"
+    assert list(mine.minutes_by_hour(plays)) == pytest.approx(ref.minutes_by_hour(plays)), "minutes_by_hour() is wrong"
+
+
+@pytest.mark.item(C, "4k", "my_data.py output", files=[MYDATA])
+def test_4k_main():
+    check_main(MYDATA)
+
+
+# ---------------- 4l phishing ----------------
+@pytest.mark.item(C, "4l", "domains", files=[PHISHING])
+def test_4l_domains():
+    mine, ref = both(PHISHING)
+    for a in ["a@b.com", "A@B.COM", "nope", "x@y@evil.test", "", "no-reply@paypal.com"]:
+        assert mine.domain_of(a) == ref.domain_of(a), f"domain_of({a!r}) should be {ref.domain_of(a)!r}"
+    for d, brand in [("paypal.com", "paypal"), ("www.paypal.com", "paypal"), ("paypal.com.evil.test", "paypal"),
+                     ("mypaypal.com", "paypal"), ("paypal-security.example", "paypal"), ("login.microsoft.com", "microsoft"),
+                     ("microsoft.co", "microsoft"), ("amazon.com", "netflix")]:
+        assert mine.is_brand_domain(d, brand) == ref.is_brand_domain(d, brand), f"is_brand_domain({d!r}, {brand!r}) should be {ref.is_brand_domain(d, brand)}"
+
+
+def crafted_emails():
+    base = {"id": "0", "from_name": "", "from_address": "", "reply_to": "", "subject": "", "body": "", "links": "", "label": "ham"}
+    cases = [
+        dict(from_name="PayPal Support", from_address="help@paypal.com.evil.test"),
+        dict(from_name="Microsoft", from_address="no-reply@login.microsoft.com", reply_to="x@login.microsoft.com"),
+        dict(from_name="Grandma", from_address="g@freemail.example", reply_to="g@other.example"),
+        dict(links="http://10.0.0.1/a https://www.amazon.com/x"),
+        dict(links="https://amazon.com.evil.test/login HTTP://upper.example"),
+        dict(subject="ACTION REQUIRED", body="Please VERIFY"),
+        dict(from_name="netflix", from_address="NO-REPLY@NETFLIX.COM", links="https://help.netflix.com/"),
+        dict(links="https://999.1.1.1/x http://plain.example/"),
+    ]
+    return [dict(base, **c, id=str(i)) for i, c in enumerate(cases)]
+
+
+@pytest.mark.item(C, "4l", "rules + scoring", files=[PHISHING])
+def test_4l_rules():
+    mine, ref = both(PHISHING)
+    with open(learner(EMAILS_CSV), newline="", encoding="utf-8") as f:
+        emails = list(csv.DictReader(f))
+    for e in crafted_emails() + emails:
+        expected = ref.reasons(e)
+        got = [tuple(r) for r in mine.reasons(e)]
+        assert got == expected, f"reasons() for {e['subject'] or e['from_name'] or e['links']!r} should be {expected}, got {got}"
+        assert mine.score(e) == ref.score(e), f"score() should be {ref.score(e)}"
+
+
+@pytest.mark.item(C, "4l", "precision + recall", files=[PHISHING, EMAILS_CSV])
+@pytest.mark.parametrize("seed", [None, 1])
+def test_4l_evaluate(seed):
+    mine, ref = both(PHISHING)
+    with open(learner(EMAILS_CSV), newline="", encoding="utf-8") as f:
+        emails = list(csv.DictReader(f))
+    if seed is not None:
+        emails = random.Random(seed).sample(emails, 60)
+    for t in range(0, 12):
+        expected = ref.evaluate(emails, t)
+        got = mine.evaluate(emails, t)
+        assert got == pytest.approx(expected), f"evaluate(emails, {t}) should be {expected}, got {got}"
+    hams = [e for e in emails if e["label"] == "ham"]
+    assert mine.evaluate(hams, 99) == pytest.approx(ref.evaluate(hams, 99)), "evaluate() with no phish and nothing flagged: ratios should be 0.0"
+
+
+@pytest.mark.item(C, "4l", "phishing.py output", files=[PHISHING])
+def test_4l_main():
+    check_main(PHISHING)

@@ -9,10 +9,18 @@ and do in milliseconds what would take an afternoon of clicking.
 | 4b | `4b_grades/` | average grades per student and rank them |
 | 4c | `4c_access_log/` | "who's attacking my server?": parse a web server log, find the scanner and the password brute-forcer |
 | 4d | `4d_auth_log/` | SSH brute-force detector: find the attacker who actually got in, write an incident report |
+| 4e | `4e_passwords/` | analyze a (made-up) password breach, then run a dictionary attack on it |
+| 4f | `4f_benford/` | Benford's law: catch the employee who invents their expense amounts |
 | 4g | `4g_pandas/` | pandas: redo 4b in a few lines, then explore a monster-game stats table |
+| 4h | `4h_charts/` | matplotlib: a line chart of grades and a bar chart of attacks per hour |
+| 4i | `4i_excel/` | real Excel with openpyxl: read a multi-sheet workbook, write a formatted report with formulas |
+| 4j | `4j_cleanup/` | clean a messy sign-up export: names, emails, five date formats, ages, countries, duplicates |
+| 4k | `4k_my_data/` | your own data: Spotify listening history (graded on a sample; run it on your real export for fun) |
+| 4l | `4l_phishing/` | phishing triage: score emails with rules, then measure precision and recall |
 
-More items (4e passwords, 4f Benford's law, 4h charts, 4i real Excel, 4j messy data, 4k your own data, 4l phishing) are on the way.
-All IPs in the logs come from ranges reserved for documentation (RFC 5737), and every name and password is made up.
+All IPs in the logs come from ranges reserved for documentation (RFC 5737), the bad domains use the reserved
+`.example` / `.test` names, and every person, password and artist is made up.
+Items mostly stand alone; 4g reuses 4b's CSV and 4h reuses 4b's and 4c's data files (not your code).
 
 ```bash
 pytest grader/test_course4_python_excel.py
