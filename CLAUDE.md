@@ -31,6 +31,11 @@ Two repos work as a pair:
 3. Tests in `grader/test_courseN_*.py` with the `item` marker; write a clear assertion message, because it becomes the hint.
 4. Update the course README table. Push both repos and check that the solutions CI is green.
 
+Learners merge upstream into their forks (README: "syncing your fork"), so avoid merge conflicts for them:
+* Add new material as **new files and folders**. Don't edit or rename skeleton files a learner may already have solved.
+  If a released skeleton needs a fix, prefer a new item or a grader-side fix, and keep any skeleton change to comments.
+* Changes to `grader/`, `.github/`, `scripts/` and READMEs are fine: learners don't edit those, and the README tells them to take upstream's version on a conflict.
+
 ## Conventions
 * Python 3.12, stdlib only inside course items unless the item is *about* a library.
 * C: `-std=c11 -Wall`; Linux/WSL assumed. The grader uses AddressSanitizer where leaks or overflows matter.
