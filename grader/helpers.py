@@ -141,7 +141,8 @@ def run_bin(binary: Path, stdin: bytes | str = b"", args=(), cwd=None, timeout: 
 def check_quiz(rel: str) -> int:
     """Compare every UPPERCASE answer in a quiz module with the reference.
 
-    The reference may give a tuple of acceptable answers. Returns the number of questions.
+    The reference may give a tuple of acceptable answers. If the answer itself is a tuple or list,
+    wrap it: CONCAT = ((1, 2, 3),). Returns the number of questions.
     """
     mine, ref = both(rel)
     wrong, missing = [], []
@@ -156,9 +157,10 @@ def check_quiz(rel: str) -> int:
         if answer is None:
             missing.append(name)
         else:
-            answers = answer if isinstance(answer, (tuple, list, set)) else (answer,)
             accepted_norm = {norm(a) for a in accepted}
-            if not answers or not all(norm(a) in accepted_norm for a in answers):
+            # an answer matches as a whole, or (for a tuple/list answer) every element is an accepted answer
+            parts = list(answer) if isinstance(answer, (tuple, list, set)) else []
+            if not (norm(answer) in accepted_norm or (parts and all(norm(a) in accepted_norm for a in parts))):
                 wrong.append(name)
     assert not missing, f"unanswered: {', '.join(missing)}"
     assert not wrong, f"{len(wrong)}/{len(names)} wrong: {', '.join(wrong)}"

@@ -1,0 +1,73 @@
+"""6c: a SINGLY LINKED LIST, from scratch.
+
+Each Node holds a value and a pointer to the next node. The list remembers the FIRST node (head)
+and, so that push_back is fast, the LAST node (tail). Draw it on paper before you code it!
+
+    head -> [3] -> [7] -> [1] -> None
+                           ^ tail
+
+Big-O rules (the grader counts how many times your code follows `.next`):
+  * push_front, push_back, pop_front, len()   must be O(1) (no walking the list)
+  * find, remove, reverse                     are O(n)
+No Python list/dict/deque as storage: only Nodes.
+"""
+
+
+class Node:
+    """GIVEN, don't edit (the grader swaps in a version that counts .next reads)."""
+
+    def __init__(self, value, next=None):
+        self.value = value
+        self.next = next
+
+
+class LinkedList:
+    def __init__(self):
+        self.head = None
+        self.tail = None
+        self._size = 0
+
+    def __len__(self) -> int:
+        return self._size
+
+    def __iter__(self):
+        node = self.head
+        while node is not None:
+            yield node.value
+            node = node.next
+
+    def push_front(self, value):
+        # FILLMEIN
+        raise NotImplementedError("FILLMEIN")
+
+    def push_back(self, value):
+        # FILLMEIN hint: what if the list is empty? Then head AND tail must change.
+        raise NotImplementedError("FILLMEIN")
+
+    def pop_front(self):
+        """Remove and return the first value. IndexError if empty. Don't forget tail when it becomes empty!"""
+        # FILLMEIN
+        raise NotImplementedError("FILLMEIN")
+
+    def find(self, value) -> bool:
+        # FILLMEIN
+        raise NotImplementedError("FILLMEIN")
+
+    def remove(self, value) -> bool:
+        """Remove the FIRST node holding value. Return True if something was removed."""
+        # FILLMEIN hint: keep a `prev` pointer as you walk. Removing the head/tail are special cases.
+        raise NotImplementedError("FILLMEIN")
+
+    def reverse(self):
+        """Reverse the list IN PLACE by re-pointing .next (don't create new nodes). Classic interview question!"""
+        # FILLMEIN
+        raise NotImplementedError("FILLMEIN")
+
+
+if __name__ == "__main__":
+    ll = LinkedList()
+    for v in (3, 7, 1):
+        ll.push_back(v)
+    ll.push_front(0)
+    ll.reverse()
+    print(list(ll), len(ll))  # [1, 7, 3, 0] 4
