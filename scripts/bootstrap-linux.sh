@@ -34,20 +34,27 @@ curl -fsSL -o "$MILO_DIR/logisim-evolution.jar" \
   "https://github.com/logisim-evolution/logisim-evolution/releases/download/v$LOGISIM_VERSION/logisim-evolution-$LOGISIM_VERSION-all.jar"
 
 if [[ $HEADLESS == 0 ]]; then
-  if [[ "$ARCH" == "x86_64" ]]; then
-    say "Logisim-evolution app (adds it to your applications menu)"
-    curl -fsSL -o /tmp/logisim-evolution.deb \
-      "https://github.com/logisim-evolution/logisim-evolution/releases/download/v$LOGISIM_VERSION/logisim-evolution_${LOGISIM_VERSION}_amd64.deb"
-    sudo apt-get install -y -qq /tmp/logisim-evolution.deb
+  say "Logisim-evolution launcher -> ~/.local/bin/logisim-evolution (+ applications menu entry)"
+  mkdir -p "$HOME/.local/bin" "$HOME/.local/share/applications"
+  printf '#!/bin/sh\nexec java -jar "%s" "$@"\n' "$MILO_DIR/logisim-evolution.jar" > "$HOME/.local/bin/logisim-evolution"
+  chmod +x "$HOME/.local/bin/logisim-evolution"
+  cat > "$HOME/.local/share/applications/logisim-evolution.desktop" <<DESKTOP
+[Desktop Entry]
+Type=Application
+Name=Logisim-evolution
+Comment=Digital logic circuit simulator (MiloCyberCourse course2)
+Exec=$HOME/.local/bin/logisim-evolution %f
+Categories=Education;Electronics;
+DESKTOP
 
+  if [[ "$ARCH" == "x86_64" ]]; then
     say "LC3Tools $LC3TOOLS_VERSION -> $MILO_DIR/LC3Tools.AppImage"
     sudo apt-get install -y -qq libfuse2t64 2>/dev/null || sudo apt-get install -y -qq libfuse2 || true
     curl -fsSL -o "$MILO_DIR/LC3Tools.AppImage" \
       "https://github.com/chiragsakhuja/lc3tools/releases/download/v$LC3TOOLS_VERSION/LC3Tools-$LC3TOOLS_VERSION.AppImage"
     chmod +x "$MILO_DIR/LC3Tools.AppImage"
   else
-    say "$ARCH: no Logisim .deb / LC3Tools AppImage for this CPU."
-    echo "Run Logisim with:  java -jar $MILO_DIR/logisim-evolution.jar"
+    say "$ARCH: no LC3Tools AppImage for this CPU."
     echo "For LC-3, use the web simulator https://wchargin.com/lc3web/ or python grader/lc3.py"
   fi
 fi
@@ -59,7 +66,7 @@ python3 -m venv "$REPO/.venv"
 say "Done!"
 cat <<MSG
   Grade your work:      source .venv/bin/activate && pytest
-  Logisim:              your applications menu -> Logisim-evolution  (or: java -jar $MILO_DIR/logisim-evolution.jar)
+  Logisim:              logisim-evolution   (or your applications menu; open a new terminal first if not found)
   LC3Tools:             $MILO_DIR/LC3Tools.AppImage
   LC-3 from the shell:  python grader/lc3.py run some.asm --trace
 MSG
