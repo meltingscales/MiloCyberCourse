@@ -13,6 +13,8 @@ commit and push with `git` to trigger the auto grader.
 
 > **Please do NOT read the answers if you clone the solutions repo, it defeats the purpose of learning through research and trial/error.**
 
+Use a real code editor: [Zed](https://zed.dev/) or [VS Code](https://code.visualstudio.com/). Open the whole repo folder, not single files. The file explorer and editor tabs are ultra useful for jumping between a course README, the file you are editing, and the grader output. VS Code is also what the debugger lesson (course1, 1d) uses.
+
 ### quick start
 
 1. **Fork** this repo on GitHub, then open your fork's **Actions** tab and click *"I understand my workflows, go ahead and enable them"*. Forks have Actions turned off by default.
