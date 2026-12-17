@@ -104,6 +104,47 @@ When you run it locally, the grader also warns about files that exist but were n
 
 C items need Linux, macOS or WSL (see course3's README).
 
+### getting new course material (syncing your fork)
+
+New courses and fixes land in the original repo, **upstream** (`meltingscales/MiloCyberCourse`).
+Your fork doesn't update by itself, so pull them in every so often, and whenever you're told new material is out.
+**Commit and push your own work first**, so nothing is half-saved when the merge starts.
+
+**Easy way (GitHub website):** open your fork → **Sync fork** → **Update branch**. Then `git pull` on your computer.
+
+**The git way (what you'll do at a job):**
+
+```bash
+# one time only: tell git where upstream is
+git remote add upstream git@github.com:meltingscales/MiloCyberCourse.git
+git remote -v                      # origin = your fork, upstream = the original
+
+# every time you want new material
+git status                         # must be clean: commit your work first!
+git fetch upstream                 # download what's new (changes nothing yet)
+git log --oneline main..upstream/main   # see what's coming
+git merge upstream/main            # bring it into your branch
+git push                           # update your fork on GitHub
+```
+
+**Merge conflicts.** If upstream changed a file you also changed (e.g. a hint was fixed in a skeleton you already solved),
+git stops and marks the file as *conflicted*. That's normal and fixable:
+
+1. `git status` lists the conflicted files.
+2. Open each one. VS Code shows **Accept Current / Accept Incoming / Accept Both** buttons above each conflict.
+   * *Current* = your version, *Incoming* = upstream's version.
+   * For a course file you solved, you almost always want **your** answer, plus any upstream fixes to the comments.
+   * For grader files (`grader/`, `.github/`, `scripts/`) and READMEs, take **upstream's** version: you shouldn't be editing those.
+3. Make sure no `<<<<<<<`, `=======` or `>>>>>>>` lines are left, then:
+   ```bash
+   git add <the files you fixed>
+   git commit                     # finishes the merge
+   git push
+   ```
+4. Panicking? `git merge --abort` puts everything back the way it was before the merge.
+
+After syncing, run `pytest` to see the new items show up as TODO.
+
 ## how to learn
 
 - No Starch Press
