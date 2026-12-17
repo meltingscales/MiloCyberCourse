@@ -213,3 +213,5 @@ encouraged to commit and push with `git` CLI as this is what industry uses
 - ollama/localAI
 - dockerized jenkins to assemble a simple android apk and publish a release on jenkins
   - apk code is used from a previous lesson
+- walkthrough of MITRE CWE
+  - task: classify 20 different code snippets as either SQL injection, command injection, buffer overflow, or XML XXE
