@@ -217,11 +217,11 @@ encouraged to commit and push with `git` CLI as this is what industry uses
 
 - **4a.** ✅ A CSV of apple harvest yields and rainfall: a free, no-work example of reading a CSV and calculating basic statistics (stdlib, no pandas yet)
 - **4b.** ✅ A CSV of student grades over time: average grades per student, then sort by top average
-- **4c.** "Who's attacking my server?": parse a web server access log for top IPs, top URLs, 404 storms and requests per minute, then flag brute-force login attempts
-- **4d.** SSH brute-force detector: failed logins per IP/username in a Linux `auth.log`, find the attacker who got in, and build an incident timeline
+- **4c.** ✅ "Who's attacking my server?": parse a web server access log for top IPs, top URLs, 404 storms and requests per minute, then flag brute-force login attempts
+- **4d.** ✅ SSH brute-force detector: failed logins per IP/username in a Linux `auth.log`, find the attacker who got in, and build an incident timeline
 - **4e.** Leaked password analysis: most common passwords, lengths, username reuse, how many pass a 12-character rule (synthetic breach data)
 - **4f.** Spot the fraud with Benford's law: find the employee whose expense amounts are made up
-- **4g.** Pandas: redo 4b in a few lines (`groupby`, `sort_values`), then explore a video-game stats dataset
+- **4g.** ✅ Pandas: redo 4b in a few lines (`groupby`, `sort_values`), then explore a video-game stats dataset
 - **4h.** Charts with matplotlib: grades over time, attacks per hour from 4c
 - **4i.** Real Excel with openpyxl: read a multi-sheet `.xlsx`, write a formatted report with formulas and colours
 - **4j.** Messy data cleanup: mixed date formats, blanks, duplicates, inconsistent names, "N/A"
