@@ -10,11 +10,11 @@ import pytest
 
 from helpers import ROOT, check_quiz, learner
 
-C = "course0-git"
-WHOAMI = "courses/course0-git/0a_hello_git/whoami.txt"
-GIT_QUIZ = "courses/course0-git/0a_hello_git/git_quiz.py"
-KEY = "courses/course0-git/0b_ssh/my_key.pub"
-SSH_QUIZ = "courses/course0-git/0b_ssh/ssh_quiz.py"
+C = "course900-git"
+WHOAMI = "courses/course900-git/0a_hello_git/whoami.txt"
+GIT_QUIZ = "courses/course900-git/0a_hello_git/git_quiz.py"
+KEY = "courses/course900-git/0b_ssh/my_key.pub"
+SSH_QUIZ = "courses/course900-git/0b_ssh/ssh_quiz.py"
 
 
 def read_whoami() -> dict:
@@ -26,8 +26,8 @@ def read_whoami() -> dict:
     return fields
 
 
-@pytest.mark.item(C, "0a", "whoami.txt filled + committed", files=[WHOAMI])
-def test_0a_whoami():
+@pytest.mark.item(C, "p0a", "whoami.txt filled + committed", files=[WHOAMI])
+def test_p0a_whoami():
     fields = read_whoami()
     user = fields.get("github_username", "")
     assert user and "FILLMEIN" not in user, "fill in github_username"
@@ -44,8 +44,8 @@ def test_0a_whoami():
     assert "FILLMEIN" not in committed.stdout, "your filled-in whoami.txt is not committed yet"
 
 
-@pytest.mark.item(C, "0a", "git quiz", files=[GIT_QUIZ])
-def test_0a_git_quiz(note):
+@pytest.mark.item(C, "p0a", "git quiz", files=[GIT_QUIZ])
+def test_p0a_git_quiz(note):
     note(f"{check_quiz(GIT_QUIZ)} questions correct")
 
 
@@ -64,14 +64,14 @@ def parse_public_key(text: str):
     return key_type, blob
 
 
-@pytest.mark.item(C, "0b", "public key is valid", files=[KEY])
-def test_0b_key_format(note):
+@pytest.mark.item(C, "p0b", "public key is valid", files=[KEY])
+def test_p0b_key_format(note):
     key_type, _ = parse_public_key(learner(KEY).read_text(encoding="utf-8"))
     note(key_type)
 
 
-@pytest.mark.item(C, "0b", "public key is on your GitHub", files=[KEY, WHOAMI])
-def test_0b_key_on_github():
+@pytest.mark.item(C, "p0b", "public key is on your GitHub", files=[KEY, WHOAMI])
+def test_p0b_key_on_github():
     _, blob = parse_public_key(learner(KEY).read_text(encoding="utf-8"))
     user = read_whoami().get("github_username", "")
     assert user and "FILLMEIN" not in user, "fill in github_username in 0a_hello_git/whoami.txt first"
@@ -83,6 +83,6 @@ def test_0b_key_on_github():
     assert blob in keys, f"that key is not registered on github.com/{user} (Settings -> SSH and GPG keys)"
 
 
-@pytest.mark.item(C, "0b", "ssh quiz", files=[SSH_QUIZ])
-def test_0b_ssh_quiz(note):
+@pytest.mark.item(C, "p0b", "ssh quiz", files=[SSH_QUIZ])
+def test_p0b_ssh_quiz(note):
     note(f"{check_quiz(SSH_QUIZ)} questions correct")

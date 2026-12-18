@@ -1,12 +1,15 @@
-# course1-programmingBasics (Python)
+# course901-programmingBasics (Python)
+
+> **Parked while the course is being reorganised** (see `docs/REVAMP-ROADMAP-2026.md`). This was course1-programmingBasics. It still works and is still graded,
+> but it is not on the new beginner path. Its items will move into the new Python course (course5-pythonFromZero) as milestones. Item IDs in the grader now start with `p` (e.g. `p1e`).
 
 Install Python 3.12+ from <https://www.python.org/downloads/> (on Windows tick *"Add python.exe to PATH"*).
 Then, from the repo root:
 
 ```bash
 pip install -r requirements.txt
-pytest grader/test_course1_programming_basics.py     # just this course
-pytest -k 1e                                          # just one item
+pytest grader/test_course901_programming_basics.py     # just this course
+pytest -k p1e                                         # just one item
 ```
 
 The loop is always the same: **read the file → write code → run it yourself → run the grader → commit → push.**

@@ -5,8 +5,8 @@ import pytest
 
 from helpers import check_quiz, learner, load_module, reference
 
-C = "course6-dataStructures"
-P = "courses/course6-dataStructures"
+C = "trackC-dataStructures"
+P = "courses/trackC-dataStructures"
 DA = f"{P}/6a_dynamic_array/dynamic_array.py"
 TUP = f"{P}/6b_tuples/tuples.py"
 LL = f"{P}/6c_singly_linked/linked_list.py"
@@ -86,8 +86,8 @@ def load_with(rel, root, **swaps):
 
 
 # ---------------- 6a dynamic array ----------------
-@pytest.mark.item(C, "6a", "dynamic array: behavior", files=[DA])
-def test_6a_behavior():
+@pytest.mark.item(C, "C6a", "dynamic array: behavior", files=[DA])
+def test_C6a_behavior():
     mod = load_with(DA, "mine", FixedArray=CountingFixedArray)
     arr, model = mod.DynamicArray(), []
     no_builtin_storage(arr, "DynamicArray")
@@ -118,8 +118,8 @@ def test_6a_behavior():
         arr.pop()
 
 
-@pytest.mark.item(C, "6a", "dynamic array: O(1) amortized append", files=[DA])
-def test_6a_amortized(note):
+@pytest.mark.item(C, "C6a", "dynamic array: O(1) amortized append", files=[DA])
+def test_C6a_amortized(note):
     mod = load_with(DA, "mine", FixedArray=CountingFixedArray)
     arr = mod.DynamicArray()
     CountingFixedArray.writes = 0
@@ -134,13 +134,13 @@ def test_6a_amortized(note):
 
 
 # ---------------- 6b tuples ----------------
-@pytest.mark.item(C, "6b", "tuples quiz", files=[TUP])
-def test_6b_quiz(note):
+@pytest.mark.item(C, "C6b", "tuples quiz", files=[TUP])
+def test_C6b_quiz(note):
     note(f"{check_quiz(TUP)} answers correct")
 
 
-@pytest.mark.item(C, "6b", "tuple functions", files=[TUP])
-def test_6b_functions():
+@pytest.mark.item(C, "C6b", "tuple functions", files=[TUP])
+def test_C6b_functions():
     mine, ref = load_with(TUP, "mine"), load_with(TUP, "ref")
     rng = random.Random(7)
     for numbers in ([3, 1, 2], [5], [-1, -5, 10, 0], [rng.randint(-99, 99) for _ in range(50)], (4, 4)):
@@ -155,8 +155,8 @@ def test_6b_functions():
 
 
 # ---------------- 6c singly linked list ----------------
-@pytest.mark.item(C, "6c", "singly linked list: behavior", files=[LL])
-def test_6c_behavior():
+@pytest.mark.item(C, "C6c", "singly linked list: behavior", files=[LL])
+def test_C6c_behavior():
     Node = counting_node("next")
     mod = load_with(LL, "mine", Node=Node)
     ll, model = mod.LinkedList(), []
@@ -190,8 +190,8 @@ def test_6c_behavior():
         assert tail == (model[-1] if model else None), f"step {step} ({op}): tail is wrong (should hold {model[-1] if model else None})"
 
 
-@pytest.mark.item(C, "6c", "singly linked list: O(1) ends", files=[LL])
-def test_6c_big_o(note):
+@pytest.mark.item(C, "C6c", "singly linked list: O(1) ends", files=[LL])
+def test_C6c_big_o(note):
     Node = counting_node("next")
     ll = load_with(LL, "mine", Node=Node).LinkedList()
     n = 3000
@@ -210,8 +210,8 @@ def test_6c_big_o(note):
 
 
 # ---------------- 6d doubly linked deque ----------------
-@pytest.mark.item(C, "6d", "doubly linked deque: behavior", files=[DQ])
-def test_6d_behavior():
+@pytest.mark.item(C, "C6d", "doubly linked deque: behavior", files=[DQ])
+def test_C6d_behavior():
     Node = counting_node("next", "prev")
     dq = load_with(DQ, "mine", Node=Node).Deque()
     no_builtin_storage(dq, "Deque")
@@ -242,8 +242,8 @@ def test_6d_behavior():
         assert len(dq) == len(values), f"step {step} ({op}): len should be {len(values)}"
 
 
-@pytest.mark.item(C, "6d", "doubly linked deque: O(1) everything", files=[DQ])
-def test_6d_big_o():
+@pytest.mark.item(C, "C6d", "doubly linked deque: O(1) everything", files=[DQ])
+def test_C6d_big_o():
     Node = counting_node("next", "prev")
     dq = load_with(DQ, "mine", Node=Node).Deque()
     n = 3000
@@ -266,8 +266,8 @@ def bst_check(node, lo=None, hi=None):
     return 1 + max(bst_check(raw(node, "left"), lo, node.key), bst_check(raw(node, "right"), node.key, hi))
 
 
-@pytest.mark.item(C, "6e", "binary search tree: behavior", files=[BST])
-def test_6e_behavior():
+@pytest.mark.item(C, "C6e", "binary search tree: behavior", files=[BST])
+def test_C6e_behavior():
     Node = counting_node("left", "right", signature="key")
     RefNode = counting_node("left", "right", signature="key")
     mine = load_with(BST, "mine", Node=Node).BST()
@@ -298,8 +298,8 @@ def test_6e_behavior():
             assert (mine.min(), mine.max()) == (min(model), max(model)), "min()/max() wrong"
 
 
-@pytest.mark.item(C, "6e", "binary search tree: O(log n) search", files=[BST])
-def test_6e_big_o(note):
+@pytest.mark.item(C, "C6e", "binary search tree: O(log n) search", files=[BST])
+def test_C6e_big_o(note):
     keys = list(range(4095))
     random.Random(11).shuffle(keys)
     probes = [random.Random(12).randint(-10, 4200) for _ in range(500)]
@@ -348,9 +348,9 @@ def btree_check(tree):
     return seen, (depths.pop() if depths else 1)
 
 
-@pytest.mark.item(C, "6f", "B-tree: search + insert", files=[BT])
+@pytest.mark.item(C, "C6f", "B-tree: search + insert", files=[BT])
 @pytest.mark.parametrize("t", [2, 3, 5])
-def test_6f_btree(t, note):
+def test_C6f_btree(t, note):
     mod = load_with(BT, "mine")
     tree = mod.BTree(t)
     model = set()
@@ -389,8 +389,8 @@ def run_both(mine, ref, moves):
                                  f"score={got[2]} over={got[3]}")
 
 
-@pytest.mark.item(C, "6g", "snake: rules", files=[SNAKE])
-def test_6g_rules():
+@pytest.mark.item(C, "C6g", "snake: rules", files=[SNAKE])
+def test_C6g_rules():
     mine, ref = snake_pair(10, 8, 1)
     assert snake_state(mine) == snake_state(ref), "starting position/food differ from the rules"
     run_both(mine, ref, [None] * 12)                                    # into the right wall
@@ -412,9 +412,9 @@ def test_6g_rules():
     run_both(mine, ref, [None, None])                                  # fill the board: win
 
 
-@pytest.mark.item(C, "6g", "snake: random games", files=[SNAKE])
+@pytest.mark.item(C, "C6g", "snake: random games", files=[SNAKE])
 @pytest.mark.parametrize("seed", [11, 22, 33])
-def test_6g_random(seed):
+def test_C6g_random(seed):
     mine, ref = snake_pair(12, 9, seed)
     rng = random.Random(seed)
     run_both(mine, ref, [rng.choice([None, None, "up", "down", "left", "right", "sideways"]) for _ in range(250)])
@@ -484,11 +484,11 @@ def rps_match(bot, house, rounds=1000):
     return net / rounds
 
 
-@pytest.mark.item(C, "6h", "iocaine powder: RPS tournament", files=[RPS])
+@pytest.mark.item(C, "C6h", "iocaine powder: RPS tournament", files=[RPS])
 @pytest.mark.parametrize("house,need", [
     ("rock", 0.25), ("cycler", 0.25), ("copycat", 0.25), ("beat_last", 0.25), ("frequency", 0.25), ("pattern", 0.05),
 ])
-def test_6h_rps(house, need, note):
+def test_C6h_rps(house, need, note):
     bots = {"rock": HouseRock(), "cycler": HouseCycler(), "copycat": HouseCopycat(), "beat_last": HouseBeatLast(),
             "frequency": HouseFrequency(), "pattern": HousePattern(99)}
     Bot = load_with(RPS, "mine").Bot

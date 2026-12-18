@@ -1,4 +1,4 @@
-"""Run Logisim-evolution headless and read circuit files, for grading course2.
+"""Run Logisim-evolution headless and read circuit files, for grading trackA-architecture.
 
 Finds Java 21+ ($MILO_JAVA, the ~/.milo/java pin made by the bootstrap scripts, known install dirs, JAVA_HOME, PATH)
 and the Logisim jar via $LOGISIM_JAR or ~/.milo/logisim-evolution.jar (also put there by scripts/bootstrap-*).

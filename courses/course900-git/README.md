@@ -1,4 +1,7 @@
-# course0-git
+# course900-git
+
+> **Parked while the course is being reorganised** (see `docs/REVAMP-ROADMAP-2026.md`). This was course0-git. It still works and is still graded,
+> but it is not on the new beginner path. Its items will move into the new Git course (course6-git) as its final assessment. Item IDs in the grader now start with `p` (e.g. `p0a`).
 
 Git is how every software team on Earth shares code, and how this course grades you:
 **every `git push` runs the auto-grader** (see the *Actions* tab of your fork on GitHub).
@@ -7,7 +10,7 @@ Run the grader locally any time from the repo root:
 
 ```bash
 pip install -r requirements.txt
-pytest grader/test_course0_git.py
+pytest grader/test_course900_git.py
 ```
 
 ---

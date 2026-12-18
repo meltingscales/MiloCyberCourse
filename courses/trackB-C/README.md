@@ -1,4 +1,7 @@
-# course3-C
+# trackB-C
+
+> **Later track** (see `docs/REVAMP-ROADMAP-2026.md`). This was course3-C. It is optional advanced material for after the core path (course0 to course9),
+> and it still works and is still graded. Item IDs in the grader now start with `B` (e.g. `B3e`).
 
 C is the language underneath almost everything: operating systems, Python itself, routers, game consoles.
 It's fast because it does exactly what you say and nothing more. That includes nothing to stop you
@@ -12,7 +15,7 @@ You need `gcc`. **Linux/macOS:** you probably have it (`gcc --version`; on macOS
 VS Code + the "WSL" and "C/C++" extensions let you debug C exactly like you debugged Python in 1d.
 
 ```bash
-pytest grader/test_course3_c.py
+pytest grader/test_trackB_c.py
 ```
 
 | Item | Folder | What you learn |

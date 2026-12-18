@@ -1,4 +1,7 @@
-# course2-LC3-and-logisim: from logic gates to a real (tiny) computer
+# trackA-architecture: from logic gates to a real (tiny) computer
+
+> **Later track** (see `docs/REVAMP-ROADMAP-2026.md`). This was course2-LC3-and-logisim. It is optional advanced material for after the core path (course0 to course9),
+> and it still works and is still graded. Item IDs in the grader now start with `A` (e.g. `A2g`).
 
 Every program you've written runs on billions of transistors arranged into **logic gates**.
 In this course you build the gates yourself, combine them into circuits that add numbers,
@@ -6,7 +9,7 @@ then program **LC-3**: a small, complete computer used in universities to teach 
 Once you know what the machine does, reverse engineering, exploits, and C pointers stop being magic.
 
 ```bash
-pytest grader/test_course2_lc3_logisim.py
+pytest grader/test_trackA_architecture.py
 ```
 
 ## Setup
@@ -73,9 +76,9 @@ Two ways to run your code:
   and **step one instruction at a time**. It's the 1d debugger lesson again, but at the CPU level.
 * **The grader's own simulator** (command line):
   ```bash
-  python grader/lc3.py run courses/course2-LC3-and-logisim/2g_add/add.asm --set R1=3 --set R2=4
-  python grader/lc3.py run courses/course2-LC3-and-logisim/2i_multiply/multiply.asm --set R1=6 --set R2=7 --trace
-  python grader/lc3.py asm courses/course2-LC3-and-logisim/2g_add/add.asm      # see the machine code
+  python grader/lc3.py run courses/trackA-architecture/2g_add/add.asm --set R1=3 --set R2=4
+  python grader/lc3.py run courses/trackA-architecture/2i_multiply/multiply.asm --set R1=6 --set R2=7 --trace
+  python grader/lc3.py asm courses/trackA-architecture/2g_add/add.asm      # see the machine code
   ```
 
 Learning:

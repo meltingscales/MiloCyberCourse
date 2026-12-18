@@ -7,8 +7,8 @@ import pytest
 
 from helpers import compile_c, last_line, learner, load_module, reference, run_bin, run_py
 
-C = "course3-C"
-P = "courses/course3-C"
+C = "trackB-C"
+P = "courses/trackB-C"
 HELLO = f"{P}/3a_hello/hello.c"
 ALLOC = f"{P}/3b_alloc/alloc.c"
 MEMCPY = f"{P}/3c_memcpy/memcpy_demo.c"
@@ -50,8 +50,8 @@ def assert_clean(proc, what):
 
 
 # ---------- 3a-3c ----------
-@pytest.mark.item(C, "3a", "hello + printf", files=[HELLO])
-def test_3a_hello(tmp_path):
+@pytest.mark.item(C, "B3a", "hello + printf", files=[HELLO])
+def test_B3a_hello(tmp_path):
     mine, ref = build_pair(HELLO, tmp_path)
     expected, got = out(run_bin(ref)).splitlines(), out(run_bin(mine)).splitlines()
     for i, line in enumerate(expected):
@@ -64,8 +64,8 @@ def test_3a_hello(tmp_path):
             f"don't hard-code {literal!r} in a printf string; print the variable with a format specifier"
 
 
-@pytest.mark.item(C, "3b", "malloc/calloc/free", files=[ALLOC])
-def test_3b_alloc(tmp_path):
+@pytest.mark.item(C, "B3b", "malloc/calloc/free", files=[ALLOC])
+def test_B3b_alloc(tmp_path):
     mine, ref = build_pair(ALLOC, tmp_path, ASAN)
     expected = out(run_bin(ref)).splitlines()
     proc = run_bin(mine)
@@ -76,8 +76,8 @@ def test_3b_alloc(tmp_path):
     assert lines[1] == expected[1], f"calloc line should be {expected[1]!r}, got {lines[1]!r}"
 
 
-@pytest.mark.item(C, "3c", "memcpy demo (freebie)", files=[MEMCPY])
-def test_3c_memcpy(tmp_path):
+@pytest.mark.item(C, "B3c", "memcpy demo (freebie)", files=[MEMCPY])
+def test_B3c_memcpy(tmp_path):
     mine, ref = build_pair(MEMCPY, tmp_path, ASAN)
     proc = run_bin(mine)
     assert_clean(proc, "memcpy_demo")
@@ -85,8 +85,8 @@ def test_3c_memcpy(tmp_path):
 
 
 # ---------- 3d ----------
-@pytest.mark.item(C, "3d", "qsort 1M numbers (speed)", files=[SORT_C])
-def test_3d_sort(tmp_path, note):
+@pytest.mark.item(C, "B3d", "qsort 1M numbers (speed)", files=[SORT_C])
+def test_B3d_sort(tmp_path, note):
     mine, ref = build_pair(SORT_C, tmp_path, ("-O2",))
     n = 1_000_000
     expected = last_line(out(run_bin(ref, args=[n])))
@@ -114,8 +114,8 @@ def lookup_dir(tmp_path, flag):
     return work
 
 
-@pytest.mark.item(C, "3e", "exploit the buffer overflow", files=[PAYLOAD])
-def test_3e_overflow_exploit(tmp_path):
+@pytest.mark.item(C, "B3e", "exploit the buffer overflow", files=[PAYLOAD])
+def test_B3e_overflow_exploit(tmp_path):
     vuln = compile_c(reference(VULN), tmp_path, "vuln", UNSAFE)
     data = load_module(learner(PAYLOAD)).payload()
     assert isinstance(data, bytes), "payload() must return bytes, e.g. b'AAAA'"
@@ -124,8 +124,8 @@ def test_3e_overflow_exploit(tmp_path):
     assert "ACCESS GRANTED" in text, f"not granted. vuln said: {last_line(text.split('Message')[0])!r}"
 
 
-@pytest.mark.item(C, "3e", "fix the buffer overflow", files=[VULN_FIXED])
-def test_3e_overflow_fixed(tmp_path):
+@pytest.mark.item(C, "B3e", "fix the buffer overflow", files=[VULN_FIXED])
+def test_B3e_overflow_fixed(tmp_path):
     mine, ref = build_pair(VULN_FIXED, tmp_path, UNSAFE)
     attacks = [b"Milo\n", b"A" * 16 + (0x1337).to_bytes(4, "little"), b"B" * 64, b"0123456789abcdefghij\n"]
     for data in attacks:
@@ -134,8 +134,8 @@ def test_3e_overflow_fixed(tmp_path):
         assert got == expected, f"input {data[:24]!r}: expected {expected!r}, got {got!r}"
 
 
-@pytest.mark.item(C, "3e", "exploit the command injection", files=[INJECTION])
-def test_3e_injection_exploit(tmp_path):
+@pytest.mark.item(C, "B3e", "exploit the command injection", files=[INJECTION])
+def test_B3e_injection_exploit(tmp_path):
     lookup = compile_c(reference(LOOKUP), tmp_path, "lookup")
     flag = "FLAG{" + secrets.token_hex(8) + "}"
     work = lookup_dir(tmp_path, flag)
@@ -146,8 +146,8 @@ def test_3e_injection_exploit(tmp_path):
     assert flag in text, f"secret.txt was not printed. lookup said: {text.strip()[-120:]!r}"
 
 
-@pytest.mark.item(C, "3e", "fix the command injection", files=[LOOKUP_FIXED])
-def test_3e_injection_fixed(tmp_path):
+@pytest.mark.item(C, "B3e", "fix the command injection", files=[LOOKUP_FIXED])
+def test_B3e_injection_fixed(tmp_path):
     mine, ref = build_pair(LOOKUP_FIXED, tmp_path)
     flag = "FLAG{" + secrets.token_hex(8) + "}"
     work = lookup_dir(tmp_path, flag)
@@ -162,8 +162,8 @@ def test_3e_injection_fixed(tmp_path):
 
 
 # ---------- 3f ----------
-@pytest.mark.item(C, "3f", "structs", files=[STUDENT])
-def test_3f_structs(tmp_path):
+@pytest.mark.item(C, "B3f", "structs", files=[STUDENT])
+def test_B3f_structs(tmp_path):
     mine, ref = build_pair(STUDENT, tmp_path, ASAN)
     proc = run_bin(mine)
     assert_clean(proc, "student")

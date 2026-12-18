@@ -11,7 +11,10 @@ fork or clone it (and then push to a remote github repository) and start working
 
 commit and push with `git` to trigger the auto grader.
 
-**Stuck? Skip it.** If a course item is too difficult right now, move on to another one and come back later. Items mostly don't need to be done in order, and neither do courses. Each one is graded on its own, and TODO items never break the build. (A few build on each other, like 2c→2d→2e and 2g→2h→2k. Each item's instructions say when it needs an earlier one.)
+**Where to start.** The course is being rebuilt into a beginner path, course0 to course9 (see *courses* below and
+`docs/REVAMP-ROADMAP-2026.md`). Until those courses are ready, ask your mentor which item to do next. The parked courses
+and the later tracks still work and are still graded, and TODO items never break the build. If you have been stuck on
+something for a long time, stop and ask your mentor. That tells us what to fix in the course; it isn't failure.
 
 > **Please do NOT read the answers if you clone the solutions repo, it defeats the purpose of learning through research and trial/error.**
 
@@ -44,11 +47,11 @@ Tip: you can have several terminals open: one running your program, one for `git
    It runs in the terminal panel, so you can type input into it (needed for `input()` in 1c, 1e and 1f).
 4. Select a line or a few lines and press `Shift+Enter`: they run in a Python REPL, the same thing as 1a.
 5. `F5` runs the file **under the debugger** instead (see 1d; it's worth it).
-6. Run the grader in the terminal: `pytest -k 1e`. Or use the **Testing** panel (the beaker icon):
+6. Run the grader in the terminal: `pytest -k p1e`. Or use the **Testing** panel (the beaker icon):
    Command Palette → **Python: Configure Tests** → pytest → root folder, and every grader test gets its own ▶ button.
 
 **Running Python in Zed:** Zed supports Python out of the box. Run your files from the terminal panel
-(`python courses/course1-programmingBasics/1e_addition/add.py`), and the grader the same way (`pytest -k 1e`).
+(`python courses/course901-programmingBasics/1e_addition/add.py`), and the grader the same way (`pytest -k p1e`).
 
 **Vendor tutorials (official, kept up to date)**
 
@@ -72,15 +75,15 @@ Tip: you can have several terminals open: one running your program, one for `git
 ### quick start
 
 1. **Fork** this repo on GitHub, then open your fork's **Actions** tab and click *"I understand my workflows, go ahead and enable them"*. Forks have Actions turned off by default.
-2. Clone your fork (course0 teaches you to do this over SSH) and install the tools.
+2. Clone your fork (course900-git teaches you to do this over SSH) and install the tools.
    The bootstrap scripts install everything (Python, Java, Logisim, LC3Tools, plus gcc on Linux/WSL) and need admin / sudo:
    ```bash
    bash scripts/bootstrap-linux.sh           # Linux or WSL (uses sudo), then: source .venv/bin/activate
    .\scripts\bootstrap-windows.ps1           # Windows, in an Administrator PowerShell
    pip install -r requirements.txt           # (or just the grader, if you already have Python)
    pytest                    # grade everything
-   pytest -k course1         # grade one course
-   pytest -k 1e              # grade one item
+   pytest -k course901       # grade one course
+   pytest -k p1e             # grade one item
    ```
    To grade locally, clone https://github.com/meltingscales/MiloCyberCourse-solutions **next to** this repo
    (or set `MILO_SOLUTIONS=/path/to/it`). CI does this for you.
@@ -90,11 +93,11 @@ Tip: you can have several terminals open: one running your program, one for `git
 The grader prints a table like this:
 
 ```
-| Course              | Item | Title         | Test                 | Status | Details / hint                        |
-|---------------------|------|---------------|----------------------|--------|---------------------------------------|
-| course1-programming | 1e   | addition      | test_1e_addition[..] | PASS   |                                       |
-| course1-programming | 1f   | slots: payout | test_1f_payout       | FAIL   | payout(['SEVEN', ...], 1) should be 50 |
-| course3-C           | 3d   | qsort 1M ...  | test_3d_sort         | TODO   | FILLMEIN left: sort.c does not compile |
+| Course               | Item | Title         | Test                  | Status | Details / hint                         |
+|----------------------|------|---------------|-----------------------|--------|----------------------------------------|
+| course901-programmin | p1e  | addition      | test_p1e_addition[..] | PASS   |                                        |
+| course901-programmin | p1f  | slots: payout | test_p1f_payout       | FAIL   | payout(['SEVEN', ...], 1) should be 50 |
+| trackB-C             | B3d  | qsort 1M ...  | test_B3d_sort         | TODO   | FILLMEIN left: sort.c does not compile |
 ```
 
 **PASS**: matches the reference. **FAIL**: you finished it (no `FILLMEIN` left) but it's wrong.
@@ -102,7 +105,7 @@ The grader prints a table like this:
 
 When you run it locally, the grader also warns about files that exist but were never `git add`-ed, because CI can only see what you push.
 
-C items need Linux, macOS or WSL (see course3's README).
+C items need Linux, macOS or WSL (see trackB-C's README).
 
 ### getting new course material (syncing your fork)
 
@@ -168,92 +171,112 @@ encouraged to commit and push with `git` CLI as this is what industry uses
 
 ## courses
 
-✅ = ready, with an auto-grader · 🚧 = planned
+✅ = ready, with an auto-grader · 🚧 = planned · see `docs/REVAMP-ROADMAP-2026.md` for the plan
 
-### ✅ course0-git
+### The beginner path (being built)
 
-- **0a.** Play https://ohmygit.org/, then practice on your own throwaway GitHub repos
-- **0b.** How to `ssh-keygen` and use git over SSH properly. HTTPS is not recommended unless a corporate firewall demands it.
+Do these in order. Each one assumes only the ones before it, starting from everyday computer use.
 
-### ✅ course1-programmingBasics (Python)
+- 🚧 **course0-computerFoundations**: what an operating system does, files and programs, processes, users and admin rights, reading errors, a glossary
+- 🚧 **course1-terminal**: the shell, the prompt, folders and paths, running programs, PATH, "command not found"
+- 🚧 **course2-networks**: clients and servers, IP addresses, DNS, ports, TCP/UDP, HTTP and HTTPS, what happens when you open a website
+- 🚧 **course3-securityFoundations**: threats, vulnerabilities and risk, authentication vs authorization, hashing vs encryption, phishing, logs, ethics
+- 🚧 **course4-devEnvironment**: VS Code, source files, running a program, choosing the Python interpreter, reading error messages, the debugger, a setup check
+- 🚧 **course5-pythonFromZero**: Python one concept at a time, with the old course1 projects as milestones
+- 🚧 **course6-git**: version control, GitHub Desktop first, then the command line, then SSH keys
+- 🚧 **course7-practicalSecurity**: early cyber wins: suspicious URLs, passwords, certificates, login logs, hashes, an incident timeline (can start after course3)
+- 🚧 **course8-linux**: users and permissions, processes and services, logs, SSH, hardening
+- 🚧 **course9-dataAutomation**: logs, CSVs, Excel reports and charts with Python (the old course4)
 
-- **1a.** What is a REPL
-- **1b.** Basic data types
-- **1c.** Reading input from a user
-- **1d.** How to use a debugger (REALLY IMPORTANT). This is foundational: stepping through program execution and reading the stack and local variables. VS Code, with a few examples and video links.
-- **1e.** Basic addition program (stdin/stdout)
-- **1f.** Basic slot machine game (stdin/stdout)
-- **1g.** Basic GUI: yes/no buttons, close the window (tkinter)
-- **1h.** Basic GUI calculator (tkinter)
+### Parked: being reorganised
 
-### ✅ course2-LC3-and-logisim
+These are the old courses whose items are moving into the beginner path. They still work and are still graded.
 
-- **2a.** Logic gates in Logisim: AND, OR, NOT, XOR, NOR, NAND
-- **2b.** Rebuild NOT, AND, OR, NOR and XOR from NAND gates only (NAND is universal)
-- **2c.** Half adder
-- **2d.** Full adder (two half adders + OR)
-- **2e.** 4-bit ripple-carry adder (four full adders, splitters)
-- **2f.** Binary, hex, two's complement, and hand-assembling LC-3 machine code
-- **2g.** LC-3: add two registers
-- **2h.** LC-3: subtract (no SUB instruction: NOT + 1)
-- **2i.** LC-3: multiply with a loop
-- **2j.** LC-3: hello world (`.STRINGZ` + `PUTS`)
-- **2k.** LC-3: largest number in an array (`LDR`, comparisons)
-- **2l.** LC-3: SHOUT (keyboard input with `GETC`, uppercase, `OUT`)
+#### ✅ course900-git (was course0; becomes the final assessment of course6-git)
+
+- **p0a.** Play https://ohmygit.org/, then practice on your own throwaway GitHub repos
+- **p0b.** How to `ssh-keygen` and use git over SSH properly. HTTPS is not recommended unless a corporate firewall demands it.
+
+#### ✅ course901-programmingBasics (Python) (was course1; becomes milestones in course5-pythonFromZero)
+
+- **p1a.** What is a REPL
+- **p1b.** Basic data types
+- **p1c.** Reading input from a user
+- **p1d.** How to use a debugger (REALLY IMPORTANT). This is foundational: stepping through program execution and reading the stack and local variables. VS Code, with a few examples and video links.
+- **p1e.** Basic addition program (stdin/stdout)
+- **p1f.** Basic slot machine game (stdin/stdout)
+- **p1g.** Basic GUI: yes/no buttons, close the window (tkinter)
+- **p1h.** Basic GUI calculator (tkinter)
+
+#### ✅ course904-pythonExcel (was course4; becomes most of course9-dataAutomation)
+
+- **p4a.** ✅ A CSV of apple harvest yields and rainfall: a free, no-work example of reading a CSV and calculating basic statistics (stdlib, no pandas yet)
+- **p4b.** ✅ A CSV of student grades over time: average grades per student, then sort by top average
+- **p4c.** ✅ "Who's attacking my server?": parse a web server access log for top IPs, top URLs, 404 storms and requests per minute, then flag brute-force login attempts
+- **p4d.** ✅ SSH brute-force detector: failed logins per IP/username in a Linux `auth.log`, find the attacker who got in, and build an incident timeline
+- **p4e.** ✅ Leaked password analysis: most common passwords, lengths, username reuse, how many pass a 12-character rule (synthetic breach data)
+- **p4f.** ✅ Spot the fraud with Benford's law: find the employee whose expense amounts are made up
+- **p4g.** ✅ Pandas: redo 4b in a few lines (`groupby`, `sort_values`), then explore a video-game stats dataset
+- **p4h.** ✅ Charts with matplotlib: grades over time, attacks per hour from 4c
+- **p4i.** ✅ Real Excel with openpyxl: read a multi-sheet `.xlsx`, write a formatted report with formulas and colours
+- **p4j.** ✅ Messy data cleanup: mixed date formats, blanks, duplicates, inconsistent names, "N/A"
+- **p4k.** ✅ Your own data: analyze a Spotify / YouTube / Discord data export (graded on a sample file; your real export is the bonus)
+- **p4l.** ✅ Phishing triage: score emails with simple rules from their metadata, then measure your accuracy against labels
+
+### Later tracks
+
+Optional advanced material for after the beginner path. Pick the ones that interest you, in any order.
+
+#### ✅ trackA-architecture (was course2-LC3-and-logisim)
+
+- **A2a.** Logic gates in Logisim: AND, OR, NOT, XOR, NOR, NAND
+- **A2b.** Rebuild NOT, AND, OR, NOR and XOR from NAND gates only (NAND is universal)
+- **A2c.** Half adder
+- **A2d.** Full adder (two half adders + OR)
+- **A2e.** 4-bit ripple-carry adder (four full adders, splitters)
+- **A2f.** Binary, hex, two's complement, and hand-assembling LC-3 machine code
+- **A2g.** LC-3: add two registers
+- **A2h.** LC-3: subtract (no SUB instruction: NOT + 1)
+- **A2i.** LC-3: multiply with a loop
+- **A2j.** LC-3: hello world (`.STRINGZ` + `PUTS`)
+- **A2k.** LC-3: largest number in an array (`LDR`, comparisons)
+- **A2l.** LC-3: SHOUT (keyboard input with `GETC`, uppercase, `OUT`)
 - Graded with headless Logisim-evolution (truth tables) and a small Python LC-3 assembler/simulator (`grader/lc3.py`).
 - Background material: https://github.com/meltingscales/cs-350/tree/master/Logisim (Logisim circuits from IIT ARC LC-3/C tutoring)
 - Ideas for later: subroutines + the stack (`JSR`/`RET`), a 4-bit ALU (ADD/AND/NOT + mux), building an LC-3 datapath in Logisim.
 
-### ✅ course3-C
+#### ✅ trackB-C (was course3)
 
-- **3a.** Hello world with `printf` examples
-- **3b.** `malloc` and `calloc`: get a few bytes and `printf` them (uninitialized memory)
-- **3c.** `memcpy` example (freebie) with `printf` before and after, showing the null byte: it's how `strcpy` and `memcpy` know when to stop
-- **3d.** Why people use C: sorting 1 million numbers, C vs Python
-- **3e.** Why C is dangerous: a buffer overflow and a `popen` command injection, each exploited and then fixed
-- **3f.** Structs, the precursor to objects (`student.id`, `student.grade`, `student.class_name`)
+- **B3a.** Hello world with `printf` examples
+- **B3b.** `malloc` and `calloc`: get a few bytes and `printf` them (uninitialized memory)
+- **B3c.** `memcpy` example (freebie) with `printf` before and after, showing the null byte: it's how `strcpy` and `memcpy` know when to stop
+- **B3d.** Why people use C: sorting 1 million numbers, C vs Python
+- **B3e.** Why C is dangerous: a buffer overflow and a `popen` command injection, each exploited and then fixed
+- **B3f.** Structs, the precursor to objects (`student.id`, `student.grade`, `student.class_name`)
 
-### ✅ course4-pythonExcel
-
-- **4a.** ✅ A CSV of apple harvest yields and rainfall: a free, no-work example of reading a CSV and calculating basic statistics (stdlib, no pandas yet)
-- **4b.** ✅ A CSV of student grades over time: average grades per student, then sort by top average
-- **4c.** ✅ "Who's attacking my server?": parse a web server access log for top IPs, top URLs, 404 storms and requests per minute, then flag brute-force login attempts
-- **4d.** ✅ SSH brute-force detector: failed logins per IP/username in a Linux `auth.log`, find the attacker who got in, and build an incident timeline
-- **4e.** ✅ Leaked password analysis: most common passwords, lengths, username reuse, how many pass a 12-character rule (synthetic breach data)
-- **4f.** ✅ Spot the fraud with Benford's law: find the employee whose expense amounts are made up
-- **4g.** ✅ Pandas: redo 4b in a few lines (`groupby`, `sort_values`), then explore a video-game stats dataset
-- **4h.** ✅ Charts with matplotlib: grades over time, attacks per hour from 4c
-- **4i.** ✅ Real Excel with openpyxl: read a multi-sheet `.xlsx`, write a formatted report with formulas and colours
-- **4j.** ✅ Messy data cleanup: mixed date formats, blanks, duplicates, inconsistent names, "N/A"
-- **4k.** ✅ Your own data: analyze a Spotify / YouTube / Discord data export (graded on a sample file; your real export is the bonus)
-- **4l.** ✅ Phishing triage: score emails with simple rules from their metadata, then measure your accuracy against labels
-
-### 🚧 course5-TBD
-
-- 🤖 **AI note:** superseded by the curriculum revamp. Don't start a course5 from here; follow `docs/REVAMP-ROADMAP-2026.md`.
-
-### ✅ course6-dataStructures (Python)
+#### ✅ trackC-dataStructures (Python) (was course6)
 
 Everything is built from scratch, and the grader counts operations to check Big-O, not just results.
 
-- **6a.** Dynamic array (how Python's `list` works): capacity doubling, amortized O(1) append
-- **6b.** Tuples: immutability, hashing, unpacking; tuples as dict keys and grid coordinates
-- **6c.** Singly linked list: O(1) push/pop at the ends, find, remove, reverse in place
-- **6d.** Doubly linked list as a deque: O(1) at both ends, O(1) removal of a node you hold
-- **6e.** Binary search tree: insert, search, remove (in-order successor), min/max, height, O(log n) search
-- **6f.** B-tree (search + insert with node splitting): how databases index data on disk
-- **6g.** Project: Snake in tkinter: a deque for the body and a set for O(1) collision checks
-- **6h.** The Iocaine Powder challenge (inspired by Saelee's IIT assignment): a rock-paper-scissors bot that reads its opponent, graded in a tournament against house bots
+- **C6a.** Dynamic array (how Python's `list` works): capacity doubling, amortized O(1) append
+- **C6b.** Tuples: immutability, hashing, unpacking; tuples as dict keys and grid coordinates
+- **C6c.** Singly linked list: O(1) push/pop at the ends, find, remove, reverse in place
+- **C6d.** Doubly linked list as a deque: O(1) at both ends, O(1) removal of a node you hold
+- **C6e.** Binary search tree: insert, search, remove (in-order successor), min/max, height, O(log n) search
+- **C6f.** B-tree (search + insert with node splitting): how databases index data on disk
+- **C6g.** Project: Snake in tkinter: a deque for the body and a set for O(1) collision checks
+- **C6h.** The Iocaine Powder challenge (inspired by Saelee's IIT assignment): a rock-paper-scissors bot that reads its opponent, graded in a tournament against house bots
 
-### 🚧 course7-DjangoGirls
+#### 🚧 trackD-webSecurity
 
-- Go through the Django Girls tutorial and sites: https://tutorial.djangogirls.org/
+- Go through the Django Girls tutorial and sites: https://tutorial.djangogirls.org/ (was the course7-DjangoGirls idea)
+- bWAPP, a deliberately vulnerable web app (was the course8-bWAPP idea)
 
-### 🚧 course8-bWAPP
+#### 🚧 trackE-crypto
 
-- TBD
+- cryptopals challenges, TLS and SSL basics (see the ideas below)
 
-### 🚧 courses in the future WIP
+#### 🚧 ideas for future tracks
 - android button toggle app (simple, shows/hides a picture of a cat)
 - basic android text editor app (simple to moderate)
 - basic android "todo list" app (actually moderately complex)

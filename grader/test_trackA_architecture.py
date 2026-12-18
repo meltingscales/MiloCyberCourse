@@ -6,8 +6,8 @@ import logisim
 from helpers import check_quiz, learner, reference
 from lc3 import AsmError, LC3Error, run_source, signed
 
-C = "course2-LC3-and-logisim"
-P = "courses/course2-LC3-and-logisim"
+C = "trackA-architecture"
+P = "courses/trackA-architecture"
 GATES = f"{P}/2a_gates/gates.circ"
 NAND = f"{P}/2b_nand_only/nand_only.circ"
 HALF = f"{P}/2c_half_adder/half_adder.circ"
@@ -56,38 +56,38 @@ def forbid(rel, allowed_gates=None, banned_libs=("#Arithmetic", "#Plexers", "#Me
             raise AssertionError(f"only {', '.join(allowed_gates)} allowed here, found a {name}")
 
 
-@pytest.mark.item(C, "2a", "logic gates (built-in)", files=[GATES])
-def test_2a_gates(note):
+@pytest.mark.item(C, "A2a", "logic gates (built-in)", files=[GATES])
+def test_A2a_gates(note):
     note(f"{compare_circuits(GATES)} rows match")
 
 
-@pytest.mark.item(C, "2b", "everything from NAND", files=[NAND])
-def test_2b_nand_only(note):
+@pytest.mark.item(C, "A2b", "everything from NAND", files=[NAND])
+def test_A2b_nand_only(note):
     forbid(NAND, allowed_gates={"NAND Gate"})
     note(f"{compare_circuits(NAND)} rows match")
 
 
-@pytest.mark.item(C, "2c", "half adder", files=[HALF])
-def test_2c_half_adder():
+@pytest.mark.item(C, "A2c", "half adder", files=[HALF])
+def test_A2c_half_adder():
     forbid(HALF)
     compare_circuits(HALF)
 
 
-@pytest.mark.item(C, "2d", "full adder", files=[FULL])
-def test_2d_full_adder():
+@pytest.mark.item(C, "A2d", "full adder", files=[FULL])
+def test_A2d_full_adder():
     forbid(FULL)
     compare_circuits(FULL)
 
 
-@pytest.mark.item(C, "2e", "4-bit ripple-carry adder", files=[ADDER4])
-def test_2e_adder4(note):
+@pytest.mark.item(C, "A2e", "4-bit ripple-carry adder", files=[ADDER4])
+def test_A2e_adder4(note):
     forbid(ADDER4)
     note(f"{compare_circuits(ADDER4)} rows match")
 
 
 # ---------------- numbers ----------------
-@pytest.mark.item(C, "2f", "binary, hex, two's complement", files=[QUIZ])
-def test_2f_numbers(note):
+@pytest.mark.item(C, "A2f", "binary, hex, two's complement", files=[QUIZ])
+def test_A2f_numbers(note):
     note(f"{check_quiz(QUIZ)} answers correct")
 
 
@@ -116,31 +116,31 @@ def pairs(lo, hi, n=12, seed=0):
     return [({1: rng.randint(lo, hi), 2: rng.randint(lo, hi)}, None) for _ in range(n)]
 
 
-@pytest.mark.item(C, "2g", "LC-3: add", files=[ADD])
-def test_2g_add():
+@pytest.mark.item(C, "A2g", "LC-3: add", files=[ADD])
+def test_A2g_add():
     compare_r0(ADD, [({1: 3, 2: 4}, None), ({1: -5, 2: 5}, None), ({1: 0, 2: 0}, None)] + pairs(-1000, 1000))
 
 
-@pytest.mark.item(C, "2h", "LC-3: subtract", files=[SUB])
-def test_2h_subtract():
+@pytest.mark.item(C, "A2h", "LC-3: subtract", files=[SUB])
+def test_A2h_subtract():
     compare_r0(SUB, [({1: 10, 2: 3}, None), ({1: 3, 2: 10}, None), ({1: -7, 2: -7}, None)] + pairs(-1000, 1000, seed=1))
 
 
-@pytest.mark.item(C, "2i", "LC-3: multiply (loop)", files=[MUL])
-def test_2i_multiply():
+@pytest.mark.item(C, "A2i", "LC-3: multiply (loop)", files=[MUL])
+def test_A2i_multiply():
     compare_r0(MUL, [({1: 6, 2: 7}, None), ({1: 9, 2: 0}, None), ({1: 0, 2: 9}, None), ({1: 1, 2: 1}, None)]
                + pairs(0, 120, seed=2))
 
 
-@pytest.mark.item(C, "2j", "LC-3: hello world", files=[HELLO])
-def test_2j_hello():
+@pytest.mark.item(C, "A2j", "LC-3: hello world", files=[HELLO])
+def test_A2j_hello():
     expected = run(HELLO, "ref").out
     got = run(HELLO, "mine").out
     assert got == expected, f"should print {expected!r}, printed {got!r}"
 
 
-@pytest.mark.item(C, "2k", "LC-3: array max", files=[MAX])
-def test_2k_max():
+@pytest.mark.item(C, "A2k", "LC-3: array max", files=[MAX])
+def test_A2k_max():
     rng = random.Random(3)
     arrays = [[5], [1, 9, 3], [-4, -2, -9], [0, -1], [7, 7, 7]] + \
              [[rng.randint(-3000, 3000) for _ in range(rng.randint(1, 20))] for _ in range(8)]
@@ -152,9 +152,9 @@ def test_2k_max():
         assert got == expected, f"array {values}: R0 should be {expected}, got {got}"
 
 
-@pytest.mark.item(C, "2l", "LC-3: SHOUT (GETC/OUT)", files=[SHOUT])
+@pytest.mark.item(C, "A2l", "LC-3: SHOUT (GETC/OUT)", files=[SHOUT])
 @pytest.mark.parametrize("text", ["hi\n", "Hack the planet!\n", "\n", "abc xyz 123 {}~\n", "ALREADY LOUD\n"])
-def test_2l_shout(text):
+def test_A2l_shout(text):
     expected = run(SHOUT, "ref", stdin=text).out
     got = run(SHOUT, "mine", stdin=text).out
     assert got == expected, f"typing {text!r} should print {expected!r}, printed {got!r}"

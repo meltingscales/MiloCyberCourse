@@ -106,8 +106,13 @@ everything out. (Old course2, course3 and course6 are kept whole, so they skip p
 | `course6-dataStructures`        | `trackC-dataStructures`            | Later track. Kept whole.                                                    |
 
 **Item IDs while parked:** prefix the old ID with `p` (`1e` → `p1e`) in the `@pytest.mark.item(...)` marker and in test
-function names (`test_p1e_addition`), so `pytest -k 1e` doesn't match both the parked item and a new `course1` item. Item
+function names (`test_p1e_addition`). Item
 *folders* keep their names (`1e_addition/`) to keep the rename small. Rename the test files to match (`test_course901_programming_basics.py`).
+
+**`pytest -k` caveat (applies to `p` and track IDs alike):** `-k` matches **substrings, ignoring case**. So `-k p1e`
+and `-k A2g` select exactly the parked or track item, but a bare `-k 2g` matches `test_A2g_add` *and* a future new
+`test_2g_...`. To select a new core item exactly, use `-k test_2g` (`test_a2g` doesn't contain `test_2g`), or the
+planned `check` command, which must select by exact item ID (see "Grader and tooling changes").
 
 **For every Phase 0 move (parked or track):** update the `C`/`P` constants in the test file, `grader/lc3.py`'s usage text,
 the docstring in `grader/logisim.py`, the course mentions in `scripts/bootstrap-*.{sh,ps1}`, the course READMEs' own
@@ -162,7 +167,13 @@ These answer "the autograder can't tell me which kind of problem I have" and the
       only checks what the courses up to the learner's current one need. It runs first in the CI job too.
 - [ ] **Bootstrap scripts by stage**: the default install covers the core path only (Python, VS Code, GitHub Desktop, pytest).
       Java/Logisim, gcc and WSL are opt-in track flags (`--track architecture`, `--track c`). Keep `bootstrap-linux.sh` and `bootstrap-windows.ps1` in sync (CLAUDE.md rule).
-- [ ] **A `check` command** (`check.ps1` / `check.sh`) that wraps `pytest -k <current item>` so early lessons don't have to explain pytest flags.
+- [ ] **A `check` command** (`check.ps1` / `check.sh`) that wraps pytest for one item, so early lessons don't have to explain pytest flags.
+      It selects by the `item` marker's exact ID (e.g. a conftest `--item 2g` option), not `-k`, because `-k` matches substrings.
+- [ ] **Reference outputs leak into the solutions folder** (found in Phase 0, and it predates the rename): running the grader
+      locally runs the 4h/4i/4j reference scripts, which write `attacks.png`, `grades.png`, `report.xlsx` and `signups_clean.csv`
+      next to themselves in the solutions checkout. The end-of-run whole-tree check then reports them as "MISSING FILE" in the
+      learner repo. CI doesn't notice because it only greps the table rows. Fix: run references in a temp copy, or make the
+      tree check skip files the solutions repo's git ignores.
 
 ## Getting started without Git (no-Git onboarding route)
 
@@ -183,8 +194,10 @@ Ordered by Milo's priority list. Each phase ends with a pilot (below) before the
 - [x] Extract the feedback to Markdown; write this roadmap; point CLAUDE.md at it.
 - [x] Owner confirms open decisions 1–4 (numbering shift, parking scheme, GitHub Desktop route, course7 in parallel).
 - [x] Owner decides open decision 5: lettered tracks (`trackA-*`, ...).
-- [ ] In **both** repos, in one commit each: park old course0, course1 and course4 as `course9NN-*`, and move old course2, course3 and course6 to `trackA/B/C-*` (rules above); solutions CI green.
-- [ ] Rewrite the README "courses" section: the new path (✅/🚧), then "Parked: being reorganised", then "Later tracks". Remove the "Stuck? Skip it / any order" paragraph, and the course5-TBD AI TODO (this roadmap replaces it).
+- [x] In **both** repos, in one commit each: park old course0, course1 and course4 as `course9NN-*`, and move old course2, course3 and course6 to `trackA/B/C-*` (rules above); solutions CI green.
+      Each moved course's README now opens with a "Parked" or "Later track" banner. (`trackC-dataStructures` has no README; old course6 never had one.)
+- [x] Rewrite the README "courses" section: the new path (✅/🚧), then "Parked: being reorganised", then "Later tracks". Remove the "Stuck? Skip it / any order" paragraph, and the course5-TBD AI TODO (this roadmap replaces it).
+      The DjangoGirls / bWAPP ideas are now `trackD-webSecurity`, and cryptopals / TLS are `trackE-crypto` (both 🚧).
 - [ ] Add `curriculum.toml` with the empty new courses, and the lesson template as `docs/LESSON-TEMPLATE.md` (copy the section above).
 - [ ] Glossary started: `courses/course0-computerFoundations/GLOSSARY.md`.
 
@@ -268,3 +281,4 @@ Ordered by Milo's priority list. Each phase ends with a pilot (below) before the
 | 2026-12-17 | Roadmap created from Milo's feedback; Milo's sequence adopted as the new core path. | Henry |
 | 2026-12-17 | Open decisions 1–4 accepted as proposed: +1 numbering, `course9NN` parking with `p` IDs, GitHub Desktop onboarding, course7 allowed in parallel after course3. | Henry |
 | 2026-12-17 | Decision 5: lettered tracks. Old course2/3/6 → `trackA-architecture`/`trackB-C`/`trackC-dataStructures` in Phase 0 (no parking); IDs = letter + old ID (`A2g`). Only old course0/1/4 are parked as `course9NN`. | Henry |
+| 2026-12-17 | Phase 0 rename done in both repos: `course900-git`, `course901-programmingBasics`, `course904-pythonExcel`, `trackA-architecture`, `trackB-C`, `trackC-dataStructures`; test files and item IDs renamed to match. | Henry |

@@ -1,6 +1,6 @@
 """A small LC-3 assembler + simulator, used by the auto-grader. You can use it too:
 
-    python grader/lc3.py run  courses/course2-LC3-and-logisim/2g_add/add.asm --set R1=3 --set R2=4
+    python grader/lc3.py run  courses/trackA-architecture/2g_add/add.asm --set R1=3 --set R2=4
     python grader/lc3.py run  hello.asm --trace            # print every instruction as it runs
     python grader/lc3.py run  shout.asm --input "hi there\n"
     python grader/lc3.py asm  add.asm                       # show the machine code, line by line

@@ -4,8 +4,8 @@
 #   bash scripts/bootstrap-linux.sh             # everything, including the GUI apps
 #   bash scripts/bootstrap-linux.sh --headless  # skip the GUI apps (what CI uses)
 #
-# Installs: git, Python 3 + venv + tkinter, gcc/gdb (course3), Java 21 + Logisim-evolution (course2),
-# LC3Tools (course2), and the grader's Python packages into ./.venv
+# Installs: git, Python 3 + venv + tkinter, gcc/gdb (trackB-C), Java 21 + Logisim-evolution (trackA-architecture),
+# LC3Tools (trackA-architecture), and the grader's Python packages into ./.venv
 set -euo pipefail
 
 LOGISIM_VERSION=5.1.0
@@ -44,7 +44,7 @@ if [[ $HEADLESS == 0 ]]; then
 [Desktop Entry]
 Type=Application
 Name=Logisim-evolution
-Comment=Digital logic circuit simulator (MiloCyberCourse course2)
+Comment=Digital logic circuit simulator (MiloCyberCourse trackA-architecture)
 Exec=$HOME/.local/bin/logisim-evolution %f
 Categories=Education;Electronics;
 DESKTOP

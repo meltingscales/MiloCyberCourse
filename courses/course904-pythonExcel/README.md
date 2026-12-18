@@ -1,4 +1,7 @@
-# course4-pythonExcel: data from spreadsheets with Python
+# course904-pythonExcel: data from spreadsheets with Python
+
+> **Parked while the course is being reorganised** (see `docs/REVAMP-ROADMAP-2026.md`). This was course4-pythonExcel. It still works and is still graded,
+> but it is not on the new beginner path. Its items will move into the new data and security automation course (course9-dataAutomation). Item IDs in the grader now start with `p` (e.g. `p4c`).
 
 Most real-world data lives in spreadsheets. Python can read the CSV files Excel and Google Sheets export,
 and do in milliseconds what would take an afternoon of clicking.
@@ -23,7 +26,7 @@ All IPs in the logs come from ranges reserved for documentation (RFC 5737), the 
 Items mostly stand alone; 4g reuses 4b's CSV and 4h reuses 4b's and 4c's data files (not your code).
 
 ```bash
-pytest grader/test_course4_python_excel.py
+pytest grader/test_course904_python_excel.py
 ```
 
 Learning: regex playground <https://regex101.com> (pick the Python flavor),

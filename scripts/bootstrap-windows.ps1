@@ -6,7 +6,7 @@
 #     .\scripts\bootstrap-windows.ps1
 #
 # Installs: Git, Python 3.12, Java 21, Logisim-evolution, LC3Tools, VS Code, and the grader's Python packages.
-# Optional: -WithZed also installs the Zed editor. -WithWsl also installs WSL + Ubuntu (needed for course3 C).
+# Optional: -WithZed also installs the Zed editor. -WithWsl also installs WSL + Ubuntu (needed for trackB-C).
 param([switch]$WithZed, [switch]$WithWsl)
 
 $ErrorActionPreference = "Stop"
@@ -69,7 +69,7 @@ Say "Python packages for the grader"
 py -3.12 -m pip install --user -q -r (Join-Path $Repo "requirements.txt")
 
 if ($WithWsl) {
-    Say "WSL + Ubuntu (for course3 C). Reboot when it asks, open 'Ubuntu', then run: bash scripts/bootstrap-linux.sh"
+    Say "WSL + Ubuntu (for trackB-C). Reboot when it asks, open 'Ubuntu', then run: bash scripts/bootstrap-linux.sh"
     wsl --install -d Ubuntu
 }
 
@@ -78,4 +78,4 @@ Write-Host "  Grade your work:   py -m pytest"
 Write-Host "  Logisim:           Start menu -> Logisim-evolution"
 Write-Host "  LC3Tools:          Start menu -> LC3Tools"
 Write-Host "  LC-3 from a shell: py grader\lc3.py run some.asm --trace"
-Write-Host "  course3 (C) needs Linux: run this script again with -WithWsl"
+Write-Host "  trackB-C needs Linux: run this script again with -WithWsl"

@@ -9,7 +9,7 @@ build/
 a.out
 .venv/
 
-# course4 outputs + your private data exports (never commit those!)
-courses/course4-pythonExcel/4k_my_data/my_spotify_data/
-courses/course4-pythonExcel/4i_excel/report.xlsx
-courses/course4-pythonExcel/4j_cleanup/signups_clean.csv
+# course904 outputs + your private data exports (never commit those!)
+courses/course904-pythonExcel/4k_my_data/my_spotify_data/
+courses/course904-pythonExcel/4i_excel/report.xlsx
+courses/course904-pythonExcel/4j_cleanup/signups_clean.csv
