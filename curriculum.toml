@@ -302,12 +302,12 @@ requires = ["course5"]
   [[course.item]]
   id = "A2i"
   title = "LC-3: multiply with a loop"
-  requires = ["A2h"]
+  requires = ["A2g"]            # ADD + a loop counter; no subtraction needed
 
   [[course.item]]
   id = "A2j"
   title = "LC-3: hello world"
-  requires = ["A2g"]
+  requires = ["A2f"]            # .STRINGZ + PUTS; no arithmetic needed
 
   [[course.item]]
   id = "A2k"
@@ -317,7 +317,7 @@ requires = ["course5"]
   [[course.item]]
   id = "A2l"
   title = "LC-3: SHOUT (GETC/OUT)"
-  requires = ["A2j"]
+  requires = ["A2h", "A2j"]     # "subtract x20" is the 2h technique; output like 2j
 
 [[course]]
 id = "trackB"

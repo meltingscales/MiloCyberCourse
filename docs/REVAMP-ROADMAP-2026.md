@@ -141,8 +141,11 @@ These answer "the autograder can't tell me which kind of problem I have" and the
       This is the single source for the default path. The field reference is at the top of the file.
       `scripts/check_curriculum.py` checks it against the grader's item markers (both ways), the folders, unknown ids and `requires` cycles.
       It runs in the solutions CI (step 0), together with `scripts/check_links.py`, which checks every relative Markdown link and `#anchor`.
-      Parked/track `requires` follow the course READMEs (2c→2d→2e, 2g→2h→2k, 4b→4g, 4c→4h). The rest (e.g. A2a→A2b, B3a→B3b) are
-      reasonable guesses; correct them when a track is reworked in Phase 6.
+      Parked/track `requires`, reviewed 2026-12-17:
+      *certain*, from the course text or code: 2c→2d→2e, 2g→2h→2k, 4b→4g, 4b+4c→4h (charts.py reads their data), 0a→0b (0b's check reads whoami.txt);
+      *concept order*, nothing in the code depends on it: A2a→A2b/A2c, A2f→A2g/A2j, A2g→A2i, A2h+A2j→A2l, B3a→B3b/B3d/B3f, B3b→B3c→B3e, C6c→C6d, C6e→C6f.
+      Course-level track `requires` (trackA/C←course5, trackB←course8, trackD/E←course9) are also judgment calls; revisit in Phase 6.
+      These matter once the grader reads `requires` ("TOO EARLY"): a wrong one blocks Milo, while a missing one only loses a hint.
 - [ ] The README course list is generated from `curriculum.toml`, or checked against it (today `courses/README.md` is hand-written).
 - [ ] **Progress map**: `pytest` (and the CI step summary) ends with "You are here: 5d. Done: ... Next: 5e. Unlocks: ... Next mentor checkpoint: after 5h".
       Also `python grader/progress.py` for a standalone view. Optional items are shown but never as "next".
