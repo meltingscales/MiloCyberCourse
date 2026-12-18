@@ -21,6 +21,7 @@ HEADING = re.compile(r"^#{1,6}\s+(.*?)\s*#*\s*$")
 def strip_code(text: str) -> str:
     """Drop fenced code blocks and inline code, which may contain example links."""
     text = re.sub(r"^```.*?^```", "", text, flags=re.S | re.M)
+    text = text.replace("\\`", "")  # an escaped backtick (e.g. **Ctrl+\`**) is not inline code
     return re.sub(r"`[^`\n]*`", "", text)
 
 

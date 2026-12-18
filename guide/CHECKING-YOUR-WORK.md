@@ -11,7 +11,7 @@ It cares about *results*: your code can look completely different from the refer
 
 ## On your PC (fast, do this often)
 
-In the VS Code terminal (**Ctrl+`**), from the course folder:
+In the VS Code terminal (**Ctrl+\`**), from the course folder:
 
 ```powershell
 py -m pytest -k p4a          # check one lesson (here: p4a)

@@ -65,7 +65,7 @@ Documents\GitHub\
 
 1. Open VS Code, then **File → Open Folder…** and pick your `MiloCyberCourse` folder.
    If VS Code asks whether you trust the authors, say yes. If it suggests installing extensions, accept.
-2. Open the terminal inside VS Code with **Ctrl+`** (the backtick key, left of `1`). Type:
+2. Open the terminal inside VS Code with **Ctrl+\`** (the backtick key, left of `1`). Type:
    ```powershell
    py --version
    py -m pytest -k p4a

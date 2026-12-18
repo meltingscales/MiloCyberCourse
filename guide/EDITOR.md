@@ -25,7 +25,7 @@ Its sibling, **Ctrl+P**, jumps to a file: type part of the file's name and press
 
 ## 3. The terminal panel
 
-**Ctrl+`** (the backtick key, left of `1`) opens a [terminal](../courses/course0-computerFoundations/GLOSSARY.md#terminal) at the bottom of the window.
+**Ctrl+\`** (the backtick key, left of `1`) opens a [terminal](../courses/course0-computerFoundations/GLOSSARY.md#terminal) at the bottom of the window.
 Menu way: **View → Terminal**. It starts in the course folder, so this is where you run the grader and your programs.
 You can open several terminals at once with the **+** button.
 
@@ -54,7 +54,7 @@ Every grader check then gets its own ▶ button.
 
 ## Using Zed instead
 
-Zed understands Python out of the box. Open the folder the same way, open the terminal with **Ctrl+`**,
+Zed understands Python out of the box. Open the folder the same way, open the terminal with **Ctrl+\`**,
 and run your files and the grader from there (`py courses\course904-pythonExcel\4a_apples\stats.py`, `py -m pytest -k p4a`).
 
 ## Want more?
