@@ -56,6 +56,24 @@ Read it left to right: which course, which lesson (**Item**), what was checked (
 A FAIL can mean several different things: a typo, a wrong folder, a setup problem, or a real misunderstanding.
 [When you're stuck](WHEN-YOU-ARE-STUCK.md) helps you tell which.
 
+## Your progress map
+
+When you check **everything** (`py -m pytest`, with no `-k`), the grader ends with a map of the beginner path:
+
+```
+The beginner path:
+  course0   ######......  3/6     Computer foundations
+  course1   ............  0/7     Terminal and filesystem foundations
+  course2   (being written)       How the internet and networks work
+
+You are here: 0d  Processes   (courses/course0-computerFoundations/README.md)
+  usually takes 20-30 min. Check it with:  py -m pytest -k test_0d
+Next mentor checkpoint: at the end of course1 (After terminal foundations)
+```
+
+It tells you which lesson is next, how long it usually takes, and when to meet your mentor. On GitHub it's in the run's **Summary** too.
+If a lesson fails and an earlier lesson it builds on isn't done yet, the hint starts with **tip: do 0c first**.
+
 ## One more warning you might see
 
 On your PC, the grader also warns about files that exist but that you never committed.

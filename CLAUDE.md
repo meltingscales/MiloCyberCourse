@@ -44,6 +44,9 @@ Tick its checkboxes and add to its decision log as work lands.
   the failure message shows. `read_text_any` reads UTF-16 too (Windows PowerShell 5's `>`). These files are generated into both repos
   by the solutions repo's `tools/gen_course01.py`; edit questions there, not by hand. Never put the literal word FILLMEIN in a
   comment of a file the grader checks: `has_fillmein` would report a finished-but-wrong lesson as TODO instead of FAIL.
+* `grader/progress.py` prints the "YOUR PROGRESS" map after a full run (only when every curriculum.toml item was graded) and
+  prefixes a FAIL with "tip: do X first" when its `requires` aren't done. It reads `curriculum.toml` next to the grader.
+* `scripts/check_setup.py` is the learner's setup check (stdlib only): one line per tool with what it's for and the next step.
 * A folder containing `BUILD-HERE.md` is one the learner builds themselves (e.g. 1d). The whole-tree check in `conftest.py` skips it,
   because the reference holds the finished result that a fresh skeleton can't have yet.
 * Every test needs `@pytest.mark.item(course, id, title, files=[...])`. `conftest.py` builds the summary table

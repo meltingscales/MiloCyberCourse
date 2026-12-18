@@ -20,6 +20,7 @@ from pathlib import Path
 import pytest
 
 from helpers import ROOT, SOLUTIONS, STRICT, has_fillmein
+from progress import progress_lines, too_early_tips
 
 RESULTS: dict[str, dict] = {}
 
@@ -188,6 +189,8 @@ def pytest_terminal_summary(terminalreporter):
         return
     _check_whole_tree()
     entries = sorted(RESULTS.values(), key=lambda e: (e["course"], e["id"], e["test"]))
+    too_early_tips(entries)
+    progress = progress_lines(entries)
     header = ["Course", "Item", "Title", "Test", "Status", "Details / hint"]
     rows = [header] + [[e["course"], e["id"], e["title"], e["test"], e["status"], e["detail"]] for e in entries]
     widths = [max(len(str(r[i])) for r in rows) for i in range(len(header))]
@@ -203,6 +206,10 @@ def pytest_terminal_summary(terminalreporter):
         f"PASS {counts['PASS']}  FAIL {counts['FAIL']}  MISSING {counts['MISSING']}  TODO {counts['TODO']}  SKIP {counts['SKIP']}"
         f"   ({counts['PASS']}/{len(entries)} done)"
     )
+    if progress:
+        tr.write_sep("-", "YOUR PROGRESS")
+        for line in progress:
+            tr.write_line(line)
     if MISSING:
         tr.write_sep("-", "MISSING FILES")
         for msg in MISSING.values():
@@ -221,6 +228,8 @@ def pytest_terminal_summary(terminalreporter):
                 f"**{counts['PASS']}/{len(entries)} done** - PASS {counts['PASS']}, FAIL {counts['FAIL']}, MISSING {counts['MISSING']}, "
                 f"TODO {counts['TODO']}, SKIP {counts['SKIP']}\n\n"
             )
+            if progress:
+                fh.write("### 🧭 Your progress\n\n```\n" + "\n".join(progress) + "\n```\n\n")
             if MISSING:
                 fh.write("### 🚫 Missing files\n\n" + "".join(f"- {m}\n" for m in MISSING.values()) + "\n")
             if WARNINGS:

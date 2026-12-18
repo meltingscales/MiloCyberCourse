@@ -67,18 +67,24 @@ Documents\GitHub\
    If VS Code asks whether you trust the authors, say yes. If it suggests installing extensions, accept.
 2. Open the terminal inside VS Code with **Ctrl+\`** (the backtick key, left of `1`). Type:
    ```powershell
-   py --version
+   py scripts\check_setup.py
+   ```
+   This **setup check** tests each tool one at a time. For each one it says what the tool is for, then `OK` or `FIX`,
+   and for a `FIX` the one next step to take. Fix them top first and run it again until it says **All set**.
+3. Then run the grader on one free example lesson:
+   ```powershell
    py -m pytest -k p4a
    ```
-   The first should print a version starting `Python 3.12`. The second runs the grader on one free example lesson.
    It should end with a results table showing **PASS** for `p4a`.
 
-If either one fails, that's a setup problem, not you: see [When you're stuck → setup problems](WHEN-YOU-ARE-STUCK.md#1-is-it-a-setup-problem).
+If something won't turn `OK`, that's a setup problem, not you: see [When you're stuck → setup problems](WHEN-YOU-ARE-STUCK.md#1-is-it-a-setup-problem).
+You can run the setup check again any time something seems broken.
 
 ## Using a Mac or Linux instead?
 
 Use `bash scripts/bootstrap-linux.sh` instead of step 4 (it asks for your password), then run `source .venv/bin/activate`
-in each new terminal, and type `pytest` wherever these pages say `py -m pytest`.
+in each new terminal. Type `pytest` wherever these pages say `py -m pytest`, and `python3` where they say `py`
+(so the setup check is `python3 scripts/check_setup.py`).
 
 ---
 

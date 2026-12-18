@@ -14,6 +14,7 @@ That means the course skipped a step, and telling us is how it gets fixed.
 `No module named pytest`, `No such file or directory: ...MiloCyberCourse-solutions`, or the same failure on every lesson at once.
 
 **Try:**
+* Run the setup check from the main course folder: `py scripts\check_setup.py`. It tests each tool and says what to do about anything marked `FIX`.
 * Close the terminal and open a new one, or restart VS Code. New installs often only show up in new windows.
 * Check the two folders are side by side as in [Setup step 3](SETUP.md#3-install-github-desktop-and-download-your-copy).
 * Run the checks in [Setup step 5](SETUP.md#5-check-it-worked). If they fail, it's setup, not you: ask your mentor.
