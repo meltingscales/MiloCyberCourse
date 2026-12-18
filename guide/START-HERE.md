@@ -34,7 +34,8 @@ Then go to the **[course list](../courses/README.md)** and start the first cours
   They are being written now (marked 🚧), starting with course0 and course1.
 * **Parked courses** (folders starting `course9`): older material that still works and is graded,
   and is being split into the beginner path. Only do these if your mentor suggests it.
-* **Later tracks** (folders starting `track`): optional advanced topics for after the beginner path.
+* **Later tracks** (folders starting `track`): optional advanced topics. Each one opens after a certain beginner course
+  (the first three, after course5). Pick the ones that interest you.
 
 ## How a lesson works
 

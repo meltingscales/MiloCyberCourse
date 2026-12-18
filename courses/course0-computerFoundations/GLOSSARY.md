@@ -54,6 +54,10 @@ A window where you control the computer by typing commands instead of clicking. 
 ### shell
 The program inside the terminal that reads your commands and runs them. PowerShell, Command Prompt (`cmd`), Bash and Zsh are shells.
 
+### WSL
+"Windows Subsystem for Linux": a real Linux system (usually Ubuntu) running inside Windows, in its own terminal window.
+Your Windows `C:` drive appears inside it as `/mnt/c`. The C track (trackB-C) uses it to compile and grade C programs.
+
 ### command
 One instruction you type into the shell, like `cd courses` or `python add.py`. The first word is the program to run;
 the rest are its **arguments** (what to run it on, and how).
@@ -83,6 +87,10 @@ The main programming language in this course. Python files end in `.py`.
 ### interpreter
 A program that reads source code and runs it line by line. `python add.py` asks the Python interpreter to run `add.py`.
 If you have more than one Python installed, the editor has to be told which interpreter to use.
+
+### compiler
+A program that translates source code into a program file the computer can run directly, *before* it runs.
+C uses a compiler (`gcc`); Python uses an [interpreter](#interpreter) instead.
 
 ### REPL
 "Read, evaluate, print, loop": an interactive mode where you type one line of code and immediately see the result. Type `python` in a terminal to start one, and `exit()` to leave.

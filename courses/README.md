@@ -59,7 +59,8 @@ These are the old courses whose items are moving into the beginner path. They st
 
 ## Later tracks
 
-Optional advanced material for after the beginner path. Pick the ones that interest you, in any order.
+Optional advanced material. Pick the ones that interest you, in any order, once you have finished the beginner course each one needs
+(trackA, trackB and trackC: course5-pythonFromZero).
 
 ### ✅ [trackA-architecture](trackA-architecture/README.md) (was course2-LC3-and-logisim)
 
@@ -79,7 +80,7 @@ Optional advanced material for after the beginner path. Pick the ones that inter
 - Background material: https://github.com/meltingscales/cs-350/tree/master/Logisim (Logisim circuits from IIT ARC LC-3/C tutoring)
 - Ideas for later: subroutines + the stack (`JSR`/`RET`), a 4-bit ALU (ADD/AND/NOT + mux), building an LC-3 datapath in Logisim.
 
-### ✅ [trackB-C](trackB-C/README.md) (was course3)
+### ✅ [trackB-C](trackB-C/README.md) (was course3; on Windows it needs WSL, see its Setup section)
 
 - **B3a.** Hello world with `printf` examples
 - **B3b.** `malloc` and `calloc`: get a few bytes and `printf` them (uninitialized memory)

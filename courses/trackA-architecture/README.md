@@ -2,7 +2,7 @@
 
 [README](../../README.md) › [Courses](../README.md) › **trackA-architecture**
 
-> **Later track** (see the [course list](../README.md)). This was course2-LC3-and-logisim. It is optional advanced material for after the core path (course0 to course9),
+> **Later track** (see the [course list](../README.md)). This was course2-LC3-and-logisim. It is optional, and you can start it once you have finished course5-pythonFromZero,
 > and it still works and is still graded. Item IDs in the grader now start with `A` (e.g. `A2g`).
 
 Every program you've written runs on billions of transistors arranged into **logic gates**.

@@ -2,8 +2,9 @@
 
 [README](../../README.md) › [Courses](../README.md) › **trackB-C**
 
-> **Later track** (see the [course list](../README.md)). This was course3-C. It is optional advanced material for after the core path (course0 to course9),
-> and it still works and is still graded. Item IDs in the grader now start with `B` (e.g. `B3e`).
+> **Later track** (see the [course list](../README.md)). This was course3-C. It is optional, and you can start it once you've finished
+> course5-pythonFromZero. It still works and is still graded. Item IDs in the grader now start with `B` (e.g. `B3e`).
+> **On Windows, do the [one-time WSL setup](#setup-on-windows-wsl) below first.**
 
 C is the language underneath almost everything: operating systems, Python itself, routers, game consoles.
 It's fast because it does exactly what you say and nothing more. That includes nothing to stop you
@@ -11,14 +12,53 @@ from writing past the end of an array. Most of the history of exploitation is in
 
 ## Setup
 
-You need `gcc`. **Linux/macOS:** you probably have it (`gcc --version`; on macOS run `xcode-select --install`).
-**Windows:** install WSL (`wsl --install` in an admin PowerShell, reboot, open "Ubuntu"), then
-`sudo apt update && sudo apt install -y build-essential gdb python3-pip`. Work on the repo from inside WSL.
-VS Code + the "WSL" and "C/C++" extensions let you debug C exactly like you debugged Python in 1d.
+C programs are built with a **compiler** called `gcc`, and this track's grader needs Linux to run them
+(the exploits in B3e depend on how Linux lays out memory).
 
+* **Linux or macOS:** you probably have `gcc` already (`gcc --version`; on macOS run `xcode-select --install`).
+  Then grade with `pytest -k trackB`.
+* **Windows:** follow the one-time WSL setup below.
+
+### Setup on Windows (WSL)
+
+**[WSL](../course0-computerFoundations/GLOSSARY.md#wsl)** (Windows Subsystem for Linux) is a real Linux system, Ubuntu,
+running inside Windows. You'll type Linux commands into it. Course8 teaches Linux properly; for now, follow the steps exactly.
+**Time:** 30–60 minutes, once. If anything here goes wrong, stop and ask your mentor: it's a setup problem, not a C problem.
+
+1. **Install WSL.** Open PowerShell **as Administrator** (Start → type PowerShell → right-click → Run as administrator), then:
+   ```powershell
+   wsl --install -d Ubuntu
+   ```
+   Restart the computer when it asks.
+2. **Open Ubuntu for the first time.** Start menu → **Ubuntu**. It asks you to make a Linux username and password.
+   They don't have to match your Windows ones. **The password doesn't show while you type it.** That's normal; type it and press Enter.
+3. **Go to your course folder.** Inside Ubuntu, your Windows `C:` drive is at `/mnt/c`. Type (with your Windows user name):
+   ```bash
+   cd /mnt/c/Users/YOUR-WINDOWS-NAME/Documents/GitHub/MiloCyberCourse
+   ```
+   This is the same folder GitHub Desktop and VS Code use, so you keep one copy of your work.
+4. **Install the Linux tools** (gcc, the debugger, and the grader). It asks for the Linux password from step 2:
+   ```bash
+   bash scripts/bootstrap-linux.sh --headless
+   ```
+5. **Check it worked:**
+   ```bash
+   source .venv/bin/activate
+   gcc --version
+   pytest -k B3a
+   ```
+   `gcc --version` should print a version number. `pytest -k B3a` should show **TODO** for B3a, which means "not done yet, but gradable".
+
+**Every time you work on this track:** open Ubuntu, then
 ```bash
-pytest grader/test_trackB_c.py
+cd /mnt/c/Users/YOUR-WINDOWS-NAME/Documents/GitHub/MiloCyberCourse
+source .venv/bin/activate
+pytest -k trackB          # or one lesson: pytest -k B3a
 ```
+Edit files in VS Code on Windows as usual, and commit and push with GitHub Desktop as usual. Only compiling and grading happen in Ubuntu.
+
+**Optional, nicer:** in VS Code install the **WSL** and **C/C++** extensions, then Command Palette → **WSL: Open Folder in WSL…** and pick the course folder.
+VS Code's terminal is then an Ubuntu terminal, and you can debug C the same way you debug Python (`F5`).
 
 | Item | Folder | What you learn |
 |---|---|---|

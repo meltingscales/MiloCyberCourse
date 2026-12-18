@@ -325,7 +325,7 @@ folder = "trackB-C"
 title = "C, memory and exploitation (old course3)"
 group = "track"
 status = "ready"
-requires = ["course8"]
+requires = ["course5"]          # decision 2026-12-17: on Windows, the track README's WSL setup comes first
 
   [[course.item]]
   id = "B3a"

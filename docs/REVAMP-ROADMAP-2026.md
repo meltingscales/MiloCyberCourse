@@ -144,7 +144,7 @@ These answer "the autograder can't tell me which kind of problem I have" and the
       Parked/track `requires`, reviewed 2026-12-17:
       *certain*, from the course text or code: 2c→2d→2e, 2g→2h→2k, 4b→4g, 4b+4c→4h (charts.py reads their data), 0a→0b (0b's check reads whoami.txt);
       *concept order*, nothing in the code depends on it: A2a→A2b/A2c, A2f→A2g/A2j, A2g→A2i, A2h+A2j→A2l, B3a→B3b/B3d/B3f, B3b→B3c→B3e, C6c→C6d, C6e→C6f.
-      Course-level track `requires` (trackA/C←course5, trackB←course8, trackD/E←course9) are also judgment calls; revisit in Phase 6.
+      Course-level track `requires`: trackA/B/C←course5 (trackB with a one-time WSL setup in its README; owner decision), trackD/E←course9 (judgment call; revisit in Phase 6).
       These matter once the grader reads `requires` ("TOO EARLY"): a wrong one blocks Milo, while a missing one only loses a hint.
 - [ ] The README course list is generated from `curriculum.toml`, or checked against it (today `courses/README.md` is hand-written).
 - [ ] **Progress map**: `pytest` (and the CI step summary) ends with "You are here: 5d. Done: ... Next: 5e. Unlocks: ... Next mentor checkpoint: after 5h".
@@ -232,7 +232,7 @@ Ordered by Milo's priority list. Each phase ends with a pilot (below) before the
 - [ ] **Mentor checkpoint:** after Git.
 
 ### Phase 5: Linux and data automation
-- [ ] `course8-linux`: the feedback's Course 7 list. WSL setup happens *here*, as a lesson, not in bootstrap.
+- [ ] `course8-linux`: the feedback's Course 7 list. WSL setup becomes a lesson *here*, not part of bootstrap. trackB-C opens earlier (after course5), so its README has a one-time WSL setup as a stopgap; once this lesson exists, replace that section with a link to it.
 - [ ] `course9-dataAutomation`: move `course904-pythonExcel` items in (they're already at the right level for after course5),
       add the lesson template to each, and fill the gaps the feedback lists (incident timelines, reports). Delete the parked folder.
 
@@ -276,4 +276,5 @@ Ordered by Milo's priority list. Each phase ends with a pilot (below) before the
 | 2026-12-17 | Open decisions 1–4 accepted as proposed: +1 numbering, `course9NN` parking with `p` IDs, GitHub Desktop onboarding, course7 allowed in parallel after course3. | Henry |
 | 2026-12-17 | Decision 5: lettered tracks. Old course2/3/6 → `trackA-architecture`/`trackB-C`/`trackC-dataStructures` in Phase 0 (no parking); IDs = letter + old ID (`A2g`). Only old course0/1/4 are parked as `course9NN`. | Henry |
 | 2026-12-17 | Learner docs split for readability: README front door + "Map of everything", `guide/` chain, `courses/README.md`, glossary. `curriculum.toml` + its checker and a link checker added to solutions CI. | Henry |
+| 2026-12-17 | Prerequisites reviewed: A2i←A2g, A2j←A2f, A2l←A2h+A2j. trackB-C opens after course5 (was course8), with a beginner WSL setup section in its README. | Henry |
 | 2026-12-17 | Phase 0 rename done in both repos: `course900-git`, `course901-programmingBasics`, `course904-pythonExcel`, `trackA-architecture`, `trackB-C`, `trackC-dataStructures`; test files and item IDs renamed to match. | Henry |
