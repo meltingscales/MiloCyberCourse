@@ -1,0 +1,244 @@
+# Revamp roadmap 2026: a beginner staircase
+
+**Audience:** AI agents (and Henry) working on MiloCyberCourse and MiloCyberCourse-solutions.
+**Source:** Milo's feedback, [`Milo_Cyber_Course_Curriculum_Feedback.md`](Milo_Cyber_Course_Curriculum_Feedback.md)
+(text extracted from the `.docx` next to it). Read that first. This file turns it into work.
+**Status:** started 2026-12-17. Tick the checkboxes as phases land, and record decisions in the [decision log](#decision-log).
+
+## The problem in one paragraph
+
+The course was written for someone who is already a junior programmer. Milo starts from **everyday computer literacy**.
+Before the first real lesson, Milo has to deal with forks, clones, SSH, VS Code, interpreters, pip, venvs, pytest and
+sudo, and Course 0 (Git) needs Git to be done. Python jumps from "type `2+2` in the REPL" (1a) to dicts, exceptions,
+truthiness and tuples all at once (1b). The grader says *that* something failed but not *what kind* of problem it is.
+**Fix: keep the rigor and the destination, and build a staircase under it.** Teach first, then practice, then grade.
+
+## Ground rules for agents doing this work
+
+1. **Don't lower the ceiling.** LC-3, C, exploitation and data structures stay. They move to *later tracks*; nothing gets deleted without an entry in the decision log.
+2. **One or two new concepts per exercise**, and only concepts an earlier lesson has *taught* (not linked to). If an exercise needs a concept nothing earlier teaches, add a lesson or cut the exercise.
+3. **Teach in the README itself.** External links are "further reading", never the main explanation.
+4. **Every lesson uses the [lesson template](#lesson-template).** No exceptions for new material; old material gets it when it is moved.
+5. **The default path is explicit.** Stop telling beginners "items mostly don't need to be done in order". The README and the progress map name *the* next lesson. Optional items are labeled optional.
+6. **Both repos move together.** `grader/conftest.py::_check_whole_tree` wants every file under the solutions repo's `courses/` to exist in the learner repo, so any rename or move lands in both repos with matching paths, and the solutions CI (strict mode) must be green after each push.
+7. **Write for Milo, not for a CS student.** Re-read the [learner profile](#learner-profile) before writing any lesson. If a sentence needs a word the glossary hasn't defined yet, define it or rewrite it.
+8. **Pronouns:** none are stated for Milo, so write "Milo" or "the learner" (or they/them).
+
+### Exception to the "don't rename skeletons" rule (revamp only)
+
+CLAUDE.md says not to rename released skeletons, to avoid merge conflicts in learners' forks. The revamp **does** rename
+(the parking step below), once, on purpose: the only active learner is Milo, Milo hasn't got far into the current
+material, and the new path is worth one disruptive sync. Rules for doing it:
+
+* Use `git mv` so git's rename detection carries any of Milo's solved work across the merge.
+* Do all the renames for a phase in **one commit per repo**, and push both repos together.
+* Tell Milo before syncing (README "syncing your fork" section, plus a note in the commit message).
+* After the revamp, the normal "new files only" rule applies again.
+
+## Learner profile
+
+*(Milo's priority 1. Agents: treat this as the spec for "who is reading this".)*
+
+* **Can:** use a PC day to day: browser, email, office apps, installing an app from a website or store, downloading files.
+  Has real **process, operations, spreadsheet and automation** experience at work, so spreadsheets, procedures,
+  checklists and "if this then that" thinking are familiar. Use those as bridges and analogies.
+* **Cannot yet (assume zero):** programming in any language, the terminal/shell, files and paths beyond File Explorer,
+  Git and GitHub, Linux, networking, how an OS works, developer tools (editors, interpreters, package managers, venvs, test runners).
+* **Wants:** difficult material eventually, cyber-focused wins early, a clear "you are here / do this next", and a clear stop point per session.
+* **Gets stuck on:** unstated prerequisites, setup problems that look like code problems, and exercises that require research to learn the concept.
+* **Has a mentor (Henry)** at agreed checkpoints. Lessons should say when to stop and review with the mentor, and should never assume the mentor will fill a gap silently.
+
+## Target structure
+
+Milo's sequence numbers start at **Course −1**. A `course-1` folder is awkward in paths and in `pytest -k`, so the repo
+numbers are **shifted by +1**. Always use this table when matching the feedback doc to the repo:
+
+| Repo folder (new)                 | Feedback doc  | Focus                                      | Sources of existing material              |
+|-----------------------------------|---------------|--------------------------------------------|-------------------------------------------|
+| `course0-computerFoundations`     | Course −1     | OS, files, programs, processes, users, errors, glossary | new                              |
+| `course1-terminal`                | Course 0      | shell, prompt, cwd, paths, PATH, shells compared | new                                 |
+| `course2-networks`                | Course 1      | clients/servers, IP, DNS, ports, TCP/UDP, HTTP(S) | new                                |
+| `course3-securityFoundations`     | Course 2      | CIA, threat/vuln/risk, authn vs authz, hashing vs encryption vs encoding, IR, ethics | new |
+| `course4-devEnvironment`          | Course 3      | VS Code, source files, interpreters, running, reading errors, debugger, **setup check** | README editor tutorial, 1d |
+| `course5-pythonFromZero`          | Course 4      | Python one concept at a time               | 1a, 1b (split up), 1c, 1d, 1e, 1f, 1g, 1h as milestones |
+| `course6-git`                     | Course 5      | version control, GUI first, then CLI, SSH last | course0-git (0a, 0b) as the final assessment |
+| `course7-practicalSecurity`       | Course 6      | early cyber wins, mostly no or light code  | ideas from 4d, 4e, 4l (light versions)    |
+| `course8-linux`                   | Course 7      | users, perms, processes, services, logs, SSH, hardening | 0b (SSH), bootstrap scripts as examples |
+| `course9-dataAutomation`          | Course 8      | CSV, logs, reports, charts, Excel, timelines | course4-pythonExcel (4a–4l)             |
+| `course1N-*` tracks (TBD)         | Later tracks  | architecture, C, data structures, web, crypto, ... | course2, course3, course6 (old)     |
+
+Track candidates once the core path exists: architecture + LC-3 (old course2), C + memory + exploitation (old course3),
+data structures + Big-O (old course6), web security (the README's DjangoGirls / bWAPP ideas), cryptography (cryptopals, TLS),
+and the README's "courses in the future" list (Docker, VMs, Android, CWE classification, HTB, local LLMs).
+
+### Parking the current courses (course9NN)
+
+While we decide what to keep, cut or split, the **current** courses move out of the way into `course9NN-*`, where `NN` is the
+old number. That frees the numbers 0–9 for the new path and makes the old → new mapping obvious. Nothing in `course9NN` is on
+the default path; the README lists them under "Parked: being reorganised".
+
+| Old folder                      | Parked as                          | Fate (proposed; confirm in the decision log)                                |
+|---------------------------------|------------------------------------|-----------------------------------------------------------------------------|
+| `course0-git`                   | `course900-git`                    | Becomes the final assessment of `course6-git`.                              |
+| `course1-programmingBasics`     | `course901-programmingBasics`      | Split into `course5-pythonFromZero` lessons + milestones; folder then removed. |
+| `course2-LC3-and-logisim`       | `course902-LC3-and-logisim`        | Later track (architecture). Kept whole.                                     |
+| `course3-C`                     | `course903-C`                      | Later track (C / memory / exploitation). Kept whole.                        |
+| `course4-pythonExcel`           | `course904-pythonExcel`            | Becomes most of `course9-dataAutomation`; light versions seed `course7`.    |
+| `course6-dataStructures`        | `course906-dataStructures`         | Later track (CS fundamentals). Kept whole.                                  |
+
+**Item IDs while parked:** prefix the old ID with `p` (`2g` → `p2g`) in the `@pytest.mark.item(...)` marker and in test
+function names (`test_p2g_add`), so `pytest -k 2g` doesn't match both the parked item and a new `course2` item. Item
+*folders* keep their names (`2g_add/`) to keep the rename small. Rename the test files to match (`test_course902_lc3_logisim.py`),
+and update the `C`/`P` constants, `grader/lc3.py`'s usage text, and the course mentions in `scripts/bootstrap-*.{sh,ps1}`.
+
+## Lesson template
+
+*(Milo's priority 8, and the "Separate instruction, practice and assessment" section.)* Every new lesson folder looks like this:
+
+```
+courses/course5-pythonFromZero/5d_if_else/
+  README.md        # INSTRUCTION: the sections below, in this order
+  demo.py          # a complete, working example that the README walks through (not graded)
+  predict.py       # "what will this print?" answers, graded with check_quiz (cheap and quick)
+  guided.py        # GUIDED LAB: partly done, with FILLMEIN prompts; run it and it checks itself and prints ✓/✗ + a hint
+  exercise.py      # ASSESSMENT: the independent task, graded by pytest against the reference
+```
+
+`README.md` sections (all required; keep each short):
+
+1. **Assumed knowledge**: links to the exact earlier lessons.
+2. **You will be able to**: 2–4 learning objectives.
+3. **New words**: each term defined in one or two plain sentences, and added to the course glossary (`course0-computerFoundations/GLOSSARY.md`).
+4. **The idea**: the concept explained directly, with an analogy from everyday or office work where it helps.
+5. **Demo**: walk through `demo.py` line by line.
+6. **Predict**: what `predict.py` asks, and how to check (`pytest -k 5d`).
+7. **Guided practice**: how to run `guided.py` and what its ✓/✗ output means.
+8. **Your turn**: the graded exercise and its exact input/output spec.
+9. **Common errors**: the 3–5 most likely error messages for *this* lesson, what each means, and the fix. Include at least one "wrong folder" and one "typo/syntax" case where they apply.
+10. **Time**: a typical range ("20–40 min"). Add: "if you're past double this, stop and ask your mentor; that's information, not failure."
+11. **Stop point**: "Good place to stop" or "Keep going to the next lesson", and any mentor checkpoint.
+12. **Optional challenge**: clearly marked; never needed for later lessons.
+
+Not every lesson needs every file. A concepts-only lesson (e.g. course3 "CIA triad") can be README + `predict.py`/quiz only.
+The guided lab must not need pytest: `python guided.py` is enough, because it has to work before the learner knows what pytest is.
+
+## Grader and tooling changes
+
+These answer "the autograder can't tell me which kind of problem I have" and the progress-map requests.
+
+- [ ] **`curriculum.toml`** at the repo root (read with stdlib `tomllib`): courses in order, each item's `id`, `title`, `core` or
+      `optional`, `requires = [...]`, `minutes = [min, max]`, and `checkpoint = "..."` where a mentor checkpoint follows.
+      This is the single source for the default path. The README tables and the progress map are generated from it or checked against it.
+- [ ] **Progress map**: `pytest` (and the CI step summary) ends with "You are here: 5d. Done: ... Next: 5e. Unlocks: ... Next mentor checkpoint: after 5h".
+      Also `python grader/progress.py` for a standalone view. Optional items are shown but never as "next".
+- [ ] **Failure categories** in the Details column, worked out by the grader before it compares output:
+      `SETUP` (tool missing, wrong Python version, not run from the repo root → say which and point to the setup check),
+      `SYNTAX` (`py_compile` fails → show the line and the caret), `MISSING` (exists today), `TOO EARLY` (a `requires` item
+      isn't PASS yet → "do 5c first"), and `WRONG` (runs, but output differs → the existing hint). Link each to the lesson's "Common errors".
+- [ ] **Setup check** (Milo's priority 3): `python scripts/check_setup.py` (plus a `check-setup.ps1` wrapper) checks one tool at a time.
+      For each tool it says what the tool is *for*, then ✓ or ✗, and on ✗ prints the one next step. It is per course: it
+      only checks what the courses up to the learner's current one need. It runs first in the CI job too.
+- [ ] **Bootstrap scripts by stage**: the default install covers the core path only (Python, VS Code, GitHub Desktop, pytest).
+      Java/Logisim, gcc and WSL are opt-in track flags (`--track architecture`, `--track c`). Keep `bootstrap-linux.sh` and `bootstrap-windows.ps1` in sync (CLAUDE.md rule).
+- [ ] **A `check` command** (`check.ps1` / `check.sh`) that wraps `pytest -k <current item>` so early lessons don't have to explain pytest flags.
+
+## Getting started without Git (no-Git onboarding route)
+
+Git moves to course6, but grading and syncing currently need a fork and a push. The plan:
+
+* **Mentor checkpoint 0 (setup day, done together):** Henry and Milo fork and clone with **GitHub Desktop**, run the bootstrap and the setup check.
+  The README says plainly: "you're using a few buttons you don't understand yet; course6 explains them."
+* Courses 0–5 are graded **locally** (`check`), with GitHub Desktop's *Commit* + *Push* buttons as a rote "save to the cloud" step.
+  CI still runs but isn't needed to make progress.
+* `course6-git` then explains what those buttons were doing: concepts first, with GitHub Desktop / VS Code Source Control,
+  then the CLI, then SSH keys (old 0b) last. The old `course900-git` items become its final assessment.
+
+## Phases
+
+Ordered by Milo's priority list. Each phase ends with a pilot (below) before the next one starts. Don't build three phases ahead of the learner.
+
+### Phase 0: groundwork *(priorities 1, 7)*
+- [x] Extract the feedback to Markdown; write this roadmap; point CLAUDE.md at it.
+- [x] Owner confirms open decisions 1–4 (numbering shift, parking scheme, GitHub Desktop route, course7 in parallel).
+- [ ] Owner decides open decision 5 (track names).
+- [ ] Park all current courses as `course9NN-*` in **both** repos (rules above); solutions CI green.
+- [ ] Rewrite the README "courses" section: the new path (✅/🚧), then "Parked: being reorganised", then "Later tracks". Remove the "Stuck? Skip it / any order" paragraph, and the course5-TBD AI TODO (this roadmap replaces it).
+- [ ] Add `curriculum.toml` with the empty new courses, and the lesson template as `docs/LESSON-TEMPLATE.md` (copy the section above).
+- [ ] Glossary started: `courses/course0-computerFoundations/GLOSSARY.md`.
+
+### Phase 1: computer foundations, terminal, setup check *(priorities 2, 3)*
+- [ ] `course0-computerFoundations`: every topic in the feedback's Course −1 list. Mostly README + quiz items, plus
+      hands-on tasks graded by checking things the learner makes (e.g. a folder structure with the right extensions;
+      a running process's name and PID written into an answers file).
+- [ ] `course1-terminal`: every topic in the feedback's Course 0 list, in a disposable `playground/` folder (gitignored, recreated by a reset script).
+      Grade outcomes: the tree the learner built, the answers file with `pwd` output, a "fix the command-not-found" task.
+      Teach PowerShell first (Milo is on Windows), and add one lesson comparing PowerShell / cmd / Git Bash / WSL / Linux.
+- [ ] Setup check + failure categories + progress map (grader section above), at least for courses 0–1.
+- [ ] **Mentor checkpoints:** after setup (checkpoint 0) and after `course1-terminal`.
+
+### Phase 2: editor and Python from zero *(priority 4)*
+- [ ] `course4-devEnvironment`: the feedback's Course 3 list. Move the README's editor mini-tutorial here and expand it. Debugger (old 1d) goes at the end.
+- [ ] `course5-pythonFromZero`: one lesson per topic in the feedback's Course 4 list (about 20). Lessons are small; most have only predict + guided + exercise.
+      Old items become **milestones**, each placed after the lessons it needs:
+      1a → part of `print()`/numbers; 1b → split across numbers, strings, booleans, lists, dicts, tuples/sets, exceptions;
+      1c → after input; 1e (addition) → after converting strings to numbers; 1d (debugger) → after functions;
+      1f (slots) → after exceptions + breaking a problem into functions; 1g/1h (tkinter) → optional milestones at the end.
+      Grader-side, the milestone tests can stay as they are; only paths and IDs change.
+- [ ] Every course5 skeleton reviewed: does it use anything not yet taught? (type hints, `os.environ`, `random`, sets, ... in 1f must each be taught first or removed from the skeleton.)
+- [ ] **Mentor checkpoint:** after the first programming module.
+
+### Phase 3: networks, security foundations, practical security *(priority 6)*
+- [ ] `course2-networks` and `course3-securityFoundations` from the feedback's Course 1 and 2 lists. Mainly concepts, so mostly
+      README + quizzes, plus deterministic offline hands-on tasks: read a saved HTTP request/response and answer questions;
+      read saved `nslookup`/`ping`/`tracert` output; tell private from public IPs; label encode / hash / encrypt examples.
+      Allowed on CI: Python's stdlib against a local server the grader starts (never the real internet).
+- [ ] `course7-practicalSecurity`: the feedback's Course 6 list, with no or very little code (it can run before or alongside course5).
+      Light versions of 4d (read a login log by eye, find the repeated failures), 4e (compare passwords), 4l (phishing indicators),
+      plus `Get-FileHash`/`sha256sum`, browser certificate inspection, and an incident timeline. Same safe synthetic data rules as course4.
+- [ ] **Mentor checkpoints:** after networking and after the first practical security project.
+
+### Phase 4: Git *(priority 5)*
+- [ ] `course6-git`: the feedback's Course 5 list, GUI first, then CLI, SSH last. `course900-git` moved in as the final assessment; delete the parked folder.
+- [ ] README "syncing your fork" moves into course6 as a lesson; the top-level README keeps only a short "how to get updates" pointer.
+- [ ] **Mentor checkpoint:** after Git.
+
+### Phase 5: Linux and data automation
+- [ ] `course8-linux`: the feedback's Course 7 list. WSL setup happens *here*, as a lesson, not in bootstrap.
+- [ ] `course9-dataAutomation`: move `course904-pythonExcel` items in (they're already at the right level for after course5),
+      add the lesson template to each, and fill the gaps the feedback lists (incident timelines, reports). Delete the parked folder.
+
+### Phase 6: later tracks *(priority 7, finished)*
+- [ ] Decide the final names for `course902`, `course903`, `course906` (proposal: `course10-architecture`, `course11-C`, `course12-dataStructures`),
+      add the lesson template's "Assumed knowledge" + "Time" + "Stop point" to each item, and state each track's prerequisites from the core path.
+- [ ] Turn the README's future-course ideas into track stubs (🚧) in `curriculum.toml`.
+
+### Continuous: pilot with Milo *(priority 9)*
+- [ ] After each phase, Henry watches Milo do the new lessons **without filling in missing steps silently**.
+- [ ] Every blocker goes in `docs/revamp/PILOT-LOG.md`: date, lesson, what blocked, kind (concept / setup / wording / too big), the fix, and the commit.
+- [ ] Agents: before starting a phase, read the pilot log and fix the open blockers first.
+
+## Definition of done (per lesson)
+
+* Follows the lesson template; every term used is defined here or earlier.
+* Introduces at most two new concepts, both taught in the README.
+* `requires`, `minutes` and `core/optional` are set in `curriculum.toml`.
+* The guided lab runs with plain `python guided.py` and prints ✓/✗ with hints.
+* The graded test has an `item` marker and a beginner-readable assertion message; a `SYNTAX`/`SETUP` failure shows as such, not as a wrong answer.
+* The solved version is in the solutions repo at the same path; solutions CI (strict) is green.
+* The README course table and `curriculum.toml` agree.
+
+## Open decisions (ask the owner before Phase 0 renames)
+
+1. ~~Shift the numbering by +1 (feedback "Course −1" = repo `course0`)?~~ **Yes** (2026-12-17).
+2. ~~Park the old courses as `course9NN` with `p`-prefixed item IDs?~~ **Yes** (2026-12-17).
+3. ~~Onboarding: GitHub Desktop with the mentor on setup day, local grading until course6?~~ **Yes, GitHub Desktop** (2026-12-17).
+4. ~~Allow `course7-practicalSecurity` straight after course3, as an optional parallel path (its core lessons need no Python)?~~ **Yes** (2026-12-17).
+   `curriculum.toml` gives course7's core lessons `requires` only up to course3, and the progress map offers it alongside course4–6.
+5. Final track names and numbers (Phase 6). **Still open**: the owner asked for more detail.
+
+## Decision log
+
+| Date       | Decision | By |
+|------------|----------|----|
+| 2026-12-17 | Roadmap created from Milo's feedback; Milo's sequence adopted as the new core path. | Henry |
+| 2026-12-17 | Open decisions 1–4 accepted as proposed: +1 numbering, `course9NN` parking with `p` IDs, GitHub Desktop onboarding, course7 allowed in parallel after course3. | Henry |

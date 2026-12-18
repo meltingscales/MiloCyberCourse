@@ -230,10 +230,7 @@ encouraged to commit and push with `git` CLI as this is what industry uses
 
 ### 🚧 course5-TBD
 
-- 🤖 **AI TODO:** start course5. The topic isn't chosen yet, so ask the owner first (and suggest a few options, e.g. from the
-  future-courses list below or github.com/meltingscales). Then build it like the other courses: skeletons with `FILLMEIN`,
-  reference solutions in MiloCyberCourse-solutions, a `grader/test_course5_*.py`, a course README, and update this list.
-  Follow "Adding a course item" in CLAUDE.md.
+- 🤖 **AI note:** superseded by the curriculum revamp. Don't start a course5 from here; follow `docs/REVAMP-ROADMAP-2026.md`.
 
 ### ✅ course6-dataStructures (Python)
 
@@ -277,3 +274,5 @@ Everything is built from scratch, and the grader counts operations to check Big-
   - c program: init handshake to webserver
   - what are certs? self signed certs?
   - why TLS is secure
+- Basic game rendering code- texture mapping to triangles on a cube
+- Basic DOOM engine - small parts that render or control movement
