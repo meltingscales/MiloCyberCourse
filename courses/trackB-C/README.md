@@ -1,6 +1,8 @@
 # trackB-C
 
-> **Later track** (see `docs/REVAMP-ROADMAP-2026.md`). This was course3-C. It is optional advanced material for after the core path (course0 to course9),
+[README](../../README.md) › [Courses](../README.md) › **trackB-C**
+
+> **Later track** (see the [course list](../README.md)). This was course3-C. It is optional advanced material for after the core path (course0 to course9),
 > and it still works and is still graded. Item IDs in the grader now start with `B` (e.g. `B3e`).
 
 C is the language underneath almost everything: operating systems, Python itself, routers, game consoles.

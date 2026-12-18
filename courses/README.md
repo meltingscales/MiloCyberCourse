@@ -1,0 +1,135 @@
+# Courses
+
+[README](../README.md) › **Courses**
+
+✅ = ready, with an auto-grader · 🚧 = being written
+
+New here? Read **[Start here](../guide/START-HERE.md)** first. Words you don't know are in the **[Glossary](course0-computerFoundations/GLOSSARY.md)**.
+
+## The beginner path (being built)
+
+Do these in order. Each one assumes only the ones before it, starting from everyday computer use.
+One exception: course7-practicalSecurity can be started any time after course3.
+
+- 🚧 **[course0-computerFoundations](course0-computerFoundations/README.md)**: what an operating system does, files and programs, processes, users and admin rights, reading errors, a glossary
+- 🚧 **course1-terminal**: the shell, the prompt, folders and paths, running programs, PATH, "command not found"
+- 🚧 **course2-networks**: clients and servers, IP addresses, DNS, ports, TCP/UDP, HTTP and HTTPS, what happens when you open a website
+- 🚧 **course3-securityFoundations**: threats, vulnerabilities and risk, authentication vs authorization, hashing vs encryption, phishing, logs, ethics
+- 🚧 **course4-devEnvironment**: VS Code, source files, running a program, choosing the Python interpreter, reading error messages, the debugger, a setup check
+- 🚧 **course5-pythonFromZero**: Python one concept at a time, with the old course1 projects as milestones
+- 🚧 **course6-git**: version control, GitHub Desktop first, then the command line, then SSH keys
+- 🚧 **course7-practicalSecurity**: early cyber wins: suspicious URLs, passwords, certificates, login logs, hashes, an incident timeline (can start after course3)
+- 🚧 **course8-linux**: users and permissions, processes and services, logs, SSH, hardening
+- 🚧 **course9-dataAutomation**: logs, CSVs, Excel reports and charts with Python (the old course4)
+
+## Parked: being reorganised
+
+These are the old courses whose items are moving into the beginner path. They still work and are still graded.
+
+### ✅ [course900-git](course900-git/README.md) (was course0; becomes the final assessment of course6-git)
+
+- **p0a.** Play https://ohmygit.org/, then practice on your own throwaway GitHub repos
+- **p0b.** How to `ssh-keygen` and use git over SSH properly. HTTPS is not recommended unless a corporate firewall demands it.
+
+### ✅ [course901-programmingBasics](course901-programmingBasics/README.md) (Python) (was course1; becomes milestones in course5-pythonFromZero)
+
+- **p1a.** What is a REPL
+- **p1b.** Basic data types
+- **p1c.** Reading input from a user
+- **p1d.** How to use a debugger (REALLY IMPORTANT). This is foundational: stepping through program execution and reading the stack and local variables. VS Code, with a few examples and video links.
+- **p1e.** Basic addition program (stdin/stdout)
+- **p1f.** Basic slot machine game (stdin/stdout)
+- **p1g.** Basic GUI: yes/no buttons, close the window (tkinter)
+- **p1h.** Basic GUI calculator (tkinter)
+
+### ✅ [course904-pythonExcel](course904-pythonExcel/README.md) (was course4; becomes most of course9-dataAutomation)
+
+- **p4a.** ✅ A CSV of apple harvest yields and rainfall: a free, no-work example of reading a CSV and calculating basic statistics (stdlib, no pandas yet)
+- **p4b.** ✅ A CSV of student grades over time: average grades per student, then sort by top average
+- **p4c.** ✅ "Who's attacking my server?": parse a web server access log for top IPs, top URLs, 404 storms and requests per minute, then flag brute-force login attempts
+- **p4d.** ✅ SSH brute-force detector: failed logins per IP/username in a Linux `auth.log`, find the attacker who got in, and build an incident timeline
+- **p4e.** ✅ Leaked password analysis: most common passwords, lengths, username reuse, how many pass a 12-character rule (synthetic breach data)
+- **p4f.** ✅ Spot the fraud with Benford's law: find the employee whose expense amounts are made up
+- **p4g.** ✅ Pandas: redo 4b in a few lines (`groupby`, `sort_values`), then explore a video-game stats dataset
+- **p4h.** ✅ Charts with matplotlib: grades over time, attacks per hour from 4c
+- **p4i.** ✅ Real Excel with openpyxl: read a multi-sheet `.xlsx`, write a formatted report with formulas and colours
+- **p4j.** ✅ Messy data cleanup: mixed date formats, blanks, duplicates, inconsistent names, "N/A"
+- **p4k.** ✅ Your own data: analyze a Spotify / YouTube / Discord data export (graded on a sample file; your real export is the bonus)
+- **p4l.** ✅ Phishing triage: score emails with simple rules from their metadata, then measure your accuracy against labels
+
+## Later tracks
+
+Optional advanced material for after the beginner path. Pick the ones that interest you, in any order.
+
+### ✅ [trackA-architecture](trackA-architecture/README.md) (was course2-LC3-and-logisim)
+
+- **A2a.** Logic gates in Logisim: AND, OR, NOT, XOR, NOR, NAND
+- **A2b.** Rebuild NOT, AND, OR, NOR and XOR from NAND gates only (NAND is universal)
+- **A2c.** Half adder
+- **A2d.** Full adder (two half adders + OR)
+- **A2e.** 4-bit ripple-carry adder (four full adders, splitters)
+- **A2f.** Binary, hex, two's complement, and hand-assembling LC-3 machine code
+- **A2g.** LC-3: add two registers
+- **A2h.** LC-3: subtract (no SUB instruction: NOT + 1)
+- **A2i.** LC-3: multiply with a loop
+- **A2j.** LC-3: hello world (`.STRINGZ` + `PUTS`)
+- **A2k.** LC-3: largest number in an array (`LDR`, comparisons)
+- **A2l.** LC-3: SHOUT (keyboard input with `GETC`, uppercase, `OUT`)
+- Graded with headless Logisim-evolution (truth tables) and a small Python LC-3 assembler/simulator (`grader/lc3.py`).
+- Background material: https://github.com/meltingscales/cs-350/tree/master/Logisim (Logisim circuits from IIT ARC LC-3/C tutoring)
+- Ideas for later: subroutines + the stack (`JSR`/`RET`), a 4-bit ALU (ADD/AND/NOT + mux), building an LC-3 datapath in Logisim.
+
+### ✅ [trackB-C](trackB-C/README.md) (was course3)
+
+- **B3a.** Hello world with `printf` examples
+- **B3b.** `malloc` and `calloc`: get a few bytes and `printf` them (uninitialized memory)
+- **B3c.** `memcpy` example (freebie) with `printf` before and after, showing the null byte: it's how `strcpy` and `memcpy` know when to stop
+- **B3d.** Why people use C: sorting 1 million numbers, C vs Python
+- **B3e.** Why C is dangerous: a buffer overflow and a `popen` command injection, each exploited and then fixed
+- **B3f.** Structs, the precursor to objects (`student.id`, `student.grade`, `student.class_name`)
+
+### ✅ [trackC-dataStructures](trackC-dataStructures/) (Python) (was course6)
+
+Everything is built from scratch, and the grader counts operations to check Big-O, not just results.
+
+- **C6a.** Dynamic array (how Python's `list` works): capacity doubling, amortized O(1) append
+- **C6b.** Tuples: immutability, hashing, unpacking; tuples as dict keys and grid coordinates
+- **C6c.** Singly linked list: O(1) push/pop at the ends, find, remove, reverse in place
+- **C6d.** Doubly linked list as a deque: O(1) at both ends, O(1) removal of a node you hold
+- **C6e.** Binary search tree: insert, search, remove (in-order successor), min/max, height, O(log n) search
+- **C6f.** B-tree (search + insert with node splitting): how databases index data on disk
+- **C6g.** Project: Snake in tkinter: a deque for the body and a set for O(1) collision checks
+- **C6h.** The Iocaine Powder challenge (inspired by Saelee's IIT assignment): a rock-paper-scissors bot that reads its opponent, graded in a tournament against house bots
+
+### 🚧 trackD-webSecurity
+
+- Go through the Django Girls tutorial and sites: https://tutorial.djangogirls.org/ (was the course7-DjangoGirls idea)
+- bWAPP, a deliberately vulnerable web app (was the course8-bWAPP idea)
+
+### 🚧 trackE-crypto
+
+- cryptopals challenges, TLS and SSL basics (see the ideas below)
+
+### 🚧 ideas for future tracks
+- android button toggle app (simple, shows/hides a picture of a cat)
+- basic android text editor app (simple to moderate)
+- basic android "todo list" app (actually moderately complex)
+- docker
+- docker-compose
+- virtualbox
+- vagrant
+- packer(and why we avoid it like the plague)
+- htb labs
+- ARTEX
+- ollama/localAI
+- dockerized jenkins to assemble a simple android apk and publish a release on jenkins
+  - apk code is used from a previous lesson
+- walkthrough of MITRE CWE
+  - task: classify 20 different code snippets as either SQL injection, command injection, buffer overflow, or XML XXE
+- cryptopals challenges?
+- Tls and ssl basics
+  - c program: init handshake to webserver
+  - what are certs? self signed certs?
+  - why TLS is secure
+- Basic game rendering code- texture mapping to triangles on a cube
+- Basic DOOM engine - small parts that render or control movement

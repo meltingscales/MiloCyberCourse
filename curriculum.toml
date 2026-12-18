@@ -1,0 +1,415 @@
+# The map of MiloCyberCourse: course order, lessons, prerequisites, time estimates and mentor checkpoints.
+#
+# This is the single source for the default path (docs/REVAMP-ROADMAP-2026.md, "Grader and tooling changes").
+# The planned progress map, "TOO EARLY" hints and `check` command will read it (Python's stdlib `tomllib`).
+# `py scripts/check_curriculum.py` checks it against the grader's item markers and the course folders; the solutions CI runs it.
+#
+# Fields
+#   [[course]]   id        short id used in `requires` (course0, course900, trackA, ...)
+#                folder    folder under courses/
+#                group     "core" (the beginner path, in file order) | "parked" (course9NN, being split up) | "track" (optional, later)
+#                status    "planned" (not written yet) | "ready" (graded)
+#                requires  course or item ids to finish first
+#                checkpoint_after  set when a mentor checkpoint follows this course (names a [[checkpoint]] id)
+#   [[course.item]]  id        the grader's item id (the `@pytest.mark.item(course, id, ...)` marker)
+#                    title     short description
+#                    requires  item or course ids to finish first (optional)
+#                    minutes   [typical min, typical max] (optional until the lesson is written to the template)
+#                    optional  true for extras that never block later lessons (default false)
+
+schema = 1
+
+[[checkpoint]]
+id = "setup"
+title = "Setup day: install the tools together, run the setup check (guide/SETUP.md)"
+before = "course0"
+
+[[checkpoint]]
+id = "terminal"
+title = "After terminal foundations"
+
+[[checkpoint]]
+id = "networking"
+title = "After networking"
+
+[[checkpoint]]
+id = "first-programming"
+title = "After the first programming module (exact lesson set when course5 is written)"
+
+[[checkpoint]]
+id = "git"
+title = "After Git"
+
+[[checkpoint]]
+id = "first-security-project"
+title = "After the first practical security project (exact lesson set when course7 is written)"
+
+# ---------------------------------------------------------------- the beginner path
+
+[[course]]
+id = "course0"
+folder = "course0-computerFoundations"
+title = "Computer foundations"
+group = "core"
+status = "planned"
+requires = []
+
+[[course]]
+id = "course1"
+folder = "course1-terminal"
+title = "Terminal and filesystem foundations"
+group = "core"
+status = "planned"
+requires = ["course0"]
+checkpoint_after = "terminal"
+
+[[course]]
+id = "course2"
+folder = "course2-networks"
+title = "How the internet and networks work"
+group = "core"
+status = "planned"
+requires = ["course1"]
+checkpoint_after = "networking"
+
+[[course]]
+id = "course3"
+folder = "course3-securityFoundations"
+title = "Security foundations"
+group = "core"
+status = "planned"
+requires = ["course2"]
+
+[[course]]
+id = "course4"
+folder = "course4-devEnvironment"
+title = "Editor and development environment"
+group = "core"
+status = "planned"
+requires = ["course3"]
+
+[[course]]
+id = "course5"
+folder = "course5-pythonFromZero"
+title = "Programming from zero (Python)"
+group = "core"
+status = "planned"
+requires = ["course4"]
+checkpoint_after = "first-programming"
+
+[[course]]
+id = "course6"
+folder = "course6-git"
+title = "Git and GitHub"
+group = "core"
+status = "planned"
+requires = ["course5"]
+checkpoint_after = "git"
+
+[[course]]
+id = "course7"
+folder = "course7-practicalSecurity"
+title = "Practical beginner cybersecurity"
+group = "core"
+status = "planned"
+requires = ["course3"]          # decision 4: may run in parallel with course4-6
+checkpoint_after = "first-security-project"
+
+[[course]]
+id = "course8"
+folder = "course8-linux"
+title = "Linux, systems and administration"
+group = "core"
+status = "planned"
+requires = ["course6", "course7"]
+
+[[course]]
+id = "course9"
+folder = "course9-dataAutomation"
+title = "Data and security automation"
+group = "core"
+status = "planned"
+requires = ["course8"]
+
+# ---------------------------------------------------------------- parked (being split into the path)
+
+[[course]]
+id = "course900"
+folder = "course900-git"
+title = "Git (old course0; becomes the final assessment of course6)"
+group = "parked"
+status = "ready"
+requires = []
+
+  [[course.item]]
+  id = "p0a"
+  title = "Oh My Git!, whoami.txt and a git quiz"
+
+  [[course.item]]
+  id = "p0b"
+  title = "SSH keys and git over SSH"
+  requires = ["p0a"]
+
+[[course]]
+id = "course901"
+folder = "course901-programmingBasics"
+title = "Programming basics in Python (old course1; becomes course5 milestones)"
+group = "parked"
+status = "ready"
+requires = []
+
+  [[course.item]]
+  id = "p1a"
+  title = "What is a REPL"
+
+  [[course.item]]
+  id = "p1b"
+  title = "Basic data types"
+
+  [[course.item]]
+  id = "p1c"
+  title = "Reading input from a user"
+
+  [[course.item]]
+  id = "p1d"
+  title = "Using a debugger"
+
+  [[course.item]]
+  id = "p1e"
+  title = "Addition program (stdin/stdout)"
+
+  [[course.item]]
+  id = "p1f"
+  title = "Slot machine game"
+
+  [[course.item]]
+  id = "p1g"
+  title = "GUI: yes/no buttons (tkinter)"
+  optional = true
+
+  [[course.item]]
+  id = "p1h"
+  title = "GUI calculator (tkinter)"
+  optional = true
+
+[[course]]
+id = "course904"
+folder = "course904-pythonExcel"
+title = "Python and Excel (old course4; becomes most of course9)"
+group = "parked"
+status = "ready"
+requires = []
+
+  [[course.item]]
+  id = "p4a"
+  title = "Apple harvest CSV stats (freebie)"
+
+  [[course.item]]
+  id = "p4b"
+  title = "Student grades: average and rank"
+
+  [[course.item]]
+  id = "p4c"
+  title = "Who's attacking my server? (web access log)"
+
+  [[course.item]]
+  id = "p4d"
+  title = "SSH brute-force detector (auth.log)"
+
+  [[course.item]]
+  id = "p4e"
+  title = "Leaked password analysis"
+
+  [[course.item]]
+  id = "p4f"
+  title = "Spot the fraud with Benford's law"
+
+  [[course.item]]
+  id = "p4g"
+  title = "Pandas: redo 4b, explore a game stats table"
+  requires = ["p4b"]
+
+  [[course.item]]
+  id = "p4h"
+  title = "Charts with matplotlib"
+  requires = ["p4b", "p4c"]
+
+  [[course.item]]
+  id = "p4i"
+  title = "Real Excel with openpyxl"
+
+  [[course.item]]
+  id = "p4j"
+  title = "Messy data cleanup"
+
+  [[course.item]]
+  id = "p4k"
+  title = "Your own data export"
+  optional = true
+
+  [[course.item]]
+  id = "p4l"
+  title = "Phishing triage"
+
+# ---------------------------------------------------------------- later tracks (optional)
+
+[[course]]
+id = "trackA"
+folder = "trackA-architecture"
+title = "Logic gates, Logisim and LC-3 assembly (old course2)"
+group = "track"
+status = "ready"
+requires = ["course5"]
+
+  [[course.item]]
+  id = "A2a"
+  title = "Logic gates in Logisim"
+
+  [[course.item]]
+  id = "A2b"
+  title = "Everything from NAND"
+  requires = ["A2a"]
+
+  [[course.item]]
+  id = "A2c"
+  title = "Half adder"
+  requires = ["A2a"]
+
+  [[course.item]]
+  id = "A2d"
+  title = "Full adder"
+  requires = ["A2c"]
+
+  [[course.item]]
+  id = "A2e"
+  title = "4-bit ripple-carry adder"
+  requires = ["A2d"]
+
+  [[course.item]]
+  id = "A2f"
+  title = "Binary, hex, two's complement, hand-assembling LC-3"
+
+  [[course.item]]
+  id = "A2g"
+  title = "LC-3: add"
+  requires = ["A2f"]
+
+  [[course.item]]
+  id = "A2h"
+  title = "LC-3: subtract"
+  requires = ["A2g"]
+
+  [[course.item]]
+  id = "A2i"
+  title = "LC-3: multiply with a loop"
+  requires = ["A2h"]
+
+  [[course.item]]
+  id = "A2j"
+  title = "LC-3: hello world"
+  requires = ["A2g"]
+
+  [[course.item]]
+  id = "A2k"
+  title = "LC-3: largest number in an array"
+  requires = ["A2h"]
+
+  [[course.item]]
+  id = "A2l"
+  title = "LC-3: SHOUT (GETC/OUT)"
+  requires = ["A2j"]
+
+[[course]]
+id = "trackB"
+folder = "trackB-C"
+title = "C, memory and exploitation (old course3)"
+group = "track"
+status = "ready"
+requires = ["course8"]
+
+  [[course.item]]
+  id = "B3a"
+  title = "Hello world with printf"
+
+  [[course.item]]
+  id = "B3b"
+  title = "malloc, calloc and free"
+  requires = ["B3a"]
+
+  [[course.item]]
+  id = "B3c"
+  title = "memcpy and the null byte (freebie)"
+  requires = ["B3b"]
+
+  [[course.item]]
+  id = "B3d"
+  title = "Sorting 1M numbers: C vs Python"
+  requires = ["B3a"]
+
+  [[course.item]]
+  id = "B3e"
+  title = "Buffer overflow and command injection: exploit, then fix"
+  requires = ["B3c"]
+
+  [[course.item]]
+  id = "B3f"
+  title = "Structs"
+  requires = ["B3a"]
+
+[[course]]
+id = "trackC"
+folder = "trackC-dataStructures"
+title = "Data structures and Big-O (old course6)"
+group = "track"
+status = "ready"
+requires = ["course5"]
+
+  [[course.item]]
+  id = "C6a"
+  title = "Dynamic array"
+
+  [[course.item]]
+  id = "C6b"
+  title = "Tuples"
+
+  [[course.item]]
+  id = "C6c"
+  title = "Singly linked list"
+
+  [[course.item]]
+  id = "C6d"
+  title = "Doubly linked list as a deque"
+  requires = ["C6c"]
+
+  [[course.item]]
+  id = "C6e"
+  title = "Binary search tree"
+
+  [[course.item]]
+  id = "C6f"
+  title = "B-tree"
+  requires = ["C6e"]
+
+  [[course.item]]
+  id = "C6g"
+  title = "Project: Snake (tkinter)"
+
+  [[course.item]]
+  id = "C6h"
+  title = "Rock-paper-scissors bot tournament"
+
+[[course]]
+id = "trackD"
+folder = "trackD-webSecurity"
+title = "Web security (Django Girls, bWAPP)"
+group = "track"
+status = "planned"
+requires = ["course9"]
+
+[[course]]
+id = "trackE"
+folder = "trackE-crypto"
+title = "Cryptography (cryptopals, TLS basics)"
+group = "track"
+status = "planned"
+requires = ["course9"]

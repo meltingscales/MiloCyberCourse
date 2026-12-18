@@ -1,6 +1,8 @@
 # trackA-architecture: from logic gates to a real (tiny) computer
 
-> **Later track** (see `docs/REVAMP-ROADMAP-2026.md`). This was course2-LC3-and-logisim. It is optional advanced material for after the core path (course0 to course9),
+[README](../../README.md) › [Courses](../README.md) › **trackA-architecture**
+
+> **Later track** (see the [course list](../README.md)). This was course2-LC3-and-logisim. It is optional advanced material for after the core path (course0 to course9),
 > and it still works and is still graded. Item IDs in the grader now start with `A` (e.g. `A2g`).
 
 Every program you've written runs on billions of transistors arranged into **logic gates**.
@@ -14,7 +16,7 @@ pytest grader/test_trackA_architecture.py
 
 ## Setup
 
-Run the bootstrap script for your OS from the repo root (see the main README). It installs Java,
+Run the bootstrap script for your OS from the repo root (see [Setup](../../guide/SETUP.md)). It installs Java,
 **Logisim-evolution** (the circuit simulator), and **LC3Tools** (the LC-3 editor + simulator):
 
 * Windows: `.\scripts\bootstrap-windows.ps1` in an Administrator PowerShell

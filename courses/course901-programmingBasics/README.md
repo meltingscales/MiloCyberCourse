@@ -1,6 +1,8 @@
 # course901-programmingBasics (Python)
 
-> **Parked while the course is being reorganised** (see `docs/REVAMP-ROADMAP-2026.md`). This was course1-programmingBasics. It still works and is still graded,
+[README](../../README.md) › [Courses](../README.md) › **course901-programmingBasics**
+
+> **Parked while the course is being reorganised** (see the [course list](../README.md)). This was course1-programmingBasics. It still works and is still graded,
 > but it is not on the new beginner path. Its items will move into the new Python course (course5-pythonFromZero) as milestones. Item IDs in the grader now start with `p` (e.g. `p1e`).
 
 Install Python 3.12+ from <https://www.python.org/downloads/> (on Windows tick *"Add python.exe to PATH"*).

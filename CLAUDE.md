@@ -9,10 +9,28 @@ Two repos work as a pair:
 * `~/Git/MiloCyberCourse` (this repo, public): skeletons with `FILLMEIN` markers, READMEs, and the grader (`grader/`).
 * `~/Git/MiloCyberCourse-solutions` (public): the SAME `courses/...` paths, fully solved, with no `FILLMEIN` anywhere.
 
+Both repos keep `AGENTS.md` symlinked to `CLAUDE.md`. Ideas for new items can come from github.com/meltingscales and
+drakonix.systems/pages/resumes (the owner's projects and resume).
+
+Design principles: every item is hands-on (write, run, read the results), auto-graded locally and in GitHub Actions, and
+graded on results rather than implementation (file, function and class names still have to match). Skeletons have light
+hints and `FILLMEIN`. The learner is encouraged to use the `git` CLI eventually, but GitHub Desktop comes first (roadmap decision 3).
+
+## Learner-facing docs (write for the learner profile)
+* `README.md` is a short front door with a "Map of everything". Keep it short; put detail in the pages it links to.
+* `guide/*.md`: the getting-started pages, in reading order (START-HERE → SETUP → EDITOR → CHECKING-YOUR-WORK →
+  WHEN-YOU-ARE-STUCK → GETTING-UPDATES). Each page starts with a breadcrumb and ends with ← previous / next → links. Keep the chain intact.
+* `courses/README.md`: the full course and item list (✅ ready / 🚧 planned). Each course README starts with a breadcrumb.
+* `courses/course0-computerFoundations/GLOSSARY.md`: plain-language definitions, one `###` heading per term so pages can
+  link to `GLOSSARY.md#term`. Link a jargon word to it the first time a page uses it, and add every new lesson's "New words".
+* Write for the roadmap's learner profile: everyday computer user, no programming/terminal/Git background. Windows-first commands (`py -m pytest`).
+
 ## Curriculum revamp in progress (read first)
 The course is being rebuilt into a beginner path, based on the learner's feedback (`docs/Milo_Cyber_Course_Curriculum_Feedback.md`, extracted from the `.docx`).
 **Before adding or changing course material, read `docs/REVAMP-ROADMAP-2026.md`.** It defines the new course numbering, the
-lesson template, the learner profile, and the phases, and it overrides older plans in the README (e.g. the course5-TBD TODO).
+learner profile and phases, and it overrides older plans. The lesson template is `docs/LESSON-TEMPLATE.md`; the default path,
+prerequisites and mentor checkpoints are in `curriculum.toml`. The solutions CI runs `scripts/check_curriculum.py` (toml vs grader markers)
+and `scripts/check_links.py` (every relative Markdown link and anchor); run both before pushing.
 It also allows a one-time exception to the "don't rename skeletons" rule below, for parking current courses as `course9NN-*` and moving the advanced ones to lettered tracks (`trackA-*`, ...).
 Tick its checkboxes and add to its decision log as work lands.
 
@@ -38,15 +56,15 @@ Tick its checkboxes and add to its decision log as work lands.
 2. The solved file at the same path in the solutions repo.
 3. Tests in `grader/test_courseN_*.py` / `grader/test_trackX_*.py` with the `item` marker; write a clear assertion message, because it becomes the hint.
    Item IDs: `2g` in a core course, `A2g` in a track, `p1e` in a parked `course9NN` course.
-4. Update the course README table. Push both repos and check that the solutions CI is green.
+4. Add the item to `curriculum.toml` and to `courses/README.md` (and the course's own README). Push both repos and check that the solutions CI is green.
 
-Learners merge upstream into their forks (README: "syncing your fork"), so avoid merge conflicts for them:
+Learners merge upstream into their forks (`guide/GETTING-UPDATES.md`), so avoid merge conflicts for them:
 * Add new material as **new files and folders**. Don't edit or rename skeleton files a learner may already have solved.
   If a released skeleton needs a fix, prefer a new item or a grader-side fix, and keep any skeleton change to comments.
-* Changes to `grader/`, `.github/`, `scripts/` and READMEs are fine: learners don't edit those, and the README tells them to take upstream's version on a conflict.
+* Changes to `grader/`, `.github/`, `scripts/`, `guide/`, `docs/` and READMEs are fine: learners don't edit those, and `guide/GETTING-UPDATES.md` tells them to take upstream's version on a conflict.
 
 ## Conventions
 * Python 3.12, stdlib only inside course items unless the item is *about* a library.
 * C: `-std=c11 -Wall`; Linux/WSL assumed. The grader uses AddressSanitizer where leaks or overflows matter.
 * Output specs must be exact and stated in the skeleton, because tests compare output to the reference.
-* The README's course list is the roadmap (✅ ready / 🚧 planned).
+* `courses/README.md` is the course list (✅ ready / 🚧 planned); `docs/REVAMP-ROADMAP-2026.md` is the plan.

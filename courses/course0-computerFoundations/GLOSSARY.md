@@ -1,0 +1,181 @@
+# Glossary
+
+[README](../../README.md) › [Start here](../../guide/START-HERE.md) › **Glossary**
+
+Plain-language meanings for the technical words this course uses. You don't need to memorize this page.
+When a word confuses you, look it up here. If it isn't here, tell your mentor so we can add it.
+
+Words are grouped by topic. Each lesson's "New words" section adds its words here.
+
+---
+
+## Computers and files
+
+### operating system
+The main program that runs the computer and shares it between all the other programs: Windows, macOS, Linux, Android.
+It starts programs, manages files, and talks to the hardware (screen, keyboard, disk, network) for them. Short form: **OS**.
+
+### program
+A file the computer can run, as opposed to a file it just stores. Also called an **application** or **app**.
+Word is a program, and a `.docx` you write with it is a file. Some programs (like the ones you'll write) are plain text that another program runs: see [interpreter](#interpreter).
+
+### file
+A named chunk of data saved on a disk: a document, a photo, a program, a spreadsheet.
+
+### folder
+A container for files and other folders. Programmers usually call it a **directory**. Same thing.
+
+### file extension
+The end of a file name after the last dot, like `.txt`, `.py`, `.xlsx`. It hints at what kind of file it is and which program opens it.
+Windows hides extensions by default; turning them on (File Explorer → View → File name extensions) helps a lot in this course.
+
+### path
+The address of a file or folder: the list of folders you go through to reach it,
+like `C:\Users\milo\Documents\notes.txt` (Windows) or `/home/milo/notes.txt` (Linux and macOS).
+A **relative path** like `courses\README.md` starts from the folder you are in now instead of from the top.
+
+### process
+A program that is running right now. Open Notepad twice and you have one program but two processes. Task Manager lists them.
+
+### administrator
+A user account that is allowed to change the whole computer: install programs for everyone, change system settings.
+Windows asks "Do you want to allow this app to make changes?" when something needs administrator rights.
+On Linux, the same idea is **root**, and `sudo` runs one command as root. Short form: **admin**.
+
+### download vs install
+**Downloading** copies a file onto your computer. **Installing** runs an installer that puts a program in place so it can be used,
+often adding it to the Start menu and the [PATH](#path-environment-variable).
+
+## The terminal
+
+### terminal
+A window where you control the computer by typing commands instead of clicking. On Windows it's usually **Windows Terminal** or **PowerShell**.
+
+### shell
+The program inside the terminal that reads your commands and runs them. PowerShell, Command Prompt (`cmd`), Bash and Zsh are shells.
+
+### command
+One instruction you type into the shell, like `cd courses` or `python add.py`. The first word is the program to run;
+the rest are its **arguments** (what to run it on, and how).
+
+### prompt
+The text the shell shows when it's waiting for you, like `PS C:\Users\milo>`. It usually shows the [current folder](#current-folder).
+
+### current folder
+The folder the shell is "in" right now. Commands look for files there first, which is why a command can work in one folder and fail in another.
+Also called the **working directory**. `pwd` prints it, and `cd` changes it.
+
+### PATH (environment variable)
+A list of folders the shell searches when you type a program's name. "command not found" (or "is not recognized") usually means the
+program isn't installed, or its folder isn't on the PATH yet. Closing and reopening the terminal after an install often fixes it.
+
+## Writing and running code
+
+### source code
+The text of a program, written by a person in a programming language like Python or C. It's saved in ordinary text files (`.py`, `.c`).
+
+### code editor
+A text editor made for source code: it colors the code, numbers the lines, and can run programs. This course uses **VS Code** (or Zed).
+
+### Python
+The main programming language in this course. Python files end in `.py`.
+
+### interpreter
+A program that reads source code and runs it line by line. `python add.py` asks the Python interpreter to run `add.py`.
+If you have more than one Python installed, the editor has to be told which interpreter to use.
+
+### REPL
+"Read, evaluate, print, loop": an interactive mode where you type one line of code and immediately see the result. Type `python` in a terminal to start one, and `exit()` to leave.
+
+### error message
+What a program prints when something goes wrong. It's information, not a disaster. The last line usually says *what* went wrong,
+and the lines above say *where* (file name and line number). Read it from the bottom up.
+
+### syntax error
+The code isn't valid Python, so it can't run at all: a missing `)`, a missing `:`, wrong indentation. The error points at the line where Python got confused (the real mistake is often just before it).
+
+### bug
+A mistake that makes a program do the wrong thing. **Debugging** is finding and fixing it.
+
+### debugger
+A tool that runs your program one line at a time and shows the value of every variable as it goes. In VS Code, press `F5`.
+
+### package
+Code someone else wrote that you can install and use, like `pytest` or `pandas`. **pip** is the program that installs Python packages.
+
+### virtual environment
+A private folder of Python packages for one project, so projects don't fight over package versions. Usually called `.venv`.
+"Activating" it makes the terminal use that folder's Python and packages.
+
+## Git and GitHub
+
+### Git
+A program that records the history of a folder: every saved version of every file, who changed it and why. Course6 teaches it properly.
+
+### repository
+A folder that Git is tracking, together with its whole history. Short form: **repo**. This course is a repo.
+
+### commit
+A saved snapshot of the repo, with a short message saying what changed. "To commit" is to make one.
+
+### GitHub
+A website that stores Git repos online, so you can back them up, share them, and run automatic checks on them.
+
+### GitHub Desktop
+A GitHub app with buttons for the common Git actions (clone, commit, push, pull). You'll use it first, before typing Git commands.
+
+### fork
+Your own copy of someone else's repo on GitHub. You work in your fork; the original stays untouched.
+
+### clone
+Downloading a repo from GitHub to your computer, with its history, so you can work on it.
+
+### push
+Sending your new commits from your computer up to GitHub.
+
+### pull
+Bringing new commits down from GitHub to your computer.
+
+### upstream
+The original repo your fork was copied from (here: `meltingscales/MiloCyberCourse`). New course material appears there first.
+
+### merge conflict
+When the same lines of a file were changed in two places and Git can't tell which version to keep, so it asks you.
+See [Getting updates](../../guide/GETTING-UPDATES.md).
+
+## How this course works
+
+### lesson
+One small topic: read the explanation, try the demo, practise, then do a graded exercise. Older material calls lessons **items**.
+
+### skeleton
+A file the course gives you that is partly written, with gaps for you to fill in.
+
+### FILLMEIN
+The marker for a gap you need to fill in. While a file still contains `FILLMEIN`, the grader counts that lesson as **TODO**, not as wrong.
+
+### grader
+The program that checks your work and prints the results table. It runs your code on test inputs and compares the results with the [reference solution](#reference-solution).
+See [Checking your work](../../guide/CHECKING-YOUR-WORK.md).
+
+### reference solution
+A finished, correct answer to a lesson, kept in a separate repo (`MiloCyberCourse-solutions`). The grader compares your results with it.
+Please don't read it: working it out yourself is where the learning happens.
+
+### pytest
+The testing tool the grader is built on. You run the grader by typing `pytest` in the terminal.
+
+### CI
+"Continuous integration": checks that run automatically on GitHub every time you push. Here, CI runs the grader; the results are under your fork's **Actions** tab.
+
+### bootstrap script
+A script in `scripts/` that installs all the tools this course needs in one go.
+
+### mentor checkpoint
+A planned stop where you go over what you've learned with your mentor before moving on.
+
+### parked course
+An older course that still works and is graded, but is being reorganised into the new beginner path. Folder names start with `course9`.
+
+### track
+Optional advanced material for after the beginner path, like computer architecture or C. Folder names start with `track`.
