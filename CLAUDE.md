@@ -13,7 +13,7 @@ Two repos work as a pair:
 The course is being rebuilt into a beginner path, based on the learner's feedback (`docs/Milo_Cyber_Course_Curriculum_Feedback.md`, extracted from the `.docx`).
 **Before adding or changing course material, read `docs/REVAMP-ROADMAP-2026.md`.** It defines the new course numbering, the
 lesson template, the learner profile, and the phases, and it overrides older plans in the README (e.g. the course5-TBD TODO).
-It also allows a one-time exception to the "don't rename skeletons" rule below, for parking current courses as `course9NN-*`.
+It also allows a one-time exception to the "don't rename skeletons" rule below, for parking current courses as `course9NN-*` and moving the advanced ones to lettered tracks (`trackA-*`, ...).
 Tick its checkboxes and add to its decision log as work lands.
 
 ## Grader

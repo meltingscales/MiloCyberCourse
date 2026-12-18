@@ -65,31 +65,53 @@ numbers are **shifted by +1**. Always use this table when matching the feedback 
 | `course7-practicalSecurity`       | Course 6      | early cyber wins, mostly no or light code  | ideas from 4d, 4e, 4l (light versions)    |
 | `course8-linux`                   | Course 7      | users, perms, processes, services, logs, SSH, hardening | 0b (SSH), bootstrap scripts as examples |
 | `course9-dataAutomation`          | Course 8      | CSV, logs, reports, charts, Excel, timelines | course4-pythonExcel (4a–4l)             |
-| `course1N-*` tracks (TBD)         | Later tracks  | architecture, C, data structures, web, crypto, ... | course2, course3, course6 (old)     |
+| `trackX-*` (lettered)             | Later tracks  | architecture, C, data structures, web, crypto, ... | course2, course3, course6 (old)     |
 
-Track candidates once the core path exists: architecture + LC-3 (old course2), C + memory + exploitation (old course3),
-data structures + Big-O (old course6), web security (the README's DjangoGirls / bWAPP ideas), cryptography (cryptopals, TLS),
-and the README's "courses in the future" list (Docker, VMs, Android, CWE classification, HTB, local LLMs).
+### Later tracks (`trackX-*`, decision 5)
 
-### Parking the current courses (course9NN)
+Tracks are **optional branches after the core path**, not further steps, so they get letters instead of numbers. A letter
+says "pick what interests you", so `trackA` doesn't have to come before `trackC`. Letters also keep `pytest -k` unambiguous
+(`-k course1` would also match a `course10`, but `-k trackA` matches only track A), and the summary table sorts
+them after `course0`–`course9`.
 
-While we decide what to keep, cut or split, the **current** courses move out of the way into `course9NN-*`, where `NN` is the
-old number. That frees the numbers 0–9 for the new path and makes the old → new mapping obvious. Nothing in `course9NN` is on
-the default path; the README lists them under "Parked: being reorganised".
+| Track folder                  | From (old)                 | Status                                          |
+|-------------------------------|----------------------------|-------------------------------------------------|
+| `trackA-architecture`         | `course2-LC3-and-logisim`  | Moved in Phase 0, kept whole                    |
+| `trackB-C`                    | `course3-C`                | Moved in Phase 0, kept whole (C, memory, exploitation) |
+| `trackC-dataStructures`       | `course6-dataStructures`   | Moved in Phase 0, kept whole                    |
+| `trackD-webSecurity`          | README ideas: DjangoGirls, bWAPP | 🚧 stub                                   |
+| `trackE-crypto`               | README ideas: cryptopals, TLS/SSL basics | 🚧 stub                           |
+| `trackF+`                     | README "courses in the future": Docker, VMs, Android, CWE classification, HTB, local LLMs, ... | 🚧 assign letters as each one is started |
 
-| Old folder                      | Parked as                          | Fate (proposed; confirm in the decision log)                                |
+**Track item IDs:** the track letter + the old ID: `2g` → `A2g`, `3e` → `B3e`, `6h` → `C6h`. Use them in the
+`@pytest.mark.item(...)` marker, in test function names (`test_A2g_add`), and as the course name `trackA-architecture`.
+Item *folders* keep their names (`2g_add/`), so each move is one folder rename per course. New items in a track continue
+the old letters (`A2m`, ...); brand-new tracks use letter + number (`D1`, `D2`, ...).
+Test files: `grader/test_trackA_architecture.py`, `test_trackB_c.py`, `test_trackC_data_structures.py`.
+
+### Parking the current courses that get split up (course9NN)
+
+The current courses that are being **split up and moved into the new path** move out of the way into `course9NN-*`, where `NN` is
+the old number. That frees the numbers 0–9 for the new path and makes the old → new mapping obvious. Nothing in `course9NN` is on
+the default path; the README lists them under "Parked: being reorganised". Each parked folder is deleted once its phase has moved
+everything out. (Old course2, course3 and course6 are kept whole, so they skip parking and go straight to their track, above.)
+
+| Old folder                      | Phase 0 destination                | Fate                                                                        |
 |---------------------------------|------------------------------------|-----------------------------------------------------------------------------|
-| `course0-git`                   | `course900-git`                    | Becomes the final assessment of `course6-git`.                              |
-| `course1-programmingBasics`     | `course901-programmingBasics`      | Split into `course5-pythonFromZero` lessons + milestones; folder then removed. |
-| `course2-LC3-and-logisim`       | `course902-LC3-and-logisim`        | Later track (architecture). Kept whole.                                     |
-| `course3-C`                     | `course903-C`                      | Later track (C / memory / exploitation). Kept whole.                        |
-| `course4-pythonExcel`           | `course904-pythonExcel`            | Becomes most of `course9-dataAutomation`; light versions seed `course7`.    |
-| `course6-dataStructures`        | `course906-dataStructures`         | Later track (CS fundamentals). Kept whole.                                  |
+| `course0-git`                   | `course900-git` (parked)           | Becomes the final assessment of `course6-git` (Phase 4).                    |
+| `course1-programmingBasics`     | `course901-programmingBasics` (parked) | Split into `course5-pythonFromZero` lessons + milestones (Phase 2).     |
+| `course2-LC3-and-logisim`       | `trackA-architecture`              | Later track. Kept whole.                                                    |
+| `course3-C`                     | `trackB-C`                         | Later track. Kept whole.                                                    |
+| `course4-pythonExcel`           | `course904-pythonExcel` (parked)   | Becomes most of `course9-dataAutomation`; light versions seed `course7` (Phases 3, 5). |
+| `course6-dataStructures`        | `trackC-dataStructures`            | Later track. Kept whole.                                                    |
 
-**Item IDs while parked:** prefix the old ID with `p` (`2g` → `p2g`) in the `@pytest.mark.item(...)` marker and in test
-function names (`test_p2g_add`), so `pytest -k 2g` doesn't match both the parked item and a new `course2` item. Item
-*folders* keep their names (`2g_add/`) to keep the rename small. Rename the test files to match (`test_course902_lc3_logisim.py`),
-and update the `C`/`P` constants, `grader/lc3.py`'s usage text, and the course mentions in `scripts/bootstrap-*.{sh,ps1}`.
+**Item IDs while parked:** prefix the old ID with `p` (`1e` → `p1e`) in the `@pytest.mark.item(...)` marker and in test
+function names (`test_p1e_addition`), so `pytest -k 1e` doesn't match both the parked item and a new `course1` item. Item
+*folders* keep their names (`1e_addition/`) to keep the rename small. Rename the test files to match (`test_course901_programming_basics.py`).
+
+**For every Phase 0 move (parked or track):** update the `C`/`P` constants in the test file, `grader/lc3.py`'s usage text,
+the docstring in `grader/logisim.py`, the course mentions in `scripts/bootstrap-*.{sh,ps1}`, the course READMEs' own
+`pytest -k` examples, and `tools/gen_circuits.py` / `tools/gen_course4_data.py` output paths in the solutions repo.
 
 ## Lesson template
 
@@ -160,8 +182,8 @@ Ordered by Milo's priority list. Each phase ends with a pilot (below) before the
 ### Phase 0: groundwork *(priorities 1, 7)*
 - [x] Extract the feedback to Markdown; write this roadmap; point CLAUDE.md at it.
 - [x] Owner confirms open decisions 1–4 (numbering shift, parking scheme, GitHub Desktop route, course7 in parallel).
-- [ ] Owner decides open decision 5 (track names).
-- [ ] Park all current courses as `course9NN-*` in **both** repos (rules above); solutions CI green.
+- [x] Owner decides open decision 5: lettered tracks (`trackA-*`, ...).
+- [ ] In **both** repos, in one commit each: park old course0, course1 and course4 as `course9NN-*`, and move old course2, course3 and course6 to `trackA/B/C-*` (rules above); solutions CI green.
 - [ ] Rewrite the README "courses" section: the new path (✅/🚧), then "Parked: being reorganised", then "Later tracks". Remove the "Stuck? Skip it / any order" paragraph, and the course5-TBD AI TODO (this roadmap replaces it).
 - [ ] Add `curriculum.toml` with the empty new courses, and the lesson template as `docs/LESSON-TEMPLATE.md` (copy the section above).
 - [ ] Glossary started: `courses/course0-computerFoundations/GLOSSARY.md`.
@@ -208,7 +230,7 @@ Ordered by Milo's priority list. Each phase ends with a pilot (below) before the
       add the lesson template to each, and fill the gaps the feedback lists (incident timelines, reports). Delete the parked folder.
 
 ### Phase 6: later tracks *(priority 7, finished)*
-- [ ] Decide the final names for `course902`, `course903`, `course906` (proposal: `course10-architecture`, `course11-C`, `course12-dataStructures`),
+- [ ] For `trackA`, `trackB` and `trackC` (named and moved in Phase 0):
       add the lesson template's "Assumed knowledge" + "Time" + "Stop point" to each item, and state each track's prerequisites from the core path.
 - [ ] Turn the README's future-course ideas into track stubs (🚧) in `curriculum.toml`.
 
@@ -234,7 +256,10 @@ Ordered by Milo's priority list. Each phase ends with a pilot (below) before the
 3. ~~Onboarding: GitHub Desktop with the mentor on setup day, local grading until course6?~~ **Yes, GitHub Desktop** (2026-12-17).
 4. ~~Allow `course7-practicalSecurity` straight after course3, as an optional parallel path (its core lessons need no Python)?~~ **Yes** (2026-12-17).
    `curriculum.toml` gives course7's core lessons `requires` only up to course3, and the progress map offers it alongside course4–6.
-5. Final track names and numbers (Phase 6). **Still open**: the owner asked for more detail.
+5. ~~Final track names and numbers?~~ **Lettered tracks, `trackA-architecture`, `trackB-C`, `trackC-dataStructures`, ...** (2026-12-17).
+   Rejected: `course10+` (`-k course1` matches it, sorts between course1 and course2, suggests an order), named tracks
+   without letters (awkward IDs), and keeping `course9NN` for good (mixes "parked" with "finished track").
+   The three kept-whole courses go straight to their tracks in Phase 0, so Milo syncs one rename instead of two.
 
 ## Decision log
 
@@ -242,3 +267,4 @@ Ordered by Milo's priority list. Each phase ends with a pilot (below) before the
 |------------|----------|----|
 | 2026-12-17 | Roadmap created from Milo's feedback; Milo's sequence adopted as the new core path. | Henry |
 | 2026-12-17 | Open decisions 1–4 accepted as proposed: +1 numbering, `course9NN` parking with `p` IDs, GitHub Desktop onboarding, course7 allowed in parallel after course3. | Henry |
+| 2026-12-17 | Decision 5: lettered tracks. Old course2/3/6 → `trackA-architecture`/`trackB-C`/`trackC-dataStructures` in Phase 0 (no parking); IDs = letter + old ID (`A2g`). Only old course0/1/4 are parked as `course9NN`. | Henry |
