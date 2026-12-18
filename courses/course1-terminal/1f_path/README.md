@@ -1,0 +1,55 @@
+# 1f: PATH, and why a command is "not recognized"
+
+[README](../../../README.md) › [Courses](../../README.md) › [course1](../README.md) › **1f: PATH**
+
+**Time:** 20–30 min · **Before you start:** [1e: running programs](../1e_run_programs/README.md)
+
+## You will be able to
+- explain what PATH is and how the shell finds programs
+- fix "not recognized" / "command not found" in the most common cases
+- run a program that's in the current folder
+
+## New words
+- **[PATH](../../course0-computerFoundations/GLOSSARY.md#path-environment-variable)**: a list of folders the shell searches when you type a command's name.
+
+## The idea
+
+**1. How does `py` work from any folder?** When you type `py`, PowerShell doesn't search your whole disk. It looks through a
+**list of folders** called **PATH**, in order, for a program called `py`. The first match runs. Installers add their folder
+to PATH so their programs work from anywhere. See your PATH:
+
+```powershell
+$env:PATH -split ';'          # one folder per line; on Windows the folders are separated by ;
+Get-Command py                # where does "py" actually live?
+```
+
+**2. "Not recognized" means "not found on PATH".** The usual causes, most likely first:
+1. a **typo** in the command name;
+2. you just installed it and the terminal is **old**: terminals read PATH when they start, so **close it and open a new one**;
+3. it **isn't installed**, or its installer didn't add it to PATH.
+
+**3. Programs in the current folder need `.\`.** For safety, PowerShell does **not** look in the current folder for commands
+(that stops a planted file named like a real command from running by accident). To run a program that's right here, say so:
+`.\hello.cmd`. In Git Bash and Linux it's `./hello.sh`. This is why a command can work in one place and not another.
+
+## Your turn
+
+1. `cd` into `courses\course1-terminal\1f_path`.
+2. Try `hello.cmd` (it fails: read the message), then `.\hello.cmd`. (Mac/Linux: `sh hello.sh`.)
+3. Run `$env:PATH -split ';'` and `Get-Command py` and look at the output. (Your folders will differ from anyone else's.)
+4. Open [`answers.txt`](answers.txt), answer every question, save, then check from the main course folder: `py -m pytest -k test_1f`
+
+## Common mistakes
+| You see | It means | Fix |
+|---|---|---|
+| `hello.cmd : The term 'hello.cmd' is not recognized` ... `Suggestion: ... type ".\hello.cmd"` | PowerShell found it here but won't run it without `.\` | type `.\hello.cmd` |
+| `... cannot be loaded because running scripts is disabled` | Windows blocks `.ps1` scripts by default | not needed in this lesson; Setup showed the one-window fix (`Set-ExecutionPolicy -Scope Process Bypass`) |
+
+## Stop point
+✅ Good place to stop, or carry on with [1g: different shells](../1g_shells/README.md).
+
+## Optional challenge
+Run `Get-Command git`, `Get-Command code` and `Get-Command notepad`. Which folder does each come from? (Not graded.)
+
+---
+← [1e: running programs](../1e_run_programs/README.md) · Next: **[1g: different shells →](../1g_shells/README.md)**

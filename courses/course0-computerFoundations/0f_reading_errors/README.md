@@ -1,0 +1,62 @@
+# 0f: Reading error messages without panicking
+
+[README](../../../README.md) › [Courses](../../README.md) › [course0](../README.md) › **0f: reading errors**
+
+**Time:** 25–40 min · **Before you start:** [0a](../0a_operating_system/README.md)–[0e](../0e_users_and_admin/README.md), and [When you're stuck](../../../guide/WHEN-YOU-ARE-STUCK.md)
+
+## You will be able to
+- find the important part of an error message (where, and what)
+- sort an error into one of four kinds: **setup**, **folder**, **typo**, **permission**
+- stay calm: an error is the computer telling you exactly what it needs
+
+## New words
+- **[error message](../GLOSSARY.md#error-message)**: what a program prints when something goes wrong. It's information, not a disaster.
+- **[syntax error](../GLOSSARY.md#syntax-error)**: the code isn't written correctly, so it can't run at all (a typo, in effect).
+
+## The idea
+
+**1. Errors are normal.** Professional programmers see dozens of error messages a day. An error doesn't mean you broke
+anything, and it doesn't mean you're bad at this. It means the computer stopped and told you why.
+
+**2. Read from the bottom up.** Long errors (Python calls them a **traceback**) look scary, but:
+- the **last line** says *what* went wrong, starting with the error's name (`TypeError`, `FileNotFoundError`, ...);
+- the line(s) just above say *where*: the **file** and the **line number**, and often show the line itself.
+
+```
+Traceback (most recent call last):
+  File "C:\Users\milo\hello.py", line 3, in <module>      <- where: file hello.py, line 3
+    print(nam)                                              <- the line itself
+NameError: name 'nam' is not defined                        <- what: a misspelled name
+```
+
+**3. Four kinds of problem.** Most beginner errors are one of these. Knowing the kind tells you where to look
+(this is the start of [When you're stuck](../../../guide/WHEN-YOU-ARE-STUCK.md)):
+
+| Kind | Typical message | Where to look |
+|---|---|---|
+| **setup** | `is not recognized as the name of a cmdlet`, `command not found`, `No module named ...` | a tool isn't installed, or the terminal needs reopening |
+| **folder** | `No such file or directory`, `can't open file`, `cannot find path` | you're in a different folder than the file, or the name is wrong |
+| **typo** | `SyntaxError`, `IndentationError`, `NameError` | the line it names, and the line just before it |
+| **permission** | `Permission denied`, `Access is denied`, `UnauthorizedAccess` | you're not allowed to touch that file or folder (see 0e) |
+
+## Your turn
+
+1. Open [`errors.txt`](errors.txt) in this folder: six real-looking error messages.
+2. Open [`answers.txt`](answers.txt), answer every question, and save. Use the table above for the "kind" questions.
+3. Check: `py -m pytest -k test_0f`
+
+## Common mistakes
+| Mistake | Fix |
+|---|---|
+| reading only the first line of a traceback | start at the last line, then look just above it |
+| "No module named ..." counted as a typo | it means something isn't installed: that's **setup** |
+
+## Stop point
+🎉 That's the end of course0. Take a break, then tell your mentor you've finished it.
+Next is **[course1: the terminal](../../course1-terminal/README.md)**.
+
+## Optional challenge
+Next time any program shows you an error, try to say which of the four kinds it is before you do anything else. (Not graded.)
+
+---
+← [0e: users and administrators](../0e_users_and_admin/README.md) · Next course: **[course1: the terminal →](../../course1-terminal/README.md)**

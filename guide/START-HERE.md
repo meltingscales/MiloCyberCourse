@@ -31,7 +31,7 @@ Then go to the **[course list](../courses/README.md)** and start the first cours
 ## How the course is organised
 
 * **The beginner path**, course0 to course9: do these in order. Each one assumes only the ones before it.
-  They are being written now (marked 🚧), starting with course0 and course1.
+  course0 and course1 are ready; the rest are being written (marked 🚧).
 * **Parked courses** (folders starting `course9`): older material that still works and is graded,
   and is being split into the beginner path. Only do these if your mentor suggests it.
 * **Later tracks** (folders starting `track`): optional advanced topics. Each one opens after a certain beginner course

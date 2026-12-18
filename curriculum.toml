@@ -51,17 +51,93 @@ id = "course0"
 folder = "course0-computerFoundations"
 title = "Computer foundations"
 group = "core"
-status = "planned"
+status = "ready"
 requires = []
+
+  [[course.item]]
+  id = "0a"
+  title = "What an operating system does"
+  minutes = [20, 30]
+
+  [[course.item]]
+  id = "0b"
+  title = "Files, folders and extensions"
+  requires = ["0a"]
+  minutes = [20, 30]
+
+  [[course.item]]
+  id = "0c"
+  title = "Local and remote, downloading and installing"
+  requires = ["0b"]
+  minutes = [15, 25]
+
+  [[course.item]]
+  id = "0d"
+  title = "Processes"
+  requires = ["0c"]
+  minutes = [20, 30]
+
+  [[course.item]]
+  id = "0e"
+  title = "Users and administrators"
+  requires = ["0d"]
+  minutes = [15, 25]
+
+  [[course.item]]
+  id = "0f"
+  title = "Reading error messages"
+  requires = ["0e"]
+  minutes = [25, 40]
 
 [[course]]
 id = "course1"
 folder = "course1-terminal"
 title = "Terminal and filesystem foundations"
 group = "core"
-status = "planned"
+status = "ready"
 requires = ["course0"]
 checkpoint_after = "terminal"
+
+  [[course.item]]
+  id = "1a"
+  title = "Meet the terminal"
+  minutes = [20, 30]
+
+  [[course.item]]
+  id = "1b"
+  title = "Looking around: pwd, ls, cd"
+  requires = ["1a"]
+  minutes = [25, 40]
+
+  [[course.item]]
+  id = "1c"
+  title = "Absolute and relative paths"
+  requires = ["1b"]
+  minutes = [20, 35]
+
+  [[course.item]]
+  id = "1d"
+  title = "Making, copying and moving: mkdir, cp, mv"
+  requires = ["1c"]
+  minutes = [25, 40]
+
+  [[course.item]]
+  id = "1e"
+  title = "Running programs"
+  requires = ["1d"]
+  minutes = [20, 30]
+
+  [[course.item]]
+  id = "1f"
+  title = "PATH and \"not recognized\""
+  requires = ["1e"]
+  minutes = [20, 30]
+
+  [[course.item]]
+  id = "1g"
+  title = "Different shells"
+  requires = ["1f"]
+  minutes = [15, 25]
 
 [[course]]
 id = "course2"

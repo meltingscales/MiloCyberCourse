@@ -1,0 +1,32 @@
+# 0a: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py -m pytest -k test_0a
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Which of these is an operating system?
+#    a) Microsoft Word   b) Windows 11   c) Google Chrome   d) a .docx file
+q1: FILLMEIN
+
+# q2. You double-click report.docx. What happens?
+#    a) the file runs itself
+#    b) Windows starts the program for .docx files (like Word), and that program opens the file
+#    c) Windows turns the file into a program
+#    d) nothing: documents can't be opened
+q2: FILLMEIN
+
+# q3. Which one of these is a program?
+#    a) notes.txt   b) photo.jpg   c) notepad.exe   d) budget.xlsx
+q3: FILLMEIN
+
+# q4. Your music app saves a song. Who actually writes it onto the disk?
+#    a) the app, directly   b) the operating system, when the app asks it to   c) the internet   d) the keyboard
+q4: FILLMEIN
+
+# q5. Name one operating system that isn't Windows.
+q5: FILLMEIN
+
+# q6. Why does it help security that programs have to ask the OS before touching files?
+#    a) it makes programs faster
+#    b) the OS can say no, so a program only gets what it's allowed
+#    c) it saves disk space
+#    d) it doesn't help
+q6: FILLMEIN

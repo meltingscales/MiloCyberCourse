@@ -1,0 +1,30 @@
+# 0f: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py -m pytest -k test_0f
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Error 1: in which FILE did it happen? (just the file name)
+q1: FILLMEIN
+
+# q2. Error 1: on which LINE number?
+q2: FILLMEIN
+
+# q3. Error 1: what is the error's name (the word before the colon on the last line)?
+q3: FILLMEIN
+
+# q4. Error 2: which kind of problem? (setup / folder / typo / permission)
+q4: FILLMEIN
+
+# q5. Error 3: which kind of problem? (setup / folder / typo / permission)
+q5: FILLMEIN
+
+# q6. Error 4: which kind of problem? (setup / folder / typo / permission)
+q6: FILLMEIN
+
+# q7. Error 5: which kind of problem? (setup / folder / typo / permission)
+q7: FILLMEIN
+
+# q8. Error 6: which kind of problem? (setup / folder / typo / permission)
+q8: FILLMEIN
+
+# q9. Error 4: on which LINE number is the mistake?
+q9: FILLMEIN

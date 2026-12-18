@@ -1,0 +1,25 @@
+# 1b: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py -m pytest -k test_1b
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. How many FOLDERS are directly inside maze (not counting folders inside those)?
+q1: FILLMEIN
+
+# q2. What is the code word in treasure.txt?
+q2: FILLMEIN
+
+# q3. Write the path from the maze folder to the folder that holds treasure.txt (like  folder\folder\folder).
+q3: FILLMEIN
+
+# q4. What does   cd ..   do?
+#    a) goes into a folder named ..
+#    b) goes up one level, to the folder that contains the current one
+#    c) deletes the folder
+#    d) goes to the C: drive
+q4: FILLMEIN
+
+# q5. Which command prints the folder you're in now?
+q5: FILLMEIN
+
+# q6. Which command lists what's inside the current folder?
+q6: FILLMEIN

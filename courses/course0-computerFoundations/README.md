@@ -1,19 +1,25 @@
-# course0-computerFoundations
+# course0: Computer foundations
 
 [README](../../README.md) › [Courses](../README.md) › **course0: computer foundations**
 
-🚧 **Coming soon.** This will be the first course on the beginner path. It assumes only everyday computer use.
+The first course on the beginner path. It assumes only everyday computer use: if you can use a browser and save a file, you're ready.
+It gives you a picture of what the computer is doing, before later courses ask you to control it by typing.
 
-It will cover:
+**Before you start:** read the [getting-started pages](../../guide/START-HERE.md) and do [Setup](../../guide/SETUP.md) with your mentor.
+**Total time:** about 2–3 hours, spread over a few sessions. Every lesson says where a good stopping point is.
 
-* what an operating system does
-* files, folders, extensions and applications, and the difference between a file and a program
-* things on your computer vs things on the internet
-* downloading vs installing
-* processes (programs that are running)
-* user accounts and administrator rights
-* reading an error message without panicking, and basic troubleshooting
+Each lesson is a `README.md` to read and an `answers.txt` to fill in. No programming yet.
+Check a lesson from the main course folder with `py -m pytest -k test_0a` (change `0a` to the lesson).
 
-Already here: the **[Glossary](GLOSSARY.md)**, plain meanings for the technical words used anywhere in this course.
+| # | Lesson | You'll learn | Time |
+|---|--------|--------------|------|
+| 0a | [What an operating system does](0a_operating_system/README.md) | the OS, programs vs files, why programs must ask | 20–30 min |
+| 0b | [Files, folders and extensions](0b_files_and_extensions/README.md) | extensions, and the `invoice.pdf.exe` trick | 20–30 min |
+| 0c | [Local and remote, downloading and installing](0c_local_and_remote/README.md) | where things live, safe downloads | 15–25 min |
+| 0d | [Processes](0d_processes/README.md) | running programs, Task Manager, fake process names | 20–30 min |
+| 0e | [Users and administrators](0e_users_and_admin/README.md) | admin rights, the "make changes" prompt, least privilege | 15–25 min |
+| 0f | [Reading error messages](0f_reading_errors/README.md) | reading errors bottom-up, four kinds of problem | 25–40 min |
 
-Next course: course1-terminal (🚧).
+Also here: the **[Glossary](GLOSSARY.md)**, plain meanings for every technical word in the course.
+
+**Next course:** [course1: the terminal](../course1-terminal/README.md).

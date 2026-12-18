@@ -11,8 +11,8 @@ New here? Read **[Start here](../guide/START-HERE.md)** first. Words you don't k
 Do these in order. Each one assumes only the ones before it, starting from everyday computer use.
 One exception: course7-practicalSecurity can be started any time after course3.
 
-- 🚧 **[course0-computerFoundations](course0-computerFoundations/README.md)**: what an operating system does, files and programs, processes, users and admin rights, reading errors, a glossary
-- 🚧 **course1-terminal**: the shell, the prompt, folders and paths, running programs, PATH, "command not found"
+- ✅ **[course0-computerFoundations](course0-computerFoundations/README.md)**: what an operating system does, files and programs, processes, users and admin rights, reading errors, a glossary
+- ✅ **[course1-terminal](course1-terminal/README.md)**: the shell, the prompt, folders and paths, running programs, PATH, "command not found"
 - 🚧 **course2-networks**: clients and servers, IP addresses, DNS, ports, TCP/UDP, HTTP and HTTPS, what happens when you open a website
 - 🚧 **course3-securityFoundations**: threats, vulnerabilities and risk, authentication vs authorization, hashing vs encryption, phishing, logs, ethics
 - 🚧 **course4-devEnvironment**: VS Code, source files, running a program, choosing the Python interpreter, reading error messages, the debugger, a setup check

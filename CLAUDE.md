@@ -39,6 +39,13 @@ Tick its checkboxes and add to its decision log as work lands.
   and the solutions root (`MILO_SOLUTIONS`, else `./.solutions`, else `../MiloCyberCourse-solutions`).
 * Tests compare the learner's results with the reference solution's results on the same inputs
   (results over implementation). Use `both(rel)`, `run_py`, `compile_c`, `run_bin`, `check_quiz`.
+* Before the learner knows Python (course0, course1), lessons use plain-text `answers.txt` files (`key: value` lines, questions as
+  `#` comments) graded by `check_answers(rel)`. The reference may list alternatives as `a | b` and add `#hint key: text` lines, which
+  the failure message shows. `read_text_any` reads UTF-16 too (Windows PowerShell 5's `>`). These files are generated into both repos
+  by the solutions repo's `tools/gen_course01.py`; edit questions there, not by hand. Never put the literal word FILLMEIN in a
+  comment of a file the grader checks: `has_fillmein` would report a finished-but-wrong lesson as TODO instead of FAIL.
+* A folder containing `BUILD-HERE.md` is one the learner builds themselves (e.g. 1d). The whole-tree check in `conftest.py` skips it,
+  because the reference holds the finished result that a fresh skeleton can't have yet.
 * Every test needs `@pytest.mark.item(course, id, title, files=[...])`. `conftest.py` builds the summary table
   (terminal + `$GITHUB_STEP_SUMMARY`). A failing test whose `files` still contain `FILLMEIN` is reported as
   TODO and turned into a skip, so learners' CI stays green while they work. `MILO_STRICT=1` disables that.

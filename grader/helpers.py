@@ -165,3 +165,57 @@ def check_quiz(rel: str) -> int:
     assert not missing, f"unanswered: {', '.join(missing)}"
     assert not wrong, f"{len(wrong)}/{len(names)} wrong: {', '.join(wrong)}"
     return len(names)
+
+
+# ---------- plain-text answer files (course0, course1: no Python needed yet) ----------
+
+def read_text_any(path: Path) -> str:
+    """Read a text file whatever wrote it: UTF-8, UTF-8 with BOM, or UTF-16 (Windows PowerShell 5's `>` writes UTF-16)."""
+    data = path.read_bytes()
+    if data[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        return data.decode("utf-16")
+    return data.decode("utf-8-sig", errors="replace")
+
+
+def read_answers(path: Path) -> tuple[dict[str, str], dict[str, str]]:
+    """Parse an answers.txt: `key: value` lines; `#` lines are comments, except `#hint key: text` (reference only)."""
+    answers, hints = {}, {}
+    for line in read_text_any(path).splitlines():
+        stripped = line.strip()
+        if stripped.startswith("#hint ") and ":" in stripped:
+            key, _, text = stripped[len("#hint "):].partition(":")
+            hints[key.strip()] = text.strip()
+        elif stripped and not stripped.startswith("#") and ":" in stripped:
+            key, _, value = stripped.partition(":")
+            answers[key.strip().lower()] = value.strip()
+    return answers, hints
+
+
+def norm_answer(value: str) -> str:
+    """Forgiving comparison for typed answers: case, spaces, quotes, a trailing dot or `)`, and \\ vs / don't matter."""
+    text = norm(value).replace("\\", "/")
+    text = text.rstrip(".").rstrip(")").strip()
+    if len(text) > 1:
+        text = text.rstrip("/")
+    return text
+
+
+def check_answers(rel: str) -> int:
+    """Compare a learner's answers.txt with the reference one. The reference may list alternatives as `a | b`.
+
+    The failure message names each wrong or empty answer, with the reference's `#hint` for it if there is one.
+    Returns the number of questions.
+    """
+    mine, _ = read_answers(learner(rel))
+    ref, hints = read_answers(reference(rel))
+    problems = []
+    for key, accepted in ref.items():
+        answer = mine.get(key, "")
+        if not answer or "FILLMEIN" in answer:
+            problems.append(f"{key}: no answer yet")
+        elif norm_answer(answer) not in {norm_answer(a) for a in accepted.split("|")} | {norm_answer(accepted)}:
+            # (the whole `a | b` line is accepted too, so the reference passes against itself in strict mode;
+            #  writing several alternatives yourself does NOT pass, so `a | b | c | d` can't game multiple choice)
+            problems.append(f"{key}: not right yet" + (f" (hint: {hints[key]})" if key in hints else ""))
+    assert not problems, f"{len(problems)}/{len(ref)} to fix: " + "; ".join(problems)
+    return len(ref)

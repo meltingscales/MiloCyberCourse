@@ -1,0 +1,60 @@
+# 0e: Users and administrators
+
+[README](../../../README.md) › [Courses](../../README.md) › [course0](../README.md) › **0e: users and admin**
+
+**Time:** 15–25 min · **Before you start:** [0a: operating systems](../0a_operating_system/README.md), [0c: local and remote](../0c_local_and_remote/README.md)
+
+## You will be able to
+- explain what an administrator account can do that a standard account can't
+- decide whether a "Do you want to allow this app to make changes?" prompt makes sense
+- explain the idea of **least privilege**, one of the most important ideas in security
+
+## New words
+- **[administrator](../GLOSSARY.md#administrator)** (admin): an account allowed to change the whole computer. On Linux it's called **root**.
+- **[least privilege](../GLOSSARY.md#least-privilege)**: give every person and every program only the access it needs, and no more.
+
+## The idea
+
+**1. Every computer has user accounts.** Each account has its own files (`C:\Users\<name>`), settings and permissions.
+The operating system checks *who* is asking before it lets a program touch anything (remember 0a, part 3).
+
+**2. Standard vs administrator.** A **standard** account can use programs and change its own files and settings.
+An **administrator** can change things that affect everyone: install programs for all users, change system settings,
+read other users' files, turn security features off. Linux and macOS have the same idea: the all-powerful account is
+**root**, and the command `sudo` ("superuser do") runs one command as root after asking for your password.
+
+**3. The "make changes" prompt.** On Windows, even an admin works with standard rights most of the time. When a program wants
+admin rights, Windows dims the screen and asks *"Do you want to allow this app to make changes to your device?"* (this is
+**UAC**, User Account Control). Ask yourself: *did I just do something that should need this?* Installing a program: yes.
+Opening a PDF, a photo or a spreadsheet: **no**. A prompt you didn't expect is a reason to click **No**.
+
+**4. Least privilege.** If malware runs while you're logged in, it gets *your* rights. With a standard account it can mess up
+your files; with admin rights it can take over the whole computer and hide itself. So security teams give people and
+programs the least access that lets them do their job. You'll see this idea in almost every later course.
+
+## Example
+
+Two colleagues open the same infected email attachment. Sam uses a standard account: the malware encrypts Sam's own documents,
+but can't install itself as a system service, so IT wipes Sam's profile and restores the files from backup. Alex uses an
+admin account for everything: the malware installs itself system-wide, turns off antivirus, and spreads. Same mistake, very
+different damage.
+
+## Your turn
+
+Open [`answers.txt`](answers.txt), answer every question, save, then check: `py -m pytest -k test_0e`
+
+## Common mistakes
+| Mistake | Fix |
+|---|---|
+| "admin is safer because it can fix things" | admin rights help *whatever is running*, including malware |
+| clicking Yes on every UAC prompt | ask "should what I just did need this?" first |
+
+## Stop point
+✅ Good place to stop, or carry on with [0f: reading error messages](../0f_reading_errors/README.md).
+
+## Optional challenge
+Open **Settings → Accounts → Your info**. Does it say *Administrator* under your name? (Not graded. Many home PCs make the
+first account an admin; that's normal, and it's why the UAC prompt matters.)
+
+---
+← [0d: processes](../0d_processes/README.md) · Next: **[0f: reading error messages →](../0f_reading_errors/README.md)**

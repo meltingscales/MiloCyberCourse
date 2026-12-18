@@ -1,0 +1,27 @@
+# 1g: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py -m pytest -k test_1g
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Which shell shows this prompt?   PS C:\Users\milo>
+q1: FILLMEIN
+
+# q2. Which shell shows this prompt?   C:\Users\milo>
+q2: FILLMEIN
+
+# q3. Which shell shows this prompt?   milo@laptop MINGW64 ~/Documents $
+q3: FILLMEIN
+
+# q4. Which shell shows this prompt?   milo@laptop:~$
+q4: FILLMEIN
+
+# q5. In Git Bash, how do you write the folder C:\Users\milo ?
+q5: FILLMEIN
+
+# q6. In WSL, how do you write the folder C:\Users\milo ?
+q6: FILLMEIN
+
+# q7. Which command shows a file's contents in PowerShell, Git Bash AND Linux?
+q7: FILLMEIN
+
+# q8. What's the Command Prompt (cmd) command that does the same job as ls?
+q8: FILLMEIN

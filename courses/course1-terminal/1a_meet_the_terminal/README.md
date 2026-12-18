@@ -1,0 +1,87 @@
+# 1a: Meet the terminal
+
+[README](../../../README.md) › [Courses](../../README.md) › [course1](../README.md) › **1a: meet the terminal**
+
+**Time:** 20–30 min · **Before you start:** [course0](../../course0-computerFoundations/README.md)
+
+## You will be able to
+- open a terminal and read its prompt
+- run a command, and tell the command from its arguments
+- use the four keys that make the terminal much less painful: ↑, Tab, Ctrl+C and Enter
+
+## New words
+- **[terminal](../../course0-computerFoundations/GLOSSARY.md#terminal)**: a window where you control the computer by typing.
+- **[shell](../../course0-computerFoundations/GLOSSARY.md#shell)**: the program inside it that runs your commands. On Windows: **PowerShell**.
+- **[prompt](../../course0-computerFoundations/GLOSSARY.md#prompt)**: the text the shell shows when it's waiting for you.
+- **[command](../../course0-computerFoundations/GLOSSARY.md#command)** and **[argument](../../course0-computerFoundations/GLOSSARY.md#argument)**: the program to run, and the extra words that tell it what to work on.
+
+## The idea
+
+**1. Why type when you can click?** Typing commands is faster for repeated jobs, can be saved and re-run, works on servers that
+have no screen at all, and is how most security tools are used. Every later course uses the terminal.
+
+**2. Opening it.** You've already used one: the terminal panel in VS Code (**Ctrl+\`**). You can also open
+**Windows Terminal** or **PowerShell** from the Start menu. They're the same shell, PowerShell, in different windows.
+
+**3. The prompt.** PowerShell's prompt looks like this:
+
+```
+PS C:\Users\milo\Documents>
+```
+
+`PS` means PowerShell. `C:\Users\milo\Documents` is the folder you're in right now (lesson 1b is all about that). `>` means
+"type here". You type after the `>` and press **Enter**.
+
+**4. Commands and arguments.** The first word is the command (the program to run). The rest are **arguments**, separated by spaces:
+
+```
+py add.py --verbose
+^^ ^^^^^^ ^^^^^^^^^
+|  |      second argument (an option, often starting with -- or -)
+|  first argument (the file to run)
+command (the program: the Python launcher)
+```
+
+**5. Four keys to remember.**
+| Key | Does |
+|---|---|
+| **↑** (up arrow) | brings back the previous command, so you can run it again or fix a typo in it |
+| **Tab** | finishes a file or folder name for you. Type `cour` then Tab → `courses` |
+| **Ctrl+C** | stops a command that's running (or stuck). In a terminal it does **not** copy |
+| **Enter** | runs what you typed |
+
+## Demo
+
+Try these in the VS Code terminal, one at a time:
+
+```powershell
+echo "hello terminal"     # prints its argument back
+Get-Date                  # prints today's date and time (no arguments)
+whoami                    # prints your computer name and user name
+```
+
+Press **↑** a few times to see them again. Lines starting with `#` are comments for you; you don't type those.
+
+## Your turn
+
+Open [`answers.txt`](answers.txt), answer every question (try each command yourself first), save, then check:
+
+```powershell
+py -m pytest -k test_1a
+```
+
+## Common mistakes
+| You see | It means | Fix |
+|---|---|---|
+| `The term 'Get-Dat' is not recognized` | a typo in the command name | press ↑, fix it, Enter |
+| `>>` appears and nothing happens | you opened a quote `"` and didn't close it | press Ctrl+C and type the command again |
+| Ctrl+C didn't copy text | in a terminal, Ctrl+C means "stop" | select text with the mouse; right-click (or Ctrl+Shift+C in some terminals) copies |
+
+## Stop point
+✅ Good place to stop, or carry on with [1b: looking around](../1b_look_around/README.md).
+
+## Optional challenge
+Run `Get-Help Get-Date`. Every PowerShell command has built-in help like this. (Not graded. Press `q` if it shows a long page.)
+
+---
+← [course1](../README.md) · Next: **[1b: looking around →](../1b_look_around/README.md)**

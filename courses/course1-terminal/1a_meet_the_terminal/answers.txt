@@ -1,0 +1,24 @@
+# 1a: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py -m pytest -k test_1a
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Your prompt shows   PS C:\Users\milo\Documents>   Which folder are you in? (write the full path)
+q1: FILLMEIN
+
+# q2. In the command   py add.py --verbose   which program runs?
+q2: FILLMEIN
+
+# q3. In that same command, how many arguments are there?
+q3: FILLMEIN
+
+# q4. Which key brings back the command you typed before?
+q4: FILLMEIN
+
+# q5. Which key finishes typing a file or folder name for you?
+q5: FILLMEIN
+
+# q6. A command is stuck and won't stop. Which keys stop it?
+q6: FILLMEIN
+
+# q7. Run   echo "hello terminal"   What does it print?
+q7: FILLMEIN

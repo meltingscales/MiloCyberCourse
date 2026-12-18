@@ -42,6 +42,22 @@ A user account that is allowed to change the whole computer: install programs fo
 Windows asks "Do you want to allow this app to make changes?" when something needs administrator rights.
 On Linux, the same idea is **root**, and `sudo` runs one command as root. Short form: **admin**.
 
+### local and remote
+**Local** means on this computer: files on its own disk, programs running on it. **Remote** means on another computer
+(a **server**) that you reach over a network or the internet: a website, your email inbox, a Google Doc.
+
+### PID
+"Process ID": the number the operating system gives each running [process](#process) so it can tell them apart.
+Task Manager's Details tab and the `tasklist` command show it.
+
+### least privilege
+A core security idea: give every person and every program only the access it needs to do its job, and no more.
+Then a mistake or a piece of malware can only do limited damage.
+
+### home folder
+Your own folder on the computer, where Documents, Downloads and Desktop live: `C:\Users\<name>` on Windows,
+`/home/<name>` on Linux. In PowerShell, Git Bash and Linux, `~` is short for it.
+
 ### download vs install
 **Downloading** copies a file onto your computer. **Installing** runs an installer that puts a program in place so it can be used,
 often adding it to the Start menu and the [PATH](#path-environment-variable).
@@ -61,6 +77,10 @@ Your Windows `C:` drive appears inside it as `/mnt/c`. The C track (trackB-C) us
 ### command
 One instruction you type into the shell, like `cd courses` or `python add.py`. The first word is the program to run;
 the rest are its **arguments** (what to run it on, and how).
+
+### argument
+An extra word after a [command](#command) that tells it what to work on or how. In `py add.py --verbose`, `add.py` and
+`--verbose` are the two arguments. Arguments starting with `-` or `--` are often called **options** or **flags**.
 
 ### prompt
 The text the shell shows when it's waiting for you, like `PS C:\Users\milo>`. It usually shows the [current folder](#current-folder).

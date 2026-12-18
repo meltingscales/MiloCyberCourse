@@ -196,12 +196,19 @@ Ordered by Milo's priority list. Each phase ends with a pilot (below) before the
 - [ ] **Pilot this with Milo**: setup day using `guide/SETUP.md`, then the guide pages in order. Log blockers (see "Continuous: pilot with Milo").
 
 ### Phase 1: computer foundations, terminal, setup check *(priorities 2, 3)*
-- [ ] `course0-computerFoundations`: every topic in the feedback's Course −1 list. Mostly README + quiz items, plus
-      hands-on tasks graded by checking things the learner makes (e.g. a folder structure with the right extensions;
-      a running process's name and PID written into an answers file).
-- [ ] `course1-terminal`: every topic in the feedback's Course 0 list, in a disposable `playground/` folder (gitignored, recreated by a reset script).
-      Grade outcomes: the tree the learner built, the answers file with `pwd` output, a "fix the command-not-found" task.
-      Teach PowerShell first (Milo is on Windows), and add one lesson comparing PowerShell / cmd / Git Bash / WSL / Linux.
+- [x] `course0-computerFoundations` (2026-12-17): 0a operating systems, 0b files and extensions (sample folder with an
+      `invoice.pdf.exe`), 0c local/remote and downloading vs installing, 0d processes (a saved `tasklist` with a lookalike
+      `svch0st.exe`), 0e users and admin (UAC, least privilege), 0f reading errors (six messages sorted into setup / folder / typo / permission).
+      README + plain-text `answers.txt` per lesson (`check_answers`, with per-question hints). No Python needed yet.
+      The feedback's glossary topic is `GLOSSARY.md`. Not done: a lesson graded on something the learner *makes*: 0b/0d answer
+      questions about provided files instead, because machine-specific facts (your own PIDs) can't be compared with a reference.
+- [x] `course1-terminal` (2026-12-17): 1a prompt/commands/arguments, 1b pwd/ls/cd (a folder maze with a code word), 1c absolute and
+      relative paths, 1d mkdir/cp/mv (the learner builds `my_project`; graded on the tree, in a `BUILD-HERE.md` folder instead of a
+      gitignored playground, so CI can see it; GitHub Desktop's Discard changes is the reset), 1e running programs and why the folder
+      matters, 1f PATH, "not recognized" and `.\`, 1g PowerShell / cmd / Git Bash / WSL / Linux compared. PowerShell first.
+      Checked by hand in Windows PowerShell 5.1: 1d's commands as written (including the UTF-16 `echo >`), 1e's and 1f's programs.
+- [ ] **Pilot course0 and course1 with Milo** and log blockers. Expect wording fixes; the answer keys accept common variants
+      (case, `\` or `/`, `b` or `b)`), but a reasonable answer may still be missing from the alternatives in `tools/gen_course01.py`.
 - [ ] Setup check + failure categories + progress map (grader section above), at least for courses 0–1.
 - [ ] **Mentor checkpoints:** after setup (checkpoint 0) and after `course1-terminal`.
 
@@ -276,5 +283,6 @@ Ordered by Milo's priority list. Each phase ends with a pilot (below) before the
 | 2026-12-17 | Open decisions 1–4 accepted as proposed: +1 numbering, `course9NN` parking with `p` IDs, GitHub Desktop onboarding, course7 allowed in parallel after course3. | Henry |
 | 2026-12-17 | Decision 5: lettered tracks. Old course2/3/6 → `trackA-architecture`/`trackB-C`/`trackC-dataStructures` in Phase 0 (no parking); IDs = letter + old ID (`A2g`). Only old course0/1/4 are parked as `course9NN`. | Henry |
 | 2026-12-17 | Learner docs split for readability: README front door + "Map of everything", `guide/` chain, `courses/README.md`, glossary. `curriculum.toml` + its checker and a link checker added to solutions CI. | Henry |
+| 2026-12-17 | Phase 1 content: course0 (0a–0f) and course1 (1a–1g) written and graded; `check_answers` + `BUILD-HERE.md` added to the grader. | Henry |
 | 2026-12-17 | Prerequisites reviewed: A2i←A2g, A2j←A2f, A2l←A2h+A2j. trackB-C opens after course5 (was course8), with a beginner WSL setup section in its README. | Henry |
 | 2026-12-17 | Phase 0 rename done in both repos: `course900-git`, `course901-programmingBasics`, `course904-pythonExcel`, `trackA-architecture`, `trackB-C`, `trackC-dataStructures`; test files and item IDs renamed to match. | Henry |

@@ -1,0 +1,26 @@
+# 1c: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py -m pytest -k test_1c
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What is the absolute path of mom.txt?
+q1: FILLMEIN
+
+# q2. You're in C:\Users\milo\Documents. What's the relative path to mom.txt?
+q2: FILLMEIN
+
+# q3. You're in C:\Users\milo\Documents\letters. What's the relative path to budget.xlsx?
+q3: FILLMEIN
+
+# q4. You're in C:\Users\milo\Documents. What's the relative path to setup.exe?
+q4: FILLMEIN
+
+# q5. What does a single dot   .   mean in a path?
+#    a) this folder   b) the folder above   c) the C: drive   d) your home folder
+q5: FILLMEIN
+
+# q6. What does   ~   mean in PowerShell, Git Bash and Linux?
+#    a) your home folder   b) the current folder   c) the Recycle Bin   d) the C: drive
+q6: FILLMEIN
+
+# q7. Is   letters\mom.txt   an absolute or a relative path?
+q7: FILLMEIN

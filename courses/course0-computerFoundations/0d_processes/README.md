@@ -1,0 +1,68 @@
+# 0d: Processes: programs that are running
+
+[README](../../../README.md) › [Courses](../../README.md) › [course0](../README.md) › **0d: processes**
+
+**Time:** 20–30 min · **Before you start:** [0a: operating systems](../0a_operating_system/README.md)
+
+## You will be able to
+- explain the difference between a program and a process
+- read a list of running processes and find the one using the most memory
+- spot a fake process name, a common trick of malware
+
+## New words
+- **[process](../GLOSSARY.md#process)**: a program that is running right now.
+- **[PID](../GLOSSARY.md#pid)** (process ID): the number the operating system gives each process so it can tell them apart.
+
+## The idea
+
+**1. Program vs process.** `notepad.exe` sitting on the disk is a *program*. When you start it, the operating system loads it
+into memory and runs it: that running copy is a **process**. Start Notepad twice and you have one program but **two processes**,
+each with its own window, its own memory and its own **PID**. Close one window and only that process ends.
+
+**2. Lots runs that you never started.** Windows runs dozens of background processes: `svchost.exe` (several copies) runs
+Windows services, `explorer.exe` draws the desktop and taskbar, `System` is the core of Windows. Browsers like Chrome
+split themselves into many processes, one per tab or so, so a crashing tab doesn't take the whole browser down.
+
+**3. Task Manager shows them all.** Press **Ctrl+Shift+Esc** to open Task Manager. The **Processes** tab groups them by app;
+the **Details** tab lists every process with its name and PID. You can **End task**, which stops that running copy right away
+(anything unsaved in it is lost). It doesn't uninstall or delete anything.
+
+**4. Why security people care.** Malware has to run to do harm, so it shows up as a process. It often hides behind a name that
+looks like a real Windows process: `svch0st.exe` (zero instead of o), `explorar.exe`, `scvhost.exe`. Checking the
+process list letter by letter is one of the first things an investigator does.
+
+## Example
+
+The Windows command `tasklist` prints the process list as text. Part of it might look like this:
+
+```
+Image Name                     PID Session Name        Session#    Mem Usage
+========================= ======== ================ =========== ============
+explorer.exe                  4120 Console                    1     98,304 K
+notepad.exe                   7344 Console                    1     14,020 K
+```
+
+Read it as: a process of the program `explorer.exe`, with PID 4120, is using about 98 MB of memory (`K` means kilobytes:
+98,304 K is roughly 98 MB).
+
+## Your turn
+
+1. Open Task Manager (**Ctrl+Shift+Esc**) and look around the **Processes** and **Details** tabs. (Not graded; just explore.)
+2. Open [`tasklist.txt`](tasklist.txt) in this folder: a saved process list from a practice PC.
+3. Open [`answers.txt`](answers.txt), answer every question using `tasklist.txt`, and save.
+4. Check: `py -m pytest -k test_0d`
+
+## Common mistakes
+| Mistake | Fix |
+|---|---|
+| comparing memory numbers as text (`98,304` vs `412,880`) | compare the whole number; the commas just group thousands |
+| missing the fake name | compare each name letter by letter with the real Windows ones in the same list |
+
+## Stop point
+✅ Good place to stop, or carry on with [0e: users and administrators](../0e_users_and_admin/README.md).
+
+## Optional challenge
+Open PowerShell and run `tasklist`. How many `svchost.exe` processes does *your* PC have? (Not graded.)
+
+---
+← [0c: local and remote](../0c_local_and_remote/README.md) · Next: **[0e: users and administrators →](../0e_users_and_admin/README.md)**

@@ -171,7 +171,12 @@ def _check_whole_tree():
     """Every file the solutions repo has under courses/ should exist in the learner repo too."""
     if SOLUTIONS is None or SOLUTIONS == ROOT:
         return
+    # A folder with a BUILD-HERE.md is where the learner builds things themselves (e.g. course1's mkdir/mv lesson):
+    # the reference shows the finished result, which a fresh skeleton can't have yet, so don't report it as missing.
+    build_areas = [p.parent for p in (SOLUTIONS / "courses").rglob("BUILD-HERE.md")]
     for path in sorted((SOLUTIONS / "courses").rglob("*")):
+        if any(area in path.parents for area in build_areas):
+            continue
         if path.is_file() and "__pycache__" not in path.parts:
             rel = path.relative_to(SOLUTIONS).as_posix()
             if not (ROOT / rel).exists() and rel not in MISSING:

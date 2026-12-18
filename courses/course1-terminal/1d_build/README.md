@@ -1,0 +1,81 @@
+# 1d: Making, copying and moving: mkdir, cp, mv
+
+[README](../../../README.md) › [Courses](../../README.md) › [course1](../README.md) › **1d: making, copying and moving**
+
+**Time:** 25–40 min · **Before you start:** [1c: paths](../1c_paths/README.md)
+
+## You will be able to
+- make folders and small text files from the terminal
+- copy and move files, and know the difference
+- undo mistakes safely
+
+## The idea
+
+| Command | Does | Example |
+|---|---|---|
+| `mkdir <name>` | **m**a**k**e a **dir**ectory (folder) | `mkdir my_project` |
+| `cp <from> <to>` | **c**o**p**y: the original stays where it was | `cp inbox\todo.txt my_project\docs\` |
+| `mv <from> <to>` | **m**o**v**e: the original is gone from where it was | `mv inbox\report.txt my_project\docs\` |
+| `echo <text> > <file>` | write text into a new file | `echo hello > notes.txt` |
+
+These work in PowerShell, Git Bash, macOS and Linux. `mv` also **renames**: `mv old.txt new.txt`.
+
+When the *to* is a folder (ending in `\` makes it clear), the file keeps its name and goes inside that folder.
+
+**This folder is a practice area.** Nothing here is important. If you make a mess, GitHub Desktop can undo it: right-click
+the changed files → **Discard changes**. That puts this folder back to how it was.
+
+## Demo
+
+```powershell
+mkdir practice                 # make a folder
+echo hi > practice\a.txt       # make a file in it
+cp practice\a.txt practice\b.txt   # copy: now a.txt AND b.txt
+mv practice\b.txt practice\c.txt   # rename b.txt to c.txt
+ls practice                    # a.txt, c.txt
+```
+
+(If you try this demo, delete the folder afterwards with `rm practice -Recurse` in PowerShell, or `rm -r practice` in Git Bash.
+**Be careful with `rm`: it doesn't use the Recycle Bin.**)
+
+## Your turn: tidy the inbox
+
+In this lesson's folder (`1d_build`) there's an `inbox` folder with three files: `report.txt`, `photo.jpg` and `todo.txt`.
+Using only the terminal, from inside `1d_build`, make this:
+
+```
+1d_build\
+├── inbox\
+│   └── todo.txt            <- stays here (you COPY it, not move it)
+└── my_project\
+    ├── notes.txt           <- a new file that contains the word: hello
+    ├── docs\
+    │   ├── report.txt      <- MOVED here from inbox
+    │   └── todo.txt        <- a COPY of inbox\todo.txt
+    └── images\
+        └── photo.jpg       <- MOVED here from inbox
+```
+
+1. `cd` into `courses\course1-terminal\1d_build` (check with `pwd`).
+2. Make the folders, move and copy the files, and create `notes.txt`. Check your work with `ls` and `ls my_project\docs`.
+3. Open [`answers.txt`](answers.txt), answer the questions, and set `built: yes`. Save.
+4. Go back to the main course folder and check: `py -m pytest -k test_1d`
+
+Every folder you make must contain at least one file, because Git (and so GitHub's grader) ignores empty folders.
+
+## Common mistakes
+| You see | It means | Fix |
+|---|---|---|
+| `report.txt` is still in `inbox` | you used `cp` instead of `mv` | `rm inbox\report.txt` (now that the copy exists) or Discard changes and redo |
+| `Could not find a part of the path` | the folder you're copying into doesn't exist yet | `mkdir` it first |
+| `my_project\docs\todo.txt` is missing | the copy went somewhere else | `ls` to find it; `mv` it into place |
+| grader: `notes.txt should contain hello` | the file is empty or has other text | `echo hello > my_project\notes.txt` (this replaces its contents) |
+
+## Stop point
+✅ Good place to stop, or carry on with [1e: running programs](../1e_run_programs/README.md).
+
+## Optional challenge
+Rename `my_project\notes.txt` to `my_project\README.txt` and back again, using `mv` both times. (Not graded.)
+
+---
+← [1c: paths](../1c_paths/README.md) · Next: **[1e: running programs →](../1e_run_programs/README.md)**

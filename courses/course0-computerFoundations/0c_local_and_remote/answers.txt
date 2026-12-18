@@ -1,0 +1,38 @@
+# 0c: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py -m pytest -k test_0c
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. A Google Doc you edit in your browser is stored...
+#    a) on your computer (local)   b) on Google's computers (remote)
+q1: FILLMEIN
+
+# q2. A file in your Downloads folder is...
+#    a) local   b) remote
+q2: FILLMEIN
+
+# q3. You download setup.exe. Has anything been installed yet?
+#    a) yes   b) no: you only have the installer file
+q3: FILLMEIN
+
+# q4. What does installing a program usually do?
+#    a) copies its files into Program Files and adds it to the Start menu (sometimes to the PATH too)
+#    b) deletes the download
+#    c) uploads it to the internet
+#    d) nothing
+q4: FILLMEIN
+
+# q5. What's the name of the folder where browsers save downloads by default?
+q5: FILLMEIN
+
+# q6. Which is the safest place to get software?
+#    a) a link in an unexpected email
+#    b) a pop-up saying your PC is infected
+#    c) the official website or app store of the software's maker
+#    d) a random file-sharing site
+q6: FILLMEIN
+
+# q7. When is a downloaded file most likely to harm you?
+#    a) as soon as it's downloaded
+#    b) when you open or run it
+#    c) never
+q7: FILLMEIN

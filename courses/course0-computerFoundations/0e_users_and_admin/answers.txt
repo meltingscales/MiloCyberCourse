@@ -1,0 +1,33 @@
+# 0e: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py -m pytest -k test_0e
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. You open a PDF from an email and Windows asks "Do you want to allow this app to make changes to your device?" What should you do?
+#    a) click Yes: it's probably fine
+#    b) click No: opening a PDF never needs admin rights, so something is wrong
+#    c) restart the computer
+#    d) forward the email to a friend
+q1: FILLMEIN
+
+# q2. Which of these needs administrator rights?
+#    a) writing a Word document in your Documents folder
+#    b) installing a program for every user of the PC
+#    c) browsing a website
+#    d) changing your own desktop background
+q2: FILLMEIN
+
+# q3. Why use a standard (non-admin) account day to day?
+#    a) it's faster
+#    b) if malware runs as you, it can do less damage
+#    c) admins can't browse the web
+#    d) there's no reason
+q3: FILLMEIN
+
+# q4. On Linux, which command runs one command as the administrator?
+q4: FILLMEIN
+
+# q5. What is the Linux administrator account called?
+q5: FILLMEIN
+
+# q6. "Give every person and program only the access it needs" is called...
+q6: FILLMEIN
