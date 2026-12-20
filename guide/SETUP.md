@@ -59,6 +59,7 @@ Documents\GitHub\
    ```
    The first line moves into the course folder. The second allows scripts to run in this one window only.
    The third runs the setup script, which installs everything in the table above.
+   Anything you already have is skipped ("already installed"), so it's safe to run again if something went wrong.
 3. Wait. It takes a while, and installer windows may pop up: accept them. When it prints **Done!**, close PowerShell.
 
 ### 5. Check it worked
