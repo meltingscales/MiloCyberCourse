@@ -260,7 +260,7 @@ Ordered by Milo's priority list. Each phase ends with a pilot (below) before the
 
 ### Continuous: pilot with Milo *(priority 9)*
 - [ ] After each phase, Henry watches Milo do the new lessons **without filling in missing steps silently**.
-- [ ] Every blocker goes in `docs/revamp/PILOT-LOG.md`: date, lesson, what blocked, kind (concept / setup / wording / too big), the fix, and the commit.
+- [ ] Every blocker goes in [`docs/revamp/PILOT-LOG.md`](revamp/PILOT-LOG.md) (template created 2026-12-19): date, lesson, what blocked, kind (concept / setup / wording / too big / grader), the fix, and the commit.
 - [ ] Agents: before starting a phase, read the pilot log and fix the open blockers first.
 
 ## Definition of done (per lesson)
