@@ -261,6 +261,14 @@ Ordered by Milo's priority list. Each phase ends with a pilot (below) before the
       add the lesson template's "Assumed knowledge" + "Time" + "Stop point" to each item, and state each track's prerequisites from the core path.
 - [ ] Turn the remaining future-course ideas (`courses/README.md`, "ideas for future tracks") into track stubs (🚧) in `curriculum.toml`. trackD and trackE are already there.
 
+### Continuous: spaced recall
+Done 2026-12-19: "Remember?" in every lesson (spaced by lesson distance), `recalls` checked, [concept map](CONCEPT-MAP.md), "Connects to".
+**On hold until Milo's feedback on "Remember?"** (owner decision 2026-12-19), the parts that make it real spaced repetition:
+- [ ] `py review.py`: ~5 "Remember?" questions from passed lessons, weighted to older ones and ones missed before. Intervals in
+      *days* (learned-on date from git: when the lesson first passed), results in a small local file. The progress map nudges after a few days without one.
+- [ ] A short graded review lesson at each mentor checkpoint, mixing questions from every earlier course.
+- [ ] "Remember?" for the parked courses and tracks A–C, as each is rewritten to the lesson template (Phases 2, 5, 6).
+
 ### Continuous: pilot with Milo *(priority 9)*
 - [ ] After each phase, Henry watches Milo do the new lessons **without filling in missing steps silently**.
 - [ ] Every blocker goes in [`docs/revamp/PILOT-LOG.md`](revamp/PILOT-LOG.md) (template created 2026-12-19): date, lesson, what blocked, kind (concept / setup / wording / too big / grader), the fix, and the commit.
