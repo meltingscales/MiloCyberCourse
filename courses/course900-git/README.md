@@ -76,3 +76,8 @@ Official docs:
   If you ever paste a private key, the grader fails loudly. Then go make a new key, because that one is burned.
 * Answer `ssh_quiz.py`.
 * From now on, push over SSH.
+
+## Connects to
+
+* 0b's SSH keys connect to course0's [0c (local and remote)](../course0-computerFoundations/0c_local_and_remote/README.md) and [0e (accounts)](../course0-computerFoundations/0e_users_and_admin/README.md): a key is a way to prove who you are without a password.
+* The [concept map](../../docs/CONCEPT-MAP.md) shows every link between courses.

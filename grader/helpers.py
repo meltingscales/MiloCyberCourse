@@ -119,6 +119,45 @@ def run_py(path: Path, stdin: str = "", args=(), env_extra=None, timeout: float 
                     pass
 
 
+def powershell() -> list[str]:
+    """The command line to run PowerShell, or skip. Windows: Windows PowerShell 5.1 (what learners use; it's built in).
+    Elsewhere (CI, Linux, macOS): PowerShell 7 (`pwsh`)."""
+    for exe in (("powershell", "pwsh") if os.name == "nt" else ("pwsh",)):
+        path = shutil.which(exe)
+        if path:
+            policy = ["-ExecutionPolicy", "Bypass"] if os.name == "nt" else []
+            return [path, "-NoLogo", "-NoProfile", "-NonInteractive", *policy]
+    pytest.skip("PowerShell isn't installed here (on Linux or macOS install PowerShell 7, or push and let CI grade it)")
+
+
+def run_ps(script: Path, cwd: Path, timeout: float = 60) -> subprocess.CompletedProcess:
+    """Run a .ps1 script with `cwd` as the current folder. stdout/stderr come back as text with \\n line endings.
+    Errors use the classic format on every version ("X : message" + "At path:LINE char:N"), so ps_error() can read them."""
+    quoted = str(script).replace("'", "''")
+    proc = subprocess.run([*powershell(), "-Command", f"$ErrorView = 'NormalView'; & '{quoted}'"],
+                          cwd=cwd, capture_output=True, timeout=timeout)
+    clean = lambda b: b.decode("utf-8", errors="replace").replace("\r\n", "\n")  # noqa: E731
+    return subprocess.CompletedProcess(proc.args, proc.returncode, clean(proc.stdout), clean(proc.stderr))
+
+
+def ps_error(stderr: str) -> str:
+    """The first PowerShell error in stderr, short: 'line 7: The term 'FILLMEIN' is not recognized ...'"""
+    import re
+    text = re.sub(r"\x1b\[[0-9;]*m", "", stderr)
+    raw = [line for line in text.splitlines() if line.strip()]
+    if not raw:
+        return ""
+    # Windows PowerShell 5.1 wraps long error lines at the console width, so join the pieces back together first
+    head = []
+    for line in raw:
+        if line.startswith(("At ", "+ ", "    + ")):
+            break
+        head.append(line)
+    message = "".join(head or raw[:1]).split(" : ", 1)[-1]
+    where = re.search(r"\.ps1:(\d+) char:\d+", "".join(raw))
+    return (f"line {where.group(1)}: " if where else "") + message[:160]
+
+
 def last_line(text: str) -> str:
     lines = [line for line in text.strip().splitlines() if line.strip()]
     return lines[-1].strip() if lines else ""

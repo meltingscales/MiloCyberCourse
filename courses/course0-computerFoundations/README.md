@@ -23,3 +23,10 @@ Check a lesson from the main course folder with `py check.py 0a` (change `0a` to
 Also here: the **[Glossary](GLOSSARY.md)**, plain meanings for every technical word in the course.
 
 **Next course:** [course1: the terminal](../course1-terminal/README.md).
+
+## Connects to
+
+* **course1** puts these ideas to work in the terminal: moving files (0b), running programs (0d), reading errors (0f).
+* **[trackF](../trackF-powershell/README.md)** sorts a downloads folder by real extension (0b's `invoice.pdf.exe` again) and hunts failed logons on admin accounts (0e).
+* **course3** and **course7** (🚧) build the security side: disguised files, lookalike processes, least privilege.
+* The [concept map](../../docs/CONCEPT-MAP.md) shows every link between courses.

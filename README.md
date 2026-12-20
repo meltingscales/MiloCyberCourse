@@ -31,7 +31,7 @@ All courses, with every lesson listed: **[courses/README.md](courses/README.md)*
 |-------|---------|--------|
 | **The beginner path**: do in order | [course0 computer foundations](courses/course0-computerFoundations/README.md) · [course1 terminal](courses/course1-terminal/README.md) · course2 networks · course3 security foundations · course4 your dev environment · course5 Python from zero · course6 Git · course7 practical security · course8 Linux · course9 data and automation | ✅ course0–1 ready, 🚧 course2–9 being written |
 | **Parked**: older material being reorganised | [course900-git](courses/course900-git/README.md) · [course901-programmingBasics](courses/course901-programmingBasics/README.md) · [course904-pythonExcel](courses/course904-pythonExcel/README.md) | ✅ works, graded |
-| **Later tracks**: optional advanced topics | [trackA-architecture](courses/trackA-architecture/README.md) · [trackB-C](courses/trackB-C/README.md) · [trackC-dataStructures](courses/trackC-dataStructures/) · trackD web security · trackE crypto | ✅ A–C ready, 🚧 D–E |
+| **Later tracks**: optional advanced topics | [trackF-powershell](courses/trackF-powershell/README.md) (open after course1) · [trackA-architecture](courses/trackA-architecture/README.md) · [trackB-C](courses/trackB-C/README.md) · [trackC-dataStructures](courses/trackC-dataStructures/) · trackD web security · trackE crypto | ✅ A–C and F ready, 🚧 D–E |
 
 ### Reference
 

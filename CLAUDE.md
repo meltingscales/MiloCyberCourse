@@ -23,7 +23,20 @@ hints and `FILLMEIN`. The learner is encouraged to use the `git` CLI eventually,
 * `courses/README.md`: the full course and item list (✅ ready / 🚧 planned). Each course README starts with a breadcrumb.
 * `courses/course0-computerFoundations/GLOSSARY.md`: plain-language definitions, one `###` heading per term so pages can
   link to `GLOSSARY.md#term`. Link a jargon word to it the first time a page uses it, and add every new lesson's "New words".
-* Write for the roadmap's learner profile: everyday computer user, no programming/terminal/Git background. Windows-first commands (`py -m pytest`).
+* Write for the roadmap's learner profile: everyday computer user, no programming/terminal/Git background. Windows-first commands (`py check.py 0a`).
+
+## Spaced recall and linking concepts (every lesson, every course)
+Ideas stick when they come back at growing intervals, in new situations. So:
+* **Every lesson** (except the first on a path) opens with a **"## Remember?"** section: 2–3 questions with the answer in a
+  `<details>` block, drawn from the previous lesson or two, one lesson 3–6 back, and one from an earlier course. Ask for the idea
+  in a sentence, not trivia. List those lesson ids in the item's `recalls` in `curriculum.toml`.
+  `scripts/check_curriculum.py` fails when an item with `minutes` has no `recalls`, when a recalled id doesn't come earlier
+  (through `requires`), or when the lesson's README lacks the section.
+* **`docs/CONCEPT-MAP.md`** lists the big ideas, where each is first taught and where it comes back, across all courses
+  (core, parked, tracks, and planned ones). Read it before writing a lesson; add the lesson to the rows it touches.
+* When a lesson *uses* an earlier idea in a new way, say so in "The idea" ("this is 0b again: ..."): it's the strongest recall.
+* Every course README ends with **"## Connects to"**: where its ideas come back elsewhere. Keep it in step with the concept map.
+* When you change or add a course, go over the concept map and the other courses' "Connects to" for new links both ways.
 
 ## Curriculum revamp in progress (read first)
 The course is being rebuilt into a beginner path, based on the learner's feedback (`docs/Milo_Cyber_Course_Curriculum_Feedback.md`, extracted from the `.docx`).
@@ -39,6 +52,11 @@ Tick its checkboxes and add to its decision log as work lands.
   and the solutions root (`MILO_SOLUTIONS`, else `./.solutions`, else `../MiloCyberCourse-solutions`).
 * Tests compare the learner's results with the reference solution's results on the same inputs
   (results over implementation). Use `both(rel)`, `run_py`, `compile_c`, `run_bin`, `check_quiz`.
+* trackF-powershell grades `.ps1` scripts with `run_ps` (helpers.py: Windows PowerShell 5.1 on Windows, `pwsh` elsewhere, as CI
+  does) and `ps_error` (the first error, with its line). Each test runs the learner's and the reference script in separate temp
+  folders on the same practice files, from `grader/trackf_data.py` (seed 0 = the shipped files, which the solutions repo's
+  `tools/gen_trackF.py` writes into both repos; other seeds = variants), and compares stdout and files. Any stderr fails.
+  Scripts must work in both PowerShell 5.1 and 7: `Export-Csv -NoTypeInformation`, explicit sorting, ASCII data.
 * Before the learner knows Python (course0, course1), lessons use plain-text `answers.txt` files (`key: value` lines, questions as
   `#` comments) graded by `check_answers(rel)`. The reference may list alternatives as `a | b` and add `#hint key: text` lines, which
   the failure message shows. `read_text_any` reads UTF-16 too (Windows PowerShell 5's `>`). These files are generated into both repos

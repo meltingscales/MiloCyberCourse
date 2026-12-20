@@ -60,7 +60,20 @@ These are the old courses whose items are moving into the beginner path. They st
 ## Later tracks
 
 Optional advanced material. Pick the ones that interest you, in any order, once you have finished the beginner course each one needs
-(trackA, trackB and trackC: course5-pythonFromZero).
+(trackF: course1-terminal; trackA, trackB and trackC: course5-pythonFromZero).
+
+### ✅ [trackF-powershell](trackF-powershell/README.md) (open after course1)
+
+Everyday Windows automation, one useful script per lesson. No Python needed.
+
+- **F1.** Your first script: variables, and the execution policy (what it is, and why it isn't a security wall)
+- **F2.** Objects and the pipeline: the three biggest files in a folder
+- **F3.** Loops and `if`: tidy a downloads folder by real file type (`invoice.pdf.exe` goes to Programs)
+- **F4.** CSV in, CSV out: which computers are behind on patches or low on disk?
+- **F5.** A summary spreadsheet: tickets per team, total hours, high-priority count, as CSV and HTML
+- **F6.** Reading a security log: count failed logons (event 4625) per account and alert on password guessing
+- **F7.** Word to text: a `.docx` is a zip of XML; read it without Word (plus converting to PDF with Word, optional)
+- **F8.** Project: convert a folder of Word documents to Markdown, with an index spreadsheet
 
 ### ✅ [trackA-architecture](trackA-architecture/README.md) (was course2-LC3-and-logisim)
 

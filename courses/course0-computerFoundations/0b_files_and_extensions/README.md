@@ -4,6 +4,14 @@
 
 **Time:** 20–30 min · **Before you start:** [0a: operating systems](../0a_operating_system/README.md)
 
+## Remember?
+Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
+
+1. From 0a: what's the difference between a program and a file?
+   <details><summary>Answer</summary>A program can be <em>run</em>: it does things. A file holds things: a document, a photo, a song. (A program is stored in a file too.)</details>
+2. From 0a: why does a program have to ask the operating system before it uses the disk or the camera?
+   <details><summary>Answer</summary>The operating system shares the computer between all programs and decides what each one may do.</details>
+
 ## You will be able to
 - turn on file extensions in File Explorer
 - tell what kind of file something is from its extension

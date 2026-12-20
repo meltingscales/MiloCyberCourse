@@ -135,6 +135,60 @@ Code someone else wrote that you can install and use, like `pytest` or `pandas`.
 A private folder of Python packages for one project, so projects don't fight over package versions. Usually called `.venv`.
 "Activating" it makes the terminal use that folder's Python and packages.
 
+## Scripts and data
+
+### script
+A text file of commands that runs them all, top to bottom, when you run the file. PowerShell scripts end in `.ps1`.
+Anything you can type in the terminal can go in a script, so you can repeat a job with one command.
+
+### execution policy
+A Windows PowerShell setting that decides which scripts may run. It's a seatbelt against running a script by accident,
+not a security wall: anyone can run PowerShell commands by typing them. trackF's first lesson sets it to `RemoteSigned`.
+
+### cmdlet
+A PowerShell command, named *verb-noun*: `Get-ChildItem`, `Sort-Object`, `Export-Csv`. Said "command-let".
+
+### variable
+A name that holds a value so you can use it later. In PowerShell it starts with `$`: `$name = "Milo"`, then `"Hello $name"`.
+
+### object
+A bundle of facts about one thing. PowerShell commands pass objects, not plain text: a file object knows its `Name`, its
+`Length` (size), its `Extension` and more.
+
+### property
+One fact stored in an [object](#object), read with a dot: `$file.Name`, `$file.Length`. In a spreadsheet, a property is a column.
+
+### pipeline
+Commands joined with `|`: each one hands its output to the next, like stations on an assembly line.
+`Get-ChildItem | Sort-Object Length` means "list the files, then sort them by size".
+
+### loop
+Code that repeats for each item in a list: `foreach ($file in $files) { ... }` runs the part in `{ }` once per file.
+
+### condition
+A question with a yes/no answer that decides what code runs: `if ($size -gt 100) { ... } else { ... }`.
+`-gt` means "greater than", `-lt` "less than", `-eq` "equal".
+
+### function
+A named, reusable piece of a script. You write it once and call it by name, like a cmdlet you made yourself.
+
+### CSV
+"Comma-separated values": a spreadsheet saved as plain text, one row per line, columns split by commas.
+Excel opens it. Every value in a CSV is text, even numbers, until a program converts them.
+
+### log file
+A text file where a program writes down what happened, one event per line, with the time. Security work reads a lot of logs.
+
+### zip file
+A single file that packs several files together, usually compressed. Some file types are zip files in disguise:
+`.docx`, `.xlsx` and `.pptx` are zips of XML files.
+
+### XML
+A text format that nests named pieces inside each other with tags, like `<p>text</p>`. Word keeps a document's text in XML.
+
+### Markdown
+A way to format plain text: `# Title` is a heading, a blank line starts a new paragraph. This course's README pages are Markdown (`.md`).
+
 ## Git and GitHub
 
 ### Git

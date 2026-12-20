@@ -4,6 +4,14 @@
 
 **Time:** 25–40 min · **Before you start:** [0a](../0a_operating_system/README.md)–[0e](../0e_users_and_admin/README.md), and [When you're stuck](../../../guide/WHEN-YOU-ARE-STUCK.md)
 
+## Remember?
+Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
+
+1. From 0e: why do everyday work in a standard account rather than an administrator one?
+   <details><summary>Answer</summary>Least privilege: anything that runs while you're logged in gets your rights, so malware can do less damage.</details>
+2. From 0c: is a file on a website local or remote?
+   <details><summary>Answer</summary>Remote, until you download it. Then the copy is local.</details>
+
 ## You will be able to
 - find the important part of an error message (where, and what)
 - sort an error into one of four kinds: **setup**, **folder**, **typo**, **permission**

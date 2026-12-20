@@ -4,6 +4,14 @@
 
 **Time:** 15–25 min · **Before you start:** [0a: operating systems](../0a_operating_system/README.md), [0c: local and remote](../0c_local_and_remote/README.md)
 
+## Remember?
+Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
+
+1. From 0d: what's a PID?
+   <details><summary>Answer</summary>The number the operating system gives each running process, so it can tell them apart.</details>
+2. From 0b: what decides what Windows does when you double-click <code>report.docx.exe</code>?
+   <details><summary>Answer</summary>The last extension, <code>.exe</code>: Windows runs it as a program.</details>
+
 ## You will be able to
 - explain what an administrator account can do that a standard account can't
 - decide whether a "Do you want to allow this app to make changes?" prompt makes sense

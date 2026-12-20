@@ -4,6 +4,14 @@
 
 **Time:** 15–25 min · **Before you start:** [0b: files and extensions](../0b_files_and_extensions/README.md)
 
+## Remember?
+Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
+
+1. From 0b: in <code>holiday-photo.jpg.exe</code>, what's the real extension, and what will double-clicking it do?
+   <details><summary>Answer</summary><code>.exe</code>, after the <strong>last</strong> dot. Double-clicking runs it as a program.</details>
+2. From 0a: which program decides whether another program may use the network?
+   <details><summary>Answer</summary>The operating system.</details>
+
 ## You will be able to
 - tell whether something is stored on your computer or somewhere else
 - explain the difference between downloading and installing

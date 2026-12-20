@@ -16,6 +16,9 @@
 #                    requires  item or course ids to finish first (optional)
 #                    minutes   [typical min, typical max] (optional until the lesson is written to the template)
 #                    optional  true for extras that never block later lessons (default false)
+#                    recalls   the earlier items this lesson's "Remember?" questions bring back (spaced recall; see CLAUDE.md).
+#                              Required for every item with `minutes` (= written to the lesson template), except a path's
+#                              very first lesson. Each must come earlier: reachable through `requires`.
 
 schema = 1
 
@@ -64,30 +67,35 @@ requires = []
   title = "Files, folders and extensions"
   requires = ["0a"]
   minutes = [20, 30]
+  recalls = ["0a"]
 
   [[course.item]]
   id = "0c"
   title = "Local and remote, downloading and installing"
   requires = ["0b"]
   minutes = [15, 25]
+  recalls = ["0b", "0a"]
 
   [[course.item]]
   id = "0d"
   title = "Processes"
   requires = ["0c"]
   minutes = [20, 30]
+  recalls = ["0c", "0b"]
 
   [[course.item]]
   id = "0e"
   title = "Users and administrators"
   requires = ["0d"]
   minutes = [15, 25]
+  recalls = ["0d", "0b"]
 
   [[course.item]]
   id = "0f"
   title = "Reading error messages"
   requires = ["0e"]
   minutes = [25, 40]
+  recalls = ["0e", "0c"]
 
 [[course]]
 id = "course1"
@@ -102,42 +110,49 @@ checkpoint_after = "terminal"
   id = "1a"
   title = "Meet the terminal"
   minutes = [20, 30]
+  recalls = ["0f", "0d"]
 
   [[course.item]]
   id = "1b"
   title = "Looking around: pwd, ls, cd"
   requires = ["1a"]
   minutes = [25, 40]
+  recalls = ["1a", "0b"]
 
   [[course.item]]
   id = "1c"
   title = "Absolute and relative paths"
   requires = ["1b"]
   minutes = [20, 35]
+  recalls = ["1b", "0e"]
 
   [[course.item]]
   id = "1d"
   title = "Making, copying and moving: mkdir, cp, mv"
   requires = ["1c"]
   minutes = [25, 40]
+  recalls = ["1c", "1a"]
 
   [[course.item]]
   id = "1e"
   title = "Running programs"
   requires = ["1d"]
   minutes = [20, 30]
+  recalls = ["1d", "0f"]
 
   [[course.item]]
   id = "1f"
   title = "PATH and \"not recognized\""
   requires = ["1e"]
   minutes = [20, 30]
+  recalls = ["1e", "1c"]
 
   [[course.item]]
   id = "1g"
   title = "Different shells"
   requires = ["1f"]
   minutes = [15, 25]
+  recalls = ["1f", "0a"]
 
 [[course]]
 id = "course2"
@@ -489,3 +504,66 @@ title = "Cryptography (cryptopals, TLS basics)"
 group = "track"
 status = "planned"
 requires = ["course9"]
+
+[[course]]
+id = "trackF"
+folder = "trackF-powershell"
+title = "PowerShell for Windows: everyday automation"
+group = "track"
+status = "ready"
+requires = ["course1"]          # opens early: it builds on the terminal and needs no Python (decision 2026-12-19)
+
+  [[course.item]]
+  id = "F1"
+  title = "Your first script"
+  minutes = [30, 45]
+  recalls = ["1f", "1d", "0e"]
+
+  [[course.item]]
+  id = "F2"
+  title = "Objects and the pipeline"
+  requires = ["F1"]
+  minutes = [30, 45]
+  recalls = ["F1", "1b", "0b"]
+
+  [[course.item]]
+  id = "F3"
+  title = "Tidy a downloads folder (loops and if)"
+  requires = ["F2"]
+  minutes = [40, 60]
+  recalls = ["F2", "1d", "0b"]
+
+  [[course.item]]
+  id = "F4"
+  title = "CSV in, CSV out"
+  requires = ["F3"]
+  minutes = [40, 60]
+  recalls = ["F3", "F2", "1c"]
+
+  [[course.item]]
+  id = "F5"
+  title = "A summary spreadsheet"
+  requires = ["F4"]
+  minutes = [40, 60]
+  recalls = ["F4", "F2", "1e"]
+
+  [[course.item]]
+  id = "F6"
+  title = "Reading a security log"
+  requires = ["F5"]
+  minutes = [40, 60]
+  recalls = ["F5", "F3", "0e"]
+
+  [[course.item]]
+  id = "F7"
+  title = "Word to text (zip and XML)"
+  requires = ["F6"]
+  minutes = [40, 60]
+  recalls = ["F6", "0b", "1c"]
+
+  [[course.item]]
+  id = "F8"
+  title = "Project: convert a folder of Word files"
+  requires = ["F7"]
+  minutes = [60, 90]
+  recalls = ["F7", "F4", "F3"]

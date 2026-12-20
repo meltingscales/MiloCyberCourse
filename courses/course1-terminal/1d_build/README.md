@@ -4,6 +4,14 @@
 
 **Time:** 25–40 min · **Before you start:** [1c: paths](../1c_paths/README.md)
 
+## Remember?
+Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
+
+1. From 1c: you're in <code>C:\Users\milo</code>. Where is <code>Documents\notes.txt</code>?
+   <details><summary>Answer</summary><code>C:\Users\milo\Documents\notes.txt</code>: a relative path starts where you are.</details>
+2. From 1a: what does the Tab key do in the terminal?
+   <details><summary>Answer</summary>It finishes a file or folder name you've started typing.</details>
+
 ## You will be able to
 - make folders and small text files from the terminal
 - copy and move files, and know the difference

@@ -4,6 +4,14 @@
 
 **Time:** 20–30 min · **Before you start:** [1d: making, copying and moving](../1d_build/README.md)
 
+## Remember?
+Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
+
+1. From 1d: after <code>mv inbox\report.txt my_project\docs</code>, is <code>report.txt</code> still in <code>inbox</code>?
+   <details><summary>Answer</summary>No. <code>mv</code> moves; <code>cp</code> would have left the original.</details>
+2. From 0f: what are the four kinds of problem behind most beginner errors?
+   <details><summary>Answer</summary>Setup, folder (wrong place), typo, and permission.</details>
+
 ## You will be able to
 - run a program from the terminal, with and without arguments
 - explain why a program can work in one folder and fail in another

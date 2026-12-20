@@ -37,3 +37,10 @@ Kaggle's free pandas course <https://www.kaggle.com/learn/pandas>,
 `csv` module docs <https://docs.python.org/3/library/csv.html>,
 `statistics` module docs <https://docs.python.org/3/library/statistics.html>,
 *Automate the Boring Stuff*, chapter "Working with CSV Files and JSON Data": <https://automatetheboringstuff.com/>
+
+## Connects to
+
+* [trackF](../trackF-powershell/README.md) F4–F6 do spreadsheet and log jobs in PowerShell; 4a–4d do the same kinds of job in Python.
+* 4i's `.xlsx` is a zip of XML files, like F7's `.docx`.
+* 4c, 4d and 4l are the start of course7's (🚧) practical security.
+* The [concept map](../../docs/CONCEPT-MAP.md) shows every link between courses.

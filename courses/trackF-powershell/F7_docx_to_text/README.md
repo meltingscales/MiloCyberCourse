@@ -1,0 +1,79 @@
+# F7: Word to text
+
+[README](../../../README.md) › [Courses](../../README.md) › [trackF](../README.md) › **F7: Word to text**
+
+**Time:** 40–60 min · **Before you start:** [F6: reading a security log](../F6_logs/README.md)
+
+## Remember?
+1. In F6, after `$line -match "Account=(\S+)"` is true, where is the account name?
+   <details><summary>Answer</summary>In <code>$Matches[1]</code>: the part of the pattern in brackets.</details>
+2. From 0b: what really decides what kind of file something is, its extension or its contents?
+   <details><summary>Answer</summary>Its contents. The extension is a label that tells Windows which program to open it with.</details>
+3. From 1c: what's the difference between `letter.docx` and `C:\Users\milo\letter.docx`?
+   <details><summary>Answer</summary>The first is relative (looked for in the current folder); the second is absolute (one exact place).</details>
+
+## You will be able to
+- explain what's inside a `.docx` file
+- read a document's text with a script, without Word
+
+## New words
+- **[zip file](../../course0-computerFoundations/GLOSSARY.md#zip-file)**: one file that packs several files together.
+- **[XML](../../course0-computerFoundations/GLOSSARY.md#xml)**: a text format that nests named pieces inside tags.
+
+## The idea
+
+**1. A `.docx` is a zip file in disguise.** Copy `letter.docx`, rename the copy to `letter.zip`, and open it in File Explorer:
+inside are folders of `.xml` files. The text of the document is in `word/document.xml`. (`.xlsx` and `.pptx` work the same way.)
+That's 0b again: the extension says "Word", the contents say "zip".
+
+**2. In that XML, every paragraph is a `<w:p>` element**, with the text in pieces inside it:
+```xml
+<w:p><w:r><w:t>Every laptop must have </w:t></w:r><w:r><w:b/><w:t>disk encryption</w:t></w:r></w:p>
+```
+Word splits a paragraph into pieces ("runs") wherever the formatting changes, like the bold part above. A paragraph's
+`.InnerText` joins them all back together: `Every laptop must have disk encryption`.
+
+**3. The script's first lines open the zip and read the XML for you.** Line by line:
+* `Add-Type ...` loads the part of Windows that reads zip files.
+* `(Resolve-Path -Path letter.docx).Path` turns `letter.docx` into the full path. This is 1c's relative vs absolute, and 1e's
+  "the current folder matters": the zip reader doesn't know PowerShell's current folder, so it needs the full path.
+* `[xml]$document = ...` reads the text as XML, so you can ask it for elements: `$document.GetElementsByTagName("w:p")`.
+
+**Converting to PDF instead (optional, needs Word):** Word itself can be driven from PowerShell:
+```powershell
+$word = New-Object -ComObject Word.Application
+$doc = $word.Documents.Open((Resolve-Path letter.docx).Path)
+$doc.SaveAs([ref]((Join-Path (Get-Location) "letter.pdf")), [ref]17)   # 17 = PDF
+$doc.Close(); $word.Quit()
+```
+That only works on a PC with Word installed, so it isn't graded. The zip-and-XML way works anywhere, even on a server.
+
+## Try it
+```powershell
+cd courses\trackF-powershell\F7_docx_to_text
+Copy-Item letter.docx letter-copy.zip
+Expand-Archive letter-copy.zip letter-unzipped
+Get-ChildItem letter-unzipped -Recurse
+```
+Open `letter-unzipped\word\document.xml` in VS Code and find the words of the letter. Delete the two copies when you're done.
+
+## Your turn
+Finish the second half of [`docx2txt.ps1`](docx2txt.ps1), run `.\docx2txt.ps1`, and compare `letter.txt` with the letter in Word.
+Then check: `py check.py F7`.
+
+## Common errors
+| You see | It means | Fix |
+|---|---|---|
+| empty lines in the output | empty paragraphs (Word's blank lines) | keep only paragraphs whose `.InnerText` isn't `""` |
+| `Exception calling "OpenRead" ... Could not find file` | `letter.docx` isn't in the current folder | `cd` into the lesson folder |
+| `The process cannot access the file` | the letter is open in Word | close it in Word |
+| words glued together, like `havedisk` | you joined the pieces yourself | use the paragraph's `.InnerText` |
+
+## Stop point
+✅ Good place to stop.
+
+## Optional challenge
+Print how many paragraphs and how many words the letter has. You'll need both counts in F8.
+
+---
+← [F6: reading a security log](../F6_logs/README.md) · Next: **[F8: convert a folder of Word files →](../F8_convert_all/README.md)**

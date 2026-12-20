@@ -4,6 +4,14 @@
 
 **Time:** 25–40 min · **Before you start:** [1a: meet the terminal](../1a_meet_the_terminal/README.md)
 
+## Remember?
+Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
+
+1. From 1a: in <code>py hello.py --shout</code>, which word is the command and which are arguments?
+   <details><summary>Answer</summary><code>py</code> is the command; <code>hello.py</code> and <code>--shout</code> are arguments.</details>
+2. From 0b: what's the difference between a file and a folder?
+   <details><summary>Answer</summary>A file holds data; a folder holds files and other folders.</details>
+
 ## You will be able to
 - find out which folder the shell is in
 - list what's in a folder

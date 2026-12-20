@@ -4,6 +4,14 @@
 
 **Time:** 20–30 min · **Before you start:** [0a: operating systems](../0a_operating_system/README.md)
 
+## Remember?
+Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
+
+1. From 0c: you downloaded <code>setup.exe</code>. Is the program installed yet?
+   <details><summary>Answer</summary>No. Downloading only copied the installer onto your computer. Running it is what installs (and that's the risky moment).</details>
+2. From 0b: why is it dangerous that Windows hides extensions?
+   <details><summary>Answer</summary><code>invoice.pdf.exe</code> shows up as <code>invoice.pdf</code>, so a program can pass for a document.</details>
+
 ## You will be able to
 - explain the difference between a program and a process
 - read a list of running processes and find the one using the most memory

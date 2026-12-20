@@ -33,3 +33,9 @@ Where to learn:
 * *Automate the Boring Stuff with Python* (No Starch Press, free online): <https://automatetheboringstuff.com/>
 * MIT 6.100L, Intro to CS and Programming using Python (free): <https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/>
 * More examples from the course author: <https://github.com/meltingscales/examples>
+
+## Connects to
+
+* [trackF](../trackF-powershell/README.md) teaches variables, `if`, loops and functions in PowerShell first: if you've done it, 1b–1f will feel familiar.
+* 1e reads text from the user and turns it into numbers, like F4's `[int]` on CSV text.
+* The [concept map](../../docs/CONCEPT-MAP.md) shows every link between courses.

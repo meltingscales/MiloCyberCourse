@@ -90,3 +90,9 @@ Learning:
   <https://www.cs.colostate.edu/~cs270/.Spring23/resources/PattPatelAppA.pdf>
 * Overview: <https://en.wikipedia.org/wiki/Little_Computer_3>
 * LC3Tools docs and source: <https://github.com/chiragsakhuja/lc3tools>
+
+## Connects to
+
+* 2f (binary, hex, two's complement) is the bottom layer under F4's "text vs numbers" and trackB's bytes and null byte.
+* 2i's loop and 2k's array are the same ideas as loops and lists in Python (course5) and PowerShell (trackF), one level down.
+* The [concept map](../../docs/CONCEPT-MAP.md) shows every link between courses.

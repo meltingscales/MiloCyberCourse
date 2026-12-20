@@ -4,6 +4,14 @@
 
 **Time:** 15–25 min · **Before you start:** [1a](../1a_meet_the_terminal/README.md)–[1f](../1f_path/README.md)
 
+## Remember?
+Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
+
+1. From 1f: what does <code>'hello' is not recognized</code> usually mean?
+   <details><summary>Answer</summary>The shell didn't find a program called <code>hello</code> in any folder on PATH (or the name has a typo).</details>
+2. From 0a: name two operating systems.
+   <details><summary>Answer</summary>Any two of Windows, macOS, Linux, Android, iOS.</details>
+
 ## You will be able to
 - tell which shell you're in from its prompt
 - translate the basic commands between them
@@ -43,6 +51,7 @@ Open [`answers.txt`](answers.txt), answer every question using the tables above,
 
 ## Stop point
 🎉 That's the end of course1. **Mentor checkpoint:** go over course0 and course1 with your mentor before starting the next course.
+Want more PowerShell straight away? The optional [trackF: PowerShell for Windows](../../trackF-powershell/README.md) opens now.
 
 ## Optional challenge
 If you installed Git (Setup did), open **Git Bash** from the Start menu, and try `pwd`, `ls` and `cd /c/Users`. Notice the different

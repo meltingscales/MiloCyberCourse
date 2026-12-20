@@ -23,6 +23,8 @@ truthiness and tuples all at once (1b). The grader says *that* something failed 
 6. **Both repos move together.** `grader/conftest.py::_check_whole_tree` wants every file under the solutions repo's `courses/` to exist in the learner repo, so any rename or move lands in both repos with matching paths, and the solutions CI (strict mode) must be green after each push.
 7. **Write for Milo, not for a CS student.** Re-read the [learner profile](#learner-profile) before writing any lesson. If a sentence needs a word the glossary hasn't defined yet, define it or rewrite it.
 8. **Pronouns:** none are stated for Milo, so write "Milo" or "the learner" (or they/them).
+9. **Spaced recall and linked concepts.** Every lesson opens with "Remember?" questions from earlier lessons at growing intervals,
+   and every course links its ideas to the others ([concept map](CONCEPT-MAP.md); rules in CLAUDE.md; enforced by `check_curriculum.py`).
 
 ### Exception to the "don't rename skeletons" rule (revamp only)
 
@@ -81,7 +83,8 @@ them after `course0`–`course9`.
 | `trackC-dataStructures`       | `course6-dataStructures`   | Moved in Phase 0, kept whole                    |
 | `trackD-webSecurity`          | README ideas: DjangoGirls, bWAPP | 🚧 stub                                   |
 | `trackE-crypto`               | README ideas: cryptopals, TLS/SSL basics | 🚧 stub                           |
-| `trackF+`                     | `courses/README.md` "ideas for future tracks": Docker, VMs, Android, CWE classification, HTB, local LLMs, ... | 🚧 assign letters as each one is started |
+| `trackF-powershell`           | new (owner request 2026-12-19)  | ✅ F1–F8. Opens after course1, not course5: it needs no Python |
+| `trackG+`                     | `courses/README.md` "ideas for future tracks": Docker, VMs, Android, CWE classification, HTB, local LLMs, ... | 🚧 assign letters as each one is started |
 
 **Track item IDs:** the track letter + the old ID: `2g` → `A2g`, `3e` → `B3e`, `6h` → `C6h`. Use them in the
 `@pytest.mark.item(...)` marker, in test function names (`test_A2g_add`), and as the course name `trackA-architecture`.
@@ -293,6 +296,7 @@ Ordered by Milo's priority list. Each phase ends with a pilot (below) before the
 | 2026-12-17 | Open decisions 1–4 accepted as proposed: +1 numbering, `course9NN` parking with `p` IDs, GitHub Desktop onboarding, course7 allowed in parallel after course3. | Henry |
 | 2026-12-17 | Decision 5: lettered tracks. Old course2/3/6 → `trackA-architecture`/`trackB-C`/`trackC-dataStructures` in Phase 0 (no parking); IDs = letter + old ID (`A2g`). Only old course0/1/4 are parked as `course9NN`. | Henry |
 | 2026-12-17 | Learner docs split for readability: README front door + "Map of everything", `guide/` chain, `courses/README.md`, glossary. `curriculum.toml` + its checker and a link checker added to solutions CI. | Henry |
+| 2026-12-19 | New `trackF-powershell` (F1–F8: scripts, pipeline, loops, CSV reports, security log, `.docx` → text/Markdown), opening after course1. Spaced recall: "Remember?" in every lesson + `recalls` in curriculum.toml (checked), `docs/CONCEPT-MAP.md`, "Connects to" in course READMEs. | Henry |
 | 2026-12-19 | Grader: `SETUP:`/`SYNTAX:` labels, `py check.py <id>` (exact `--item=` selection), no more reference-output leak. Bootstrap scripts install the core path by default, tracks with `--track`, and skip what's installed. | Henry |
 | 2026-12-17 | Setup check (`scripts/check_setup.py`), progress map and "do X first" tips (`grader/progress.py`). | Henry |
 | 2026-12-17 | Phase 1 content: course0 (0a–0f) and course1 (1a–1g) written and graded; `check_answers` + `BUILD-HERE.md` added to the grader. | Henry |

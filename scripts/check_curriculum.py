@@ -8,7 +8,9 @@ Fails (exit 1) when:
   * `requires` has a cycle;
   * a "ready" course has no folder under courses/;
   * the grader has an item marker that curriculum.toml doesn't list, or the other way round
-    (each item must be listed under the course whose folder the grader's marker names).
+    (each item must be listed under the course whose folder the grader's marker names);
+  * spaced recall: an item with `minutes` (written to the lesson template) has no `recalls`, unless nothing comes before it;
+    a `recalls` id doesn't come earlier (it must be reachable through `requires`); or the lesson's README has no "## Remember?".
 Stdlib only (tomllib, Python 3.11+).
 """
 import re
@@ -44,6 +46,9 @@ def main() -> int:
 
     ids: dict[str, str] = {}          # id -> "course" | "item"
     requires: dict[str, list[str]] = {}
+    before: dict[str, list[str]] = {}  # what must come earlier: an item needs its requires + its course's requires;
+                                       # a course counts as done when its requires and all its items are
+    items_of: dict[str, tuple[dict, str]] = {}  # item id -> (item, course folder)
     listed: dict[str, set[str]] = {}  # folder -> item ids
     for course in courses:
         cid, folder = course["id"], course["folder"]
@@ -63,8 +68,11 @@ def main() -> int:
         if course.get("status") == "ready" and not (ROOT / "courses" / folder).is_dir():
             err(f"course {cid}: status is ready but courses/{folder}/ doesn't exist")
         listed[folder] = set()
+        before[cid] = list(course.get("requires", [])) + [i["id"] for i in course.get("item", [])]
         for item in course.get("item", []):
             iid = item["id"]
+            before[iid] = list(item.get("requires", [])) + list(course.get("requires", []))
+            items_of[iid] = (item, folder)
             if iid in ids:
                 err(f"duplicate id {iid}")
             ids[iid] = "item"
@@ -96,6 +104,32 @@ def main() -> int:
 
     for node in requires:
         visit(node, [])
+
+    # spaced recall
+    def earlier(node: str) -> set[str]:
+        seen: set[str] = set()
+        stack = list(before.get(node, []))
+        while stack:
+            n = stack.pop()
+            if n not in seen:
+                seen.add(n)
+                stack.extend(before.get(n, []))
+        return seen
+
+    for iid, (item, folder) in items_of.items():
+        prior = earlier(iid)
+        recalls = item.get("recalls", [])
+        if "minutes" in item and not recalls and any(ids.get(n) == "item" for n in prior):
+            err(f"item {iid}: has `minutes` but no `recalls` (which earlier lessons does its \"Remember?\" bring back?)")
+        for r in recalls:
+            if r not in ids:
+                err(f"item {iid}: recalls unknown id {r!r}")
+            elif r not in prior:
+                err(f"item {iid}: recalls {r}, which doesn't come before it (not reachable through `requires`)")
+        if recalls:
+            readmes = sorted((ROOT / "courses" / folder).glob(f"{iid}_*/README.md"))
+            if readmes and "## Remember?" not in readmes[0].read_text(encoding="utf-8"):
+                err(f"item {iid}: {readmes[0].relative_to(ROOT).as_posix()} has no \"## Remember?\" section")
 
     graded = grader_items()
     for folder, items in graded.items():

@@ -1,0 +1,53 @@
+# Concept map: how the courses connect
+
+**Audience:** whoever writes or changes a lesson (people and AI agents), and Henry when planning reviews.
+**Why:** an idea sticks when it comes back several times, at growing intervals, in new situations (spaced recall).
+This page lists the big ideas of the course, where each is first taught, and where it comes back. Use it to write each lesson's
+"Remember?" questions and its "Connects to" links ([lesson template](LESSON-TEMPLATE.md), rules in [CLAUDE.md](../CLAUDE.md)).
+
+Item ids: `0b` = core course0 lesson b, `F3` = trackF, `p4c` = parked course904, `A2f` / `B3e` / `C6a` = tracks A / B / C.
+*Planned* = a course that isn't written yet: when you write it, use this column and then move the entry into "Comes back in".
+
+## How recall is scheduled
+
+Every lesson from the second one on starts with **Remember?**: 2–3 questions with hidden answers (`<details>`), drawn from
+* the **previous** lesson or two (a day or so ago),
+* a lesson **3–6 lessons back** (about a week ago),
+* an **earlier course** (weeks ago), preferably one whose idea this lesson uses in a new way.
+
+The ids go in the item's `recalls` in [`curriculum.toml`](../curriculum.toml); `scripts/check_curriculum.py` checks that each one
+comes earlier and that the README has the section. Questions ask for the *idea* in a sentence, not a trivia detail, and the
+answer says it in one or two lines. When an exercise genuinely *uses* an old idea (F3 sorting `invoice.pdf.exe` by its real
+extension, from 0b), say so in the README too: that's the strongest kind of recall.
+
+## The threads
+
+| Idea | First taught | Comes back in | Planned |
+|---|---|---|---|
+| **Files, extensions and real file types** | 0b | 1d (moving files), F3 (sort by extension; `invoice.pdf.exe` → Programs), F7 (a `.docx` is a zip), p4i (so is an `.xlsx`) | course7: malicious attachments |
+| **Disguise and lookalikes** | 0b (`invoice.pdf.exe`), 0d (`svch0st.exe`) | F3, p4l (phishing triage) | course3 (social engineering), course7 |
+| **Programs vs processes** | 0a, 0d | 1e (running a program starts a process), B3e (attacking a running program) | course8: services |
+| **Users and privilege** | 0e | F1 (execution policy), F6 (why `admin` is the target), p0b (SSH keys), B3e (injected commands run with the program's rights) | course3 (authn vs authz), course8 (sudo, file permissions) |
+| **The current folder and paths** | 1b, 1c, 1e | every trackF script; F7 (`Resolve-Path`), p4a (opening a CSV by name), p1e | course4 (VS Code's terminal folder), course8 |
+| **PATH and how commands are found** | 1f | F1 (`.\script.ps1`), the setup check | course4, course8 (`$PATH` on Linux) |
+| **Reading errors; kinds of problem** | 0f | 1f ("not recognized"), F1, the grader's `SETUP:`/`SYNTAX:` labels, [When you're stuck](../guide/WHEN-YOU-ARE-STUCK.md), p1d (debugger) | course4 (tracebacks) |
+| **Shells and terminals** | 1a, 1g | trackF (PowerShell scripts), trackB (bash in WSL) | course8 |
+| **Local vs remote** | 0c | p0b (SSH: logging in to another computer) | course2 (networks), course8 |
+| **Automation: write it once, run it often** | 1a ("why type?") | F1 (scripts), every trackF and p4 item | course9 |
+| **Variables, conditions, loops** | F1, F3 (PowerShell) | p1a–p1f (Python), A2i (a loop in assembly), C6 (loops over data structures) | course5: one lesson each, with "you met this in F3" links |
+| **Functions** | F8 | p1f, B3 (C functions), C6 (methods) | course5 |
+| **Records: objects, rows, structs** | F2, F4 | p4b (dicts), p4g (DataFrame rows), C6b (tuples), B3f (structs) | course5 (dicts) |
+| **Tables, CSV and spreadsheets** | F4, F5 | p4a, p4b, p4g (pandas), p4i (Excel), p4j (cleanup) | course9 |
+| **Grouping and summarising** | F5 | F6 (count per account), p4c (top attackers), p4d, p4g (`groupby`) | course9 |
+| **Text vs numbers (data types)** | F4 (`[int]` on CSV text) | p1b (types), p1e (`input()` gives text), A2f (binary, two's complement), B3c (bytes, the null byte) | course5 |
+| **Logs and detection** | 0f (reading messages), F6 (event 4625) | p4c (web access log), p4d (SSH brute force) | course7, course8 (system logs) |
+| **Passwords and authentication** | 0e (accounts), F6 (brute force) | p4e (leaked passwords), p0b (keys instead of passwords) | course3 (hashing), trackE (crypto) |
+| **Encodings and file formats** | 0b, F7 (zip, XML) | A2f (binary/hex), B3c, the UTF-16 note in 1d | course3 (encoding vs encryption vs hashing), trackE |
+| **Memory and data structures** | p1b (lists) | C6a (dynamic array), A2k (an array in LC-3), B3b (`malloc`), B3e (overflowing a buffer) | course5 (lists) |
+
+## When you add or change a lesson
+
+1. Find its ideas in the table. Add a row for a new idea, or add the lesson to an existing row.
+2. Write its "Remember?" from the rows it touches, following the schedule above, and set `recalls` in `curriculum.toml`.
+3. If it uses an old idea in a new way, say so in "The idea" ("this is 0b again: ...") and add the lesson to that row.
+4. Update the course README's "Connects to" when a link crosses courses.
