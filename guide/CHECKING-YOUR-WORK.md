@@ -14,13 +14,15 @@ It cares about *results*: your code can look completely different from the refer
 In the VS Code terminal (**Ctrl+\`**), from the course folder:
 
 ```powershell
-py -m pytest -k p4a          # check one lesson (here: p4a)
-py -m pytest -k course904    # check one course
-py -m pytest                 # check everything (slow, and mostly TODO for now)
+py check.py 0a         # check one lesson (here: 0a)
+py check.py 0a 0b      # check several lessons
+py check.py course1    # check one course
+py check.py            # check everything, and see your progress map
 ```
 
-`-k` means "only the checks whose name contains this". Each lesson tells you its exact command.
-(On a Mac or Linux, type `pytest` instead of `py -m pytest`.)
+Each lesson tells you its exact command. `check.py` is a short way to run the grader, which is called pytest.
+You may see `py -m pytest -k test_0a` in older pages and in the `answers.txt` files: it does the same job.
+(On a Mac or Linux, type `python3` instead of `py`.)
 
 ## On GitHub (automatic, every time you upload)
 
@@ -54,11 +56,20 @@ Read it left to right: which course, which lesson (**Item**), what was checked (
 | **SKIP** | This PC can't run that check (for example, it needs a tool you don't have). | Nothing. GitHub will grade it when you push. |
 
 A FAIL can mean several different things: a typo, a wrong folder, a setup problem, or a real misunderstanding.
-[When you're stuck](WHEN-YOU-ARE-STUCK.md) helps you tell which.
+When the grader can tell which, the hint starts with a label:
+
+| Hint starts with | What it means | What to do |
+|------------------|---------------|------------|
+| **SETUP:** | Something is missing from your computer, such as a Python package. It isn't your work. | Do what the hint says, or run the setup check: `py scripts\check_setup.py` |
+| **SYNTAX:** | Python can't read your file at all, so nothing else could be checked. The hint gives the line. | Fix that line first: look for a missing `:`, `)` or quote. Then check again. |
+| **tip: do 0c first.** | This lesson builds on an earlier one you haven't finished. | Finish the earlier lesson, then come back. |
+
+Without a label, it's a wrong answer: the hint says what was expected.
+[When you're stuck](WHEN-YOU-ARE-STUCK.md) helps with the rest.
 
 ## Your progress map
 
-When you check **everything** (`py -m pytest`, with no `-k`), the grader ends with a map of the beginner path:
+When you check **everything** (`py check.py`, with no lesson after it), the grader ends with a map of the beginner path:
 
 ```
 The beginner path:
@@ -67,7 +78,7 @@ The beginner path:
   course2   (being written)       How the internet and networks work
 
 You are here: 0d  Processes   (courses/course0-computerFoundations/README.md)
-  usually takes 20-30 min. Check it with:  py -m pytest -k test_0d
+  usually takes 20-30 min. Check it with:  py check.py 0d
 Next mentor checkpoint: at the end of course1 (After terminal foundations)
 ```
 

@@ -17,7 +17,7 @@ For now the goal is a working setup, not understanding every step.
 | **Python** | The programming language you'll write in, and what runs the grader |
 | **VS Code** | The [code editor](../courses/course0-computerFoundations/GLOSSARY.md#code-editor) where you read lessons, write code and run it |
 | **Git** | The program GitHub Desktop uses behind the scenes. You'll use it directly in course6 |
-| **Java, Logisim, LC3Tools** | Only needed for the later track `trackA-architecture`. The setup script installs them anyway |
+| **Java, Logisim, LC3Tools** | Only for the later track `trackA-architecture`. Not installed now: that track's page says how to add them |
 
 ## Steps
 
@@ -74,7 +74,7 @@ Documents\GitHub\
    and for a `FIX` the one next step to take. Fix them top first and run it again until it says **All set**.
 3. Then run the grader on one free example lesson:
    ```powershell
-   py -m pytest -k p4a
+   py check.py p4a
    ```
    It should end with a results table showing **PASS** for `p4a`.
 

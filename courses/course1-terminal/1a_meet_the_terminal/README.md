@@ -67,7 +67,7 @@ Press **↑** a few times to see them again. Lines starting with `#` are comment
 Open [`answers.txt`](answers.txt), answer every question (try each command yourself first), save, then check:
 
 ```powershell
-py -m pytest -k test_1a
+py check.py 1a
 ```
 
 ## Common mistakes

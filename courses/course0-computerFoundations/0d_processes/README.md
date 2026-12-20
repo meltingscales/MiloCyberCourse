@@ -50,7 +50,7 @@ Read it as: a process of the program `explorer.exe`, with PID 4120, is using abo
 1. Open Task Manager (**Ctrl+Shift+Esc**) and look around the **Processes** and **Details** tabs. (Not graded; just explore.)
 2. Open [`tasklist.txt`](tasklist.txt) in this folder: a saved process list from a practice PC.
 3. Open [`answers.txt`](answers.txt), answer every question using `tasklist.txt`, and save.
-4. Check: `py -m pytest -k test_0d`
+4. Check: `py check.py 0d`
 
 ## Common mistakes
 | Mistake | Fix |

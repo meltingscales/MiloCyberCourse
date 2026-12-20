@@ -41,7 +41,7 @@ appears in the Start menu. You can delete the installer file afterwards; VLC kee
 
 ## Your turn
 
-Open [`answers.txt`](answers.txt), answer every question, save, then check: `py -m pytest -k test_0c`
+Open [`answers.txt`](answers.txt), answer every question, save, then check: `py check.py 0c`
 
 ## Common mistakes
 | Mistake | Fix |

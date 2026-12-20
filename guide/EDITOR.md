@@ -46,7 +46,7 @@ You can open several terminals at once with the **+** button.
 Either type it in the terminal panel (see [Checking your work](CHECKING-YOUR-WORK.md)):
 
 ```powershell
-py -m pytest -k p4a
+py check.py p4a
 ```
 
 Or use the **Testing** panel (the beaker icon on the left): Command Palette → **Python: Configure Tests** → **pytest** → **. (root folder)**.
@@ -55,7 +55,7 @@ Every grader check then gets its own ▶ button.
 ## Using Zed instead
 
 Zed understands Python out of the box. Open the folder the same way, open the terminal with **Ctrl+\`**,
-and run your files and the grader from there (`py courses\course904-pythonExcel\4a_apples\stats.py`, `py -m pytest -k p4a`).
+and run your files and the grader from there (`py courses\course904-pythonExcel\4a_apples\stats.py`, `py check.py p4a`).
 
 ## Want more?
 

@@ -191,7 +191,7 @@ A finished, correct answer to a lesson, kept in a separate repo (`MiloCyberCours
 Please don't read it: working it out yourself is where the learning happens.
 
 ### pytest
-The testing tool the grader is built on. You run the grader by typing `pytest` in the terminal.
+The testing tool the grader is built on. You run the grader with `py check.py` (a shortcut for `py -m pytest`) in the terminal.
 
 ### CI
 "Continuous integration": checks that run automatically on GitHub every time you push. Here, CI runs the grader; the results are under your fork's **Actions** tab.

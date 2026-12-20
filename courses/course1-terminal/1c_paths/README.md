@@ -59,7 +59,7 @@ cd C:\Users\milo\Documents  # absolute: works from anywhere
 
 ## Your turn
 
-Open [`answers.txt`](answers.txt). The questions use the folder diagram above. Answer, save, then check: `py -m pytest -k test_1c`
+Open [`answers.txt`](answers.txt). The questions use the folder diagram above. Answer, save, then check: `py check.py 1c`
 
 ## Common mistakes
 | Mistake | Fix |

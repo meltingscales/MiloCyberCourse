@@ -38,7 +38,7 @@ The program [`secret.py`](secret.py) reads the file `clue.txt` and tells you a s
    py courses\course1-terminal\1e_run_programs\secret.py
    ```
    Read what it says, and work out why.
-4. Open [`answers.txt`](answers.txt), answer every question, save, then check: `py -m pytest -k test_1e`
+4. Open [`answers.txt`](answers.txt), answer every question, save, then check: `py check.py 1e`
 
 ## Common mistakes
 | You see | It means | Fix |

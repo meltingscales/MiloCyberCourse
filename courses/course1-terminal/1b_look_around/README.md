@@ -55,7 +55,7 @@ There's a small maze of folders in this lesson: `1b_look_around\maze`. Somewhere
 2. Use only `ls`, `cd <folder>`, `cd ..` and `cat <file>` to find `treasure.txt` and read it. Other notes in the maze give clues.
    No clicking in the file explorer: the point is to practise moving around by typing.
 3. Open [`answers.txt`](answers.txt), answer every question, and save.
-4. Go back to the main course folder (`cd ..` a few times, checking with `pwd`), then check: `py -m pytest -k test_1b`
+4. Go back to the main course folder (`cd ..` a few times, checking with `pwd`), then check: `py check.py 1b`
 
 ## Common mistakes
 | You see | It means | Fix |

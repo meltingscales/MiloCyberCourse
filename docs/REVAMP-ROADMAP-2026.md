@@ -149,20 +149,27 @@ These answer "the autograder can't tell me which kind of problem I have" and the
 - [ ] The README course list is generated from `curriculum.toml`, or checked against it (today `courses/README.md` is hand-written).
 - [x] **Progress map** (`grader/progress.py`, done 2026-12-17): `pytest` (and the CI step summary) ends with "You are here: 5d. Done: ... Next: 5e. Unlocks: ... Next mentor checkpoint: after 5h".
       Shown only on a full run (a `-k` run would make everything else look unfinished). Optional items are counted but never "next".
-- [ ] **Failure categories** in the Details column, worked out by the grader before it compares output:
+- [x] **Failure categories** (done 2026-12-19; `SETUP:` / `SYNTAX:` labels in `conftest.py`, `tip: do X first` in `progress.py`) in the Details column, worked out by the grader before it compares output:
       `SETUP` (tool missing, wrong Python version, not run from the repo root → say which and point to the setup check),
       `SYNTAX` (`py_compile` fails → show the line and the caret), `MISSING` (exists today), `TOO EARLY` (a `requires` item
       isn't PASS yet → "do 5c first"), and `WRONG` (runs, but output differs → the existing hint). Link each to the lesson's "Common errors".
+      Done as: SETUP = a package from requirements.txt missing, or no solutions repo (+ a Python < 3.12 warning); SYNTAX = the item's
+      `.py` files don't compile, or gcc's "does not compile". WRONG has no label (an unlabeled FAIL is a wrong answer). Not done: the link
+      to the lesson's "Common errors", and SETUP for "not run from the repo root" (`check.py` changes to the repo root itself).
 - [x] **Setup check** (Milo's priority 3, done 2026-12-17): `py scripts/check_setup.py` checks one thing at a time
       (Python ≥ 3.12, in the course folder, Git, the clone is a fork not upstream, pytest, the solutions repo next to it, VS Code).
       For each it says what it's *for*, then OK / FIX, and for FIX the one next step. `--tracks` adds Java + Logisim and gcc as
       optional checks. Linked from Setup step 5 and "When you're stuck". Not done: a PowerShell wrapper (not needed: `py` works),
       and running it in CI (CI's environment is always complete, so it would add noise, not information).
-- [ ] **Bootstrap scripts by stage**: the default install covers the core path only (Python, VS Code, GitHub Desktop, pytest).
-      Java/Logisim, gcc and WSL are opt-in track flags (`--track architecture`, `--track c`). Keep `bootstrap-linux.sh` and `bootstrap-windows.ps1` in sync (CLAUDE.md rule).
-- [ ] **A `check` command** (`check.ps1` / `check.sh`) that wraps pytest for one item, so early lessons don't have to explain pytest flags.
-      It selects by the `item` marker's exact ID (e.g. a conftest `--item 2g` option), not `-k`, because `-k` matches substrings.
-- [ ] **Reference outputs leak into the solutions folder** (found in Phase 0, and it predates the rename): running the grader
+- [x] **Bootstrap scripts by stage** (done 2026-12-19): the default install covers the core path only (Git, Python, VS Code, pytest;
+      GitHub Desktop is installed by hand in Setup step 3, before the repo exists).
+      Java/Logisim, gcc and WSL are opt-in track flags (`--track architecture`, `--track c`, `--track all`; `-Track` on Windows).
+      Both scripts also skip anything already installed. CI uses `--track all`. Keep `bootstrap-linux.sh` and `bootstrap-windows.ps1` in sync (CLAUDE.md rule).
+- [x] **A `check` command** (done 2026-12-19): `py check.py 0a` (several ids, or a course like `course1`), a Python file at the repo
+      root instead of `check.ps1` / `check.sh`: `.ps1` files are blocked by Windows' default execution policy, and one file works everywhere.
+      It runs pytest with conftest's `--item=` option, which selects by the `item` marker's exact ID, not `-k`, because `-k` matches substrings.
+      Unknown ids get a "did you mean". course0/1 docs and `answers.txt` headers use it.
+- [x] **Reference outputs leak into the solutions folder** (fixed 2026-12-19: `run_py` deletes what a reference program creates, and the tree check uses `git ls-files`) (found in Phase 0, and it predates the rename): running the grader
       locally runs the 4h/4i/4j reference scripts, which write `attacks.png`, `grades.png`, `report.xlsx` and `signups_clean.csv`
       next to themselves in the solutions checkout. The end-of-run whole-tree check then reports them as "MISSING FILE" in the
       learner repo. CI doesn't notice because it only greps the table rows. Fix: run references in a temp copy, or make the
@@ -212,7 +219,7 @@ Ordered by Milo's priority list. Each phase ends with a pilot (below) before the
 - [ ] **Pilot course0 and course1 with Milo** and log blockers. Expect wording fixes; the answer keys accept common variants
       (case, `\` or `/`, `b` or `b)`), but a reasonable answer may still be missing from the alternatives in `tools/gen_course01.py`.
 - [x] Setup check + progress map + "tip: do X first" (the `TOO EARLY` part of the failure categories).
-- [ ] The rest of the failure categories: `SETUP` and `SYNTAX` labels in the Details column (see the grader section).
+- [x] The rest of the failure categories: `SETUP` and `SYNTAX` labels in the Details column (see the grader section).
 - [ ] **Mentor checkpoints:** after setup (checkpoint 0) and after `course1-terminal`.
 
 ### Phase 2: editor and Python from zero *(priority 4)*
@@ -286,6 +293,7 @@ Ordered by Milo's priority list. Each phase ends with a pilot (below) before the
 | 2026-12-17 | Open decisions 1–4 accepted as proposed: +1 numbering, `course9NN` parking with `p` IDs, GitHub Desktop onboarding, course7 allowed in parallel after course3. | Henry |
 | 2026-12-17 | Decision 5: lettered tracks. Old course2/3/6 → `trackA-architecture`/`trackB-C`/`trackC-dataStructures` in Phase 0 (no parking); IDs = letter + old ID (`A2g`). Only old course0/1/4 are parked as `course9NN`. | Henry |
 | 2026-12-17 | Learner docs split for readability: README front door + "Map of everything", `guide/` chain, `courses/README.md`, glossary. `curriculum.toml` + its checker and a link checker added to solutions CI. | Henry |
+| 2026-12-19 | Grader: `SETUP:`/`SYNTAX:` labels, `py check.py <id>` (exact `--item=` selection), no more reference-output leak. Bootstrap scripts install the core path by default, tracks with `--track`, and skip what's installed. | Henry |
 | 2026-12-17 | Setup check (`scripts/check_setup.py`), progress map and "do X first" tips (`grader/progress.py`). | Henry |
 | 2026-12-17 | Phase 1 content: course0 (0a–0f) and course1 (1a–1g) written and graded; `check_answers` + `BUILD-HERE.md` added to the grader. | Henry |
 | 2026-12-17 | Prerequisites reviewed: A2i←A2g, A2j←A2f, A2l←A2h+A2j. trackB-C opens after course5 (was course8), with a beginner WSL setup section in its README. | Henry |

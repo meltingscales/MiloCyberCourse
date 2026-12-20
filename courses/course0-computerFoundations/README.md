@@ -9,7 +9,7 @@ It gives you a picture of what the computer is doing, before later courses ask y
 **Total time:** about 2–3 hours, spread over a few sessions. Every lesson says where a good stopping point is.
 
 Each lesson is a `README.md` to read and an `answers.txt` to fill in. No programming yet.
-Check a lesson from the main course folder with `py -m pytest -k test_0a` (change `0a` to the lesson).
+Check a lesson from the main course folder with `py check.py 0a` (change `0a` to the lesson).
 
 | # | Lesson | You'll learn | Time |
 |---|--------|--------------|------|

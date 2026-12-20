@@ -50,7 +50,7 @@ Replace every `FILLMEIN` with your answer and save. For multiple choice, write j
 Check your answers in the VS Code terminal:
 
 ```powershell
-py -m pytest -k test_0a
+py check.py 0a
 ```
 
 **PASS** means all correct. Otherwise the last column of the results table says which questions to look at again, with a hint.

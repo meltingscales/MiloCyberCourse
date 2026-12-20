@@ -41,7 +41,7 @@ different damage.
 
 ## Your turn
 
-Open [`answers.txt`](answers.txt), answer every question, save, then check: `py -m pytest -k test_0e`
+Open [`answers.txt`](answers.txt), answer every question, save, then check: `py check.py 0e`
 
 ## Common mistakes
 | Mistake | Fix |

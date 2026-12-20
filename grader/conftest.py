@@ -8,13 +8,22 @@ Status meanings:
   MISSING - a file the item needs does not exist; the grader suggests where it went
   SKIP  - could not be graded here (e.g. no gcc / no display); CI will grade it
 
+The Details column starts with a label when the grader can tell what KIND of problem it is:
+  SETUP:  a tool or package is missing (not your code: run `py scripts/check_setup.py`)
+  SYNTAX: Python (or gcc) can't read the file at all, so nothing else could be checked
+  tip: do 0c first.  an earlier lesson this one builds on isn't done yet (grader/progress.py)
+
+`--item=0a,1c` (or `py check.py 0a 1c`; write it with `=`, because with a space pytest takes 0a for a folder before it knows --item) grades only those items; a course id like `course0` or `trackA` grades a whole course.
+
 Set MILO_STRICT=1 to make TODO items count as failures (used by the solutions repo).
 """
 from __future__ import annotations
 
 import difflib
 import os
+import re
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -96,6 +105,49 @@ def pytest_runtest_setup(item):
 
 
 
+# ---------- --item: grade chosen lessons by their exact id (-k matches substrings: -k 2g also hits A2g) ----------
+def pytest_addoption(parser):
+    parser.addoption(
+        "--item", action="append", default=[], metavar="ID",
+        help="grade only these items, by exact id (0a, p4a, A2g) or whole courses (course0, trackA); comma-separated or repeated",
+    )
+
+
+def _course_short(course: str) -> str:
+    """course0-computerFoundations -> course0, trackA-architecture -> tracka"""
+    return course.split("-", 1)[0].lower()
+
+
+def pytest_collection_modifyitems(config, items):
+    wanted = [w.strip().lower() for opt in config.getoption("item") for w in opt.split(",") if w.strip()]
+    if not wanted:
+        return
+    known_ids, known_courses = set(), set()
+    for test in items:
+        marker = test.get_closest_marker("item")
+        if marker:
+            known_ids.add(marker.args[1].lower())
+            known_courses |= {marker.args[0].lower(), _course_short(marker.args[0])}
+    unknown = [w for w in wanted if w not in known_ids | known_courses]
+    if unknown:
+        guesses = difflib.get_close_matches(unknown[0], sorted(known_ids | known_courses), n=3, cutoff=0.5)
+        raise pytest.UsageError(
+            f"there's no lesson or course called {', '.join(unknown)}. Lesson ids look like 0a, 1c or p4a "
+            "(see courses/README.md); courses look like course0 or trackA."
+            + (f" Did you mean: {', '.join(guesses)}?" if guesses else "")
+        )
+    selected, deselected = [], []
+    for test in items:
+        marker = test.get_closest_marker("item")
+        hit = marker is not None and (
+            marker.args[1].lower() in wanted or marker.args[0].lower() in wanted or _course_short(marker.args[0]) in wanted
+        )
+        (selected if hit else deselected).append(test)
+    if deselected:
+        config.hook.pytest_deselected(items=deselected)
+        items[:] = selected
+
+
 @pytest.fixture
 def note(request):
     """Call note("text") inside a test to show extra info in the results table."""
@@ -104,6 +156,45 @@ def note(request):
         request.node.user_properties.append(("note", str(text)))
 
     return _note
+
+
+# ---------- what KIND of problem is it? (roadmap: failure categories) ----------
+_REQUIREMENTS = Path(__file__).resolve().parent.parent / "requirements.txt"
+_PACKAGES = {re.split(r"[<>=!~\[ ;]", line.strip())[0].lower()
+             for line in (_REQUIREMENTS.read_text(encoding="utf-8").splitlines() if _REQUIREMENTS.is_file() else [])
+             if line.strip() and not line.startswith("#")}
+_NO_MODULE = re.compile(r"No module named '([\w.]+)'")
+_PY = "py" if os.name == "nt" else "python3"
+_CHECK_SETUP = rf"{_PY} scripts\check_setup.py" if os.name == "nt" else f"{_PY} scripts/check_setup.py"
+
+
+def _setup_problem(report) -> str | None:
+    """A failure caused by the computer's setup rather than the learner's work."""
+    text = str(report.longrepr)
+    found = _NO_MODULE.search(text)
+    if found and found.group(1).split(".")[0].lower() in _PACKAGES:
+        return (f"SETUP: the Python package {found.group(1).split('.')[0]} isn't installed. "
+                f"Run: {_PY} -m pip install -r requirements.txt  (then {_CHECK_SETUP})")
+    if "reference solutions not found" in text:
+        return f"SETUP: the reference solutions folder is missing, so nothing can be compared. Run: {_CHECK_SETUP}"
+    return None
+
+
+def _syntax_problem(files) -> str | None:
+    """The first of the item's .py files that Python can't even read, with the line and the code there."""
+    for rel in files:
+        path = ROOT / rel
+        if not rel.endswith(".py") or not path.is_file():
+            continue
+        try:
+            compile(path.read_bytes(), str(path), "exec")
+        except SyntaxError as err:
+            code = (err.text or "").strip()
+            return (f"SYNTAX: {path.name} line {err.lineno}: {err.msg}" + (f"   >>> {code}" if code else "")
+                    + "  (Python can't read the file, so nothing else was checked)")
+        except ValueError:  # e.g. a null byte: the file isn't really text
+            return f"SYNTAX: {path.name} isn't a plain text file (was it saved by a word processor?)"
+    return None
 
 
 def _short_message(report) -> str:
@@ -141,6 +232,11 @@ def pytest_runtest_makereport(item, call):
 
     if report.failed:
         message = _short_message(report)
+        label = _setup_problem(report) or _syntax_problem(files)
+        if label:
+            message = label
+        elif "does not compile" in message:  # compile_c's message: gcc couldn't read the C file
+            message = "SYNTAX: " + message
         if ("missing", True) in item.user_properties:
             entry["status"], entry["detail"] = "MISSING", message
         elif not STRICT and any(has_fillmein(f) for f in files):
@@ -150,7 +246,7 @@ def pytest_runtest_makereport(item, call):
         else:
             entry["status"], entry["detail"] = "FAIL", message
     elif report.skipped:
-        entry["status"], entry["detail"] = "SKIP", _short_message(report)
+        entry["status"], entry["detail"] = "SKIP", _setup_problem(report) or _short_message(report)
     else:
         notes = [value for key, value in item.user_properties if key == "note"]
         entry["status"], entry["detail"] = "PASS", "; ".join(notes)
@@ -175,7 +271,14 @@ def _check_whole_tree():
     # A folder with a BUILD-HERE.md is where the learner builds things themselves (e.g. course1's mkdir/mv lesson):
     # the reference shows the finished result, which a fresh skeleton can't have yet, so don't report it as missing.
     build_areas = [p.parent for p in (SOLUTIONS / "courses").rglob("BUILD-HERE.md")]
-    for path in sorted((SOLUTIONS / "courses").rglob("*")):
+    # Only files the solutions repo tracks in git: anything else there (a chart a reference program saved, __pycache__)
+    # isn't part of the course. Without git (e.g. a downloaded zip), fall back to every file.
+    listed = subprocess.run(["git", "ls-files", "-z", "--", "courses"], cwd=SOLUTIONS, capture_output=True, text=True)
+    if listed.returncode == 0 and listed.stdout:
+        candidates = [SOLUTIONS / rel for rel in listed.stdout.split("\0") if rel]
+    else:
+        candidates = list((SOLUTIONS / "courses").rglob("*"))
+    for path in sorted(candidates):
         if any(area in path.parents for area in build_areas):
             continue
         if path.is_file() and "__pycache__" not in path.parts:
@@ -188,6 +291,9 @@ def pytest_terminal_summary(terminalreporter):
     if not RESULTS:
         return
     _check_whole_tree()
+    if sys.version_info < (3, 12):
+        WARNINGS["Python"] = (f"SETUP: this is Python {sys.version_info.major}.{sys.version_info.minor}; the course needs 3.12 "
+                              f"or newer, so some results above may be wrong. Run: {_CHECK_SETUP}")
     entries = sorted(RESULTS.values(), key=lambda e: (e["course"], e["id"], e["test"]))
     too_early_tips(entries)
     progress = progress_lines(entries)

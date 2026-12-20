@@ -37,7 +37,7 @@ Get-Command py                # where does "py" actually live?
 1. `cd` into `courses\course1-terminal\1f_path`.
 2. Try `hello.cmd` (it fails: read the message), then `.\hello.cmd`. (Mac/Linux: `sh hello.sh`.)
 3. Run `$env:PATH -split ';'` and `Get-Command py` and look at the output. (Your folders will differ from anyone else's.)
-4. Open [`answers.txt`](answers.txt), answer every question, save, then check from the main course folder: `py -m pytest -k test_1f`
+4. Open [`answers.txt`](answers.txt), answer every question, save, then check from the main course folder: `py check.py 1f`
 
 ## Common mistakes
 | You see | It means | Fix |

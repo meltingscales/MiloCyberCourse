@@ -59,7 +59,7 @@ Using only the terminal, from inside `1d_build`, make this:
 1. `cd` into `courses\course1-terminal\1d_build` (check with `pwd`).
 2. Make the folders, move and copy the files, and create `notes.txt`. Check your work with `ls` and `ls my_project\docs`.
 3. Open [`answers.txt`](answers.txt), answer the questions, and set `built: yes`. Save.
-4. Go back to the main course folder and check: `py -m pytest -k test_1d`
+4. Go back to the main course folder and check: `py check.py 1d`
 
 Every folder you make must contain at least one file, because Git (and so GitHub's grader) ignores empty folders.
 

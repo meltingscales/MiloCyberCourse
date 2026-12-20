@@ -11,7 +11,7 @@ This course uses **PowerShell** (Windows), and its commands mostly work in Linux
 
 Lessons that have you make, move or copy things do it inside their own folder. Nothing outside it is touched, and if you
 make a mess, GitHub Desktop's **Discard changes** puts the folder back. Check a lesson from the main course folder with
-`py -m pytest -k test_1a` (change `1a` to the lesson).
+`py check.py 1a` (change `1a` to the lesson).
 
 | # | Lesson | You'll learn | Time |
 |---|--------|--------------|------|

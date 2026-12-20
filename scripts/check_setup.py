@@ -101,7 +101,7 @@ def main() -> int:
             jar = Path(os.environ.get("LOGISIM_JAR") or jar)
             check("Java + Logisim (trackA only)", "simulates the logic circuits in trackA-architecture",
                   bool(java) and jar.is_file(), f"java: {java or 'not found'}; jar: {jar if jar.is_file() else 'not found'}",
-                  "run the setup script again (it installs both)", optional=True)
+                  "run the setup script again with the track: -Track architecture (Windows) or --track architecture (Linux)", optional=True)
         except Exception as exc:  # the check itself must never crash
             check("Java + Logisim (trackA only)", "simulates the logic circuits in trackA-architecture", False, str(exc), optional=True)
         gcc = run("gcc", "--version")

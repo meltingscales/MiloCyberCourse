@@ -46,6 +46,13 @@ Tick its checkboxes and add to its decision log as work lands.
   comment of a file the grader checks: `has_fillmein` would report a finished-but-wrong lesson as TODO instead of FAIL.
 * `grader/progress.py` prints the "YOUR PROGRESS" map after a full run (only when every curriculum.toml item was graded) and
   prefixes a FAIL with "tip: do X first" when its `requires` aren't done. It reads `curriculum.toml` next to the grader.
+* `check.py` (repo root) is how learners run the grader: `py check.py 0a` = `pytest --item=0a` (exact item ID, or a course
+  like `course0`/`trackA`; write `--item=` with `=`, since with a space pytest takes the value for a path before conftest loads).
+  Lesson docs say `py check.py 0a`, not `-k`, which matches substrings.
+* `conftest.py` labels a failure's Details as `SETUP:` (a package in requirements.txt is missing, or no solutions repo) or
+  `SYNTAX:` (one of the item's .py `files` doesn't compile; also gcc's "does not compile"), before the TODO/FAIL decision.
+* `run_py` deletes any file a reference program creates in the solutions checkout, and the whole-tree check only looks at files
+  the solutions repo tracks in git, so local runs don't leave junk or report it as missing.
 * `scripts/check_setup.py` is the learner's setup check (stdlib only): one line per tool with what it's for and the next step.
 * A folder containing `BUILD-HERE.md` is one the learner builds themselves (e.g. 1d). The whole-tree check in `conftest.py` skips it,
   because the reference holds the finished result that a fresh skeleton can't have yet.
@@ -54,7 +61,9 @@ Tick its checkboxes and add to its decision log as work lands.
   TODO and turned into a skip, so learners' CI stays green while they work. `MILO_STRICT=1` disables that.
 * CI: `.github/workflows/autograder.yml` checks the solutions out into `.solutions/` and runs under `xvfb-run` (tkinter) with gcc.
   The solutions repo's own CI runs this grader against itself in strict mode, which proves every test is passable.
-* CI installs tools with `scripts/bootstrap-linux.sh --headless`, the same script learners run (the solutions CI runs it in full).
+* CI installs tools with `scripts/bootstrap-linux.sh --headless --track all`, the same script learners run (the solutions CI runs it
+  with `--track all` only). By default both bootstrap scripts install the core path only; `--track architecture|c|all`
+  (`-Track` on Windows) adds Java/Logisim/LC3Tools or gcc/gdb (WSL on Windows).
   `scripts/bootstrap-windows.ps1` is the Windows equivalent (winget). Keep the two in sync. Both skip anything already
   installed (checked by command, Java 21+ version, Apps & features entry, or a `.version` stamp next to a download in `~/.milo`),
   so re-running is cheap; `--reinstall` / `-Reinstall` forces everything.

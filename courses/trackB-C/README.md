@@ -39,7 +39,7 @@ running inside Windows. You'll type Linux commands into it. Course8 teaches Linu
    This is the same folder GitHub Desktop and VS Code use, so you keep one copy of your work.
 4. **Install the Linux tools** (gcc, the debugger, and the grader). It asks for the Linux password from step 2:
    ```bash
-   bash scripts/bootstrap-linux.sh --headless
+   bash scripts/bootstrap-linux.sh --track c
    ```
 5. **Check it worked:**
    ```bash

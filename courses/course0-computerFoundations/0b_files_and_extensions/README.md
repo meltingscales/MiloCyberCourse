@@ -47,7 +47,7 @@ With extensions *shown*, it really holds `photo.jpg`, `notes.txt` and `invoice.p
    (Or open it in VS Code's file explorer.) These are harmless practice files: they only contain a line of text.
    **Don't double-click `invoice.pdf.exe`**: it wouldn't do anything, but not double-clicking things like that is the habit to build.
 2. Open [`answers.txt`](answers.txt), answer every question, and save.
-3. Check: `py -m pytest -k test_0b`
+3. Check: `py check.py 0b`
 
 ## Common mistakes
 | Mistake | Fix |

@@ -22,7 +22,7 @@ jobs:
 
       - name: "Install tools (same script learners run: gcc, Python, Java + Logisim)"
         run: |
-          bash scripts/bootstrap-linux.sh --headless
+          bash scripts/bootstrap-linux.sh --headless --track all
           echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
           sudo apt-get install -y -qq xvfb      # virtual display for the tkinter items
           sudo sysctl -w vm.mmap_rnd_bits=28    # AddressSanitizer needs this on recent Ubuntu kernels

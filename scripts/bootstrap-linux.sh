@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
 # Install everything MiloCyberCourse needs on Debian / Ubuntu / WSL. Uses sudo for apt, only if something is missing.
 #
-#   bash scripts/bootstrap-linux.sh             # everything, including the GUI apps
-#   bash scripts/bootstrap-linux.sh --headless  # skip the GUI apps (what CI uses)
-#   bash scripts/bootstrap-linux.sh --reinstall # install/download everything again, even what's already there
+#   bash scripts/bootstrap-linux.sh                      # what the core courses need
+#   bash scripts/bootstrap-linux.sh --track c            # + gcc and gdb (trackB-C)
+#   bash scripts/bootstrap-linux.sh --track architecture # + Java 21, Logisim-evolution, LC3Tools (trackA-architecture)
+#   bash scripts/bootstrap-linux.sh --track all          # everything (what CI uses, with --headless)
+#   --headless   skip the GUI apps (Logisim launcher, LC3Tools)
+#   --reinstall  install/download everything again, even what's already there
 #
-# Installs: git, Python 3 + venv + tkinter, gcc/gdb (trackB-C), Java 21 + Logisim-evolution (trackA-architecture),
-# LC3Tools (trackA-architecture), and the grader's Python packages into ./.venv
+# Core: git, curl, Python 3 + venv + tkinter, and the grader's Python packages into ./.venv
 # Anything already installed is skipped, so it's safe (and quick) to run again.
 set -euo pipefail
 
@@ -15,12 +17,28 @@ LC3TOOLS_VERSION=2.1.0
 MILO_DIR="$HOME/.milo"
 HEADLESS=0
 REINSTALL=0
-for arg in "$@"; do
-  case "$arg" in
+ARCHITECTURE=0
+TRACK_C=0
+add_track() {
+  local t
+  for t in ${1//,/ }; do
+    case "$t" in
+      architecture) ARCHITECTURE=1 ;;
+      c) TRACK_C=1 ;;
+      all) ARCHITECTURE=1; TRACK_C=1 ;;
+      *) echo "unknown track: $t (use architecture, c or all)"; exit 1 ;;
+    esac
+  done
+}
+while (( $# )); do
+  case "$1" in
     --headless) HEADLESS=1 ;;
     --reinstall) REINSTALL=1 ;;
-    *) echo "unknown option: $arg (use --headless and/or --reinstall)"; exit 1 ;;
+    --track) [[ $# -ge 2 ]] || { echo "--track needs a value: architecture, c or all"; exit 1; }; add_track "$2"; shift ;;
+    --track=*) add_track "${1#--track=}" ;;
+    *) echo "unknown option: $1 (use --track ..., --headless, --reinstall)"; exit 1 ;;
   esac
+  shift
 done
 
 say() { printf '\n\033[1;36m==> %s\033[0m\n' "$*"; }
@@ -56,37 +74,43 @@ have curl    && skip curl               || need+=(curl)
 have python3 && skip python3            || need+=(python3)
 py_has 'import venv, ensurepip' && skip "python3 venv + pip" || need+=(python3-venv python3-pip)
 py_has 'import tkinter'         && skip "python3 tkinter"    || need+=(python3-tk)
-{ have gcc && have make; } && skip "gcc + make" || need+=(build-essential)
-have gdb     && skip gdb                || need+=(gdb)
+if [[ $TRACK_C == 1 ]]; then
+  { have gcc && have make; } && skip "gcc + make" || need+=(build-essential)
+  have gdb     && skip gdb                || need+=(gdb)
+fi
 JAVA21=""
-[[ $REINSTALL == 0 ]] && JAVA21="$(find_java21)"
-[[ -n "$JAVA21" ]] && skip "Java 21+ ($JAVA21)" || need+=(openjdk-21-jre)
+if [[ $ARCHITECTURE == 1 ]]; then
+  [[ $REINSTALL == 0 ]] && JAVA21="$(find_java21)"
+  [[ -n "$JAVA21" ]] && skip "Java 21+ ($JAVA21)" || need+=(openjdk-21-jre)
+fi
 if (( ${#need[@]} )); then
   echo "    installing: ${need[*]}   (asks for your password: that's sudo)"
   sudo apt-get update -qq
   sudo apt-get install -y -qq "${need[@]}"
 fi
-[[ -n "$JAVA21" ]] || JAVA21="$(find_java21)"
-[[ -n "$JAVA21" ]] || { echo "No Java 21+ found after installing openjdk-21-jre"; exit 1; }
-ln -sf "$JAVA21" "$MILO_DIR/java"   # pinned: other Java versions on PATH are too old for Logisim 5
 
-say "Logisim-evolution $LOGISIM_VERSION jar (used by the grader) -> $MILO_DIR/logisim-evolution.jar"
-JAR="$MILO_DIR/logisim-evolution.jar"
-STAMP="$MILO_DIR/logisim-evolution.version"
-if [[ $REINSTALL == 0 && -s "$JAR" && "$(cat "$STAMP" 2>/dev/null)" == "$LOGISIM_VERSION" ]]; then
-  skip "Logisim-evolution $LOGISIM_VERSION jar"
-else
-  curl -fsSL -o "$JAR" \
-    "https://github.com/logisim-evolution/logisim-evolution/releases/download/v$LOGISIM_VERSION/logisim-evolution-$LOGISIM_VERSION-all.jar"
-  echo "$LOGISIM_VERSION" > "$STAMP"
-fi
+if [[ $ARCHITECTURE == 1 ]]; then
+  [[ -n "$JAVA21" ]] || JAVA21="$(find_java21)"
+  [[ -n "$JAVA21" ]] || { echo "No Java 21+ found after installing openjdk-21-jre"; exit 1; }
+  ln -sf "$JAVA21" "$MILO_DIR/java"   # pinned: other Java versions on PATH are too old for Logisim 5
 
-if [[ $HEADLESS == 0 ]]; then
-  say "Logisim-evolution launcher -> ~/.local/bin/logisim-evolution (+ applications menu entry)"
-  mkdir -p "$HOME/.local/bin" "$HOME/.local/share/applications"
-  printf '#!/bin/sh\nexec "%s" -jar "%s" "$@"\n' "$MILO_DIR/java" "$MILO_DIR/logisim-evolution.jar" > "$HOME/.local/bin/logisim-evolution"
-  chmod +x "$HOME/.local/bin/logisim-evolution"
-  cat > "$HOME/.local/share/applications/logisim-evolution.desktop" <<DESKTOP
+  say "Logisim-evolution $LOGISIM_VERSION jar (used by the grader) -> $MILO_DIR/logisim-evolution.jar"
+  JAR="$MILO_DIR/logisim-evolution.jar"
+  STAMP="$MILO_DIR/logisim-evolution.version"
+  if [[ $REINSTALL == 0 && -s "$JAR" && "$(cat "$STAMP" 2>/dev/null)" == "$LOGISIM_VERSION" ]]; then
+    skip "Logisim-evolution $LOGISIM_VERSION jar"
+  else
+    curl -fsSL -o "$JAR" \
+      "https://github.com/logisim-evolution/logisim-evolution/releases/download/v$LOGISIM_VERSION/logisim-evolution-$LOGISIM_VERSION-all.jar"
+    echo "$LOGISIM_VERSION" > "$STAMP"
+  fi
+
+  if [[ $HEADLESS == 0 ]]; then
+    say "Logisim-evolution launcher -> ~/.local/bin/logisim-evolution (+ applications menu entry)"
+    mkdir -p "$HOME/.local/bin" "$HOME/.local/share/applications"
+    printf '#!/bin/sh\nexec "%s" -jar "%s" "$@"\n' "$MILO_DIR/java" "$MILO_DIR/logisim-evolution.jar" > "$HOME/.local/bin/logisim-evolution"
+    chmod +x "$HOME/.local/bin/logisim-evolution"
+    cat > "$HOME/.local/share/applications/logisim-evolution.desktop" <<DESKTOP
 [Desktop Entry]
 Type=Application
 Name=Logisim-evolution
@@ -95,23 +119,24 @@ Exec=$HOME/.local/bin/logisim-evolution %f
 Categories=Education;Electronics;
 DESKTOP
 
-  if [[ "$ARCH" == "x86_64" ]]; then
-    say "LC3Tools $LC3TOOLS_VERSION -> $MILO_DIR/LC3Tools.AppImage"
-    APPIMAGE="$MILO_DIR/LC3Tools.AppImage"
-    if [[ $REINSTALL == 0 && -x "$APPIMAGE" && "$(cat "$APPIMAGE.version" 2>/dev/null)" == "$LC3TOOLS_VERSION" ]]; then
-      skip "LC3Tools $LC3TOOLS_VERSION"
-    else
-      if ! ldconfig -p 2>/dev/null | grep -q 'libfuse\.so\.2'; then   # AppImages need FUSE 2
-        sudo apt-get install -y -qq libfuse2t64 2>/dev/null || sudo apt-get install -y -qq libfuse2 || true
+    if [[ "$ARCH" == "x86_64" ]]; then
+      say "LC3Tools $LC3TOOLS_VERSION -> $MILO_DIR/LC3Tools.AppImage"
+      APPIMAGE="$MILO_DIR/LC3Tools.AppImage"
+      if [[ $REINSTALL == 0 && -x "$APPIMAGE" && "$(cat "$APPIMAGE.version" 2>/dev/null)" == "$LC3TOOLS_VERSION" ]]; then
+        skip "LC3Tools $LC3TOOLS_VERSION"
+      else
+        if ! ldconfig -p 2>/dev/null | grep -q 'libfuse\.so\.2'; then   # AppImages need FUSE 2
+          sudo apt-get install -y -qq libfuse2t64 2>/dev/null || sudo apt-get install -y -qq libfuse2 || true
+        fi
+        curl -fsSL -o "$APPIMAGE" \
+          "https://github.com/chiragsakhuja/lc3tools/releases/download/v$LC3TOOLS_VERSION/LC3Tools-$LC3TOOLS_VERSION.AppImage"
+        chmod +x "$APPIMAGE"
+        echo "$LC3TOOLS_VERSION" > "$APPIMAGE.version"
       fi
-      curl -fsSL -o "$APPIMAGE" \
-        "https://github.com/chiragsakhuja/lc3tools/releases/download/v$LC3TOOLS_VERSION/LC3Tools-$LC3TOOLS_VERSION.AppImage"
-      chmod +x "$APPIMAGE"
-      echo "$LC3TOOLS_VERSION" > "$APPIMAGE.version"
+    else
+      say "$ARCH: no LC3Tools AppImage for this CPU."
+      echo "For LC-3, use the web simulator https://wchargin.com/lc3web/ or python grader/lc3.py"
     fi
-  else
-    say "$ARCH: no LC3Tools AppImage for this CPU."
-    echo "For LC-3, use the web simulator https://wchargin.com/lc3web/ or python grader/lc3.py"
   fi
 fi
 
@@ -125,9 +150,12 @@ fi
 "$REPO/.venv/bin/pip" install -q -r "$REPO/requirements.txt"
 
 say "Done!"
-cat <<MSG
-  Grade your work:      source .venv/bin/activate && pytest
-  Logisim:              logisim-evolution   (or your applications menu; open a new terminal first if not found)
-  LC3Tools:             $MILO_DIR/LC3Tools.AppImage
-  LC-3 from the shell:  python grader/lc3.py run some.asm --trace
-MSG
+echo "  Grade your work:      source .venv/bin/activate && python check.py   (one lesson: python check.py 0a)"
+if [[ $ARCHITECTURE == 1 ]]; then
+  echo "  Logisim:              logisim-evolution   (or your applications menu; open a new terminal first if not found)"
+  echo "  LC3Tools:             $MILO_DIR/LC3Tools.AppImage"
+  echo "  LC-3 from the shell:  python grader/lc3.py run some.asm --trace"
+else
+  echo "  Later, for trackA-architecture: run this again with --track architecture"
+fi
+[[ $TRACK_C == 1 ]] || echo "  Later, for trackB-C: run this again with --track c"

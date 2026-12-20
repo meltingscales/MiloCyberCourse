@@ -43,7 +43,7 @@ NameError: name 'nam' is not defined                        <- what: a misspelle
 
 1. Open [`errors.txt`](errors.txt) in this folder: six real-looking error messages.
 2. Open [`answers.txt`](answers.txt), answer every question, and save. Use the table above for the "kind" questions.
-3. Check: `py -m pytest -k test_0f`
+3. Check: `py check.py 0f`
 
 ## Common mistakes
 | Mistake | Fix |

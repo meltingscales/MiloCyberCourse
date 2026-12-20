@@ -39,7 +39,7 @@ only when old instructions insist.
 
 ## Your turn
 
-Open [`answers.txt`](answers.txt), answer every question using the tables above, save, then check: `py -m pytest -k test_1g`
+Open [`answers.txt`](answers.txt), answer every question using the tables above, save, then check: `py check.py 1g`
 
 ## Stop point
 🎉 That's the end of course1. **Mentor checkpoint:** go over course0 and course1 with your mentor before starting the next course.

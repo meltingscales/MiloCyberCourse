@@ -91,12 +91,32 @@ def norm(value) -> str:
     return " ".join(text.lower().split())
 
 
+def _course_folder(path: Path, base: Path) -> Path:
+    """courses/<course>/ that `path` is in (or its own folder, if it isn't under base/courses)."""
+    rel = path.resolve().relative_to(base)
+    return base / "courses" / rel.parts[1] if len(rel.parts) > 2 and rel.parts[0] == "courses" else path.parent
+
+
 def run_py(path: Path, stdin: str = "", args=(), env_extra=None, timeout: float = 30):
     env = dict(os.environ, PYTHONIOENCODING="utf-8", **(env_extra or {}))
-    return subprocess.run(
-        [sys.executable, str(path), *map(str, args)],
-        input=stdin, capture_output=True, text=True, cwd=path.parent, timeout=timeout, env=env,
-    )
+    # A reference program may save files next to itself (charts, reports). Delete whatever it creates, so the
+    # solutions checkout stays clean. (Not when grading the solutions repo itself: there SOLUTIONS is the learner.)
+    is_reference = SOLUTIONS is not None and SOLUTIONS != ROOT and path.resolve().is_relative_to(SOLUTIONS)
+    if is_reference:
+        folder = _course_folder(path, SOLUTIONS)
+        before = set(folder.rglob("*"))
+    try:
+        return subprocess.run(
+            [sys.executable, str(path), *map(str, args)],
+            input=stdin, capture_output=True, text=True, cwd=path.parent, timeout=timeout, env=env,
+        )
+    finally:
+        if is_reference:
+            for new in sorted(set(folder.rglob("*")) - before, reverse=True):  # files before their folders
+                try:
+                    new.rmdir() if new.is_dir() else new.unlink()
+                except OSError:
+                    pass
 
 
 def last_line(text: str) -> str:

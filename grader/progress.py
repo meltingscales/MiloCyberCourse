@@ -41,7 +41,8 @@ def too_early_tips(entries) -> None:
     done = {iid for iid, s in item_status(entries).items() if s == "PASS"}
     for e in entries:
         missing = [r for r in requires.get(e["id"], []) if r in requires and r not in done]
-        if e["status"] == "FAIL" and missing:
+        # (a SETUP or SYNTAX problem isn't solved by doing earlier lessons, so those keep their own message)
+        if e["status"] == "FAIL" and missing and not str(e["detail"]).startswith(("SETUP", "SYNTAX")):
             e["detail"] = f"tip: do {', '.join(missing)} first. " + str(e["detail"])
 
 
@@ -92,7 +93,7 @@ def progress_lines(entries) -> list[str]:
     lines.append(f"You are here: {next_item['id']}  {next_item['title']}   ({folder})")
     if next_item.get("minutes"):
         lo, hi = next_item["minutes"]
-        lines.append(f"  usually takes {lo}-{hi} min. Check it with:  py -m pytest -k test_{next_item['id']}")
+        lines.append(f"  usually takes {lo}-{hi} min. Check it with:  py check.py {next_item['id']}")
     if next_course["id"] == "course0" and all(status.get(i["id"]) != "PASS" for i in next_course.get("item", [])):
         if "setup" in checkpoints:
             lines.append(f"Mentor checkpoint first: {checkpoints['setup']}")

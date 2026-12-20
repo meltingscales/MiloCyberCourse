@@ -19,8 +19,8 @@ pytest grader/test_trackA_architecture.py
 Run the bootstrap script for your OS from the repo root (see [Setup](../../guide/SETUP.md)). It installs Java,
 **Logisim-evolution** (the circuit simulator), and **LC3Tools** (the LC-3 editor + simulator):
 
-* Windows: `.\scripts\bootstrap-windows.ps1` in an Administrator PowerShell
-* Linux / WSL: `bash scripts/bootstrap-linux.sh`
+* Windows: `.\scripts\bootstrap-windows.ps1 -Track architecture` in an Administrator PowerShell
+* Linux / WSL: `bash scripts/bootstrap-linux.sh --track architecture`
 
 By hand instead: Logisim-evolution <https://github.com/logisim-evolution/logisim-evolution/releases>,
 LC3Tools <https://github.com/chiragsakhuja/lc3tools/releases>. In a pinch there's an in-browser LC-3 simulator:
