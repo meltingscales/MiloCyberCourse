@@ -161,9 +161,85 @@ id = "course2"
 folder = "course2-networks"
 title = "How the internet and networks work"
 group = "core"
-status = "planned"
+status = "ready"
 requires = ["course1"]
 checkpoint_after = "networking"
+
+  [[course.item]]
+  id = "2a"
+  title = "What a network is"
+  minutes = [20, 30]
+  recalls = ["0c", "1a"]
+
+  [[course.item]]
+  id = "2b"
+  title = "IP addresses"
+  requires = ["2a"]
+  minutes = [25, 40]
+  recalls = ["2a", "1a", "0d"]
+
+  [[course.item]]
+  id = "2c"
+  title = "The same network or not"
+  requires = ["2b"]
+  minutes = [25, 40]
+  recalls = ["2b", "2a", "1c"]
+
+  [[course.item]]
+  id = "2d"
+  title = "DNS: from name to address"
+  requires = ["2c"]
+  minutes = [25, 40]
+  recalls = ["2c", "2b", "0b"]
+
+  [[course.item]]
+  id = "2e"
+  title = "Ports, TCP and UDP"
+  requires = ["2d"]
+  minutes = [30, 45]
+  recalls = ["2d", "2b", "0d"]
+
+  [[course.item]]
+  id = "2f"
+  title = "HTTP: asking for a page"
+  requires = ["2e"]
+  minutes = [40, 60]
+  recalls = ["2e", "2d", "1e"]
+
+  [[course.item]]
+  id = "2g"
+  title = "HTTPS and certificates"
+  requires = ["2f"]
+  minutes = [25, 35]
+  recalls = ["2f", "2d", "0e"]
+
+  [[course.item]]
+  id = "2h"
+  title = "Firewalls"
+  requires = ["2g"]
+  minutes = [25, 35]
+  recalls = ["2g", "2e", "2c"]
+
+  [[course.item]]
+  id = "2i"
+  title = "What happens when you open a website"
+  requires = ["2h"]
+  minutes = [20, 35]
+  recalls = ["2h", "2f", "2c"]
+
+  [[course.item]]
+  id = "2j"
+  title = "Project: network diagnosis"
+  requires = ["2i"]
+  minutes = [45, 75]
+  recalls = ["2i", "2e", "0f"]
+
+  [[course.item]]
+  id = "2k"
+  title = "The assessment"
+  requires = ["2j"]
+  minutes = [45, 75]
+  recalls = ["2j", "2g", "2d"]
 
 [[course]]
 id = "course3"

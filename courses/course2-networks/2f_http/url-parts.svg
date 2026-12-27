@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 632 130" width="632" height="130" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">The parts of a URL</title>
+  <desc id="d">https is the protocol, shop.example.com the host, 443 the port, /cart the path, item=42 the query.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="632" height="130" rx="8" fill="#ffffff"/>
+  <rect x="25" y="40" width="70.5" height="38" fill="#fde8dc" stroke="#33506b" stroke-width="1.5"/>
+  <text x="27" y="66" font-size="22" textLength="66.5" fill="#16232f">https</text>
+  <text x="60.25" y="104" text-anchor="middle" fill="#16232f" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">protocol</text>
+  <text x="100.5" y="66" font-size="22" textLength="39.900000000000006" fill="#16232f">://</text>
+  <rect x="145.4" y="40" width="216.8" height="38" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="147.4" y="66" font-size="22" textLength="212.8" fill="#16232f">shop.example.com</text>
+  <text x="253.8" y="104" text-anchor="middle" fill="#16232f" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">host</text>
+  <rect x="365.20000000000005" y="40" width="57.2" height="38" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="367.20000000000005" y="66" font-size="22" textLength="53.2" fill="#16232f">:443</text>
+  <text x="393.80000000000007" y="104" text-anchor="middle" fill="#16232f" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">port</text>
+  <rect x="425.40000000000003" y="40" width="70.5" height="38" fill="#fde8dc" stroke="#33506b" stroke-width="1.5"/>
+  <text x="427.40000000000003" y="66" font-size="22" textLength="66.5" fill="#16232f">/cart</text>
+  <text x="460.65000000000003" y="104" text-anchor="middle" fill="#16232f" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">path</text>
+  <rect x="498.90000000000003" y="40" width="110.4" height="38" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="500.90000000000003" y="66" font-size="22" textLength="106.4" fill="#16232f">?item=42</text>
+  <text x="554.1" y="104" text-anchor="middle" fill="#16232f" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">query</text>
+</svg>

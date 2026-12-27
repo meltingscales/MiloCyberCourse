@@ -1,6 +1,7 @@
 """trackG's projects catch the usual mistakes, and an assessment part passes with version A or version B."""
 import pytest
 
+import helpers
 import sqlrun
 import test_trackG_sql as t
 import trackg_data
@@ -49,15 +50,15 @@ def either(monkeypatch, tmp_path, a: str, b: str):
     files = {"a": a, "b": b}
     for name, text in files.items():
         (tmp_path / name).write_text(text)
-    monkeypatch.setattr(t, "STRICT", False)
-    monkeypatch.setattr(t, "learner", lambda rel: tmp_path / rel)
-    monkeypatch.setattr(t, "has_fillmein", lambda rel: "FILLMEIN" in (tmp_path / rel).read_text())
+    monkeypatch.setattr(helpers, "STRICT", False)
+    monkeypatch.setattr(helpers, "learner", lambda rel: tmp_path / rel)
+    monkeypatch.setattr(helpers, "has_fillmein", lambda rel: "FILLMEIN" in (tmp_path / rel).read_text())
     notes = []
 
     def grade(rel):
         assert files[rel] == "right", f"{rel} is {files[rel]}"
 
-    t.either(notes.append, grade, "a", "b")
+    helpers.either(notes.append, grade, "a", "b")
     return notes
 
 

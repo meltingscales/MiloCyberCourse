@@ -35,7 +35,7 @@ they ask about has passed (`grader/recall.py`).
 | **PATH and how commands are found** | 1f | F1 (`.\script.ps1`), the setup check | course4, course8 (`$PATH` on Linux) |
 | **Reading errors; kinds of problem** | 0f | 1f ("not recognized"), F1, the grader's `SETUP:`/`SYNTAX:` labels, [When you're stuck](../guide/WHEN-YOU-ARE-STUCK.md), p1d (debugger) | course4 (tracebacks) |
 | **Shells and terminals** | 1a, 1g | trackF (PowerShell scripts), trackB (bash in WSL) | course8 |
-| **Local vs remote** | 0c | p0b (SSH: logging in to another computer) | course2 (networks), course8 |
+| **Local vs remote** | 0c | 2a (clients and servers), 2b (localhost), p0b (SSH: logging in to another computer) | course8 |
 | **Automation: write it once, run it often** | 1a ("why type?") | F1 (scripts), every trackF and p4 item | course9 |
 | **Variables, conditions, loops** | F1, F3 (PowerShell) | p1a–p1f (Python), A2i (a loop in assembly), C6 (loops over data structures) | course5: one lesson each, with "you met this in F3" links |
 | **Functions** | F8 | p1f, B3 (C functions), C6 (methods) | course5 |
@@ -50,6 +50,12 @@ they ask about has passed (`grader/recall.py`).
 | **Passwords and authentication** | 0e (accounts), F6 (brute force) | G10 (guessed passwords, spraying, accounts of leavers), p4e (leaked passwords), p0b (keys instead of passwords) | course3 (hashing), trackE (crypto) |
 | **Encodings and file formats** | 0b, F7 (zip, XML) | A2f (binary/hex), B3c, the UTF-16 note in 1d | course3 (encoding vs encryption vs hashing), trackE |
 | **Memory and data structures** | p1b (lists) | C6a (dynamic array), A2k (an array in LC-3), B3b (`malloc`), B3e (overflowing a buffer) | course5 (lists) |
+| **Addresses: who is this?** | 2b (private or public), 2c (same network?) | 2h (firewall rules), 2j, F6 and G10 (source addresses in a log), p4c, p4d | course7, course8 |
+| **Reading a name or link** | 2d (from the right) | 2g (certificates are about names), p4l (phishing triage) | course3, course7 |
+| **Ports and listening programs** | 2e | 2h, 2j, p0b (SSH, port 22) | course8 (services) |
+| **HTTP: requests, headers, status codes** | 2f | 2i, p4c (web access log) | course7, trackD |
+| **Layers: no single control is enough** | 2h (what a firewall can't do), 2c (segmentation) | 2g (the lock isn't trust) | course3 (defense in depth), course8 |
+| **Diagnose step by step, near to far** | 0f (kinds of problem) | 1f ("not recognized"), 2j (the checklist), p1d (debugger) | course4, course8 |
 
 ## When you add or change a lesson
 

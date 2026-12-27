@@ -1,0 +1,32 @@
+# 2f: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 2f
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Start the practice server and open http://localhost:8080/news in your browser. What is the code word?
+q1: FILLMEIN
+
+# q2. Run   curl.exe -i http://localhost:8080/   One response HEADER has a code word. Which word?
+q2: FILLMEIN
+
+# q3. The page's HTML has a comment that the browser doesn't show. What is the code word in it?
+q3: FILLMEIN
+
+# q4. Which status code do you get for http://localhost:8080/staff-only ?
+q4: FILLMEIN
+
+# q5. And for a page that doesn't exist, like http://localhost:8080/nothing ?
+q5: FILLMEIN
+
+# q6. Ask for http://localhost:8080/old-news with curl.exe -i. To which path does the server send you?
+q6: FILLMEIN
+
+# q7. A website gives status 500. Whose problem is it, most likely?
+#    a) yours: you typed something wrong   b) the server's   c) your Wi-Fi's   d) DNS
+q7: FILLMEIN
+
+# q8. In   https://shop.example.com/cart?item=42   which part is the path?
+q8: FILLMEIN
+
+# q9. /robots.txt says   Disallow: /staff-only   Does that protect the page?
+#    a) yes, it's locked   b) no: it's only a polite request to search engines, and it even tells everyone the page exists
+q9: FILLMEIN

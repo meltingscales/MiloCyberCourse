@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 170" width="700" height="170" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">Read a name from the right</title>
+  <desc id="d">In paypal.com.account-check.example, the registered name is account-check.example. The part paypal.com is only decoration.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="700" height="170" rx="8" fill="#ffffff"/>
+  <text x="25" y="60" font-size="20" fill="#7b8894">https://paypal.com.<tspan fill="#b3400e" font-weight="bold">account-check.example</tspan>/login</text>
+  <path d="M250 78 L493 78" stroke="#b3400e" stroke-width="2.5" fill="none"/>
+  <text x="372" y="105" text-anchor="middle" fill="#b3400e" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">who owns it</text>
+  <text x="140" y="105" text-anchor="middle" fill="#5a6975" font-size="16" font-family="Segoe UI, Arial, sans-serif">anything they like</text>
+  <text x="25" y="148" text-anchor="start" fill="#16232f" font-size="16" font-family="Segoe UI, Arial, sans-serif">Find the first single / after https:// and look at what&#x27;s just before it.</text>
+</svg>

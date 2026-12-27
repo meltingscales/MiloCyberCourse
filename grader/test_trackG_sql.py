@@ -7,7 +7,7 @@ import pytest
 
 import sqlrun
 import trackg_data as data
-from helpers import GRADED, STRICT, check_answers, has_fillmein, learner, read_text_any, reference
+from helpers import check_answers, check_assessment, either, has_fillmein, learner, read_text_any, reference
 
 C = "trackG-sql"
 P = f"courses/{C}"
@@ -320,22 +320,6 @@ PARTS = [("a1_long_books", "b1_new_members", True, "G1, G2"), ("a2_big_genres", 
          ("a5_fines_per_member", "b5_lost_books", False, "G6, G7"), ("a6_reading_time", "b6_long_loans", True, "G4, G7")]
 
 
-def either(note, grade, a: str, b: str):
-    """Pass when version A or version B is right. B only counts once it's finished; then its problem is the one shown."""
-    if STRICT:  # the reference: both must be right
-        grade(a)
-        return grade(b)
-    versions = [("A", a)] if has_fillmein(b) or not learner(b).exists() else [("B", b), ("A", a)]
-    problem = None
-    for version, rel in versions:
-        try:
-            grade(rel)
-            return note(f"version {version} is right")
-        except (AssertionError, pytest.fail.Exception) as err:
-            problem = problem or err
-    raise problem
-
-
 @pytest.mark.parametrize("a, b, ordered, lessons", [
     pytest.param(a, b, ordered, lessons, id=a.split("_")[0][1:], marks=pytest.mark.item(
         C, "G12", "assessment", files=[f"{A12}/{a}.sql"], retake=[f"{A12}/{b}.sql"])) for a, b, ordered, lessons in PARTS])
@@ -350,10 +334,4 @@ def test_G12_query(note, a, b, ordered, lessons):
 
 @pytest.mark.item(C, "G12", "assessment", files=[f"{A12}/quiz_a.txt"], retake=[f"{A12}/quiz_b.txt"])
 def test_G12_quiz(note):
-    def grade(rel):
-        try:
-            check_answers(rel)
-        except AssertionError as err:
-            lessons = dict.fromkeys(a.hint.split(":")[0] for a in GRADED[rel] if a.status == "wrong")
-            pytest.fail((f"Worth rereading: {', '.join(lessons)}. " if lessons else "") + str(err), pytrace=False)
-    either(note, grade, f"{A12}/quiz_a.txt", f"{A12}/quiz_b.txt")
+    either(note, check_assessment, f"{A12}/quiz_a.txt", f"{A12}/quiz_b.txt")

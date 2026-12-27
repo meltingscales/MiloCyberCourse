@@ -1,0 +1,67 @@
+# 2k: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 2k
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Which one is a server?
+#    a) a program that waits for requests and answers them   b) the fastest PC in the office   c) a browser   d) a network cable
+q1: FILLMEIN
+
+# q2. Which device passes data from your home network to the internet?
+#    a) a switch   b) the router   c) the printer   d) the browser
+q2: FILLMEIN
+
+# q3. Private or public: 192.168.50.2
+q3: FILLMEIN
+
+# q4. Private or public: 198.51.100.2
+q4: FILLMEIN
+
+# q5. A program connects to 127.0.0.1. Which computer is that?
+#    a) the router   b) the same computer   c) the DNS server   d) nobody's
+q5: FILLMEIN
+
+# q6. 10.1.2.3 and 10.1.9.3, both with mask 255.255.255.0. On the same network? (yes or no)
+q6: FILLMEIN
+
+# q7. A laptop has the address 169.254.7.7. What happened?
+#    a) it's on the internet directly   b) it asked for an address, and no DHCP server answered   c) it was hacked   d) nothing special
+q7: FILLMEIN
+
+# q8. nslookup says "Non-existent domain". What do you check first?
+#    a) the spelling of the name   b) the firewall   c) the cable   d) the certificate
+q8: FILLMEIN
+
+# q9. Who owns   microsoft.com.help-desk.example ?
+#    a) Microsoft   b) the owner of help-desk.example
+q9: FILLMEIN
+
+# q10. Which port does plain HTTP normally use?
+q10: FILLMEIN
+
+# q11. A file download has to arrive complete. TCP or UDP?
+q11: FILLMEIN
+
+# q12. You ask for a page and get 404. What does that mean?
+#    a) the server is down   b) the server is fine, but it has no such page   c) you're not allowed   d) DNS failed
+q12: FILLMEIN
+
+# q13. What is the host in   https://files.example.org/reports/may.pdf ?
+q13: FILLMEIN
+
+# q14. What does the lock in your browser prove?
+#    a) the company is honest   b) the connection is encrypted, to the name in the address bar   c) the site has no viruses   d) your password is strong
+q14: FILLMEIN
+
+# q15. Firewall rules: 1) block port 22 from anywhere  2) allow everything. Someone connects to port 22. Allow or block?
+q15: FILLMEIN
+
+# q16. What does the browser need FIRST to open   https://www.example.com   for the first time?
+#    a) the page   b) the certificate   c) the address, from DNS   d) a password
+q16: FILLMEIN
+
+# q17. Which command shows where you are in the folders? (terminal)
+q17: FILLMEIN
+
+# q18. Why shouldn't you work as administrator all day?
+#    a) it's slower   b) any bad program you open gets those rights too   c) Windows forbids it   d) it costs money
+q18: FILLMEIN

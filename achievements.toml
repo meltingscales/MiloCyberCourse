@@ -54,6 +54,18 @@ text = "Finish terminal foundations (course1)"
 needs = ["course1"]
 
 [[achievement]]
+id = "connected"
+title = "Connected"
+text = "Finish networks, assessment included (course2)"
+needs = ["course2"]
+
+[[achievement]]
+id = "first-responder"
+title = "It's always DNS"
+text = "Solve five network problems with one checklist (2j)"
+needs = ["2j"]
+
+[[achievement]]
 id = "first-script"
 title = "Automator"
 text = "Write your first script (F1)"

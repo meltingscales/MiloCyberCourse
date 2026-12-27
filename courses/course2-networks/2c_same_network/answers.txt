@@ -1,0 +1,32 @@
+# 2c: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 2c
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Your PC is 192.168.1.23 with mask 255.255.255.0. Which computer is on the same network?
+#    a) 192.168.2.23   b) 192.168.1.200   c) 10.0.1.23   d) 203.0.113.23
+q1: FILLMEIN
+
+# q2. How do you write the mask 255.255.255.0 in the short way?
+#    a) /8   b) /16   c) /24   d) /32
+q2: FILLMEIN
+
+# q3. Look at devices.txt. Which device got NO address from DHCP? (its name)
+q3: FILLMEIN
+
+# q4. Look at devices.txt. Which device is on a different network than the others, but has a normal address? (its name)
+q4: FILLMEIN
+
+# q5. Your PC wants to reach 203.0.113.80. Where does it send the data first?
+#    a) straight to 203.0.113.80   b) to the default gateway   c) to every computer   d) to 127.0.0.1
+q5: FILLMEIN
+
+# q6. What does DHCP do?
+#    a) it encrypts your data   b) it gives a device its address and settings by itself   c) it blocks attackers   d) it turns names into addresses
+q6: FILLMEIN
+
+# q7. The mask is 255.255.0.0 (/16). Are 10.5.1.9 and 10.5.200.9 on the same network? (yes or no)
+q7: FILLMEIN
+
+# q8. Why would a company put its security cameras on a different network than its office PCs?
+#    a) cameras need faster internet   b) if a camera is broken into, the attacker isn't on the same network as the PCs   c) there are too few addresses   d) it looks tidier
+q8: FILLMEIN

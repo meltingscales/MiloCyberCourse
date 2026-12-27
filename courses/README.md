@@ -15,7 +15,7 @@ One exception: course7-practicalSecurity can be started any time after course3.
 
 - ✅ **[course0-computerFoundations](course0-computerFoundations/README.md)**: what an operating system does, files and programs, processes, users and admin rights, reading errors, a glossary
 - ✅ **[course1-terminal](course1-terminal/README.md)**: the shell, the prompt, folders and paths, running programs, PATH, "command not found"
-- 🚧 **course2-networks**: clients and servers, IP addresses, DNS, ports, TCP/UDP, HTTP and HTTPS, what happens when you open a website
+- ✅ **[course2-networks](course2-networks/README.md)**: clients and servers, IP addresses, DNS, ports, TCP/UDP, HTTP and HTTPS, what happens when you open a website
 - 🚧 **course3-securityFoundations**: threats, vulnerabilities and risk, authentication vs authorization, hashing vs encryption, phishing, logs, ethics
 - 🚧 **course4-devEnvironment**: VS Code, source files, running a program, choosing the Python interpreter, reading error messages, the debugger, a setup check
 - 🚧 **course5-pythonFromZero**: Python one concept at a time, with the old course1 projects as milestones

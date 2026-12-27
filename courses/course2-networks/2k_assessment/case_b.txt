@@ -1,0 +1,24 @@
+# 2k: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 2k
+# Multiple choice: write just the letter, like  q1: b
+
+# c1. Read output-b.txt. What is the address of the DNS server that this PC uses?
+c1: FILLMEIN
+
+# c2. Does the PC reach its router? (yes or no)
+c2: FILLMEIN
+
+# c3. Does the PC reach an address on the internet? (yes or no)
+c3: FILLMEIN
+
+# c4. What does nslookup say? (two words)
+#    Write the words that say nobody answered.
+c4: FILLMEIN
+
+# c5. What is the cause?
+#    a) DNS   b) no address from DHCP   c) the website is down   d) the internet provider   e) the PC's clock
+c5: FILLMEIN
+
+# c6. Other PCs use the DNS server 10.20.5.53, and they work fine. What is the smallest fix?
+#    a) a new PC   b) set this PC's DNS server right (or let DHCP do it)   c) restart the internet   d) turn off the firewall
+c6: FILLMEIN

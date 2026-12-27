@@ -23,7 +23,7 @@ make a mess, GitHub Desktop's **Discard changes** puts the folder back. Check a 
 | 1f | [PATH and "not recognized"](1f_path/README.md) | how the shell finds programs; `.\` | 20–30 min |
 | 1g | [Different shells](1g_shells/README.md) | PowerShell, cmd, Git Bash, WSL, Linux side by side | 15–25 min |
 
-**Next course:** course2: networks (🚧 being written; see the [course list](../README.md)).
+**Next course:** [course2: networks](../course2-networks/README.md).
 **Open now:** [trackF: PowerShell for Windows](../trackF-powershell/README.md), an optional track that turns these commands into useful scripts.
 
 ## Connects to

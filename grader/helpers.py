@@ -294,3 +294,29 @@ def check_answers(rel: str) -> int:
                 for a in graded if a.status != "right"]
     assert not problems, f"{len(problems)}/{len(ref)} to fix: " + "; ".join(problems)
     return len(ref)
+
+
+# ---------- course assessments: version A, and version B for a retake ----------
+def either(note, grade, a: str, b: str):
+    """Pass when version A or version B is right. B only counts once it's finished; then its problem is the one shown."""
+    if STRICT:  # the reference: both must be right
+        grade(a)
+        return grade(b)
+    versions = [("A", a)] if has_fillmein(b) or not learner(b).exists() else [("B", b), ("A", a)]
+    problem = None
+    for version, rel in versions:
+        try:
+            grade(rel)
+            return note(f"version {version} is right")
+        except (AssertionError, pytest.fail.Exception) as err:
+            problem = problem or err
+    raise problem
+
+
+def check_assessment(rel: str) -> None:
+    """check_answers, with the lessons to reread in front. Every #hint in an assessment starts with a lesson id: `2d: ...`."""
+    try:
+        check_answers(rel)
+    except AssertionError as err:
+        lessons = dict.fromkeys(a.hint.split(":")[0] for a in GRADED[rel] if a.status == "wrong")
+        pytest.fail((f"Worth rereading: {', '.join(lessons)}. " if lessons else "") + str(err), pytrace=False)

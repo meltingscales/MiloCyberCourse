@@ -28,6 +28,7 @@ Also, for every lesson:
 
 ## README.md sections (all required; keep each short)
 
+A course ends with an **assessment** item in two versions (models: 2k and G12; see CLAUDE.md).
 A course's own README (not a lesson's) ends with **Connects to**: where its ideas come back in other courses, from the
 [concept map](CONCEPT-MAP.md).
 
@@ -36,7 +37,8 @@ A course's own README (not a lesson's) ends with **Connects to**: where its idea
 2. **Remember?** (spaced recall; every lesson except a path's first): 2–3 questions with the answer hidden in `<details>`, from the
    previous lesson or two, one 3–6 lessons back, and one from an earlier course. List those lesson ids in `recalls` in `curriculum.toml`.
    How to choose them, and which ideas connect: the [concept map](CONCEPT-MAP.md).
-3. **You will be able to**: 2–4 learning objectives.
+3. **Why it matters**: one or two sentences with a concrete security or everyday example.
+   Then **You will be able to**: 2–4 learning objectives.
 4. **New words**: each term defined in one or two plain sentences, linked to its Glossary entry.
 5. **The idea**: the concept explained directly, with an analogy from everyday or office work where it helps.
    External links go in "Want more?" at the end, never in place of the explanation.
@@ -50,6 +52,7 @@ A course's own README (not a lesson's) ends with **Connects to**: where its idea
 11. **Time**: a typical range ("20–40 min"), plus: "if you're past double this, stop and ask your mentor; that's information, not failure."
 12. **Quick quiz**: 3–5 questions on this lesson's ideas, graded with `check_answers` (`quiz.txt`). In a lesson whose exercise already is an
    `answers.txt` with questions, that is the quiz. Ask about the idea in a new example, not for a sentence from the page.
+    **Explain it back**: one question to answer out loud, with a model answer in `<details>`. Not graded; the mentor can ask it at a checkpoint.
 13. **Stop point**: "Good place to stop" or "Keep going", and any mentor checkpoint.
 14. **Optional challenge**: clearly marked; never needed for later lessons.
 
@@ -86,6 +89,9 @@ Answer in your head first, then open the answer. Bringing an old idea back is wh
 2. From trackF's F3: what did `if` / `elseif` / `else` do in the tidy script?
    <details><summary>Answer</summary>Picked one folder per file: only the first matching branch runs. Python's <code>if</code>/<code>elif</code>/<code>else</code> is the same idea.</details>
 
+## Why it matters
+...
+
 ## You will be able to
 - ...
 
@@ -114,6 +120,14 @@ Fill in `exercise.py`. It must ... (exact spec). Check: `py check.py 5d`
 | `can't open file 'exercise.py'` | wrong folder | ... |
 
 If you've been at this for more than 80 minutes, stop and ask your mentor; that's information, not failure.
+
+## Quick quiz
+Answer the questions in [`quiz.txt`](quiz.txt) without looking back. Save, then check: `py check.py 5d`.
+
+## Explain it back
+...
+
+<details><summary>One good answer</summary>...</details>
 
 ## Stop point
 ✅ Good place to stop for today.

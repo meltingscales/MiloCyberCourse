@@ -1,0 +1,31 @@
+# 2b: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 2b
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Open ipconfig.txt. What is this computer's IPv4 address?
+q1: FILLMEIN
+
+# q2. And the address of its router? (Windows calls it the Default Gateway.)
+q2: FILLMEIN
+
+# q3. Which one is a PRIVATE address?
+#    a) 203.0.113.9   b) 10.0.0.5   c) 198.51.100.7   d) 8.8.8.8
+q3: FILLMEIN
+
+# q4. Private or public: 172.20.1.4
+q4: FILLMEIN
+
+# q5. Private or public: 172.40.1.4
+q5: FILLMEIN
+
+# q6. What is 127.0.0.1?
+#    a) the router   b) this computer itself   c) the internet provider   d) an error
+q6: FILLMEIN
+
+# q7. Which of these can't be an IPv4 address?
+#    a) 10.0.0.255   b) 192.168.300.1   c) 1.1.1.1   d) 172.16.0.9
+q7: FILLMEIN
+
+# q8. Your PC says it's 192.168.1.23, but a website says you're 203.0.113.45. Why?
+#    a) one of them is wrong   b) the website sees your router's public address   c) you were hacked   d) the website is in another country
+q8: FILLMEIN

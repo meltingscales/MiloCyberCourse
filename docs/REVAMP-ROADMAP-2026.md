@@ -6,6 +6,15 @@
 [Development Addendum 02](MiloCyberCourse_Development_Addendum_02.docx.md) ("the addendum" below). Read both first. This file turns them into work.
 **Status:** started 2026-12-17. Tick the checkboxes as phases land, and record decisions in the [decision log](#decision-log).
 
+**Where we are (2026-12-27):** course0, course1, course2, trackF and trackG are ready. Daily review, XP and badges, the website and the "My answers" page work.
+Nothing has been piloted with Milo yet, and three courses are waiting for that.
+
+**Next, in this order:**
+1. **Pilot** course0 and course1 with Milo (Phases 0 and 1), and fix what blocks. Content can go on meanwhile, but not far: see the rule at the top of [Phases](#phases).
+2. **The rest of Phase 1b:** assessments for course0 and course1, the new template sections in their lessons, `py feedback.py`, and hints in layers.
+3. **`course3-securityFoundations`** (Phase 3), which opens course7.
+4. **course4 and course5** (Phase 2): the next step on the core path, and the biggest piece of work.
+
 ## The problem in one paragraph
 
 The course was written for someone who is already a junior programmer. Milo starts from **everyday computer literacy**.
@@ -246,7 +255,7 @@ Objectives are a layer of metadata on top of the lessons. Lessons don't turn int
 
 | Certification | Role | Courses | Gaps visible already |
 |---------------|------|---------|----------------------|
-| CompTIA Network+ | priority | 2, plus 1 and labs | subnetting, routing, switching and wireless go beyond the Phase 3 plan for course2 |
+| CompTIA Network+ | priority | 2, plus 1 and labs | course2 gives a taste of masks, DHCP, NAT and segmentation; calculating subnets, routing protocols, switching (VLANs) and wireless aren't covered |
 | CompTIA Security+ | priority | 3, 7, 8 | governance, risk and architecture need more than course3's current list |
 | ISC2 CC | optional milestone | 2, 3, 7 | access management, cloud basics |
 | CompTIA A+ (both exams) | optional | 0, 1, 8 | hardware, peripherals and support procedures: no course covers them |
@@ -301,19 +310,20 @@ Ordered by Milo's priority list. Each phase ends with a pilot (below) before the
 - [ ] **Mentor checkpoints:** after setup (checkpoint 0) and after `course1-terminal`.
 
 ### Phase 1b: retrofit courses 0 and 1 *(addendum patches 00, 02, 03, 05)*
-Courses 0 and 1 are the pilot for the addendum. Finish and try this with Milo before writing Phase 2 lessons in the new format.
+Courses 0 and 1 are the pilot for the addendum. Finish and try this with Milo before writing Phase 2 lessons in the new format. (course2 was written first anyway, so that the path doesn't stop after course1: see the decision log.)
 
 **Lesson template** (extend `docs/LESSON-TEMPLATE.md`; most of the addendum's ten components are already in it):
-- [ ] Add **Why it matters** (one concrete security or everyday example), and a **readiness check** under "Before you start": one or two quick
+- [x] Add **Why it matters** (one concrete security or everyday example) to the template (2026-12-27; course2 has it).
+- [ ] Add a **readiness check** under "Before you start": one or two quick
       questions, with a link to the lesson to reread if they don't go well.
-- [ ] Add **Picture**: a labeled diagram, annotated screenshot or side-by-side comparison where it helps. Every picture has a text version, the
+- [x] Add **Picture** (2026-12-27; in every lesson of course0, 1, 2 and trackG): a labeled diagram, annotated screenshot or side-by-side comparison where it helps. Every picture has a text version, the
       lesson still works when images don't load, and simulated output is labeled as simulated. Use Mermaid for flows and SVG where the layout matters (owner decision);
       check that they show up in the VS Code preview Milo uses as well as on GitHub and the website. First two: 0a (Mermaid) and 1c (SVG).
 - [ ] Demo and guided practice state where to start, what each step is for, what success looks like, and how to reset.
 - [ ] "Your turn" is similar to the guided task but not identical, with less help.
-- [ ] Add **Explain it back**: one teach-back or prediction prompt with a model answer to compare with. It isn't graded; the mentor can ask for it at a checkpoint.
+- [x] Add **Explain it back** to the template (2026-12-27; course2 has it): one teach-back or prediction prompt with a model answer to compare with. It isn't graded; the mentor can ask for it at a checkpoint.
 - [ ] End each lesson with the feedback command (below).
-- [ ] Bring 0a–0f and 1a–1g up to the new template. Released `answers.txt` files stay as they are, so Milo's answers survive the sync.
+- [ ] Bring 0a–0f and 1a–1g up to the new template (they still lack Why it matters and Explain it back). course2 still needs the readiness check, layered hints and feedback command, once those exist. Released `answers.txt` files stay as they are, so Milo's answers survive the sync.
 
 **Help** (patch 03):
 - [ ] **Hints in layers:** `py check.py 0b --hint` shows the next layer each time: a nudge, then the tool or lesson to look at, then a partial example, then the
@@ -345,10 +355,10 @@ Courses 0 and 1 are the pilot for the addendum. Finish and try this with Milo be
 - [ ] **Mentor checkpoint:** after the first programming module.
 
 ### Phase 3: networks, security foundations, practical security *(priority 6)*
-- [ ] `course2-networks` and `course3-securityFoundations` from the feedback's Course 1 and 2 lists. Mainly concepts, so mostly
-      README + quizzes, plus deterministic offline hands-on tasks: read a saved HTTP request/response and answer questions;
-      read saved `nslookup`/`ping`/`tracert` output; tell private from public IPs; label encode / hash / encrypt examples.
-      Allowed on CI: Python's stdlib against a local server the grader starts (never the real internet).
+- [x] `course2-networks` (2026-12-27): 2a–2k, the feedback's whole Course 1 list, a taste of Network+ (masks, DHCP, NAT, segmentation), a diagnosis project and an assessment.
+- [ ] `course3-securityFoundations` from the feedback's Course 2 list. Mainly concepts, so mostly
+      README + quizzes, plus deterministic offline hands-on tasks: label encode / hash / encrypt examples, sort controls and risks, read a short log,
+      put the steps of an incident in order. It builds on course2: segmentation (2c), certificates (2g), firewalls (2h). Ends with an assessment (versions A and B).
 - [ ] `course7-practicalSecurity`: the feedback's Course 6 list, with no or very little code (it can run before or alongside course5).
       Light versions of 4d (read a login log by eye, find the repeated failures), 4e (compare passwords), 4l (phishing indicators),
       plus `Get-FileHash`/`sha256sum`, browser certificate inspection, and an incident timeline. Same safe synthetic data rules as course4.
@@ -399,7 +409,8 @@ All of it lives in the **CLI** (owner decision 2026-12-27), as part of the progr
 - [ ] Skill level per concept (Phase 8's table) in the tree, once there is evidence beyond passed lessons and reviews.
 - [x] **XP and levels** (Beginner, Apprentice, Practitioner) for first success and delayed recall (2026-12-27); cumulative assessments join as lessons of their own. Each piece of evidence counts once, so repeating it earns nothing.
 - [x] **Badges and the daily recall quest** (2026-12-27). Add a badge with each new course.
-- [ ] A weekly mixed lab, optional side quests, badges for network diagnosis and a simulated investigation, and an end-of-course "boss battle", which *is* that course's cumulative review.
+- [x] Badges for network diagnosis (2j) and a simulated investigation (G10) (2026-12-27).
+- [ ] A weekly mixed lab, optional side quests, and an end-of-course "boss battle", which *is* that course's cumulative review.
 - [x] No streak loss, no penalty for a break, no speed rewards. Badges are kept for good and shown separately from *current* mastery.
 
 ### Phase 8: assessment, capstones and role readiness *(addendum patch 06)*
@@ -413,12 +424,12 @@ Skill levels, used by the review, the skill tree and the coverage report:
 | Transfer | uses it on a new problem, explains the choice, troubleshoots | cumulative lab or capstone, with mentor sign-off |
 
 - [ ] **Quiz at the end of every lesson** (owner request 2026-12-27): 3–5 questions on that lesson's ideas, `quiz.txt`, graded with `check_answers`. In course0 and course1 most lessons' `answers.txt`
-      already is one; check that each covers every main idea, and add a `quiz.txt` to the mainly hands-on ones (1d, 1e) and to trackF.
+      already is one (course2 and trackG have them everywhere); check that each covers every main idea, and add a `quiz.txt` to the mainly hands-on ones (1d, 1e) and to trackF.
 - [ ] **Assessment at the end of every course** (owner request 2026-12-27), its own item in `curriculum.toml`, written with the course: 15–25 questions covering every lesson plus a few from earlier courses,
       and an independent hands-on task. Two or more versions, so a retake has fresh questions. The result names the lessons to reread, not only a score. The mentor talk about blockers comes after it.
-      Start with course0 and course1. This is also Phase 7's "boss battle".
+      Done for trackG (G12) and course2 (2k), with shared helpers (`either`, `check_assessment`). Still to do: course0, course1, trackF, then each new course. This is also Phase 7's "boss battle".
 - [ ] **Mentor sign-offs** recorded in the state file against a short written rubric: reasoning, accuracy, safety, communication.
-- [ ] **Portfolio:** network diagnosis report, synthetic log investigation, incident timeline, Python or PowerShell security report, and lab vulnerability remediation summary. Each belongs to the course that teaches it (course2, 7, 7, 9/trackF, 8).
+- [ ] **Portfolio** (the network diagnosis report is in 2j; the rest is open): network diagnosis report, synthetic log investigation, incident timeline, Python or PowerShell security report, and lab vulnerability remediation summary. Each belongs to the course that teaches it (course2, 7, 7, 9/trackF, 8).
 - [ ] **Capstone:** a fictional or authorized environment with incomplete information and a written scope. No testing of third-party systems.
 - [ ] **Role map:** likely junior duties at Drakonix Systems (security operations, automation, vulnerabilities, risk/compliance) matched to lessons and evidence. Needs open decision 7. Production work stays authorized and supervised.
 
@@ -481,6 +492,7 @@ It's Milo's **highest-priority learning feature**, so it is part of Phase 1b.
 
 | Date       | Decision | By |
 |------------|----------|----|
+| 2026-12-27 | `course2-networks` built (2a–2k), before the rest of Phase 1b, because the core path stopped after course1. Hands-on work uses the learner's own commands plus a local practice server (127.0.0.1 only); questions use saved, made-up output. It follows the new template parts (Why it matters, Explain it back) and ends with an assessment in two versions. | Claude, for Henry |
 | 2026-12-27 | trackG finished: projects G9–G11 (each adds one new idea: `WITH`, a self-join, `CROSS JOIN`) and the first course assessment, G12. An assessment has a version A and B; each part passes when either is right, and a wrong part names the lessons to reread. Reuse this pattern for course0 and course1. | Claude, for Henry |
 | 2026-12-27 | trackG's first part built (G1–G8). Learners run queries with `py sql.py G1`; each query gets a fresh in-memory copy of made-up data, so nothing to install or break. The grader also runs them on other data. | Claude, for Henry |
 | 2026-12-27 | CI grades in 4 processes at once (pytest-xdist). Learners' own runs stay as they are: nothing extra to install. | Henry |
