@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 265" width="740" height="265" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">A join can repeat rows</title>
+  <desc id="d">Trip 1 took 10 hours and has 3 catches. After the join, 10 hours is there 3 times, and SUM gives 30.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="740" height="265" rx="8" fill="#ffffff"/>
+  <text x="20" y="40" text-anchor="start" fill="#16232f" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">trips</text>
+  <rect x="20" y="50" width="55" height="30" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="30" y="70" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold">trip</text>
+  <rect x="75" y="50" width="75" height="30" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="85" y="70" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold">hours</text>
+  <rect x="20" y="80" width="55" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="30" y="100" text-anchor="start" fill="#16232f" font-size="15">1</text>
+  <rect x="75" y="80" width="75" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="85" y="100" text-anchor="start" fill="#16232f" font-size="15">10</text>
+  <text x="20" y="145" text-anchor="start" fill="#16232f" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">catches</text>
+  <rect x="20" y="155" width="55" height="25" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="30" y="175" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold">trip</text>
+  <rect x="75" y="155" width="95" height="25" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="85" y="175" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold">fish</text>
+  <rect x="20" y="180" width="55" height="25" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="30" y="200" text-anchor="start" fill="#16232f" font-size="15">1</text>
+  <rect x="75" y="180" width="95" height="25" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="85" y="200" text-anchor="start" fill="#16232f" font-size="15">cod</text>
+  <rect x="20" y="205" width="55" height="25" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="30" y="225" text-anchor="start" fill="#16232f" font-size="15">1</text>
+  <rect x="75" y="205" width="95" height="25" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="85" y="225" text-anchor="start" fill="#16232f" font-size="15">sole</text>
+  <rect x="20" y="230" width="55" height="25" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="30" y="250" text-anchor="start" fill="#16232f" font-size="15">1</text>
+  <rect x="75" y="230" width="95" height="25" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="85" y="250" text-anchor="start" fill="#16232f" font-size="15">plaice</text>
+  <path d="M205 130 L275 130" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <text x="300" y="40" text-anchor="start" fill="#16232f" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">joined</text>
+  <rect x="300" y="50" width="55" height="30" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="310" y="70" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold">trip</text>
+  <rect x="355" y="50" width="75" height="30" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="365" y="70" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold">hours</text>
+  <rect x="430" y="50" width="95" height="30" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="440" y="70" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold">fish</text>
+  <rect x="300" y="80" width="55" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="310" y="100" text-anchor="start" fill="#16232f" font-size="15">1</text>
+  <rect x="355" y="80" width="75" height="30" fill="#fde8dc" stroke="#33506b" stroke-width="1.5"/>
+  <text x="365" y="100" text-anchor="start" fill="#16232f" font-size="15">10</text>
+  <rect x="430" y="80" width="95" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="440" y="100" text-anchor="start" fill="#16232f" font-size="15">cod</text>
+  <rect x="300" y="110" width="55" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="310" y="130" text-anchor="start" fill="#16232f" font-size="15">1</text>
+  <rect x="355" y="110" width="75" height="30" fill="#fde8dc" stroke="#33506b" stroke-width="1.5"/>
+  <text x="365" y="130" text-anchor="start" fill="#16232f" font-size="15">10</text>
+  <rect x="430" y="110" width="95" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="440" y="130" text-anchor="start" fill="#16232f" font-size="15">sole</text>
+  <rect x="300" y="140" width="55" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="310" y="160" text-anchor="start" fill="#16232f" font-size="15">1</text>
+  <rect x="355" y="140" width="75" height="30" fill="#fde8dc" stroke="#33506b" stroke-width="1.5"/>
+  <text x="365" y="160" text-anchor="start" fill="#16232f" font-size="15">10</text>
+  <rect x="430" y="140" width="95" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="440" y="160" text-anchor="start" fill="#16232f" font-size="15">plaice</text>
+  <path d="M540 110 L600 110" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <text x="612" y="105" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold">SUM(hours)</text>
+  <text x="612" y="128" text-anchor="start" fill="#b3400e" font-size="15" font-weight="bold">= 30, not 10</text>
+  <text x="300" y="205" text-anchor="start" fill="#b3400e" font-size="16" font-family="Segoe UI, Arial, sans-serif">3 catches: the same 10 hours, 3 times</text>
+</svg>

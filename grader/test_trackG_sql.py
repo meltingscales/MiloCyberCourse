@@ -7,7 +7,7 @@ import pytest
 
 import sqlrun
 import trackg_data as data
-from helpers import check_answers, learner, read_text_any, reference
+from helpers import GRADED, STRICT, check_answers, has_fillmein, learner, read_text_any, reference
 
 C = "trackG-sql"
 P = f"courses/{C}"
@@ -229,3 +229,131 @@ def test_G8_4_unpaid():
 @pytest.mark.item(C, "G8", "project: auto shop", files=[f"{P}/G8_auto_shop/quiz.txt"])
 def test_G8_quiz(note):
     note(f"{check_answers(f'{P}/G8_auto_shop/quiz.txt')} answers correct")
+
+
+# ---------- G9 ----------
+@pytest.mark.item(C, "G9", "project: fishery yields", files=[f"{P}/G9_fishery/1_yields.sql"])
+def test_G9_1_yields():
+    check("G9_fishery", "1_yields", "fishery", ordered=True)
+
+
+@pytest.mark.item(C, "G9", "project: fishery yields", files=[f"{P}/G9_fishery/2_quota.sql"])
+def test_G9_2_quota():
+    check("G9_fishery", "2_quota", "fishery", ordered=True)
+
+
+@pytest.mark.item(C, "G9", "project: fishery yields", files=[f"{P}/G9_fishery/3_per_hour.sql"])
+def test_G9_3_per_hour():
+    check("G9_fishery", "3_per_hour", "fishery", ordered=True)
+
+
+@pytest.mark.item(C, "G9", "project: fishery yields", files=[f"{P}/G9_fishery/4_no_report.sql"])
+def test_G9_4_no_report():
+    check("G9_fishery", "4_no_report", "fishery", ordered=True)
+
+
+@pytest.mark.item(C, "G9", "project: fishery yields", files=[f"{P}/G9_fishery/quiz.txt"])
+def test_G9_quiz(note):
+    note(f"{check_answers(f'{P}/G9_fishery/quiz.txt')} answers correct")
+
+
+
+# ---------- G10 ----------
+@pytest.mark.item(C, "G10", "project: login audit", files=[f"{P}/G10_login_audit/1_most_failed.sql"])
+def test_G10_1_most_failed():
+    check("G10_login_audit", "1_most_failed", "logins", ordered=True)
+
+
+@pytest.mark.item(C, "G10", "project: login audit", files=[f"{P}/G10_login_audit/2_guessed.sql"])
+def test_G10_2_guessed():
+    check("G10_login_audit", "2_guessed", "logins")
+
+
+@pytest.mark.item(C, "G10", "project: login audit", files=[f"{P}/G10_login_audit/3_left.sql"])
+def test_G10_3_left():
+    check("G10_login_audit", "3_left", "logins")
+
+
+@pytest.mark.item(C, "G10", "project: login audit", files=[f"{P}/G10_login_audit/4_one_source.sql"])
+def test_G10_4_one_source():
+    check("G10_login_audit", "4_one_source", "logins", ordered=True)
+
+
+@pytest.mark.item(C, "G10", "project: login audit", files=[f"{P}/G10_login_audit/quiz.txt"])
+def test_G10_quiz(note):
+    note(f"{check_answers(f'{P}/G10_login_audit/quiz.txt')} answers correct")
+
+
+
+# ---------- G11 ----------
+@pytest.mark.item(C, "G11", "project: patch inventory", files=[f"{P}/G11_patches/1_missing.sql"])
+def test_G11_1_missing():
+    check("G11_patches", "1_missing", "patches")
+
+
+@pytest.mark.item(C, "G11", "project: patch inventory", files=[f"{P}/G11_patches/2_overdue.sql"])
+def test_G11_2_overdue():
+    check("G11_patches", "2_overdue", "patches", ordered=True)
+
+
+@pytest.mark.item(C, "G11", "project: patch inventory", files=[f"{P}/G11_patches/3_departments.sql"])
+def test_G11_3_departments():
+    check("G11_patches", "3_departments", "patches", ordered=True)
+
+
+@pytest.mark.item(C, "G11", "project: patch inventory", files=[f"{P}/G11_patches/4_nobody.sql"])
+def test_G11_4_nobody():
+    check("G11_patches", "4_nobody", "patches", ordered=True)
+
+
+@pytest.mark.item(C, "G11", "project: patch inventory", files=[f"{P}/G11_patches/quiz.txt"])
+def test_G11_quiz(note):
+    note(f"{check_answers(f'{P}/G11_patches/quiz.txt')} answers correct")
+
+
+
+# ---------- G12: the assessment ----------
+# Every part has a version A and a version B (for a retake). One of them is enough.
+A12 = f"{P}/G12_assessment"
+PARTS = [("a1_long_books", "b1_new_members", True, "G1, G2"), ("a2_big_genres", "b2_big_cities", False, "G3"),
+         ("a3_loans_per_genre", "b3_loans_per_city", False, "G4"), ("a4_never_borrowed", "b4_dusty_books", False, "G5"),
+         ("a5_fines_per_member", "b5_lost_books", False, "G6, G7"), ("a6_reading_time", "b6_long_loans", True, "G4, G7")]
+
+
+def either(note, grade, a: str, b: str):
+    """Pass when version A or version B is right. B only counts once it's finished; then its problem is the one shown."""
+    if STRICT:  # the reference: both must be right
+        grade(a)
+        return grade(b)
+    versions = [("A", a)] if has_fillmein(b) or not learner(b).exists() else [("B", b), ("A", a)]
+    problem = None
+    for version, rel in versions:
+        try:
+            grade(rel)
+            return note(f"version {version} is right")
+        except (AssertionError, pytest.fail.Exception) as err:
+            problem = problem or err
+    raise problem
+
+
+@pytest.mark.parametrize("a, b, ordered, lessons", [
+    pytest.param(a, b, ordered, lessons, id=a.split("_")[0][1:], marks=pytest.mark.item(
+        C, "G12", "assessment", files=[f"{A12}/{a}.sql"], retake=[f"{A12}/{b}.sql"])) for a, b, ordered, lessons in PARTS])
+def test_G12_query(note, a, b, ordered, lessons):
+    def grade(rel):
+        try:
+            check("G12_assessment", rel.split("/")[-1].removesuffix(".sql"), "library", ordered)
+        except (AssertionError, pytest.fail.Exception) as err:
+            pytest.fail(("" if has_fillmein(rel) else f"Worth rereading: {lessons}. ") + str(err), pytrace=False)
+    either(note, grade, f"{A12}/{a}.sql", f"{A12}/{b}.sql")
+
+
+@pytest.mark.item(C, "G12", "assessment", files=[f"{A12}/quiz_a.txt"], retake=[f"{A12}/quiz_b.txt"])
+def test_G12_quiz(note):
+    def grade(rel):
+        try:
+            check_answers(rel)
+        except AssertionError as err:
+            lessons = dict.fromkeys(a.hint.split(":")[0] for a in GRADED[rel] if a.status == "wrong")
+            pytest.fail((f"Worth rereading: {', '.join(lessons)}. " if lessons else "") + str(err), pytrace=False)
+    either(note, grade, f"{A12}/quiz_a.txt", f"{A12}/quiz_b.txt")

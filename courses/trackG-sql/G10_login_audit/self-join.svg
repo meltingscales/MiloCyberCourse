@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 745 290" width="745" height="290" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">logins joined with itself</title>
+  <desc id="d">The good login at 02:10 is linked to the failures at 01:50, 01:55 and 02:05. The failure three days earlier is too old.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="745" height="290" rx="8" fill="#ffffff"/>
+  <text x="20" y="40" text-anchor="start" fill="#16232f" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">logins AS bad</text>
+  <rect x="20" y="50" width="165" height="30" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="30" y="70" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold">logged_at</text>
+  <rect x="185" y="50" width="95" height="30" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="195" y="70" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold">username</text>
+  <rect x="280" y="50" width="85" height="30" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="290" y="70" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold">result</text>
+  <rect x="20" y="80" width="165" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="30" y="100" text-anchor="start" fill="#16232f" font-size="15">2026-11-14 09:12</text>
+  <rect x="185" y="80" width="95" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="195" y="100" text-anchor="start" fill="#16232f" font-size="15">b.kim</text>
+  <rect x="280" y="80" width="85" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="290" y="100" text-anchor="start" fill="#16232f" font-size="15">failed</text>
+  <rect x="20" y="110" width="165" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="30" y="130" text-anchor="start" fill="#16232f" font-size="15">2026-11-17 01:50</text>
+  <rect x="185" y="110" width="95" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="195" y="130" text-anchor="start" fill="#16232f" font-size="15">b.kim</text>
+  <rect x="280" y="110" width="85" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="290" y="130" text-anchor="start" fill="#16232f" font-size="15">failed</text>
+  <rect x="20" y="140" width="165" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="30" y="160" text-anchor="start" fill="#16232f" font-size="15">2026-11-17 01:55</text>
+  <rect x="185" y="140" width="95" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="195" y="160" text-anchor="start" fill="#16232f" font-size="15">B.Kim</text>
+  <rect x="280" y="140" width="85" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="290" y="160" text-anchor="start" fill="#16232f" font-size="15">failed</text>
+  <rect x="20" y="170" width="165" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="30" y="190" text-anchor="start" fill="#16232f" font-size="15">2026-11-17 02:05</text>
+  <rect x="185" y="170" width="95" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="195" y="190" text-anchor="start" fill="#16232f" font-size="15">b.kim</text>
+  <rect x="280" y="170" width="85" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="290" y="190" text-anchor="start" fill="#16232f" font-size="15">failed</text>
+  <text x="480" y="100" text-anchor="start" fill="#16232f" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">logins AS good</text>
+  <rect x="480" y="110" width="165" height="30" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="490" y="130" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold">logged_at</text>
+  <rect x="645" y="110" width="80" height="30" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="655" y="130" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold">result</text>
+  <rect x="480" y="140" width="165" height="30" fill="#fde8dc" stroke="#33506b" stroke-width="1.5"/>
+  <text x="490" y="160" text-anchor="start" fill="#16232f" font-size="15">2026-11-17 02:10</text>
+  <rect x="645" y="140" width="80" height="30" fill="#fde8dc" stroke="#33506b" stroke-width="1.5"/>
+  <text x="655" y="160" text-anchor="start" fill="#16232f" font-size="15">ok</text>
+  <path d="M478 150 L369 126" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <path d="M478 155 L369 156" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <path d="M478 160 L369 186" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <text x="20" y="230" text-anchor="start" fill="#16232f" font-size="16" font-family="Segoe UI, Arial, sans-serif">The first failure is 3 days older: not in the hour before, so it isn&#x27;t counted.</text>
+  <text x="20" y="258" text-anchor="start" fill="#b3400e" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">COUNT(*) for this good login: 3</text>
+</svg>

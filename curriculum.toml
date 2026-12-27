@@ -634,3 +634,31 @@ requires = ["course1"]          # SQLite comes with Python; writing SQL needs no
   requires = ["G7"]
   minutes = [60, 120]
   recalls = ["G7", "G5", "G4"]
+
+  [[course.item]]
+  id = "G9"
+  title = "Project: fishery yields"
+  requires = ["G8"]
+  minutes = [60, 120]
+  recalls = ["G8", "G7", "G5"]
+
+  [[course.item]]
+  id = "G10"
+  title = "Project: the login audit"
+  requires = ["G9"]
+  minutes = [60, 120]
+  recalls = ["G9", "G6", "0e"]
+
+  [[course.item]]
+  id = "G11"
+  title = "Project: the patch inventory"
+  requires = ["G10"]
+  minutes = [60, 120]
+  recalls = ["G10", "G4", "0c"]
+
+  [[course.item]]
+  id = "G12"
+  title = "The assessment"
+  requires = ["G11"]
+  minutes = [60, 120]
+  recalls = ["G11", "G9", "G3"]

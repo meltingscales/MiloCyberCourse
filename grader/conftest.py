@@ -269,7 +269,9 @@ def _entry(item, report) -> dict | None:
     files = marker.kwargs.get("files", ())
     if report.when == "setup" and report.passed:
         return None
-    entry = {"course": course, "id": item_id, "title": title, "test": item.name, "files": list(files), "status": "PASS", "detail": ""}
+    # An assessment's second version: optional, so it only shows up once the learner has finished it.
+    retakes = [f for f in marker.kwargs.get("retake", ()) if (ROOT / f).exists() and not has_fillmein(f)]
+    entry = {"course": course, "id": item_id, "title": title, "test": item.name, "files": [*files, *retakes], "status": "PASS", "detail": ""}
 
     if report.failed:
         message = _short_message(report)

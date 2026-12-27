@@ -1,0 +1,23 @@
+# G9: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py G9
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Which species was caught the most in a single season? (its name)
+q1: FILLMEIN
+
+# q2. How many species went OVER their quota (more than 100%)?
+q2: FILLMEIN
+
+# q3. Which boat catches the most per hour at sea?
+q3: FILLMEIN
+
+# q4. How many trips didn't send in a report?
+q4: FILLMEIN
+
+# q5. Why does 3_per_hour.sql make one row per TRIP before it joins?
+#    a) to sort the trips   b) a trip with 3 catches would appear 3 times, and its hours would be counted 3 times   c) WITH is faster   d) the weights are text
+q5: FILLMEIN
+
+# q6. Some trips didn't report. What does that mean for the quota percentages?
+#    a) nothing   b) the real percentages may be higher than these   c) they're exactly right   d) the real ones must be lower
+q6: FILLMEIN

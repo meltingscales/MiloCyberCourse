@@ -84,6 +84,18 @@ text = "Find out which jobs lose money in the auto shop (G8)"
 needs = ["G8"]
 
 [[achievement]]
+id = "night-watch"
+title = "Night watch"
+text = "Find a guessed password and a forgotten account in the login audit (G10)"
+needs = ["G10"]
+
+[[achievement]]
+id = "query-master"
+title = "Query master"
+text = "Finish the SQL track, assessment included (trackG)"
+needs = ["trackG"]
+
+[[achievement]]
 id = "it-stuck"
 title = "It stuck"
 text = "Still know 5 review questions after a month"

@@ -219,6 +219,12 @@ Combine the rows of two tables that belong together, usually a foreign key with 
 ### LEFT JOIN
 A JOIN that keeps every row of the first table. Where the second table has no match, its columns are NULL.
 
+### CROSS JOIN
+Pair every row of one table with every row of another: 3 computers and 2 patches give 6 rows. Useful to list everything that *should* exist.
+
+### CTE (WITH)
+A named step at the start of a query (`WITH name AS (...)`), which the rest of the query can use like a table. CTE stands for "common table expression". Nothing is saved.
+
 ### string
 A programmer's word for a piece of text.
 
@@ -227,6 +233,17 @@ What kind of value something is, like a whole number, a decimal number or text. 
 
 ### cast
 Turn a value into another data type, like the text "10" into the number 10.
+
+## Security
+
+### brute-force attack
+Trying many passwords, usually with a program, until one works. In a log it looks like many failed logins on one account in a short time.
+
+### password spraying
+Trying one common password on many different accounts. Each account fails only once or twice, so it's easy to miss.
+
+### patch
+An update that fixes a problem in a program, often a security hole. "Patching" means installing them.
 
 ## Git and GitHub
 

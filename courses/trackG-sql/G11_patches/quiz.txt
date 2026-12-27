@@ -1,0 +1,23 @@
+# G11: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py G11
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. How many computer + critical patch pairs are missing? (the number of rows)
+q1: FILLMEIN
+
+# q2. How many days is the longest overdue patch overdue?
+q2: FILLMEIN
+
+# q3. Which department has the most missing critical patches PER COMPUTER?
+q3: FILLMEIN
+
+# q4. How many computers without an owner miss a critical patch?
+q4: FILLMEIN
+
+# q5. Why compare departments per computer, and not just by their total?
+#    a) a big department has more missing patches just because it has more computers   b) totals are always wrong   c) SQL can't add   d) it looks better
+q5: FILLMEIN
+
+# q6. Why does a missing patch have no row in the table installed?
+#    a) somebody deleted it   b) the table lists what IS there, so you have to build the list of what SHOULD be there yourself   c) it's a mistake in the data   d) it's NULL
+q6: FILLMEIN

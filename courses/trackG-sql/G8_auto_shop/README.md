@@ -105,10 +105,10 @@ The grader also tries your query on *other* data, so typing in the values you se
 Use your four results to answer the questions in [`quiz.txt`](quiz.txt). Save, then check: `py check.py G8`.
 
 ## Stop point
-🎉 You've finished every trackG lesson that's ready. **Show your mentor** your profit query, and explain it line by line.
+✅ Good place to stop, and a good moment to **show your mentor** your profit query and explain it line by line. Or carry on with [G9: project: fishery yields](../G9_fishery/README.md).
 
 ## Optional challenge
 The owner wants a one-page answer. Write 5 sentences: what you found, the numbers behind it, and one thing you'd want to know before changing anything. Show it to your mentor. (Not graded.)
 
 ---
-← [G7: casts and dates](../G7_casts/README.md) · Back to **[trackG](../README.md)**
+← [G7: casts and dates](../G7_casts/README.md) · Next: **[G9: project: fishery yields →](../G9_fishery/README.md)**

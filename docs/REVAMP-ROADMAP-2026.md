@@ -92,7 +92,7 @@ them after `course0`–`course9`.
 | `trackD-webSecurity`          | README ideas: DjangoGirls, bWAPP | 🚧 stub                                   |
 | `trackE-crypto`               | README ideas: cryptopals, TLS/SSL basics | 🚧 stub                           |
 | `trackF-powershell`           | new (owner request 2026-12-19)  | ✅ F1–F8. Opens after course1, not course5: it needs no Python |
-| `trackG-sql`                  | new (owner request 2026-12-27)  | ✅ G1–G8 ready, G9–G12 planned: see [Phase 6b](#phase-6b-trackg-sql). Opens after course1: it needs no Python |
+| `trackG-sql`                  | new (owner request 2026-12-27)  | ✅ ready (G1–G12): see [Phase 6b](#phase-6b-trackg-sql). Opens after course1: it needs no Python |
 | `trackH+`                     | `courses/README.md` "ideas for future tracks": Docker, VMs, Android, CWE classification, HTB, local LLMs, ... | 🚧 assign letters as each one is started |
 
 **Track item IDs:** the track letter + the old ID: `2g` → `A2g`, `3e` → `B3e`, `6h` → `C6h`. Use them in the
@@ -379,16 +379,16 @@ flowchart LR
     G1["G1–G3<br>basics"] --> G4["G4–G5<br>joins"] --> G6["G6–G7<br>text and types"] --> P["G8–G11<br>projects"] --> A["G12<br>assessment"]
 ```
 
-- [ ] **Helper:** `py sql.py shop.db query.sql` prints the result as a table with column names and explains common errors. (Python's own SQLite prompt shows bare rows without names.)
+- [x] **Helper:** `py sql.py G1` runs a lesson's queries and prints the result as a table with column names and explains common errors. (Python's own SQLite prompt shows bare rows without names.)
 - [x] **Basics:** G1 tables, rows, `SELECT`, `LIMIT` (F4's spreadsheet again); G2 `WHERE` and `ORDER BY`, `NULL`; G3 `COUNT`, `SUM`, `AVG`, `GROUP BY`, `HAVING` (F5's `Group-Object` again).
 - [x] **Joins:** G4 keys and `INNER JOIN`; G5 `LEFT JOIN`, and finding rows with no match. Draw both with matching rows, not only circles.
 - [x] **Text and types:** G6 `||`, `UPPER`, `TRIM`, `SUBSTR`, `REPLACE`, `LIKE`; G7 `CAST`, why `'10' < '9'`, integer division, `ROUND`, and time between two dates with `julianday`.
-- [ ] **Projects**, each with several tables, slightly messy data, and a short written summary:
+- [x] **Projects**, each with several tables, slightly messy data, and a short written summary:
   - [x] G8 **Auto shop:** average wait from drop-off to pick-up, the slowest kinds of job, profit per job (labor and parts against price), the busiest mechanic, unpaid invoices.
-  - [ ] G9 **Fishery yields:** a yield table by species and season, catch per hour at sea, share of quota used, boats that didn't report, weights typed as text (`"1,250 kg"`).
-  - [ ] G10 **Login audit** (new pick): accounts with the most failed logins, a success right after many failures, logins by people who have left (a join with the staff list). F6 again, in SQL.
-  - [ ] G11 **Patch inventory** (new pick): computers missing a critical patch, days overdue, the riskiest department, devices nobody owns. F4 again, across tables.
-- [ ] G12 course assessment. SQL *injection* belongs to `trackD-webSecurity`, which can then assume this track.
+  - [x] G9 **Fishery yields:** a yield table by species and season, catch per hour at sea, share of quota used, boats that didn't report, weights typed as text (`"1,250 kg"`).
+  - [x] G10 **Login audit** (new pick): accounts with the most failed logins, a success right after many failures, logins by people who have left (a join with the staff list). F6 again, in SQL.
+  - [x] G11 **Patch inventory** (new pick): computers missing a critical patch, days overdue, the riskiest department, devices nobody owns. F4 again, across tables.
+- [x] G12 course assessment. SQL *injection* belongs to `trackD-webSecurity`, which can then assume this track.
 
 ### Phase 7: skill tree and motivation *(addendum patch 04)*
 All of it lives in the **CLI** (owner decision 2026-12-27), as part of the progress map: an XP bar, the level, today's quest and new badges after `py check.py`, and the same on the "My answers" HTML page (owner request 2026-12-27).
@@ -481,6 +481,7 @@ It's Milo's **highest-priority learning feature**, so it is part of Phase 1b.
 
 | Date       | Decision | By |
 |------------|----------|----|
+| 2026-12-27 | trackG finished: projects G9–G11 (each adds one new idea: `WITH`, a self-join, `CROSS JOIN`) and the first course assessment, G12. An assessment has a version A and B; each part passes when either is right, and a wrong part names the lessons to reread. Reuse this pattern for course0 and course1. | Claude, for Henry |
 | 2026-12-27 | trackG's first part built (G1–G8). Learners run queries with `py sql.py G1`; each query gets a fresh in-memory copy of made-up data, so nothing to install or break. The grader also runs them on other data. | Claude, for Henry |
 | 2026-12-27 | CI grades in 4 processes at once (pytest-xdist). Learners' own runs stay as they are: nothing extra to install. | Henry |
 | 2026-12-27 | The learner's answered questions are published as an HTML page in a release of their fork, after every push. | Henry |

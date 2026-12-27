@@ -1,0 +1,79 @@
+# G12: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py G12
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Which part of a query says which TABLE to read?
+#    a) SELECT   b) FROM   c) WHERE   d) AS
+q1: FILLMEIN
+
+# q2. What does LIMIT 10 do?
+#    a) only values under 10   b) at most 10 columns   c) at most 10 rows   d) it stops after 10 seconds
+q2: FILLMEIN
+
+# q3. Which rows does   WHERE city = 'Rome' OR city = 'Oslo'   give?
+#    a) rows from either city   b) no rows: a city can't be both   c) only Rome   d) every row
+q3: FILLMEIN
+
+# q4. color is NULL in 3 of 10 rows, and 'red' in 2. How many rows does   WHERE color = NULL   give?
+q4: FILLMEIN
+
+# q5. Which function adds up a column?
+#    a) COUNT   b) SUM   c) AVG   d) ADD
+q5: FILLMEIN
+
+# q6. "Count only this year's orders, per country." Where does 'only this year' go?
+#    a) WHERE   b) HAVING   c) GROUP BY   d) LIMIT
+q6: FILLMEIN
+
+# q7. Which column is different for every row of a table?
+#    a) the foreign key   b) the primary key   c) the first text column   d) none
+q7: FILLMEIN
+
+# q8. orders has customer_id. Which ON is right for   orders JOIN customers ?
+#    a) orders.id = customers.id   b) orders.customer_id = customers.id   c) orders.customer_id = customers.name   d) customers.id = 1
+q8: FILLMEIN
+
+# q9. How do you find customers WITHOUT orders?
+#    a) JOIN orders, WHERE orders.id = 0   b) LEFT JOIN orders, WHERE orders.id IS NULL   c) JOIN orders, ORDER BY orders.id   d) COUNT(*) = 0 in WHERE
+q9: FILLMEIN
+
+# q10. customers LEFT JOIN orders, one row per customer. Which one gives 0 for a customer without orders?
+#    a) COUNT(*)   b) COUNT(orders.id)   c) both   d) neither
+q10: FILLMEIN
+
+# q11. What does   REPLACE('2026/12/01', '/', '-')   give?
+q11: FILLMEIN
+
+# q12. What does   SUBSTR('ticket-88', INSTR('ticket-88', '-') + 1)   give?
+q12: FILLMEIN
+
+# q13. Which one turns the text '7.5' into a decimal number?
+#    a) CAST('7.5' AS REAL)   b) CAST('7.5' AS TEXT)   c) ROUND('7.5')   d) REAL '7.5'
+q13: FILLMEIN
+
+# q14. What does   CAST('1,500' AS REAL)   give in SQLite?
+#    a) 1500.0   b) 1.0   c) an error   d) NULL
+q14: FILLMEIN
+
+# q15. A trip of 10 hours has 3 rows in catches. You join them and take SUM(hours). What do you get for this trip?
+q15: FILLMEIN
+
+# q16. logins AS good JOIN logins AS bad: why the two names?
+#    a) it makes a copy on disk   b) the same table is used twice, and the names tell the two apart   c) it's faster   d) for nicer output
+q16: FILLMEIN
+
+# q17. A query shows a login at 3 a.m. after 12 failures. What do you do first?
+#    a) accuse the owner of the account   b) delete the account   c) look closer and ask: it's a reason to investigate, not proof   d) nothing
+q17: FILLMEIN
+
+# q18. What does a file's extension tell Windows?
+#    a) which program opens it   b) who made it   c) how old it is   d) that it's safe
+q18: FILLMEIN
+
+# q19. Which command shows the folder you're in?
+#    a) cd ..   b) pwd   c) ls   d) mkdir
+q19: FILLMEIN
+
+# q20. The terminal says a command is not recognized. What is the FIRST thing to check?
+#    a) reinstall Windows   b) the spelling   c) buy a new PC   d) turn off the antivirus
+q20: FILLMEIN

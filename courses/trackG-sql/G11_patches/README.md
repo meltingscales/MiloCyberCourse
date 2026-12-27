@@ -1,0 +1,97 @@
+# G11: Project: the patch inventory
+
+[README](../../../README.md) › [Courses](../../README.md) › [trackG](../README.md) › **G11: project: the patch inventory**
+
+**Time:** 60–120 min · **Before you start:** [G10: the login audit](../G10_login_audit/README.md)
+
+## Remember?
+Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
+
+1. From G10: how can a query compare rows of a table with other rows of the same table?
+   <details><summary>Answer</summary>Join the table with itself, and give each copy its own name with <code>AS</code>.</details>
+2. From G4: what happens when you join two tables without an `ON`?
+   <details><summary>Answer</summary>Every row is paired with every row of the other table. In this lesson, that's exactly what you want.</details>
+3. From 0c: where do updates come from, and why do they matter for security?
+   <details><summary>Answer</summary>From the maker of the program, over the internet. Updates close holes that attackers already know about.</details>
+
+## You will be able to
+- find what *should* be there but isn't
+- compare groups of different sizes fairly
+- turn a table into a to-do list for the IT team
+
+## New words
+- **[patch](../../course0-computerFoundations/GLOSSARY.md#patch)**: an update that fixes a problem in a program, often a security hole.
+- **[CROSS JOIN](../../course0-computerFoundations/GLOSSARY.md#cross-join)**: pair every row of one table with every row of another.
+
+## The assignment
+
+A **patch** closes a hole in a program. Once it's released, attackers can read what it fixes, and look for computers that don't have it yet. So every security team keeps asking: *which computers miss which patches?*
+
+**1. The table only shows what's there.** `installed` has one row per patch that *is* on a computer. A missing patch has no row, so no `WHERE` can find it. You first need the list of what *should* be there:
+
+![A grid of 3 computers and 2 patches: six boxes that should be filled, five are, and PC-2 with the mail patch is empty](cross-join.svg)
+
+In words: with 3 computers and 2 patches there should be 6 rows. The grid shows 5 of them; the empty box, the mail fix on PC-2, is the one to find.
+
+**2. New: `CROSS JOIN` makes that list.** It pairs every computer with every patch. In G4 that was an accident; here it's the plan. After that it's G5: `LEFT JOIN` what's installed, and keep the empty ones.
+
+```mermaid
+flowchart LR
+    C["computers"] --> X["CROSS JOIN<br>every pair:<br>what should be there"]
+    P["patches"] --> X
+    X --> L["LEFT JOIN installed<br>what is there"]
+    L --> W["WHERE ... IS NULL<br>the gaps"]
+```
+
+In words: make every computer + patch pair, attach the installed row where there is one, and keep the pairs without one.
+
+The `LEFT JOIN` needs **two** conditions, because a row in `installed` belongs to one computer *and* one patch:
+`ON installed.computer_id = computers.id AND installed.patch_id = patches.id`.
+
+**3. Compare fairly.** A department with 40 computers misses more patches than one with 3, just because it's bigger. So divide: missing patches **per computer**.
+Both counts are whole numbers, so multiply by `1.0` first, or `3 / 2` gives `1` (G7).
+
+**4. "Today".** Your answers have to stay the same tomorrow, so the task pretends that today is 2026-12-01. In real life you'd write `julianday('now')`.
+
+## Try it
+
+```powershell
+py sql.py G11 --tables
+py sql.py G11 "SELECT computers.name, patches.name FROM computers CROSS JOIN patches"
+```
+
+13 computers × 6 patches = 78 rows: that's the "should be there" list.
+
+## Your turn
+
+Open each file in this folder. The task is at the top; replace every `FILLMEIN` (it can stand for one word or for several lines), and save.
+
+1. [`1_missing.sql`](1_missing.sql)
+2. [`2_overdue.sql`](2_overdue.sql)
+3. [`3_departments.sql`](3_departments.sql)
+4. [`4_nobody.sql`](4_nobody.sql)
+
+See your results with `py sql.py G11` (or only the first one: `py sql.py G11 1`). When they look right, check them: `py check.py G11`.
+
+The grader also tries your query on *other* data, so typing in the values you see won't work.
+
+## Common errors
+| You see | It means | Fix |
+|---|---|---|
+| 0 rows | `severity = 'critical'` misses `Critical` and `CRITICAL`, or `= NULL` | `LOWER(severity) = 'critical'`, and `IS NULL` |
+| far too many rows | one of the two conditions after `ON` is missing | match the computer *and* the patch |
+| per computer is 0 or 1, without decimals | whole number / whole number | `1.0 * ... / ...` |
+| a patch is overdue by a negative number | it still has time | keep only the ones released more than 14 days ago |
+
+## Quick quiz
+
+Use your four results to answer the questions in [`quiz.txt`](quiz.txt). Save, then check: `py check.py G11`.
+
+## Stop point
+✅ Good place to stop, or carry on with [G12: the assessment](../G12_assessment/README.md).
+
+## Optional challenge
+Write the to-do list for tomorrow: which 3 computers would you patch first, and why? Use overdue days, the department and whether there's an owner. Show it to your mentor. (Not graded.)
+
+---
+← [G10: project: the login audit](../G10_login_audit/README.md) · Next: **[G12: the assessment →](../G12_assessment/README.md)**

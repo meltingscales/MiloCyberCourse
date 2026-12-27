@@ -138,7 +138,10 @@ Asking questions of a database with SQL. No Python needed, and nothing extra to 
 - ✅ G6 [Cleaning up text](trackG-sql/G6_text/README.md): `TRIM`, `LIKE`, `SUBSTR`
 - ✅ G7 [Casts and dates](trackG-sql/G7_casts/README.md): `CAST`, rounding, time between dates
 - ✅ G8 [Project: the auto shop](trackG-sql/G8_auto_shop/README.md): wait times, profit, unpaid bills
-- 🚧 G9 fishery yields, G10 login audit, G11 patch inventory, G12 assessment
+- ✅ G9 [Project: fishery yields](trackG-sql/G9_fishery/README.md): `WITH`, totals that come out too big, missing reports
+- ✅ G10 [Project: the login audit](trackG-sql/G10_login_audit/README.md): a table joined with itself, guessed passwords
+- ✅ G11 [Project: the patch inventory](trackG-sql/G11_patches/README.md): `CROSS JOIN`, what should be there but isn't
+- ✅ G12 [The assessment](trackG-sql/G12_assessment/README.md): 6 queries and 20 questions on a new database
 
 ### 🚧 ideas for future tracks
 - android button toggle app (simple, shows/hides a picture of a cat)

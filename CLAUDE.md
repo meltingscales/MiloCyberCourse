@@ -64,7 +64,10 @@ Tick its checkboxes and add to its decision log as work lands.
 * trackG-sql: learners run queries with `sql.py` (repo root); it and the grader share `grader/sqlrun.py` (runs one query on a fresh in-memory SQLite copy, explains errors).
   The databases come from `grader/trackg_data.py` (seed 0 = the shipped `*.db.sql`: run that file after changing it; other seeds = variants, each checked so that the usual
   mistake gives a different answer). Rows are compared without order unless the test says `ordered=True`; then the task must state every tie-break. The query files
-  and `quiz.txt` are generated into both repos by the solutions repo's `tools/gen_trackG.py`: edit tasks and questions there.
+  and quizzes are generated into both repos by the solutions repo's `tools/gen_trackG.py`: edit tasks and questions there.
+* Course assessments (G12 is the model) have a version A and a version B. The marker's `files` are A and its `retake=[...]` is B, which stays optional and only shows up in
+  reports once finished; `either()` in `test_trackG_sql.py` passes a part when one version is right (strict mode checks both). Quiz hints start with the lesson id (`G4: ...`), because
+  the failure message turns them into "Worth rereading: G4".
 * Before the learner knows Python (course0, course1), lessons use plain-text `answers.txt` files (`key: value` lines, questions as
   `#` comments) graded by `check_answers(rel)`. The reference may list alternatives as `a | b` and add `#hint key: text` lines, which
   the failure message shows. `read_text_any` reads UTF-16 too (Windows PowerShell 5's `>`). These files are generated into both repos

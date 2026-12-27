@@ -1,0 +1,75 @@
+# G12: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py G12
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Which part of a query decides which COLUMNS you get?
+#    a) SELECT   b) FROM   c) WHERE   d) LIMIT
+q1: FILLMEIN
+
+# q2. A shop has 5000 orders from 12 countries. How many rows does   SELECT DISTINCT country FROM orders   give?
+q2: FILLMEIN
+
+# q3. Which condition finds orders that have no delivery date yet?
+#    a) delivered = NULL   b) delivered IS NULL   c) delivered = 0   d) delivered = ''
+q3: FILLMEIN
+
+# q4. Which word after a column in ORDER BY puts the biggest first?
+q4: FILLMEIN
+
+# q5. 300 orders, 12 countries. How many rows does   SELECT country, COUNT(*) FROM orders GROUP BY country   give?
+q5: FILLMEIN
+
+# q6. "Only countries with more than 20 orders." Where does that condition go?
+#    a) WHERE   b) HAVING   c) ORDER BY   d) SELECT
+q6: FILLMEIN
+
+# q7. What does a foreign key hold?
+#    a) a password   b) the id of a row in another table   c) the name of a table   d) the number of rows
+q7: FILLMEIN
+
+# q8. orders JOIN customers gives 40 times more rows than there are orders. What is the most likely mistake?
+#    a) a missing or wrong ON   b) a missing ORDER BY   c) too many columns   d) the database is broken
+q8: FILLMEIN
+
+# q9. You want a list of ALL customers, with their orders if they have any. What do you need?
+#    a) customers JOIN orders   b) customers LEFT JOIN orders   c) orders LEFT JOIN customers   d) two databases
+q9: FILLMEIN
+
+# q10. Which function shows 'unknown' instead of NULL?
+q10: FILLMEIN
+
+# q11. What does   LOWER(TRIM('  Rome '))   give?
+q11: FILLMEIN
+
+# q12. Which pattern finds every file name that ENDS with .exe?
+#    a) LIKE '.exe%'   b) LIKE '%.exe'   c) LIKE '.exe'   d) = '%.exe'
+q12: FILLMEIN
+
+# q13. The column price is TEXT. Sorted from small to big, which comes first: '100' or '20'?
+q13: FILLMEIN
+
+# q14. What does   SELECT 9 / 2   give in SQLite?
+q14: FILLMEIN
+
+# q15. WITH totals AS (SELECT ...)  What is totals after that?
+#    a) a new table saved in the database   b) a name for that result, usable as a table in this query   c) a column   d) a backup
+q15: FILLMEIN
+
+# q16. How do you find computers that SHOULD have a patch but don't?
+#    a) COUNT the installed patches   b) make every computer + patch pair, LEFT JOIN what is installed, keep the empty ones   c) ORDER BY patch   d) you can't with SQL
+q16: FILLMEIN
+
+# q17. One address fails to log in once on each of 30 different accounts. What does that look like?
+#    a) 30 people with typos   b) one person trying a common password on many accounts   c) a broken keyboard   d) a normal Monday
+q17: FILLMEIN
+
+# q18. What is a running program called? (one word)
+q18: FILLMEIN
+
+# q19. You're in C:\milo\course. Which path is relative?
+#    a) C:\milo\notes.txt   b) ..\notes.txt   c) C:\   d) D:\notes.txt
+q19: FILLMEIN
+
+# q20. Which is the safest account for everyday work?
+#    a) administrator   b) a standard user   c) a shared account   d) somebody else's
+q20: FILLMEIN
