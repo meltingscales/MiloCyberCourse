@@ -192,6 +192,42 @@ A text format that nests named pieces inside each other with tags, like `<p>text
 ### Markdown
 A way to format plain text: `# Title` is a heading, a blank line starts a new paragraph. This course's README pages are Markdown (`.md`).
 
+## Databases
+
+### database
+An organized collection of tables that programs can search quickly. Behind most websites, shops and security tools there's one.
+
+### table, row and column
+A table holds one kind of thing, like one sheet of a spreadsheet. A **row** is one of those things; a **column** is one fact about every one of them.
+
+### SQL
+The language for asking a database questions ("S-Q-L" or "sequel"). One question is called a **query**.
+
+### NULL
+A database's way of saying "no value here": unknown or missing. It isn't zero or empty text, and nothing is *equal* to it, so you test with `IS NULL`.
+
+### GROUP BY
+The part of a query that puts rows with the same value together, to get one result row per group. Like a pivot table in Excel.
+
+### key
+A column that identifies rows. A **primary key** (often `id`) is different for every row. A **foreign key** holds the primary key of a row in another table, so it points at that row.
+Not the same as an SSH key or an encryption key.
+
+### JOIN
+Combine the rows of two tables that belong together, usually a foreign key with the primary key it points at. Rows without a match are left out.
+
+### LEFT JOIN
+A JOIN that keeps every row of the first table. Where the second table has no match, its columns are NULL.
+
+### string
+A programmer's word for a piece of text.
+
+### data type
+What kind of value something is, like a whole number, a decimal number or text. The text "10" and the number 10 are different types.
+
+### cast
+Turn a value into another data type, like the text "10" into the number 10.
+
 ## Git and GitHub
 
 ### Git

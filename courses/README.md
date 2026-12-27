@@ -126,14 +126,19 @@ Everything is built from scratch, and the grader counts operations to check Big-
 
 - cryptopals challenges, TLS and SSL basics (see the ideas below)
 
-### 🚧 trackG-sql (planned; opens after course1)
+### ✅ [trackG-sql](trackG-sql/README.md) (opens after course1)
 
 Asking questions of a database with SQL. No Python needed, and nothing extra to install.
 
-- Basics: `SELECT`, `WHERE`, `ORDER BY`, counting and grouping
-- Joins: combining tables, and finding what's missing
-- Text and types: cleaning up strings, `CAST`, dates
-- Projects: an auto shop (wait times, profit), fishery yields, a login audit, a patch inventory
+- ✅ G1 [Tables and SELECT](trackG-sql/G1_select/README.md): `SELECT`, `FROM`, `LIMIT`, `DISTINCT`
+- ✅ G2 [Choosing and sorting rows](trackG-sql/G2_where_order/README.md): `WHERE`, `ORDER BY`, `NULL`
+- ✅ G3 [Counting and grouping](trackG-sql/G3_group/README.md): `COUNT`, `SUM`, `GROUP BY`, `HAVING`
+- ✅ G4 [Joining tables](trackG-sql/G4_join/README.md): keys, `JOIN`, three tables
+- ✅ G5 [Finding what's missing](trackG-sql/G5_left_join/README.md): `LEFT JOIN`, `COALESCE`
+- ✅ G6 [Cleaning up text](trackG-sql/G6_text/README.md): `TRIM`, `LIKE`, `SUBSTR`
+- ✅ G7 [Casts and dates](trackG-sql/G7_casts/README.md): `CAST`, rounding, time between dates
+- ✅ G8 [Project: the auto shop](trackG-sql/G8_auto_shop/README.md): wait times, profit, unpaid bills
+- 🚧 G9 fishery yields, G10 login audit, G11 patch inventory, G12 assessment
 
 ### 🚧 ideas for future tracks
 - android button toggle app (simple, shows/hides a picture of a cat)

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" width="760" height="230" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">SELECT name, os FROM computers</title>
+  <desc id="d">The table computers has four columns. The result has only name and os, and the same three rows.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="230" rx="8" fill="#ffffff"/>
+  <text x="20" y="40" text-anchor="start" fill="#16232f" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">computers</text>
+  <rect x="20" y="50" width="45" height="30" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="30" y="70" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold">id</text>
+  <rect x="65" y="50" width="85" height="30" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="75" y="70" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold">name</text>
+  <rect x="150" y="50" width="130" height="30" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="160" y="70" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold">os</text>
+  <rect x="280" y="50" width="130" height="30" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="290" y="70" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold">disk_free_gb</text>
+  <rect x="20" y="80" width="45" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="30" y="100" text-anchor="start" fill="#7b8894" font-size="15">1</text>
+  <rect x="65" y="80" width="85" height="30" fill="#fde8dc" stroke="#33506b" stroke-width="1.5"/>
+  <text x="75" y="100" text-anchor="start" fill="#16232f" font-size="15">PC-101</text>
+  <rect x="150" y="80" width="130" height="30" fill="#fde8dc" stroke="#33506b" stroke-width="1.5"/>
+  <text x="160" y="100" text-anchor="start" fill="#16232f" font-size="15">Windows 11</text>
+  <rect x="280" y="80" width="130" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="290" y="100" text-anchor="start" fill="#7b8894" font-size="15">60</text>
+  <rect x="20" y="110" width="45" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="30" y="130" text-anchor="start" fill="#7b8894" font-size="15">2</text>
+  <rect x="65" y="110" width="85" height="30" fill="#fde8dc" stroke="#33506b" stroke-width="1.5"/>
+  <text x="75" y="130" text-anchor="start" fill="#16232f" font-size="15">PC-102</text>
+  <rect x="150" y="110" width="130" height="30" fill="#fde8dc" stroke="#33506b" stroke-width="1.5"/>
+  <text x="160" y="130" text-anchor="start" fill="#16232f" font-size="15">Windows 11</text>
+  <rect x="280" y="110" width="130" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="290" y="130" text-anchor="start" fill="#7b8894" font-size="15">60</text>
+  <rect x="20" y="140" width="45" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="30" y="160" text-anchor="start" fill="#7b8894" font-size="15">3</text>
+  <rect x="65" y="140" width="85" height="30" fill="#fde8dc" stroke="#33506b" stroke-width="1.5"/>
+  <text x="75" y="160" text-anchor="start" fill="#16232f" font-size="15">PC-103</text>
+  <rect x="150" y="140" width="130" height="30" fill="#fde8dc" stroke="#33506b" stroke-width="1.5"/>
+  <text x="160" y="160" text-anchor="start" fill="#16232f" font-size="15">Ubuntu 24.04</text>
+  <rect x="280" y="140" width="130" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="290" y="160" text-anchor="start" fill="#7b8894" font-size="15">240</text>
+  <path d="M425 110 L500 110" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <text x="520" y="40" text-anchor="start" fill="#16232f" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">your result</text>
+  <rect x="520" y="50" width="85" height="30" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="530" y="70" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold">name</text>
+  <rect x="605" y="50" width="130" height="30" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="615" y="70" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold">os</text>
+  <rect x="520" y="80" width="85" height="30" fill="#fde8dc" stroke="#33506b" stroke-width="1.5"/>
+  <text x="530" y="100" text-anchor="start" fill="#16232f" font-size="15">PC-101</text>
+  <rect x="605" y="80" width="130" height="30" fill="#fde8dc" stroke="#33506b" stroke-width="1.5"/>
+  <text x="615" y="100" text-anchor="start" fill="#16232f" font-size="15">Windows 11</text>
+  <rect x="520" y="110" width="85" height="30" fill="#fde8dc" stroke="#33506b" stroke-width="1.5"/>
+  <text x="530" y="130" text-anchor="start" fill="#16232f" font-size="15">PC-102</text>
+  <rect x="605" y="110" width="130" height="30" fill="#fde8dc" stroke="#33506b" stroke-width="1.5"/>
+  <text x="615" y="130" text-anchor="start" fill="#16232f" font-size="15">Windows 11</text>
+  <rect x="520" y="140" width="85" height="30" fill="#fde8dc" stroke="#33506b" stroke-width="1.5"/>
+  <text x="530" y="160" text-anchor="start" fill="#16232f" font-size="15">PC-103</text>
+  <rect x="605" y="140" width="130" height="30" fill="#fde8dc" stroke="#33506b" stroke-width="1.5"/>
+  <text x="615" y="160" text-anchor="start" fill="#16232f" font-size="15">Ubuntu 24.04</text>
+  <text x="20" y="205" text-anchor="start" fill="#16232f" font-size="16" font-family="Segoe UI, Arial, sans-serif">SELECT picks columns. Every row stays.</text>
+</svg>

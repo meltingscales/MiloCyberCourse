@@ -15,6 +15,9 @@ The Details column starts with a label when the grader can tell what KIND of pro
 
 `--item=0a,1c` (or `py check.py 0a 1c`; write it with `=`, because with a space pytest takes 0a for a folder before it knows --item) grades only those items; a course id like `course0` or `trackA` grades a whole course.
 
+With the pytest-xdist package, `pytest -n 4 --dist loadgroup` grades in 4 processes at once (CI does). Each worker sends its results
+along with the test report (`report.milo`), and the main process collects them in pytest_runtest_logreport.
+
 Set MILO_STRICT=1 to make TODO items count as failures (used by the solutions repo).
 """
 from __future__ import annotations
@@ -24,6 +27,7 @@ import os
 import re
 import subprocess
 import sys
+from dataclasses import asdict
 from datetime import date
 from pathlib import Path
 
@@ -33,7 +37,7 @@ import game
 import recall
 import report as answers_page
 
-from helpers import ROOT, SOLUTIONS, STRICT, has_fillmein
+from helpers import GRADED, ROOT, Answer, SOLUTIONS, STRICT, has_fillmein
 from progress import item_status, progress_lines, too_early_tips
 
 RESULTS: dict[str, dict] = {}
@@ -124,7 +128,18 @@ def _course_short(course: str) -> str:
     return course.split("-", 1)[0].lower()
 
 
+# Slow, and every test works in its own temporary folder, so they can run at the same time. The other courses' tests run programs inside
+# the course folders (helpers.run_py cleans up there), so each of those courses stays together in one process, in order.
+PARALLEL_COURSES = {"tracka", "trackf"}
+
+
+@pytest.hookimpl(tryfirst=True)   # before pytest-xdist reads the groups
 def pytest_collection_modifyitems(config, items):
+    if config.pluginmanager.hasplugin("xdist"):
+        for test in items:
+            marker = test.get_closest_marker("item")
+            if marker and _course_short(marker.args[0]) not in PARALLEL_COURSES:
+                test.add_marker(pytest.mark.xdist_group(marker.args[0]))
     wanted = [w.strip().lower() for opt in config.getoption("item") for w in opt.split(",") if w.strip()]
     if not wanted:
         return
@@ -224,17 +239,37 @@ def _short_message(report) -> str:
 def pytest_runtest_makereport(item, call):
     outcome = yield
     report = outcome.get_result()
+    entry = _entry(item, report)
+    if entry:
+        files = entry["files"]
+        report.milo = {   # plain dicts, lists and strings only: xdist sends this between processes
+            "entry": entry,
+            "graded": {f: [asdict(a) for a in GRADED[f]] for f in files if f in GRADED},
+            "missing": {f: MISSING[f] for f in files if f in MISSING},
+            "warnings": {f: WARNINGS[f] for f in files if f in WARNINGS},
+        }
+
+
+def pytest_runtest_logreport(report):
+    """In the main process, for every report, wherever the test ran."""
+    data = getattr(report, "milo", None)
+    if data:
+        RESULTS[report.nodeid] = data["entry"]
+        GRADED.update({f: [Answer(**a) for a in answers] for f, answers in data["graded"].items()})
+        MISSING.update(data["missing"])
+        WARNINGS.update(data["warnings"])
+
+
+def _entry(item, report) -> dict | None:
+    """This test's row in the results table, or None when there's nothing to add yet."""
     marker = item.get_closest_marker("item")
     if marker is None or report.when == "teardown":
-        return
+        return None
     course, item_id, title = marker.args
     files = marker.kwargs.get("files", ())
-    entry = RESULTS.setdefault(
-        item.nodeid,
-        {"course": course, "id": item_id, "title": title, "test": item.name, "files": files, "status": "PASS", "detail": ""},
-    )
     if report.when == "setup" and report.passed:
-        return
+        return None
+    entry = {"course": course, "id": item_id, "title": title, "test": item.name, "files": list(files), "status": "PASS", "detail": ""}
 
     if report.failed:
         message = _short_message(report)
@@ -256,6 +291,7 @@ def pytest_runtest_makereport(item, call):
     else:
         notes = [value for key, value in item.user_properties if key == "note"]
         entry["status"], entry["detail"] = "PASS", "; ".join(notes)
+    return entry
 
 
 def _table(rows: list[list[str]], widths: list[int]) -> list[str]:

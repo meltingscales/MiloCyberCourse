@@ -72,6 +72,18 @@ text = "Finish the PowerShell track (trackF)"
 needs = ["trackF"]
 
 [[achievement]]
+id = "joiner"
+title = "Joined up"
+text = "Combine tables with JOIN and LEFT JOIN (G4 and G5)"
+needs = ["G4", "G5"]
+
+[[achievement]]
+id = "shop-accountant"
+title = "Shop accountant"
+text = "Find out which jobs lose money in the auto shop (G8)"
+needs = ["G8"]
+
+[[achievement]]
 id = "it-stuck"
 title = "It stuck"
 text = "Still know 5 review questions after a month"

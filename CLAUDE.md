@@ -61,6 +61,10 @@ Tick its checkboxes and add to its decision log as work lands.
   folders on the same practice files, from `grader/trackf_data.py` (seed 0 = the shipped files, which the solutions repo's
   `tools/gen_trackF.py` writes into both repos; other seeds = variants), and compares stdout and files. Any stderr fails.
   Scripts must work in both PowerShell 5.1 and 7: `Export-Csv -NoTypeInformation`, explicit sorting, ASCII data.
+* trackG-sql: learners run queries with `sql.py` (repo root); it and the grader share `grader/sqlrun.py` (runs one query on a fresh in-memory SQLite copy, explains errors).
+  The databases come from `grader/trackg_data.py` (seed 0 = the shipped `*.db.sql`: run that file after changing it; other seeds = variants, each checked so that the usual
+  mistake gives a different answer). Rows are compared without order unless the test says `ordered=True`; then the task must state every tie-break. The query files
+  and `quiz.txt` are generated into both repos by the solutions repo's `tools/gen_trackG.py`: edit tasks and questions there.
 * Before the learner knows Python (course0, course1), lessons use plain-text `answers.txt` files (`key: value` lines, questions as
   `#` comments) graded by `check_answers(rel)`. The reference may list alternatives as `a | b` and add `#hint key: text` lines, which
   the failure message shows. `read_text_any` reads UTF-16 too (Windows PowerShell 5's `>`). These files are generated into both repos
@@ -92,6 +96,9 @@ Tick its checkboxes and add to its decision log as work lands.
   TODO and turned into a skip, so learners' CI stays green while they work. `MILO_STRICT=1` disables that.
 * CI: `.github/workflows/autograder.yml` checks the solutions out into `.solutions/` and runs under `xvfb-run` (tkinter) with gcc.
   The solutions repo's own CI runs this grader against itself in strict mode, which proves every test is passable.
+* CI grades with `pytest -n 4 --dist loadgroup` (pytest-xdist). Tests run in worker processes, so per-test results travel in `report.milo` and are collected in
+  `pytest_runtest_logreport`; don't fill `RESULTS` anywhere else. Courses in `PARALLEL_COURSES` (conftest) spread over all workers because their tests only write to
+  `tmp_path`; every other course stays on one worker. Plain `pytest` works without the package.
 * CI installs tools with `scripts/bootstrap-linux.sh --headless --track all`, the same script learners run (the solutions CI runs it
   with `--track all` only). By default both bootstrap scripts install the core path only; `--track architecture|c|all`
   (`-Track` on Windows) adds Java/Logisim/LC3Tools or gcc/gdb (WSL on Windows).

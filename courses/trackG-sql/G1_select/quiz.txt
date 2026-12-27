@@ -1,0 +1,17 @@
+# G1: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py G1
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. In a table about cars, what is ONE car?
+#    a) a column   b) a row   c) a database   d) a query
+q1: FILLMEIN
+
+# q2. Which word says which TABLE to read from?
+q2: FILLMEIN
+
+# q3. What does the * mean in   SELECT * FROM cars ?
+#    a) multiply   b) every column   c) only the first row   d) the best cars
+q3: FILLMEIN
+
+# q4. A table has 1000 orders from 40 different cities. How many rows does   SELECT DISTINCT city FROM orders   give?
+q4: FILLMEIN

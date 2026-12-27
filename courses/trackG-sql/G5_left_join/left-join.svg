@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 215" width="620" height="215" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">JOIN against LEFT JOIN</title>
+  <desc id="d">JOIN gives PC-101 with Finn Berg and PC-103 with Grace Lopez. LEFT JOIN also gives PC-102, with NULL as the owner.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="620" height="215" rx="8" fill="#ffffff"/>
+  <text x="20" y="40" text-anchor="start" fill="#16232f" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">JOIN</text>
+  <rect x="20" y="50" width="95" height="30" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="30" y="70" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold">computer</text>
+  <rect x="115" y="50" width="140" height="30" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="125" y="70" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold">owner</text>
+  <rect x="20" y="80" width="95" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="30" y="100" text-anchor="start" fill="#16232f" font-size="15">PC-101</text>
+  <rect x="115" y="80" width="140" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="125" y="100" text-anchor="start" fill="#16232f" font-size="15">Finn Berg</text>
+  <rect x="20" y="110" width="95" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="30" y="130" text-anchor="start" fill="#16232f" font-size="15">PC-103</text>
+  <rect x="115" y="110" width="140" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="125" y="130" text-anchor="start" fill="#16232f" font-size="15">Grace Lopez</text>
+  <text x="340" y="40" text-anchor="start" fill="#16232f" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">LEFT JOIN</text>
+  <rect x="340" y="50" width="95" height="30" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="350" y="70" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold">computer</text>
+  <rect x="435" y="50" width="140" height="30" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="445" y="70" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold">owner</text>
+  <rect x="340" y="80" width="95" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="350" y="100" text-anchor="start" fill="#16232f" font-size="15">PC-101</text>
+  <rect x="435" y="80" width="140" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="445" y="100" text-anchor="start" fill="#16232f" font-size="15">Finn Berg</text>
+  <rect x="340" y="110" width="95" height="30" fill="#fde8dc" stroke="#33506b" stroke-width="1.5"/>
+  <text x="350" y="130" text-anchor="start" fill="#16232f" font-size="15">PC-102</text>
+  <rect x="435" y="110" width="140" height="30" fill="#fde8dc" stroke="#33506b" stroke-width="1.5"/>
+  <text x="445" y="130" text-anchor="start" fill="#b3400e" font-size="15">NULL</text>
+  <rect x="340" y="140" width="95" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="350" y="160" text-anchor="start" fill="#16232f" font-size="15">PC-103</text>
+  <rect x="435" y="140" width="140" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="445" y="160" text-anchor="start" fill="#16232f" font-size="15">Grace Lopez</text>
+  <text x="20" y="200" text-anchor="start" fill="#b3400e" font-size="16" font-family="Segoe UI, Arial, sans-serif">PC-102 is gone</text>
+  <text x="340" y="200" text-anchor="start" fill="#b3400e" font-size="16" font-family="Segoe UI, Arial, sans-serif">PC-102 is kept, with an empty owner</text>
+</svg>

@@ -1,0 +1,21 @@
+# G4: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py G4
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What is a primary key?
+#    a) the password of the database   b) a column that is different for every row, so it points at exactly one   c) the first row   d) the biggest number
+q1: FILLMEIN
+
+# q2. A pet has owner_id 7. Which owner is that?
+#    a) the 7th pet   b) the owner whose id is 7   c) an owner with 7 pets   d) nobody
+q2: FILLMEIN
+
+# q3. Which word says how the rows of two tables match?
+q3: FILLMEIN
+
+# q4. Both tables have a column called name. How do you ask for the one in owners?
+q4: FILLMEIN
+
+# q5. A pet has no owner (owner_id is NULL). Is it in the result of   pets JOIN owners ON pets.owner_id = owners.id ?
+#    a) yes   b) no
+q5: FILLMEIN

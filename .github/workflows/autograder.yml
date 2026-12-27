@@ -28,7 +28,9 @@ jobs:
           sudo sysctl -w vm.mmap_rnd_bits=28    # AddressSanitizer needs this on recent Ubuntu kernels
 
       - name: Grade
-        run: xvfb-run -a pytest -rN --report=my-answers.html
+        run: |
+          python -m pip install -q "pytest-xdist>=3.6"    # several tests at once: Java and PowerShell are slow to start
+          xvfb-run -a pytest -rN -n 4 --dist loadgroup --report=my-answers.html
 
       - name: Save the "My answers" page
         if: ${{ !cancelled() }}      # also when some answers are wrong

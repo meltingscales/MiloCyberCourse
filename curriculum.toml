@@ -577,5 +577,60 @@ id = "trackG"
 folder = "trackG-sql"
 title = "SQL: asking questions of a database"
 group = "track"
-status = "planned"
+status = "ready"
 requires = ["course1"]          # SQLite comes with Python; writing SQL needs no Python (decision 2026-12-27)
+
+  [[course.item]]
+  id = "G1"
+  title = "Tables and SELECT"
+  minutes = [30, 45]
+  recalls = ["1a", "1e", "0c"]
+
+  [[course.item]]
+  id = "G2"
+  title = "Choosing and sorting rows"
+  requires = ["G1"]
+  minutes = [30, 45]
+  recalls = ["G1", "0f"]
+
+  [[course.item]]
+  id = "G3"
+  title = "Counting and grouping"
+  requires = ["G2"]
+  minutes = [40, 60]
+  recalls = ["G2", "G1", "0d"]
+
+  [[course.item]]
+  id = "G4"
+  title = "Joining tables"
+  requires = ["G3"]
+  minutes = [45, 60]
+  recalls = ["G3", "G1", "0d"]
+
+  [[course.item]]
+  id = "G5"
+  title = "Finding what's missing"
+  requires = ["G4"]
+  minutes = [40, 60]
+  recalls = ["G4", "G2", "0e"]
+
+  [[course.item]]
+  id = "G6"
+  title = "Cleaning up text"
+  requires = ["G5"]
+  minutes = [40, 60]
+  recalls = ["G5", "G3", "0b"]
+
+  [[course.item]]
+  id = "G7"
+  title = "Casts and dates"
+  requires = ["G6"]
+  minutes = [40, 60]
+  recalls = ["G6", "G2", "G3"]
+
+  [[course.item]]
+  id = "G8"
+  title = "Project: the auto shop"
+  requires = ["G7"]
+  minutes = [60, 120]
+  recalls = ["G7", "G5", "G4"]

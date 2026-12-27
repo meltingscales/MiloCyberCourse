@@ -1,0 +1,20 @@
+# G6: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py G6
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What does   UPPER(TRIM('  it '))   give?
+q1: FILLMEIN
+
+# q2. Which one finds every name that STARTS with Ma?
+#    a) LIKE 'Ma'   b) LIKE '%Ma'   c) LIKE 'Ma%'   d) = 'Ma%'
+q2: FILLMEIN
+
+# q3. What does   'PC-' || '7'   give?
+q3: FILLMEIN
+
+# q4. What does   SUBSTR('router-12', 8)   give?
+q4: FILLMEIN
+
+# q5. Why clean up text before you GROUP BY it?
+#    a) it's prettier   b) ' IT' and 'it' would count as two different groups   c) SQL refuses spaces   d) to save disk space
+q5: FILLMEIN

@@ -1,0 +1,20 @@
+# G7: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py G7
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Sorted as TEXT, smallest first: which comes first, '9' or '10'?
+q1: FILLMEIN
+
+# q2. Which one turns the text '42' into a whole number?
+#    a) NUMBER('42')   b) CAST('42' AS INTEGER)   c) '42' + INTEGER   d) ROUND('42')
+q2: FILLMEIN
+
+# q3. What does   SELECT 7 / 2   give in SQLite?
+q3: FILLMEIN
+
+# q4. What does   CAST('$50' AS REAL)   give in SQLite?
+#    a) 50.0   b) 0.0   c) an error   d) NULL
+q4: FILLMEIN
+
+# q5. julianday(b) - julianday(a) is 0.5. How many hours are between a and b?
+q5: FILLMEIN

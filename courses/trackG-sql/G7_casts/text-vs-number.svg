@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" width="560" height="220" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">Sorting text against sorting numbers</title>
+  <desc id="d">Sorted as text, smallest first: 10, 24, 9. Sorted as numbers: 9, 10, 24.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="560" height="220" rx="8" fill="#ffffff"/>
+  <text x="40" y="35" text-anchor="start" fill="#16232f" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">sorted as text</text>
+  <text x="320" y="35" text-anchor="start" fill="#16232f" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">sorted as numbers</text>
+  <rect x="40" y="50" width="110" height="36" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="60" y="74" text-anchor="start" fill="#16232f" font-size="18">&#x27;</text>
+  <text x="70" y="74" font-size="18" fill="#16232f"><tspan fill="#b3400e" font-weight="bold">1</tspan>0'</text>
+  <rect x="40" y="92" width="110" height="36" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="60" y="116" text-anchor="start" fill="#16232f" font-size="18">&#x27;</text>
+  <text x="70" y="116" font-size="18" fill="#16232f"><tspan fill="#b3400e" font-weight="bold">2</tspan>4'</text>
+  <rect x="40" y="134" width="110" height="36" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="60" y="158" text-anchor="start" fill="#16232f" font-size="18">&#x27;</text>
+  <text x="70" y="158" font-size="18" fill="#16232f"><tspan fill="#b3400e" font-weight="bold">9</tspan>'</text>
+  <rect x="320" y="50" width="110" height="36" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="410" y="74" text-anchor="end" fill="#16232f" font-size="18">9</text>
+  <rect x="320" y="92" width="110" height="36" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="410" y="116" text-anchor="end" fill="#16232f" font-size="18">10</text>
+  <rect x="320" y="134" width="110" height="36" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="410" y="158" text-anchor="end" fill="#16232f" font-size="18">24</text>
+  <text x="40" y="200" text-anchor="start" fill="#b3400e" font-size="15" font-family="Segoe UI, Arial, sans-serif">looks at the first character: 1, 2, 9</text>
+  <text x="320" y="200" text-anchor="start" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif">looks at the whole number</text>
+</svg>

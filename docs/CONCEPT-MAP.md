@@ -5,7 +5,7 @@
 This page lists the big ideas of the course, where each is first taught, and where it comes back. Use it to write each lesson's
 "Remember?" questions and its "Connects to" links ([lesson template](LESSON-TEMPLATE.md), rules in [CLAUDE.md](../CLAUDE.md)).
 
-Item ids: `0b` = core course0 lesson b, `F3` = trackF, `p4c` = parked course904, `A2f` / `B3e` / `C6a` = tracks A / B / C.
+Item ids: `0b` = core course0 lesson b, `F3` = trackF, `G3` = trackG, `p4c` = parked course904, `A2f` / `B3e` / `C6a` = tracks A / B / C.
 *Planned* = a course that isn't written yet: when you write it, use this column and then move the entry into "Comes back in".
 
 ## How recall is scheduled
@@ -40,9 +40,11 @@ they ask about has passed (`grader/recall.py`).
 | **Variables, conditions, loops** | F1, F3 (PowerShell) | p1a–p1f (Python), A2i (a loop in assembly), C6 (loops over data structures) | course5: one lesson each, with "you met this in F3" links |
 | **Functions** | F8 | p1f, B3 (C functions), C6 (methods) | course5 |
 | **Records: objects, rows, structs** | F2, F4 | p4b (dicts), p4g (DataFrame rows), C6b (tuples), B3f (structs) | course5 (dicts) |
-| **Tables, CSV and spreadsheets** | F4, F5 | p4a, p4b, p4g (pandas), p4i (Excel), p4j (cleanup) | course9, trackG (tables, joins) |
-| **Grouping and summarising** | F5 | F6 (count per account), p4c (top attackers), p4d, p4g (`groupby`) | course9, trackG (`GROUP BY`) |
-| **Text vs numbers (data types)** | F4 (`[int]` on CSV text) | p1b (types), p1e (`input()` gives text), A2f (binary, two's complement), B3c (bytes, the null byte) | course5, trackG (`CAST`) |
+| **Tables, CSV and spreadsheets** | F4, F5, G1 | G4 and G5 (joining tables), p4a, p4b, p4g (pandas), p4i (Excel), p4j (cleanup) | course9 |
+| **Grouping and summarising** | F5 | F6 (count per account), p4c (top attackers), p4d, p4g (`groupby`), G3 (`GROUP BY`), G8 | course9 |
+| **Text vs numbers (data types)** | F4 (`[int]` on CSV text) | p1b (types), p1e (`input()` gives text), A2f (binary, two's complement), B3c (bytes, the null byte), G7 (`CAST`) | course5 |
+| **Missing values** | G2 (`NULL`) | G5 (rows without a match), G8 (unpaid jobs, cars still in the shop), p4j (cleanup) | course5 (`None`), course9, G11 (computers without a patch) |
+| **Ids that point at things** | 0d (PID) | G4 (primary and foreign keys), B3 (pointers), C6 (linked structures) | course7 |
 | **Logs and detection** | 0f (reading messages), F6 (event 4625) | p4c (web access log), p4d (SSH brute force) | course7, course8 (system logs) |
 | **Passwords and authentication** | 0e (accounts), F6 (brute force) | p4e (leaked passwords), p0b (keys instead of passwords) | course3 (hashing), trackE (crypto) |
 | **Encodings and file formats** | 0b, F7 (zip, XML) | A2f (binary/hex), B3c, the UTF-16 note in 1d | course3 (encoding vs encryption vs hashing), trackE |
