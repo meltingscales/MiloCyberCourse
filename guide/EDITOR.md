@@ -21,15 +21,30 @@ Opening the folder (not just one file) is what lets VS Code, the terminal and th
 **Ctrl+Shift+P** opens a search box for *every* command VS Code has.
 Can't remember a shortcut or a menu? Open the palette and type what you want: "terminal", "run python", "format", "zoom".
 
-Its sibling, **Ctrl+P**, jumps to a file: type part of the file's name and press Enter.
+## 3. Finding things: by name, or by the text inside
 
-## 3. The terminal panel
+The course has hundreds of files. Don't click through folders; search. These three are worth learning by heart:
+
+| You want to find | Press | Then |
+|---|---|---|
+| **a file, by its name** | **Ctrl+P** | type part of the name and press Enter. Part of the folder works too: `0b answers` finds the `answers.txt` of lesson 0b |
+| **text inside any file** | **Ctrl+Shift+F** | type the text. Every match in the whole course is listed on the left; click one to jump to it |
+| **text in the file you're looking at** | **Ctrl+F** | type the text; Enter goes to the next match, Esc closes the box |
+
+**Try it:** press **Ctrl+P**, type `glossary`, press Enter. Then press **Ctrl+Shift+F** and search for `least privilege` to see every lesson that mentions it.
+
+**Search in one folder only:** right-click a folder in the file explorer → **Find in Folder…**. Search for `FILLMEIN` in the folder of a lesson,
+and you see exactly which answers you still have to fill in.
+
+**Careful:** the small arrow next to the search box opens *Replace*. In **Ctrl+Shift+F**, "Replace All" changes every file it found, not just the open one.
+
+## 4. The terminal panel
 
 **Ctrl+\`** (the backtick key, left of `1`) opens a [terminal](../courses/course0-computerFoundations/GLOSSARY.md#terminal) at the bottom of the window.
 Menu way: **View → Terminal**. It starts in the course folder, so this is where you run the grader and your programs.
 You can open several terminals at once with the **+** button.
 
-## 4. Running Python
+## 5. Running Python
 
 1. Install the **Python** extension: click the Extensions icon on the left (four squares), search "Python", and install the one by Microsoft.
    VS Code usually suggests it by itself when you open the course folder.
@@ -41,7 +56,7 @@ You can open several terminals at once with the **+** button.
 5. **F5** runs the file under the [debugger](../courses/course0-computerFoundations/GLOSSARY.md#debugger) instead,
    so you can watch it one line at a time. A later lesson teaches this properly; it's worth it.
 
-## 5. Running the grader from VS Code
+## 6. Running the grader from VS Code
 
 Either type it in the terminal panel (see [Checking your work](CHECKING-YOUR-WORK.md)):
 
@@ -51,6 +66,25 @@ py check.py p4a
 
 Or use the **Testing** panel (the beaker icon on the left): Command Palette → **Python: Configure Tests** → **pytest** → **. (root folder)**.
 Every grader check then gets its own ▶ button.
+
+## 7. Small tricks that save a lot of time
+
+You don't need these today. Come back and pick up one at a time.
+
+| Trick | How |
+|---|---|
+| **Save** the file | **Ctrl+S**. A dot instead of the × on a file's tab means it isn't saved yet, and the grader only sees saved files |
+| Save automatically | **File → Auto Save** (click once to turn it on) |
+| **Undo** and redo | **Ctrl+Z** and **Ctrl+Y** |
+| Get back an older version of a file | Click the file, then open **Timeline** at the bottom of the file explorer. It lists earlier saves; click one to compare |
+| **Go to a line number** | **Ctrl+G**, type the number, Enter. Useful when an error message says "line 12" |
+| See two files side by side | Drag a file's tab to the right edge of the window, for example the lesson on one side and `answers.txt` on the other |
+| Preview a lesson next to its text | Open the `.md` file, press **Ctrl+K**, let go, then press **V** |
+| Turn lines into comments, and back | Select them and press **Ctrl+/** (the program skips [comments](../courses/course0-computerFoundations/GLOSSARY.md#comment)) |
+| Move a line up or down | **Alt+↑** or **Alt+↓** |
+| Change the same word in several places | Select the word and press **Ctrl+D** once for each next match, then type. Esc stops |
+| Repeat an earlier terminal command | Click in the terminal and press **↑** |
+| Make everything bigger or smaller | **Ctrl+=** and **Ctrl+-** |
 
 ## Using Zed instead
 

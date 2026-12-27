@@ -232,7 +232,7 @@ Git moves to course6, but grading and syncing currently need a fork and a push. 
 - [x] Glossary tooltips on hover, keyboard focus and tap. Links to exercise files say where the file is on the learner's PC.
 - [x] Mermaid and SVG diagrams, each with a text version. `check_links.py` checks pictures too.
 - [x] Links from the README, `courses/README.md`, Start here and Getting updates.
-- [ ] **Turn on Pages** (Settings → Pages → Source: GitHub Actions), push, and check the live site. Set it as the repo's homepage link.
+- [x] Pages turned on (source: GitHub Actions, not "deploy from a branch", which publishes GitHub's own plain version instead), live site checked, repo homepage link set (2026-12-27).
 - [ ] Pilot: does Milo read on the website, on GitHub or in VS Code? Is it clear that exercises happen on the PC?
 - [ ] Diagrams for the rest of course0 and course1 (Phase 1b).
 

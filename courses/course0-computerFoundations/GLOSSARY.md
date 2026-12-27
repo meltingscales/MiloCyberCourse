@@ -98,6 +98,9 @@ program isn't installed, or its folder isn't on the PATH yet. Closing and reopen
 ### source code
 The text of a program, written by a person in a programming language like Python or C. It's saved in ordinary text files (`.py`, `.c`).
 
+### comment
+A note inside code for people to read; the computer skips it. In Python and PowerShell, everything after a `#` on a line is a comment.
+
 ### code editor
 A text editor made for source code: it colors the code, numbers the lines, and can run programs. This course uses **VS Code** (or Zed).
 
