@@ -33,6 +33,16 @@ Word, and *Word* opens the file.
 It asks the operating system, and the operating system can say **no**. That's the foundation of computer security:
 the OS checks who you are and what each program is allowed to do, and refuses the rest.
 
+```mermaid
+flowchart LR
+    P["Program<br>(Word)"] -->|"1. asks"| OS{"Operating system:<br>allowed?"}
+    OS -->|"2. yes: does it"| H["Disk, camera,<br>network"]
+    OS -->|"2. no: access denied"| P
+```
+
+In words: the program asks the operating system. If it's allowed, the operating system does the work on the disk, camera or network.
+If not, the program gets an "access denied" error. There is no arrow straight from the program to the disk.
+
 ## Example
 
 You click **Save** in Word. Here is what really happens:

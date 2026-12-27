@@ -2,7 +2,8 @@
 
 **Audience:** AI agents (and Henry) working on MiloCyberCourse and MiloCyberCourse-solutions.
 **Source:** Milo's feedback, [`Milo_Cyber_Course_Curriculum_Feedback.md`](Milo_Cyber_Course_Curriculum_Feedback.md)
-(text extracted from the `.docx` next to it). Read that first. This file turns it into work.
+(text extracted from the `.docx` next to it), and Milo's follow-up of 2026-12-20,
+[Development Addendum 02](MiloCyberCourse_Development_Addendum_02.docx.md) ("the addendum" below). Read both first. This file turns them into work.
 **Status:** started 2026-12-17. Tick the checkboxes as phases land, and record decisions in the [decision log](#decision-log).
 
 ## The problem in one paragraph
@@ -25,6 +26,11 @@ truthiness and tuples all at once (1b). The grader says *that* something failed 
 8. **Pronouns:** none are stated for Milo, so write "Milo" or "the learner" (or they/them).
 9. **Spaced recall and linked concepts.** Every lesson opens with "Remember?" questions from earlier lessons at growing intervals,
    and every course links its ideas to the others ([concept map](CONCEPT-MAP.md); rules in CLAUDE.md; enforced by `check_curriculum.py`).
+10. **The material is the primary instructor.** A lesson is ready when a learner at its stated prerequisite level can explain the idea
+    and attempt the task from the material alone. The mentor adds demonstrations, feedback and context, not missing steps.
+11. **The command line is the laboratory, not the classroom.** Explain the idea in readable pages, with a picture where it helps, *before* asking for a command.
+    Teach the purpose before the tool, the tool before its syntax, and the syntax before combining commands.
+12. **When Milo gets stuck, suspect the lesson first.** Check the prerequisite, explanation, wording and setup before concluding that it needs more practice.
 
 ### Exception to the "don't rename skeletons" rule (revamp only)
 
@@ -46,6 +52,8 @@ material, and the new path is worth one disruptive sync. Rules for doing it:
   checklists and "if this then that" thinking are familiar. Use those as bridges and analogies.
 * **Cannot yet (assume zero):** programming in any language, the terminal/shell, files and paths beyond File Explorer,
   Git and GitHub, Linux, networking, how an OS works, developer tools (editors, interpreters, package managers, venvs, test runners).
+* **Goal:** become a capable junior cybersecurity professional at Drakonix Systems, with recognized certifications along the way
+  (Network+ and Security+ first), and *keep* what was learned.
 * **Wants:** difficult material eventually, cyber-focused wins early, a clear "you are here / do this next", and a clear stop point per session.
 * **Gets stuck on:** unstated prerequisites, setup problems that look like code problems, and exercises that require research to learn the concept.
 * **Has a mentor (Henry)** at agreed checkpoints. Lessons should say when to stop and review with the mentor, and should never assume the mentor will fill a gap silently.
@@ -121,11 +129,34 @@ planned `check` command, which must select by exact item ID (see "Grader and too
 the docstring in `grader/logisim.py`, the course mentions in `scripts/bootstrap-*.{sh,ps1}`, the course READMEs' own
 `pytest -k` examples, and `tools/gen_circuits.py` / `tools/gen_course4_data.py` output paths in the solutions repo.
 
+## Addendum 02: what it asks for and where it lands
+
+The addendum keeps the course structure and adds to it. Each patch is worked out in the section named here; build on what exists, don't start a parallel system.
+Its course numbers are already the repo's numbers (course2 = networks), so the shift table above does **not** apply to it.
+
+| Patch | Priority | Asks for | Already there | Work |
+|-------|----------|----------|---------------|------|
+| 00 | P0 | Self-contained lessons, visuals, readiness check, teach-back | Lesson template, "Remember?", stop points | [Phase 1b](#phase-1b-retrofit-courses-0-and-1-addendum-patches-00-02-03-05) |
+| 01 | P0 | Certification objective markers and a coverage report | Nothing | [Certification mapping](#certification-mapping-addendum-patch-01) |
+| 02 | P0 | Calendar-based spaced review | `recalls`, "Remember?" by lesson distance | [Spaced recall](#continuous-spaced-recall-addendum-patch-02) |
+| 03 | P0 | Tooltips, hints in layers, failure feedback | Glossary links, one-layer `#hint` lines, SETUP / SYNTAX / "do X first" | [Phase 1b](#phase-1b-retrofit-courses-0-and-1-addendum-patches-00-02-03-05) |
+| 04 | P1 | Skill tree, XP, quests, achievements | Progress map | [Skill tree](#phase-7-skill-tree-and-motivation-addendum-patch-04) |
+| 05 | P0 | One-minute feedback form per lesson | Pilot log | [Phase 1b](#phase-1b-retrofit-courses-0-and-1-addendum-patches-00-02-03-05) |
+| 06 | P1–P2 | Cumulative assessments, capstone, portfolio, role mapping | Mentor checkpoints | [Assessment](#phase-8-assessment-capstones-and-role-readiness-addendum-patch-06) |
+
+**Order:** Phase 1b, then Phases 2–6 with certification markers added as each lesson is written, then Phases 7 and 8. Each course's
+cumulative review is written with that course, not saved for Phase 8.
+
+**One learner state file.** Reviews, hint use, feedback and mentor sign-offs share one local, gitignored file, `.milo/state.json`, with a
+`schema` number, so an old file can be upgraded. XP, levels and badges are *calculated* from it and the grader's results, never stored.
+It needs a safe write (temp file, then rename), an export/import command (it isn't in git, so a new clone would lose it),
+and a map from old lesson ids to new ones for renames.
+
 ## Lesson template
 
 *(Milo's priority 8, and the "Separate instruction, practice and assessment" section.)* The template lives in
 **[`docs/LESSON-TEMPLATE.md`](LESSON-TEMPLATE.md)**: the files in a lesson folder (README / demo / predict / guided / exercise),
-the 12 README sections, the writing rules, and a copy-paste README skeleton.
+the README sections, the writing rules, and a copy-paste README skeleton.
 
 ## Learner-facing docs
 
@@ -189,6 +220,46 @@ Git moves to course6, but grading and syncing currently need a fork and a push. 
 * `course6-git` then explains what those buttons were doing: concepts first, with GitHub Desktop / VS Code Source Control,
   then the CLI, then SSH keys (old 0b) last. The old `course900-git` items become its final assessment.
 
+## Course website (GitHub Pages)
+
+**https://meltingscales.github.io/MiloCyberCourse/**: the learner-facing pages (README, `guide/`, `courses/`), built from the same Markdown files. Read on the web, work on the PC.
+
+* **mdBook**, because it reads GitHub's Markdown as it is (tables right after a paragraph, `<details>` inside lists), has search and dark mode, and is one program with no dependencies.
+  Rejected: Material for MkDocs (its announced support ended in November 2026, and its parser would need many lessons reformatted).
+* `scripts/build_site.py` never changes the repo's Markdown. `docs/` stays on GitHub only, since it's for maintainers.
+
+- [x] Build script, sidebar from `curriculum.toml` (planned courses greyed out), search.
+- [x] Glossary tooltips on hover, keyboard focus and tap. Links to exercise files say where the file is on the learner's PC.
+- [x] Mermaid and SVG diagrams, each with a text version. `check_links.py` checks pictures too.
+- [x] Links from the README, `courses/README.md`, Start here and Getting updates.
+- [ ] **Turn on Pages** (Settings → Pages → Source: GitHub Actions), push, and check the live site. Set it as the repo's homepage link.
+- [ ] Pilot: does Milo read on the website, on GitHub or in VS Code? Is it clear that exercises happen on the PC?
+- [ ] Diagrams for the rest of course0 and course1 (Phase 1b).
+
+## Certification mapping *(addendum patch 01)*
+
+Objectives are a layer of metadata on top of the lessons. Lessons don't turn into a test-prep manual, and "not mapped" is a fine answer.
+
+| Certification | Role | Courses | Gaps visible already |
+|---------------|------|---------|----------------------|
+| CompTIA Network+ | priority | 2, plus 1 and labs | subnetting, routing, switching and wireless go beyond the Phase 3 plan for course2 |
+| CompTIA Security+ | priority | 3, 7, 8 | governance, risk and architecture need more than course3's current list |
+| ISC2 CC | optional milestone | 2, 3, 7 | access management, cloud basics |
+| CompTIA A+ (both exams) | optional | 0, 1, 8 | hardware, peripherals and support procedures: no course covers them |
+| CySA+ / PenTest+ | later, never required | tracks | not mapped until the core path is done |
+
+- [ ] **`certifications.toml`**: per exam, the name, code/version, source URL and date verified; per objective, its official id and a short label **in our own words** (the official outlines are copyrighted
+      and this repo is public). Copy ids from the current official outline, never from memory, and check the version and retirement date again before Milo books an exam.
+- [ ] **Markers** in `curriculum.toml`: an item lists objective ids with the kind of evidence (`introduction`, `practice`, `recall`, `assessment`), or is marked not mapped.
+- [ ] **`check_curriculum.py`** rejects unknown objective ids and items with neither markers nor "not mapped".
+- [ ] **Coverage report** (`scripts/cert_report.py`): every objective with its lessons and evidence: missing, outside study, planned, introduced, practiced, recalled or assessed. A 🚧 lesson never counts as coverage.
+      Milo's *mastery*, from the state file, is a separate column: covered by the course doesn't mean known by Milo.
+- [ ] **Pick the subset** (decision 8: a taste, not full coverage). Take objectives a junior needs at work, that fit a beginner lesson and can be practiced offline. First proposal, to check against the official outlines:
+      *Network+*: addressing and simple subnetting, ports and protocols, DNS and DHCP, what switches, routers and Wi-Fi do, troubleshooting step by step.
+      *Security+*: CIA, threats and social engineering, authentication and access control, hashing and encryption, reading logs, incident response, basic risk.
+- [ ] Mark every objective outside the subset **outside study**, so the report shows a deliberate choice instead of a forgotten gap. The learner pages say plainly that this is a taste, not exam preparation.
+- [ ] **Readiness gate** before booking: fresh timed practice tests, performance-based tasks, review of weak domains, mentor sign-off. No leaked exam questions, ever.
+
 ## Phases
 
 Ordered by Milo's priority list. Each phase ends with a pilot (below) before the next one starts. Don't build three phases ahead of the learner.
@@ -224,6 +295,39 @@ Ordered by Milo's priority list. Each phase ends with a pilot (below) before the
 - [x] Setup check + progress map + "tip: do X first" (the `TOO EARLY` part of the failure categories).
 - [x] The rest of the failure categories: `SETUP` and `SYNTAX` labels in the Details column (see the grader section).
 - [ ] **Mentor checkpoints:** after setup (checkpoint 0) and after `course1-terminal`.
+
+### Phase 1b: retrofit courses 0 and 1 *(addendum patches 00, 02, 03, 05)*
+Courses 0 and 1 are the pilot for the addendum. Finish and try this with Milo before writing Phase 2 lessons in the new format.
+
+**Lesson template** (extend `docs/LESSON-TEMPLATE.md`; most of the addendum's ten components are already in it):
+- [ ] Add **Why it matters** (one concrete security or everyday example), and a **readiness check** under "Before you start": one or two quick
+      questions, with a link to the lesson to reread if they don't go well.
+- [ ] Add **Picture**: a labeled diagram, annotated screenshot or side-by-side comparison where it helps. Every picture has a text version, the
+      lesson still works when images don't load, and simulated output is labeled as simulated. Use Mermaid for flows and SVG where the layout matters (owner decision);
+      check that they show up in the VS Code preview Milo uses as well as on GitHub and the website. First two: 0a (Mermaid) and 1c (SVG).
+- [ ] Demo and guided practice state where to start, what each step is for, what success looks like, and how to reset.
+- [ ] "Your turn" is similar to the guided task but not identical, with less help.
+- [ ] Add **Explain it back**: one teach-back or prediction prompt with a model answer to compare with. It isn't graded; the mentor can ask for it at a checkpoint.
+- [ ] End each lesson with the feedback command (below).
+- [ ] Bring 0a–0f and 1a–1g up to the new template. Released `answers.txt` files stay as they are, so Milo's answers survive the sync.
+
+**Help** (patch 03):
+- [ ] **Hints in layers:** `py check.py 0b --hint` shows the next layer each time: a nudge, then the tool or lesson to look at, then a partial example, then the
+      worked solution, which needs a clear confirmation. The current `#hint` line becomes the first layer. Hint use is recorded without scolding, and counts as "assisted".
+- [ ] Glossary entries get an acronym expansion, a short example, related terms and the lesson that teaches them. Glossary links are the Markdown
+      source of the website's tooltips, so the first paragraph has to make sense on its own.
+- [ ] Failure messages link to the lesson's "Common errors" (left over from the failure categories above) and say how to retry or reset.
+- [ ] Try it: a learner recovers from one setup, one concept and one syntax error using only the course's own guidance.
+
+**Feedback** (patch 05):
+- [ ] `py feedback.py 0b`: the addendum's six questions, about a minute, every one skippable, separate from the grade, no account. Saves the lesson id,
+      course version (commit) and date to the state file. Reminds Milo not to paste secrets, client data or personal details.
+- [ ] `py feedback.py --export` prints it as text to send to Henry. Henry or an agent moves actionable blockers to the pilot log. This repo is public, so raw feedback isn't committed.
+- [ ] The pilot log gets the kinds the addendum adds (**missing visual**, **needs practice**) and a **Retested** column: Milo tries the fixed lesson, or an equivalent task, without help.
+
+**Review** (patch 02): build `py review.py`; see [spaced recall](#continuous-spaced-recall-addendum-patch-02).
+
+- [ ] **Pilot Phase 1b with Milo**, together with the open course0 and course1 pilot above.
 
 ### Phase 2: editor and Python from zero *(priority 4)*
 - [ ] `course4-devEnvironment`: the feedback's Course 3 list. Turn `guide/EDITOR.md` into proper lessons here. Debugger (old 1d) goes at the end.
@@ -261,16 +365,51 @@ Ordered by Milo's priority list. Each phase ends with a pilot (below) before the
       add the lesson template's "Assumed knowledge" + "Time" + "Stop point" to each item, and state each track's prerequisites from the core path.
 - [ ] Turn the remaining future-course ideas (`courses/README.md`, "ideas for future tracks") into track stubs (🚧) in `curriculum.toml`. trackD and trackE are already there.
 
-### Continuous: spaced recall
+### Phase 7: skill tree and motivation *(addendum patch 04)*
+All of it lives in the **CLI** (owner decision 2026-12-27), as part of the progress map: an XP bar, the level, today's quest and new badges after `py check.py`.
+- [ ] **TOML:** XP comes from an item's `minutes` by default, with an optional `xp` in `curriculum.toml` to override it. Quests and badges go in a new `achievements.toml`: id, title, description, and a
+      condition made of item ids, courses or review counts (e.g. "first script" = `F1` passed). `check_curriculum.py` rejects unknown ids. Nothing earned is stored in the TOML; it's calculated.
+- [ ] The bar works in Windows PowerShell 5.1 and in the CI log: plain characters if the terminal can't show `█`, and no color needed to read it.
+- [ ] **Skill tree** drawn from `curriculum.toml`'s `requires`, with optional tracks labeled. It shows prerequisites, the next activity, reviews due, skill level and milestones.
+- [ ] **XP and levels** (Beginner, Apprentice, Practitioner) for first success, delayed recall, independent work and cumulative assessments. Each piece of evidence counts once, so repeating it earns nothing.
+- [ ] **Quests and badges:** a daily recall quest, a weekly mixed lab, optional side quests, milestone badges (first script, network diagnosis, simulated investigation), and an end-of-course "boss battle", which *is* that course's cumulative review.
+- [ ] No streak loss, no penalty for a break, no speed rewards. Badges are kept for good and shown separately from *current* mastery.
+
+### Phase 8: assessment, capstones and role readiness *(addendum patch 06)*
+Skill levels, used by the review, the skill tree and the coverage report:
+
+| Level | Means | Evidence |
+|-------|-------|----------|
+| Recognition | picks out the concept, or finds it in a diagram | graded quiz |
+| Recall | explains it unaided in ordinary words | `review.py` without hints; the mentor confirms at checkpoints |
+| Application | does a relevant task independently | graded exercise passed without hints |
+| Transfer | uses it on a new problem, explains the choice, troubleshoots | cumulative lab or capstone, with mentor sign-off |
+
+- [ ] **After each course** (written with the course): a graded review mixing earlier courses, an independent lab, a talk about blockers, and retakes with fresh questions.
+- [ ] **Mentor sign-offs** recorded in the state file against a short written rubric: reasoning, accuracy, safety, communication.
+- [ ] **Portfolio:** network diagnosis report, synthetic log investigation, incident timeline, Python or PowerShell security report, and lab vulnerability remediation summary. Each belongs to the course that teaches it (course2, 7, 7, 9/trackF, 8).
+- [ ] **Capstone:** a fictional or authorized environment with incomplete information and a written scope. No testing of third-party systems.
+- [ ] **Role map:** likely junior duties at Drakonix Systems (security operations, automation, vulnerabilities, risk/compliance) matched to lessons and evidence. Needs open decision 7. Production work stays authorized and supervised.
+
+### Continuous: spaced recall *(addendum patch 02)*
 Done 2026-12-19: "Remember?" in every lesson (spaced by lesson distance), `recalls` checked, [concept map](CONCEPT-MAP.md), "Connects to".
-**On hold until Milo's feedback on "Remember?"** (owner decision 2026-12-19), the parts that make it real spaced repetition:
-- [ ] `py review.py`: ~5 "Remember?" questions from passed lessons, weighted to older ones and ones missed before. Intervals in
-      *days* (learned-on date from git: when the lesson first passed), results in a small local file. The progress map nudges after a few days without one.
-- [ ] A short graded review lesson at each mentor checkpoint, mixing questions from every earlier course.
+The rest was on hold until Milo's feedback on "Remember?". The addendum is that feedback: keep "Remember?", and build the calendar-based review too.
+It's Milo's **highest-priority learning feature**, so it is part of Phase 1b.
+- [ ] `py review.py`: 5–10 due questions from passed lessons, weighted by how overdue they are, earlier misses and how many later lessons depend on them.
+      Milo answers first, then sees the answer and marks it correct, partial or incorrect; using a hint makes it "assisted". Reuse the "Remember?" questions, with separate prompts only where needed.
+- [ ] **Schedule:** same day, then about 1, 3, 7, 14, 30, 60 and 90 days. Correct and unaided moves up a step, partial or assisted shortens the interval, incorrect restarts it and links to the lesson.
+      The clock starts when the lesson first passes, recorded in the state file (this replaces the earlier idea of reading the date from git).
+      After a break the queue is capped at the daily size; nothing resets.
+- [ ] **Data per question:** stable question and concept ids, last result, hint use, last reviewed, next due, interval, skill level. Concept ids come from the concept map.
+- [ ] **Harder over time:** later reviews ask for more (explain, then find it in a diagram, then interpret a simulated problem, then solve an unfamiliar one). Start with recall questions and add the harder kinds per concept.
+- [ ] The progress map shows reviews due, concepts to reinforce and long-term retention.
+- [ ] Tests: the schedule, date boundaries, missed reviews, repeated failures, saving and loading, and that an answer seen in a solution doesn't count as unaided.
+- [ ] A short graded review at each mentor checkpoint, mixing every earlier course: the same thing as Phase 8's "after each course" review.
 - [ ] "Remember?" for the parked courses and tracks A–C, as each is rewritten to the lesson template (Phases 2, 5, 6).
 
 ### Continuous: pilot with Milo *(priority 9)*
 - [ ] After each phase, Henry watches Milo do the new lessons **without filling in missing steps silently**.
+- [ ] At each checkpoint, go over unresolved blockers *and* mastery results. Ask "explain it back to me" or "what do you expect to happen?", not "does that make sense?", and give the smallest useful hint.
 - [ ] Every blocker goes in [`docs/revamp/PILOT-LOG.md`](revamp/PILOT-LOG.md) (template created 2026-12-19): date, lesson, what blocked, kind (concept / setup / wording / too big / grader), the fix, and the commit.
 - [ ] Agents: before starting a phase, read the pilot log and fix the open blockers first.
 
@@ -279,12 +418,15 @@ Done 2026-12-19: "Remember?" in every lesson (spaced by lesson distance), `recal
 * Follows the lesson template; every term used is defined here or earlier.
 * Introduces at most two new concepts, both taught in the README.
 * `requires`, `minutes` and `core/optional` are set in `curriculum.toml`.
+* Has "Why it matters", a readiness check, a picture or worked example (with a text version), layered hints, an "Explain it back" prompt and the feedback command *(from Phase 1b on)*.
+* Has certification markers, or is marked "not mapped" *(once `certifications.toml` exists)*.
+* Pilot blockers for the lesson are fixed and retested.
 * The guided lab runs with plain `py guided.py` and prints ✓/✗ with hints.
 * The graded test has an `item` marker and a beginner-readable assertion message; a `SYNTAX`/`SETUP` failure shows as such, not as a wrong answer.
 * The solved version is in the solutions repo at the same path; solutions CI (strict) is green.
 * `courses/README.md`, the course's README and `curriculum.toml` agree; `scripts/check_curriculum.py` and `scripts/check_links.py` pass.
 
-## Open decisions (ask the owner before Phase 0 renames)
+## Open decisions (only 7 still needs the owner)
 
 1. ~~Shift the numbering by +1 (feedback "Course −1" = repo `course0`)?~~ **Yes** (2026-12-17).
 2. ~~Park the old courses as `course9NN` with `p`-prefixed item IDs?~~ **Yes** (2026-12-17).
@@ -296,10 +438,20 @@ Done 2026-12-19: "Remember?" in every lesson (spaced by lesson distance), `recal
    without letters (awkward IDs), and keeping `course9NN` for good (mixes "parked" with "finished track").
    The three kept-whole courses go straight to their tracks in Phase 0, so Milo syncs one rename instead of two.
 
+6. ~~Web pages for the lessons?~~ **Yes, a static site on GitHub Pages, for reading only** (2026-12-27). Everything dynamic (exercises, grader, `review.py`, feedback) stays in the CLI,
+   because using real tools is the skill being taught. Rejected: a web app with in-browser labs and accounts (a second grader, and hosting to look after). See [Course website](#course-website-github-pages).
+7. **Role map:** which junior duties at Drakonix Systems should Phase 8 aim at? Only the owner knows. *Open.*
+8. ~~How far should the course go to cover Network+ and Security+ itself?~~ **A moderate subset, as a taste of each** (2026-12-27). The owner hasn't taken either exam, so the official outline
+   decides what exists and the coverage report shows what we skipped. Finishing the course is **not** exam preparation on its own; anyone booking an exam also needs a full outside study course.
+
 ## Decision log
 
 | Date       | Decision | By |
 |------------|----------|----|
+| 2026-12-27 | Decision 8: a moderate subset of Network+ and Security+, as a taste; the rest is marked outside study. | Henry |
+| 2026-12-27 | XP bars, quests and achievements live in the CLI, defined in TOML. | Henry |
+| 2026-12-27 | Decision 6: lessons published as a static website on GitHub Pages, reading only; everything dynamic stays in the CLI. Built with mdBook. Diagrams are Mermaid or SVG. | Henry |
+| 2026-12-27 | Development Addendum 02 merged into this roadmap: Phase 1b (retrofit courses 0 and 1), certification mapping, Phases 7 and 8. Calendar-based review is off hold. Open decisions 6–8 added. | Henry |
 | 2026-12-17 | Roadmap created from Milo's feedback; Milo's sequence adopted as the new core path. | Henry |
 | 2026-12-17 | Open decisions 1–4 accepted as proposed: +1 numbering, `course9NN` parking with `p` IDs, GitHub Desktop onboarding, course7 allowed in parallel after course3. | Henry |
 | 2026-12-17 | Decision 5: lettered tracks. Old course2/3/6 → `trackA-architecture`/`trackB-C`/`trackC-dataStructures` in Phase 0 (no parking); IDs = letter + old ID (`A2g`). Only old course0/1/4 are parked as `course9NN`. | Henry |

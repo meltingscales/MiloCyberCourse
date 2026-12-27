@@ -6,6 +6,8 @@ New lessons and fixes appear in the original course on GitHub (`meltingscales/Mi
 Your copy (your **[fork](../courses/course0-computerFoundations/GLOSSARY.md#fork)**) doesn't update by itself.
 Do this whenever your mentor says new material is out.
 
+The [course website](https://meltingscales.github.io/MiloCyberCourse/) always shows the newest lessons. If a lesson is there but its folder isn't on your PC, it's time to do these steps.
+
 **Time:** about 10 minutes.
 
 ## Steps

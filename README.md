@@ -6,6 +6,11 @@ then solve a small exercise that an automatic **grader** checks for you.
 
 No programming or command-line experience needed.
 
+## 🌐 Read it as a website: [meltingscales.github.io/MiloCyberCourse](https://meltingscales.github.io/MiloCyberCourse/)
+
+The same lessons as in this repo, with search, diagrams, and definitions that pop up on technical words.
+Read there; do the exercises and run the grader on your PC.
+
 ## 👉 New here? Read [Start here](guide/START-HERE.md)
 
 It explains how the course works, what to read in what order, and what to do first (setup, together with your mentor).
@@ -42,6 +47,7 @@ All courses, with every lesson listed: **[courses/README.md](courses/README.md)*
 * [Revamp roadmap 2026](docs/REVAMP-ROADMAP-2026.md): the plan for rebuilding the course into a beginner path
 * [Milo's curriculum feedback](docs/Milo_Cyber_Course_Curriculum_Feedback.md): what the roadmap responds to
 * [Lesson template](docs/LESSON-TEMPLATE.md): the structure every new lesson follows
+* [scripts/build_site.py](scripts/build_site.py): builds the website from these Markdown files
 * [curriculum.toml](curriculum.toml): the default path, prerequisites and mentor checkpoints, in a form the grader can read
 * [CLAUDE.md](CLAUDE.md): notes for AI agents working on the course
 * Reference solutions: [MiloCyberCourse-solutions](https://github.com/meltingscales/MiloCyberCourse-solutions)

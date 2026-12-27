@@ -59,6 +59,12 @@ A course's own README (not a lesson's) ends with **Connects to**: where its idea
   (`py check.py` selects the item by its exact id. Don't tell learners `-k 5d`: `-k` matches any part of a name, so it would also match `A5d`.)
 * Every page starts with a breadcrumb and ends with previous/next links, so the learner never has to guess where to go.
 
+* **Diagrams** are Mermaid or SVG. Use a ```` ```mermaid ```` block for flows and sequences, and an `.svg` file in the lesson folder, embedded with
+  `![what it shows](name.svg)`, when the layout matters. Give an SVG a white background (dark mode) and a `<title>`.
+  Follow every diagram with an "In words:" paragraph that says the same thing, for when it doesn't load.
+* The lessons are also the [course website](https://meltingscales.github.io/MiloCyberCourse/), built from the same files by `scripts/build_site.py`.
+  Link words to `GLOSSARY.md#term`: the first paragraph of the definition becomes the tooltip, so it has to make sense on its own.
+
 ## Copy-paste README skeleton
 
 ```markdown

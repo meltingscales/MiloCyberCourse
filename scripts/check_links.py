@@ -1,9 +1,9 @@
-"""Check that relative links in the course's Markdown files point at files (and headings) that exist.
+"""Check that relative links and pictures in the course's Markdown files point at files (and headings) that exist.
 
     py scripts/check_links.py            # from the repo root
     python3 scripts/check_links.py PATH  # PATH = the course repo root (the solutions CI uses .course)
 
-Checks every *.md outside .git/.venv/.solutions. Web links (http/https/mailto) are not fetched.
+Checks every *.md outside .git/.venv/.solutions/build. Web links (http/https/mailto) are not fetched.
 For `file.md#anchor` links, the anchor must match a heading in that file, using GitHub's rule
 (lower-case; drop punctuation except - and _; spaces become -). Fenced code blocks are skipped.
 Stdlib only.
@@ -13,8 +13,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
-SKIP_DIRS = {".git", ".venv", ".solutions", "node_modules", "__pycache__"}
-LINK = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s]+)\)")
+SKIP_DIRS = {".git", "build", ".venv", ".solutions", "node_modules", "__pycache__"}
+LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 HEADING = re.compile(r"^#{1,6}\s+(.*?)\s*#*\s*$")
 
 

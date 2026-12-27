@@ -1,0 +1,56 @@
+name: website
+
+# Publishes the lessons to https://meltingscales.github.io/MiloCyberCourse/ (GitHub Pages, source: GitHub Actions).
+# Pull requests only build. Learners' forks skip it: they read the original course's website.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.repository == 'meltingscales/MiloCyberCourse'
+    runs-on: ubuntu-24.04
+    env:
+      MDBOOK_VERSION: v0.5.4
+      MDBOOK_SHA256: 5222beabd3e37dc5be0d18ff99b79058469354db5c220153a1b92db5ba12be89
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check links
+        run: python3 scripts/check_links.py
+
+      - name: Install mdBook
+        run: |
+          file="mdbook-$MDBOOK_VERSION-x86_64-unknown-linux-musl.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$file" "https://github.com/rust-lang/mdBook/releases/download/$MDBOOK_VERSION/$file"
+          echo "$MDBOOK_SHA256  $RUNNER_TEMP/$file" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/$file" -C "$RUNNER_TEMP"
+          echo "MDBOOK=$RUNNER_TEMP/mdbook" >> "$GITHUB_ENV"
+
+      - name: Build
+        run: python3 scripts/build_site.py
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/site/html
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    concurrency:
+      group: pages
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

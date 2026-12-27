@@ -20,6 +20,10 @@ hints and `FILLMEIN`. The learner is encouraged to use the `git` CLI eventually,
 * `README.md` is a short front door with a "Map of everything". Keep it short; put detail in the pages it links to.
 * `guide/*.md`: the getting-started pages, in reading order (START-HERE → SETUP → EDITOR → CHECKING-YOUR-WORK →
   WHEN-YOU-ARE-STUCK → GETTING-UPDATES). Each page starts with a breadcrumb and ends with ← previous / next → links. Keep the chain intact.
+* **Website:** https://meltingscales.github.io/MiloCyberCourse/ (GitHub Pages) shows README, `guide/` and `courses/`, built from the same Markdown
+  by `scripts/build_site.py` (mdBook; settings, CSS and JS in `site/`; published by `.github/workflows/pages.yml` on push to main). It's for reading only:
+  everything dynamic (exercises, grader, review, feedback) stays in the CLI. The sidebar comes from `curriculum.toml`; a new guide page
+  also goes in `GUIDE` in the script. Preview: `python3 scripts/build_site.py --open`. Pages must read well on GitHub, in VS Code *and* there.
 * `courses/README.md`: the full course and item list (✅ ready / 🚧 planned). Each course README starts with a breadcrumb.
 * `courses/course0-computerFoundations/GLOSSARY.md`: plain-language definitions, one `###` heading per term so pages can
   link to `GLOSSARY.md#term`. Link a jargon word to it the first time a page uses it, and add every new lesson's "New words".

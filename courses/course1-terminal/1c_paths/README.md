@@ -51,6 +51,13 @@ C:\
 
 You can chain them: from `Documents`, the path `..\Downloads\setup.exe` goes up to `milo`, then down into `Downloads`.
 
+From `letters` it takes two steps up. Follow the orange arrows:
+
+![Folder diagram: from letters, go up to Documents, up again to milo, then down into Downloads](relative-path.svg)
+
+In words: `..` goes up from `letters` to `Documents`, the second `..` goes up to `milo`, and `Downloads` goes down into that folder.
+Together: `..\..\Downloads`.
+
 **4. Home is `~`.** In PowerShell, Git Bash and Linux, `~` means your home folder: `cd ~` takes you there from anywhere.
 
 **5. Slashes.** Windows writes `\`; macOS, Linux and web addresses write `/`. PowerShell accepts both. (This grader does too.)

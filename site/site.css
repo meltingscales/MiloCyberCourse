@@ -1,0 +1,23 @@
+/* Links with an explanation (glossary words, files to open on your PC) */
+a[data-tip] { text-decoration: underline dotted; text-underline-offset: 0.2em; }
+
+#tip {
+  position: absolute;
+  z-index: 200;
+  max-width: min(22em, calc(100vw - 2em));
+  padding: 0.5em 0.75em;
+  border: 1px solid var(--fg);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 0.9em;
+  line-height: 1.4;
+}
+#tip[hidden] { display: none; }
+
+/* "Remember?" answers and other click-to-reveal parts */
+details { margin: 0.5em 0; }
+summary { cursor: pointer; font-weight: 600; }
+
+.content img { max-width: 100%; height: auto; }
+.mermaid { text-align: center; }

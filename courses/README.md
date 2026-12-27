@@ -4,6 +4,8 @@
 
 ✅ = ready, with an auto-grader · 🚧 = being written
 
+Easier to read on the **[course website](https://meltingscales.github.io/MiloCyberCourse/)**: the same lessons, with search and pop-up definitions.
+
 New here? Read **[Start here](../guide/START-HERE.md)** first. Words you don't know are in the **[Glossary](course0-computerFoundations/GLOSSARY.md)**.
 
 ## The beginner path (being built)

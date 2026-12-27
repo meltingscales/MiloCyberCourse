@@ -1,0 +1,17 @@
+# mdBook settings for the course website. scripts/build_site.py copies this folder and the lessons into build/site/ and builds there.
+[book]
+title = "Milo Cyber Course"
+description = "A hands-on cybersecurity course that starts from everyday computer use"
+language = "en"
+src = "src"
+
+[build]
+build-dir = "html"
+
+[output.html]
+site-url = "/MiloCyberCourse/"
+git-repository-url = "https://github.com/meltingscales/MiloCyberCourse"
+additional-css = ["site.css"]
+additional-js = ["site.js"]
+no-section-label = true    # lessons already have ids (0a, 1c); "9.1. 0a" would be confusing
+smart-punctuation = false   # quotes and dashes must stay exactly as written: learners copy commands from here
