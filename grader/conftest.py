@@ -24,12 +24,17 @@ import os
 import re
 import subprocess
 import sys
+from datetime import date
 from pathlib import Path
 
 import pytest
 
+import game
+import recall
+import report as answers_page
+
 from helpers import ROOT, SOLUTIONS, STRICT, has_fillmein
-from progress import progress_lines, too_early_tips
+from progress import item_status, progress_lines, too_early_tips
 
 RESULTS: dict[str, dict] = {}
 
@@ -107,6 +112,7 @@ def pytest_runtest_setup(item):
 
 # ---------- --item: grade chosen lessons by their exact id (-k matches substrings: -k 2g also hits A2g) ----------
 def pytest_addoption(parser):
+    parser.addoption("--report", metavar="FILE", help="write the answered questions to an HTML page (grader/report.py)")
     parser.addoption(
         "--item", action="append", default=[], metavar="ID",
         help="grade only these items, by exact id (0a, p4a, A2g) or whole courses (course0, trackA); comma-separated or repeated",
@@ -225,7 +231,7 @@ def pytest_runtest_makereport(item, call):
     files = marker.kwargs.get("files", ())
     entry = RESULTS.setdefault(
         item.nodeid,
-        {"course": course, "id": item_id, "title": title, "test": item.name, "status": "PASS", "detail": ""},
+        {"course": course, "id": item_id, "title": title, "test": item.name, "files": files, "status": "PASS", "detail": ""},
     )
     if report.when == "setup" and report.passed:
         return
@@ -287,6 +293,34 @@ def _check_whole_tree():
                 WARNINGS[rel] = suggest_for_missing(rel)
 
 
+def _update_learner(entries, config) -> tuple[list[str], set[str], game.Standing | None]:
+    """Lines about XP, badges and today's review; every lesson ever passed; and the standing itself. Never fails the grading."""
+    if config.option.keyword:  # after `-k`, "all its tests passed" may be only some of a lesson's tests
+        return [], set(), None
+    today = date.today()
+    state, before, problem = recall.empty_state(), None, None
+    passes = [i for i, s in item_status(entries).items() if s == "PASS"]
+    # The history lives on the learner's PC. On GitHub (and for the solutions repo) only this run counts.
+    on_pc = not os.environ.get("GITHUB_ACTIONS") and not STRICT and (ROOT / "review.py").is_file()
+    lines = []
+    try:
+        if on_pc:
+            path = recall.state_path(ROOT)
+            state = recall.load(path)
+            before = game.standing(set(state["lessons"]), state["reviews"])
+        if recall.record_passes(state, passes, today) and on_pc:
+            recall.save(path, state)
+        if on_pc:
+            due = min(len(recall.due_questions(*recall.load_course(ROOT), state, today)), recall.left_today(state, today))
+            if due:
+                lines.append(f"Daily quest: {due} review question(s) are due. When you're ready:  {_PY} review.py")
+    except (recall.StateError, OSError) as err:
+        problem = f"Your review history was skipped: {err}"
+    passed = set(state["lessons"]) | set(passes)
+    now = game.standing(passed, state["reviews"])
+    return game.standing_lines(now, before) + lines + ([problem] if problem else []), passed, now
+
+
 def pytest_terminal_summary(terminalreporter):
     if not RESULTS:
         return
@@ -297,6 +331,7 @@ def pytest_terminal_summary(terminalreporter):
     entries = sorted(RESULTS.values(), key=lambda e: (e["course"], e["id"], e["test"]))
     too_early_tips(entries)
     progress = progress_lines(entries)
+    game_lines, passed, standing = _update_learner(entries, terminalreporter.config)
     header = ["Course", "Item", "Title", "Test", "Status", "Details / hint"]
     rows = [header] + [[e["course"], e["id"], e["title"], e["test"], e["status"], e["detail"]] for e in entries]
     widths = [max(len(str(r[i])) for r in rows) for i in range(len(header))]
@@ -316,6 +351,14 @@ def pytest_terminal_summary(terminalreporter):
         tr.write_sep("-", "YOUR PROGRESS")
         for line in progress:
             tr.write_line(line)
+    if game_lines:
+        tr.write_sep("-", "XP AND BADGES")
+        for line in game_lines:
+            tr.write_line(line)
+    if page := terminalreporter.config.getoption("report"):
+        answers_page.write(Path(page), entries, passed, standing)
+        tr.write_line("")
+        tr.write_line(f"Your answers as a web page: {page}  (open it in your browser)")
     if MISSING:
         tr.write_sep("-", "MISSING FILES")
         for msg in MISSING.values():
@@ -336,6 +379,8 @@ def pytest_terminal_summary(terminalreporter):
             )
             if progress:
                 fh.write("### 🧭 Your progress\n\n```\n" + "\n".join(progress) + "\n```\n\n")
+            if game_lines:
+                fh.write("### ⭐ XP and badges\n\n```\n" + "\n".join(game_lines) + "\n```\n\n")
             if MISSING:
                 fh.write("### 🚫 Missing files\n\n" + "".join(f"- {m}\n" for m in MISSING.values()) + "\n")
             if WARNINGS:

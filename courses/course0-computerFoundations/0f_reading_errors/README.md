@@ -47,6 +47,20 @@ NameError: name 'nam' is not defined                        <- what: a misspelle
 | **typo** | `SyntaxError`, `IndentationError`, `NameError` | the line it names, and the line just before it |
 | **permission** | `Permission denied`, `Access is denied`, `UnauthorizedAccess` | you're not allowed to touch that file or folder (see 0e) |
 
+As a picture:
+
+```mermaid
+flowchart TD
+    L["Read the LAST line"] --> Q{"What is it<br>telling you?"}
+    Q -->|"a tool or module<br>isn't there"| S["setup"]
+    Q -->|"a file or folder<br>isn't there"| F["folder"]
+    Q -->|"it can't understand<br>what's written"| T["typo"]
+    Q -->|"you're not allowed"| P["permission"]
+```
+
+In words: start at the last line and ask what it's telling you. A missing tool is a setup problem, a missing file is a folder problem,
+code it can't understand is a typo, and "not allowed" is a permission problem.
+
 ## Your turn
 
 1. Open [`errors.txt`](errors.txt) in this folder: six real-looking error messages.

@@ -1,0 +1,86 @@
+"""Tests of XP, badges, the skill tree and the "My answers" page."""
+import sys
+import tomllib
+from pathlib import Path
+
+import game
+import helpers
+import report
+
+ROOT = Path(__file__).resolve().parent.parent
+COURSES = tomllib.loads((ROOT / "curriculum.toml").read_text(encoding="utf-8"))["course"]
+
+
+def lessons(course):
+    return {i["id"] for c in COURSES if c["id"] == course for i in c["item"]}
+
+
+def titles(standing):
+    return {a["id"] for a in standing.badges}
+
+
+def flat(branches):
+    return {b.id: b for top in branches for b in [top, *flat(top.children).values()]}
+
+
+def test_a_new_learner_starts_at_zero():
+    now = game.standing(set(), {})
+    assert (now.xp, now.level, now.badges) == (0, "Beginner", [])
+
+
+def test_lessons_give_xp_and_badges_and_unknown_ids_give_nothing():
+    now = game.standing({"0b", "0d", "gone"}, {})
+    assert now.xp == 30 + 30
+    assert titles(now) == {"first-step", "not-fooled"}
+    assert "solid-ground" in titles(game.standing(lessons("course0"), {}))
+
+
+def test_free_examples_give_nothing():
+    assert (game.standing({"p4a", "B3c"}, {}).xp, titles(game.standing({"p4a", "B3c"}, {}))) == (0, set())
+
+
+def test_reviews_add_xp_by_the_best_step_ever_reached():
+    review = {"best": 6}
+    assert game.standing(set(), {"0b#1": review}).xp == 12
+    assert "it-stuck" in titles(game.standing(set(), {f"0b#{n}": review for n in range(5)}))
+    assert "it-stuck" not in titles(game.standing(set(), {f"0b#{n}": {"best": 5} for n in range(5)}))
+
+
+def test_everything_done_reaches_the_top_level():
+    now = game.standing({i["id"] for c in COURSES for i in c.get("item", [])}, {f"q{n}": {"best": 7} for n in range(40)})
+    assert now.next_level is None and not now.to_earn
+    assert game.standing_lines(now)
+
+
+def test_skill_tree_opens_step_by_step():
+    tree = flat(game.skill_tree(set()))
+    assert set(tree) == {c["id"] for c in COURSES if c["group"] != "parked"}
+    assert [tree[i].state for i in ("course0", "course1", "trackF", "course2")] == ["open", "locked", "locked", "planned"]
+    tree = flat(game.skill_tree(lessons("course0") | lessons("course1")))
+    assert [tree[i].state for i in ("course0", "course1", "trackF")] == ["done", "done", "open"]
+
+
+def test_only_what_is_new_is_announced():
+    before, now = game.standing({"0b"}, {}), game.standing({"0b", "0d"}, {})
+    text = "\n".join(game.standing_lines(now, before))
+    assert "+30 XP" in text and "New badge: Not fooled" in text and "New badge: First step" not in text
+    assert "New" not in "\n".join(game.standing_lines(now, now))
+
+
+def test_question_text_is_the_comment_above_the_answer():
+    text = "# header\n\n# q1. What?\n#    a) this\nq1: a\n\n# Q2: which command?\nCLONE = 'x'\n"
+    assert report.question_texts(text) == {"q1": "What?\n   a) this", "clone": "Q2: which command?"}
+
+
+def test_page_escapes_answers_and_hides_untouched_lessons(tmp_path, monkeypatch):
+    monkeypatch.setattr(report, "learner", lambda rel: tmp_path / rel)
+    (tmp_path / "a.txt").write_text("# q1. <b>One</b>?\nq1: x\n# q2. Two?\nq2: \n", encoding="utf-8")
+    monkeypatch.setitem(helpers.GRADED, "a.txt", [helpers.Answer("q1", "<script>alert(1)</script>", "wrong", "try <this>"),
+                                                  helpers.Answer("q2", "", "empty")])
+    monkeypatch.setitem(helpers.GRADED, "b.txt", [helpers.Answer("q1", "", "empty")])
+    page = report.render([{"id": "0a", "title": "A & B", "files": ["a.txt"]}, {"id": "0b", "title": "Untouched", "files": ["b.txt"]}],
+                         {"0a"}, game.standing({"0a"}, {}))
+    assert "<script" not in page and "&lt;script&gt;" in page and "<b>One" not in page and "try &lt;this&gt;" in page and "A &amp; B" in page
+    assert "Untouched" not in page
+    assert "1 question(s) answered, 0 right" in page and "not answered yet" in page
+    assert "First step" in page and "course0" in page

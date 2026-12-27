@@ -48,8 +48,10 @@ A course's own README (not a lesson's) ends with **Connects to**: where its idea
 10. **Common errors**: the 3–5 most likely error messages for *this* lesson, what each means, and the fix. Include at least one
    "wrong folder" case and one "typo/syntax" case where they apply. Link to [When you're stuck](../guide/WHEN-YOU-ARE-STUCK.md) for the rest.
 11. **Time**: a typical range ("20–40 min"), plus: "if you're past double this, stop and ask your mentor; that's information, not failure."
-12. **Stop point**: "Good place to stop" or "Keep going", and any mentor checkpoint.
-13. **Optional challenge**: clearly marked; never needed for later lessons.
+12. **Quick quiz**: 3–5 questions on this lesson's ideas, graded with `check_answers` (`quiz.txt`). In a lesson whose exercise already is an
+   `answers.txt` with questions, that is the quiz. Ask about the idea in a new example, not for a sentence from the page.
+13. **Stop point**: "Good place to stop" or "Keep going", and any mentor checkpoint.
+14. **Optional challenge**: clearly marked; never needed for later lessons.
 
 ## Writing rules
 
@@ -57,9 +59,11 @@ A course's own README (not a lesson's) ends with **Connects to**: where its idea
 * Short sentences. Define a word before using it, or link it to the Glossary the first time it appears.
 * Commands are Windows-first, as the learner types them: `py check.py 5d`, `py demo.py`.
   (`py check.py` selects the item by its exact id. Don't tell learners `-k 5d`: `-k` matches any part of a name, so it would also match `A5d`.)
+* "Remember?" questions also feed the daily review (`py review.py`), so each has to make sense **outside its lesson**. Start with the lesson it asks about
+  ("From 0b: ..."), and add new ones at the end of the section: the review remembers them by number.
 * Every page starts with a breadcrumb and ends with previous/next links, so the learner never has to guess where to go.
 
-* **Diagrams** are Mermaid or SVG. Use a ```` ```mermaid ```` block for flows and sequences, and an `.svg` file in the lesson folder, embedded with
+* **Every lesson has at least one diagram**, and ideally one for each main idea. Diagrams are Mermaid or SVG. Use a ```` ```mermaid ```` block for flows and sequences, and an `.svg` file in the lesson folder, embedded with
   `![what it shows](name.svg)`, when the layout matters. Give an SVG a white background (dark mode) and a `<title>`.
   Follow every diagram with an "In words:" paragraph that says the same thing, for when it doesn't load.
 * The lessons are also the [course website](https://meltingscales.github.io/MiloCyberCourse/), built from the same files by `scripts/build_site.py`.

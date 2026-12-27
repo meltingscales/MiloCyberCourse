@@ -10,6 +10,8 @@ from __future__ import annotations
 import tomllib
 from pathlib import Path
 
+from game import Branch, bar, skill_tree
+
 CURRICULUM = Path(__file__).resolve().parent.parent / "curriculum.toml"  # next to the grader, whichever repo is graded
 
 
@@ -46,9 +48,15 @@ def too_early_tips(entries) -> None:
             e["detail"] = f"tip: do {', '.join(missing)} first. " + str(e["detail"])
 
 
-def _bar(done: int, total: int, width: int = 12) -> str:
-    filled = round(width * done / total) if total else 0
-    return "#" * filled + "." * (width - filled)
+def _tree_lines(branches: list[Branch], prefix: str = "") -> list[str]:
+    """The skill tree as text: the beginner path from top to bottom, optional tracks indented under the course that opens them."""
+    lines = []
+    for b in branches:
+        progress = "(being written)" if b.state == "planned" else f"{bar(b.done, b.total)}  {b.done}/{b.total}"
+        note = {"done": "  DONE", "locked": f"  (after {', '.join(b.needs)})"}.get(b.state, "")
+        lines.append(f"  {prefix + b.id:<12} {progress:<20}  {b.title}{note}")
+        lines += _tree_lines(b.children, prefix + "+- ")
+    return lines
 
 
 def progress_lines(entries) -> list[str]:
@@ -61,29 +69,25 @@ def progress_lines(entries) -> list[str]:
     status = item_status(entries)
     checkpoints = {c["id"]: c["title"] for c in data.get("checkpoint", [])}
 
-    lines = ["The beginner path:"]
+    lines = ["Your skill tree (+- is an optional branch):"]
+    lines += _tree_lines(skill_tree({iid for iid, s in status.items() if s == "PASS"}))
     next_item = None
     next_course = None
     for c in courses:
-        if c.get("group") != "core":
+        if c.get("group") != "core" or c.get("status") != "ready":
             continue
         items = [i for i in c.get("item", []) if not i.get("optional")]
-        if c.get("status") != "ready":
-            lines.append(f"  {c['id']:<9} {'(being written)':<20}  {c['title']}")
-            continue
-        n_done = sum(status.get(i["id"]) == "PASS" for i in items)
-        lines.append(f"  {c['id']:<9} {_bar(n_done, len(items)) + f'  {n_done}/{len(items)}':<20}  {c['title']}")
         if next_item is None:
             for i in items:
                 if status.get(i["id"]) != "PASS":
                     next_item, next_course = i, c
                     break
 
-    extra = [c for c in courses if c.get("group") in ("parked", "track") and c.get("status") == "ready"]
+    extra = [c for c in courses if c.get("group") == "parked" and c.get("status") == "ready"]
     if extra:
         all_items = [i for c in extra for i in c.get("item", [])]
         n_done = sum(status.get(i["id"]) == "PASS" for i in all_items)
-        lines.append(f"  Optional (parked courses and later tracks): {n_done}/{len(all_items)} done")
+        lines.append(f"  Parked courses (optional): {n_done}/{len(all_items)} done")
     lines.append("")
 
     if next_item is None:

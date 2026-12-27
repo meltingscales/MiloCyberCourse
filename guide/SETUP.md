@@ -83,7 +83,7 @@ You can run the setup check again any time something seems broken.
 
 ## Using a Mac or Linux instead?
 
-Use `bash scripts/bootstrap-linux.sh` instead of step 4 (it asks for your password), then run `source .venv/bin/activate`
+Use `bash scripts/bootstrap-linux.sh` instead of step 4 (Ubuntu, Debian, CachyOS and Arch; it asks for your password), then run `source .venv/bin/activate`
 in each new terminal. Type `pytest` wherever these pages say `py -m pytest`, and `python3` where they say `py`
 (so the setup check is `python3 scripts/check_setup.py`).
 

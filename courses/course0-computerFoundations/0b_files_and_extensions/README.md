@@ -41,6 +41,17 @@ Some files have no extension at all (like `README`). That's allowed; Windows jus
 `invoice.pdf.exe` as `invoice.pdf`. It *looks* like a PDF, but the real extension is the **last** one, `.exe`,
 so it's a program. Double-clicking it runs whatever the attacker wrote. This trick is common in phishing emails.
 
+```mermaid
+flowchart TD
+    D["You double-click a file"] --> E{"What comes after<br>the LAST dot?"}
+    E -->|".docx, .jpg, .mp3"| O["Windows starts the matching<br>program, which opens the file"]
+    E -->|".exe, .msi, .bat"| R["The file itself RUNS<br>as a program"]
+    E -->|"no dot at all"| A["Windows asks which<br>program to use"]
+```
+
+In words: Windows only looks at what comes after the last dot. For a document, picture or song it starts the matching program.
+For `.exe`, `.msi` or `.bat` it runs the file itself. With no extension, it asks you.
+
 **Turn extensions on now (do it once, keep it forever):** open File Explorer → **View** → **Show** → tick
 **File name extensions** (Windows 11). On Windows 10: **View** tab → tick **File name extensions**.
 

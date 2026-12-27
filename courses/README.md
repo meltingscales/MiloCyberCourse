@@ -126,6 +126,15 @@ Everything is built from scratch, and the grader counts operations to check Big-
 
 - cryptopals challenges, TLS and SSL basics (see the ideas below)
 
+### 🚧 trackG-sql (planned; opens after course1)
+
+Asking questions of a database with SQL. No Python needed, and nothing extra to install.
+
+- Basics: `SELECT`, `WHERE`, `ORDER BY`, counting and grouping
+- Joins: combining tables, and finding what's missing
+- Text and types: cleaning up strings, `CAST`, dates
+- Projects: an auto shop (wait times, profit), fishery yields, a login audit, a patch inventory
+
 ### 🚧 ideas for future tracks
 - android button toggle app (simple, shows/hides a picture of a cat)
 - basic android text editor app (simple to moderate)

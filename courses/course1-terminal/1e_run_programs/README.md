@@ -32,6 +32,17 @@ reacts to it. Many programs have options like this; `--help` often lists them.
 folder**: the shell's folder, not the program's. So the same program can work from one folder and fail from another.
 This is behind a lot of "but it worked a minute ago!" moments, and it's the **folder** kind of problem from 0f.
 
+Here `report.py` and the file it needs, `sales.txt`, are both in the folder `C:\work`:
+
+```mermaid
+flowchart TD
+    A["Shell is in C:\work<br>py report.py"] --> A1["looks for<br>C:\work\sales.txt"] --> A2["found: it works"]
+    B["Shell is in C:\<br>py work\report.py"] --> B1["looks for<br>C:\sales.txt"] --> B2["No such file or directory"]
+```
+
+In words: it's the same program both times. The first time the shell is in `C:\work`, so the program finds `sales.txt` there.
+The second time the shell is in `C:\`, so the program looks for `C:\sales.txt`, which doesn't exist.
+
 ## Your turn
 
 The program [`secret.py`](secret.py) reads the file `clue.txt` and tells you a secret word.

@@ -15,6 +15,8 @@
 #                    title     short description
 #                    requires  item or course ids to finish first (optional)
 #                    minutes   [typical min, typical max] (optional until the lesson is written to the template)
+#                    xp        points for passing it (optional; default: the longest `minutes`, or 30). See achievements.toml
+#                              0 for a finished example that passes untouched, so a new learner doesn't start with points
 #                    optional  true for extras that never block later lessons (default false)
 #                    recalls   the earlier items this lesson's "Remember?" questions bring back (spaced recall; see CLAUDE.md).
 #                              Required for every item with `minutes` (= written to the lesson template), except a path's
@@ -294,6 +296,7 @@ requires = []
   [[course.item]]
   id = "p4a"
   title = "Apple harvest CSV stats (freebie)"
+  xp = 0                        # a free example: it passes untouched
 
   [[course.item]]
   id = "p4b"
@@ -430,6 +433,7 @@ requires = ["course5"]          # decision 2026-12-17: on Windows, the track REA
   [[course.item]]
   id = "B3c"
   title = "memcpy and the null byte (freebie)"
+  xp = 0                        # a free example: it passes untouched
   requires = ["B3b"]
 
   [[course.item]]
@@ -567,3 +571,11 @@ requires = ["course1"]          # opens early: it builds on the terminal and nee
   requires = ["F7"]
   minutes = [60, 90]
   recalls = ["F7", "F4", "F3"]
+
+[[course]]
+id = "trackG"
+folder = "trackG-sql"
+title = "SQL: asking questions of a database"
+group = "track"
+status = "planned"
+requires = ["course1"]          # SQLite comes with Python; writing SQL needs no Python (decision 2026-12-27)

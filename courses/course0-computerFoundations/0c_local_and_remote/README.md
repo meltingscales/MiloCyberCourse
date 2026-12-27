@@ -35,6 +35,14 @@ Downloads folder. Nothing has run yet. **Installing** means running that install
 into `C:\Program Files`, adds it to the Start menu, and sometimes adds it to the [PATH](../GLOSSARY.md#path-environment-variable)
 (course1 explains PATH). Installing for everyone needs [administrator](../GLOSSARY.md#administrator) rights; 0e covers that.
 
+```mermaid
+flowchart LR
+    W["The maker's website<br>(remote)"] -->|"1. download:<br>copies a file"| D["setup.exe in Downloads<br>(local, nothing has run yet)"]
+    D -->|"2. install:<br>you run it"| P["Program Files<br>and the Start menu"]
+```
+
+In words: downloading copies the installer from a remote computer to yours, and that's all. Only the second step, running it, puts the program on your PC.
+
 **3. The risky moment is opening or running.** A downloaded file mostly can't hurt you while it just sits there. The danger
 is when you *open* or *run* it, so be picky about where your files and programs come from: the software maker's official
 website or an app store (like the Microsoft Store or `winget`, which Setup used). Not a link in an unexpected email, and never a

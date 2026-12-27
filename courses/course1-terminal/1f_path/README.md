@@ -31,6 +31,19 @@ $env:PATH -split ';'          # one folder per line; on Windows the folders are 
 Get-Command py                # where does "py" actually live?
 ```
 
+```mermaid
+flowchart TD
+    T["You type: py"] --> A{"Is py in the<br>1st PATH folder?"}
+    A -->|yes| R["Run it, stop looking"]
+    A -->|no| B{"In the 2nd?"}
+    B -->|yes| R
+    B -->|no| C{"... in the last one?"}
+    C -->|yes| R
+    C -->|no| N["py is not recognized"]
+```
+
+In words: the shell checks the PATH folders one by one and runs the first match. If it reaches the end of the list without a match, it says "not recognized".
+
 **2. "Not recognized" means "not found on PATH".** The usual causes, most likely first:
 1. a **typo** in the command name;
 2. you just installed it and the terminal is **old**: terminals read PATH when they start, so **close it and open a new one**;

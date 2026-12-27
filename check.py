@@ -4,6 +4,7 @@
     py check.py 0a         check one lesson (here: 0a)
     py check.py 0a 0b      check several lessons
     py check.py course1    check a whole course
+    py check.py --report=my-answers.html    also save your answered questions as a web page
 
 (On macOS / Linux, type python3 instead of py.) This is a shortcut for the grader, `py -m pytest`:
 anything starting with - is passed on to it, e.g.  py check.py 0a -v

@@ -33,6 +33,33 @@ You may see `py -m pytest -k test_0a` in older pages and in the `answers.txt` fi
 Your PC and GitHub run the same grader, so you normally only need GitHub to back up your work.
 The exceptions are lessons marked SKIP on your PC (below): GitHub can grade those.
 
+## Your answers as a web page
+
+Want to reread your answers, print them, or show them to your mentor? GitHub makes a page with your XP, badges and skill tree, and every question
+you've answered: your answer, and whether it was right (with a hint if it wasn't). It's updated each time you push.
+
+1. Push your work, then wait until the newest run on the **Actions** tab is finished (a few minutes).
+2. Open your copy of the course on GitHub. On the right side of its main page, click **Releases**, then **My answers**.
+   (Or open the finished run: its **Summary** has a **Download your answers** link.)
+3. Under **Assets**, click **my-answers.html**. Your browser downloads it.
+4. Open the file from your Downloads folder. It works without internet.
+
+```mermaid
+flowchart LR
+    P["You push<br>your work"] --> G["GitHub runs<br>the grader"] --> R["Release: My answers"] --> D["You download<br>my-answers.html"]
+```
+
+In words: every push makes GitHub grade your work and replace the page in the release called "My answers". You download it from there.
+
+You can also make the page on your PC, without GitHub: `py check.py --report=my-answers.html`, then open the file from the course folder.
+That one also counts the XP from your daily reviews, which GitHub can't see.
+
+**Good to know:** your copy of the course is public, so anyone can see this page, just like the answer files themselves.
+Don't write passwords or private things in your answers.
+
+**No "My answers" release?** Look at the newest run on the **Actions** tab. If there are no runs at all, GitHub has Actions switched off for your copy:
+click the green button on that tab to turn it on, then push again. If the run has a red ✗ at `publish-answers`, show it to your mentor.
+
 ## Reading the results table
 
 The grader ends with a table like this:
@@ -69,13 +96,14 @@ Without a label, it's a wrong answer: the hint says what was expected.
 
 ## Your progress map
 
-When you check **everything** (`py check.py`, with no lesson after it), the grader ends with a map of the beginner path:
+When you check **everything** (`py check.py`, with no lesson after it), the grader ends with your skill tree: the beginner path from top to bottom, and the optional branches that open along the way:
 
 ```
-The beginner path:
-  course0   ######......  3/6     Computer foundations
-  course1   ............  0/7     Terminal and filesystem foundations
-  course2   (being written)       How the internet and networks work
+Your skill tree (+- is an optional branch):
+  course0      ######......  3/6     Computer foundations
+  course1      ............  0/7     Terminal and filesystem foundations  (after course0)
+  +- trackF    ............  0/8     PowerShell for Windows: everyday automation  (after course1)
+  course2      (being written)       How the internet and networks work
 
 You are here: 0d  Processes   (courses/course0-computerFoundations/README.md)
   usually takes 20-30 min. Check it with:  py check.py 0d
@@ -84,6 +112,50 @@ Next mentor checkpoint: at the end of course1 (After terminal foundations)
 
 It tells you which lesson is next, how long it usually takes, and when to meet your mentor. On GitHub it's in the run's **Summary** too.
 If a lesson fails and an earlier lesson it builds on isn't done yet, the hint starts with **tip: do 0c first**.
+
+## XP, levels and badges
+
+After every check you also see your points:
+
+```
++30 XP
+New badge: Not fooled - Spot a disguised file (0b) and a fake process (0d)
+Beginner  120 XP  ######..............  280 XP to Apprentice
+```
+
+* **XP** comes from passing a lesson (longer lessons give more) and from remembering things in the daily review after longer and longer gaps.
+* **Badges** mark milestones, like your first script. The grader shows the next one to aim for; [achievements.toml](../achievements.toml) lists them all.
+* There are no streaks and no points for speed. Taking a break costs nothing, and you never lose XP or a badge.
+  Doing the same lesson again gives nothing extra, so there's no reason to.
+
+## Your daily review (5 minutes)
+
+New ideas fade unless you bring them back. So when a lesson passes, its "Remember?" questions join your **review**.
+At the start of a study day, run:
+
+```powershell
+py review.py
+```
+
+```mermaid
+flowchart LR
+    P["A lesson passes"] --> Q["Its questions<br>join the review"]
+    Q --> R{"Did you<br>remember?"}
+    R -->|"yes"| L["Wait longer:<br>1, 3, 7, 14, 30,<br>60, then 90 days"]
+    R -->|"partly, or<br>with a hint"| S["Wait a bit less<br>than last time"]
+    R -->|"no"| T["See it again<br>tomorrow"]
+    L --> R
+    S --> R
+    T --> R
+```
+
+In words: it asks up to 7 questions. Answer from memory, look at the course's answer, and say honestly whether you had it.
+What you remember comes back after longer and longer gaps; what you forgot comes back tomorrow. Type `h` for a hint or `q` to stop.
+
+* It isn't graded, and nobody else sees it. A wrong answer just means that question needs another visit.
+* Missed a day, or a month? Nothing is lost, and you still get at most 7 questions a day.
+* `py review.py --status` shows what's due and which lessons are worth rereading.
+* Your history is only on this PC, in the hidden folder `.milo`. To keep a copy somewhere else: `py review.py --backup D:\my-review.json`.
 
 ## One more warning you might see
 

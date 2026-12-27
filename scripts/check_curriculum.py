@@ -11,6 +11,7 @@ Fails (exit 1) when:
     (each item must be listed under the course whose folder the grader's marker names);
   * spaced recall: an item with `minutes` (written to the lesson template) has no `recalls`, unless nothing comes before it;
     a `recalls` id doesn't come earlier (it must be reachable through `requires`); or the lesson's README has no "## Remember?".
+  * achievements.toml: a badge names an unknown lesson or course, has no condition or several, or the levels don't start at 0 and go up.
 Stdlib only (tomllib, Python 3.11+).
 """
 import re
@@ -130,6 +131,21 @@ def main() -> int:
             readmes = sorted((ROOT / "courses" / folder).glob(f"{iid}_*/README.md"))
             if readmes and "## Remember?" not in readmes[0].read_text(encoding="utf-8"):
                 err(f"item {iid}: {readmes[0].relative_to(ROOT).as_posix()} has no \"## Remember?\" section")
+
+    rules = tomllib.loads((ROOT / "achievements.toml").read_text(encoding="utf-8"))
+    levels = [lv["xp"] for lv in rules["level"]]
+    if levels[0] != 0 or levels != sorted(set(levels)):
+        err("achievements.toml: levels must start at 0 xp and go up")
+    seen_badges = set()
+    for badge in rules["achievement"]:
+        if badge["id"] in seen_badges:
+            err(f"achievements.toml: duplicate id {badge['id']}")
+        seen_badges.add(badge["id"])
+        if len({"needs", "lessons", "remembered"} & badge.keys()) != 1 or not badge.get("title") or not badge.get("text"):
+            err(f"achievements.toml: {badge['id']} needs a title, a text and exactly one of needs / lessons / remembered")
+        for r in badge.get("needs", []):
+            if r not in ids:
+                err(f"achievements.toml: {badge['id']} needs unknown id {r!r}")
 
     graded = grader_items()
     for folder, items in graded.items():

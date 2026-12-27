@@ -59,6 +59,12 @@ Every new lesson follows the same pattern, so you always know what comes next:
 7. **Common errors**: the mistakes people usually make in this lesson, and what each error message means.
 8. **Time and stop point**: how long it usually takes, and whether this is a good place to stop for the day.
 
+## A good study day
+
+1. **Review** for 5 minutes: `py review.py` asks a few questions from lessons you've finished ([how it works](CHECKING-YOUR-WORK.md#your-daily-review-5-minutes)).
+2. **One lesson**, or the rest of the one you started.
+3. **Check it** (`py check.py 0a`), then save your work with GitHub Desktop.
+
 ## Three rules
 
 1. **Stopping is fine.** Every lesson says where a good stopping point is. Use it.

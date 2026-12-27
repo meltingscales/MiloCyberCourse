@@ -29,6 +29,21 @@ commands. The prompt tells you which one you're in:
 | **Git Bash** | `milo@laptop MINGW64 ~/Documents $` | comes with Git for Windows; Linux-style commands on Windows |
 | **Linux / WSL** (bash) | `milo@laptop:~$` | Linux servers, macOS (zsh, very similar), and WSL: Linux inside Windows (trackB uses it) |
 
+Not sure which one is in front of you? Look at the prompt:
+
+```mermaid
+flowchart TD
+    P["Look at the prompt"] --> A{"Starts with PS?"}
+    A -->|yes| PS["PowerShell"]
+    A -->|no| B{"Ends with > ?"}
+    B -->|yes| CMD["Command Prompt"]
+    B -->|no| C{"Says MINGW64?"}
+    C -->|yes| G["Git Bash"]
+    C -->|no| L["Linux, WSL or macOS"]
+```
+
+In words: `PS` at the start means PowerShell. No `PS` but a `>` at the end means Command Prompt. `MINGW64` means Git Bash. Anything else is most likely Linux, WSL or macOS.
+
 The same everyday jobs in each:
 
 | Job | PowerShell | cmd | Git Bash / Linux / macOS |

@@ -28,4 +28,39 @@ jobs:
           sudo sysctl -w vm.mmap_rnd_bits=28    # AddressSanitizer needs this on recent Ubuntu kernels
 
       - name: Grade
-        run: xvfb-run -a pytest -rN
+        run: xvfb-run -a pytest -rN --report=my-answers.html
+
+      - name: Save the "My answers" page
+        if: ${{ !cancelled() }}      # also when some answers are wrong
+        uses: actions/upload-artifact@v7
+        with:
+          name: my-answers
+          path: my-answers.html
+          if-no-files-found: ignore   # e.g. when installing the tools failed
+
+  # Attach the page to one release, called "my-answers", and replace it on every push. How to find it: guide/CHECKING-YOUR-WORK.md
+  # A separate job, so the one that runs the learner's programs can't write to the repo. Only in learners' forks: the original has no answers.
+  publish-answers:
+    needs: grade
+    if: >-
+      !cancelled() && github.event_name != 'pull_request'
+      && github.repository != 'meltingscales/MiloCyberCourse'
+      && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    concurrency: publish-answers
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: my-answers
+
+      - name: Put it in the release
+        run: |
+          gh release view my-answers > /dev/null 2>&1 || gh release create my-answers --target "$GITHUB_SHA" --title "My answers" \
+            --notes "Your answered questions as a web page. Download my-answers.html below and open it. It is replaced every time you push."
+          gh release upload my-answers my-answers.html --clobber
+          echo "### 📄 [Download your answers](https://github.com/$GH_REPO/releases/download/my-answers/my-answers.html)" >> "$GITHUB_STEP_SUMMARY"

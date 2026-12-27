@@ -35,6 +35,18 @@ The prompt shows it, and commands look for files there first.
 | `cd ..` | go **up** one level, to the folder that contains this one | `cd ..` |
 | `cat <file>` | show what's inside a text file | `cat notes.txt` |
 
+Moving around, starting from the main course folder:
+
+```mermaid
+flowchart LR
+    M["MiloCyberCourse"] -->|"cd courses"| C["courses"]
+    C -->|"cd course1-terminal"| T["course1-terminal"]
+    T -->|"cd .."| C
+    C -->|"cd .."| M
+```
+
+In words: `cd` with a folder's name goes one level down, into that folder. `cd ..` goes one level back up, and it's the same command from any folder.
+
 (`dir` also lists in PowerShell and cmd; `Get-Location` and `Get-ChildItem` are PowerShell's long names for `pwd` and `ls`.)
 
 **3. Use Tab.** Type the start of a folder name and press **Tab**: the shell finishes it. If nothing happens, there's no match:

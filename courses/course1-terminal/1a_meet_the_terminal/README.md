@@ -50,6 +50,23 @@ py add.py --verbose
 command (the program: the Python launcher)
 ```
 
+What happens after you press Enter:
+
+```mermaid
+sequenceDiagram
+    participant You
+    participant Shell as Shell (PowerShell)
+    participant Program as Program (py)
+    You->>Shell: type a command, press Enter
+    Shell->>Program: start it and hand over the arguments
+    Program-->>You: print the result
+    Program-->>Shell: finished
+    Shell-->>You: show the prompt again
+```
+
+In words: you give the shell a command. The shell starts that program and passes it the arguments. The program prints its result in the same
+window, and when it's finished the shell shows a new prompt. **No prompt yet means the program is still running.**
+
 **5. Four keys to remember.**
 | Key | Does |
 |---|---|

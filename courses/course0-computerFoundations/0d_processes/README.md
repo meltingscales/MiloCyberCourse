@@ -27,6 +27,15 @@ Answer in your head first, then open the answer. Bringing an old idea back is wh
 into memory and runs it: that running copy is a **process**. Start Notepad twice and you have one program but **two processes**,
 each with its own window, its own memory and its own **PID**. Close one window and only that process ends.
 
+```mermaid
+flowchart LR
+    F["notepad.exe<br>one program, a file on the disk"] -->|"start it"| A["process, PID 2204<br>window: shopping.txt"]
+    F -->|"start it again"| B["process, PID 5316<br>window: ideas.txt"]
+```
+
+In words: one program file on the disk was started twice, so two processes are running. Each has its own number and its own window.
+(The numbers are made up; the operating system picks new ones every time.)
+
 **2. Lots runs that you never started.** Windows runs dozens of background processes: `svchost.exe` (several copies) runs
 Windows services, `explorer.exe` draws the desktop and taskbar, `System` is the core of Windows. Browsers like Chrome
 split themselves into many processes, one per tab or so, so a crashing tab doesn't take the whole browser down.

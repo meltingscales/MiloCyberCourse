@@ -9,6 +9,11 @@ build/
 a.out
 .venv/
 
+# the learner's own progress (review.py)
+.milo/
+# the page made by: py check.py --report=my-answers.html
+my-answers.html
+
 # course904 outputs + your private data exports (never commit those!)
 courses/course904-pythonExcel/4k_my_data/my_spotify_data/
 courses/course904-pythonExcel/4i_excel/report.xlsx

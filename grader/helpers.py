@@ -20,6 +20,7 @@ import os
 import shutil
 import subprocess
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 
 import pytest
@@ -197,6 +198,17 @@ def run_bin(binary: Path, stdin: bytes | str = b"", args=(), cwd=None, timeout: 
     )
 
 
+@dataclass(frozen=True)
+class Answer:
+    name: str
+    value: str
+    status: str  # "right", "wrong" or "empty"
+    hint: str = ""
+
+
+GRADED: dict[str, list[Answer]] = {}  # {file: its graded answers}, for the "My answers" page (report.py)
+
+
 def check_quiz(rel: str) -> int:
     """Compare every UPPERCASE answer in a quiz module with the reference.
 
@@ -204,23 +216,22 @@ def check_quiz(rel: str) -> int:
     wrap it: CONCAT = ((1, 2, 3),). Returns the number of questions.
     """
     mine, ref = both(rel)
-    wrong, missing = [], []
+    graded = GRADED[rel] = []
     names = [n for n in vars(ref) if n.isupper() and n != "FILLMEIN"]
     for name in names:
         accepted = getattr(ref, name)
         accepted = accepted if isinstance(accepted, (tuple, list, set)) else (accepted,)
-        if not hasattr(mine, name):
-            missing.append(name)
-            continue
-        answer = getattr(mine, name)
+        answer = getattr(mine, name, None)
         if answer is None:
-            missing.append(name)
+            graded.append(Answer(name, "", "empty"))
         else:
             accepted_norm = {norm(a) for a in accepted}
             # an answer matches as a whole, or (for a tuple/list answer) every element is an accepted answer
             parts = list(answer) if isinstance(answer, (tuple, list, set)) else []
-            if not (norm(answer) in accepted_norm or (parts and all(norm(a) in accepted_norm for a in parts))):
-                wrong.append(name)
+            right = norm(answer) in accepted_norm or (parts and all(norm(a) in accepted_norm for a in parts))
+            graded.append(Answer(name, str(answer), "right" if right else "wrong"))
+    missing = [a.name for a in graded if a.status == "empty"]
+    wrong = [a.name for a in graded if a.status == "wrong"]
     assert not missing, f"unanswered: {', '.join(missing)}"
     assert not wrong, f"{len(wrong)}/{len(names)} wrong: {', '.join(wrong)}"
     return len(names)
@@ -267,14 +278,19 @@ def check_answers(rel: str) -> int:
     """
     mine, _ = read_answers(learner(rel))
     ref, hints = read_answers(reference(rel))
-    problems = []
+    graded = GRADED[rel] = []
     for key, accepted in ref.items():
         answer = mine.get(key, "")
         if not answer or "FILLMEIN" in answer:
-            problems.append(f"{key}: no answer yet")
+            graded.append(Answer(key, "", "empty"))
         elif norm_answer(answer) not in {norm_answer(a) for a in accepted.split("|")} | {norm_answer(accepted)}:
             # (the whole `a | b` line is accepted too, so the reference passes against itself in strict mode;
             #  writing several alternatives yourself does NOT pass, so `a | b | c | d` can't game multiple choice)
-            problems.append(f"{key}: not right yet" + (f" (hint: {hints[key]})" if key in hints else ""))
+            graded.append(Answer(key, answer, "wrong", hints.get(key, "")))
+        else:
+            graded.append(Answer(key, answer, "right"))
+    problems = [f"{a.name}: no answer yet" if a.status == "empty" else
+                f"{a.name}: not right yet" + (f" (hint: {a.hint})" if a.hint else "")
+                for a in graded if a.status != "right"]
     assert not problems, f"{len(problems)}/{len(ref)} to fix: " + "; ".join(problems)
     return len(ref)

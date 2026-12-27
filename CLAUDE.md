@@ -75,6 +75,15 @@ Tick its checkboxes and add to its decision log as work lands.
   `SYNTAX:` (one of the item's .py `files` doesn't compile; also gcc's "does not compile"), before the TODO/FAIL decision.
 * `run_py` deletes any file a reference program creates in the solutions checkout, and the whole-tree check only looks at files
   the solutions repo tracks in git, so local runs don't leave junk or report it as missing.
+* `review.py` (repo root) is the learner's daily spaced review; the logic is in `grader/recall.py`. It parses the "## Remember?" sections, so keep their
+  format (`1. From 0b: question` + an indented `<details><summary>Answer</summary>...</details>`), and add questions at the end: ids are `<lesson>#<number>`.
+  conftest records passed lessons in the learner's `.milo/state.json` (gitignored; never in CI or strict mode).
+* XP, levels, badges and the skill tree: `grader/game.py`, with the rules in `achievements.toml` and an optional `xp` per item in `curriculum.toml`. They are calculated from
+  passed lessons and reviews, never stored. Shown after every grader run, by `review.py`, and on the "My answers" page. No streaks, no speed rewards, nothing is ever lost.
+* `--report=FILE` (`grader/report.py`) writes the learner's XP, badges, skill tree and answered questions as an HTML page. `check_answers` / `check_quiz` fill `helpers.GRADED`, so a new
+  question file shows up by itself; the question text is the comment block directly above each answer. It never shows the right answer.
+  `autograder.yml` uploads it as a run artifact, and in forks the `publish-answers` job puts it in the `my-answers` release.
+* `tests/` tests the course's own tools (`python3 -m pytest tests`; CI: `.github/workflows/tools.yml`, on Linux and Windows). Learners' runs don't collect it.
 * `scripts/check_setup.py` is the learner's setup check (stdlib only): one line per tool with what it's for and the next step.
 * A folder containing `BUILD-HERE.md` is one the learner builds themselves (e.g. 1d). The whole-tree check in `conftest.py` skips it,
   because the reference holds the finished result that a fresh skeleton can't have yet.
@@ -86,6 +95,7 @@ Tick its checkboxes and add to its decision log as work lands.
 * CI installs tools with `scripts/bootstrap-linux.sh --headless --track all`, the same script learners run (the solutions CI runs it
   with `--track all` only). By default both bootstrap scripts install the core path only; `--track architecture|c|all`
   (`-Track` on Windows) adds Java/Logisim/LC3Tools or gcc/gdb (WSL on Windows).
+  It supports apt (Debian/Ubuntu/WSL) and pacman (CachyOS/Arch); `tools.yml` tests the pacman side in an Arch container.
   `scripts/bootstrap-windows.ps1` is the Windows equivalent (winget). Keep the two in sync. Both skip anything already
   installed (checked by command, Java 21+ version, Apps & features entry, or a `.version` stamp next to a download in `~/.milo`),
   so re-running is cheap; `--reinstall` / `-Reinstall` forces everything.

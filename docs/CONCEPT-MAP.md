@@ -20,6 +20,9 @@ comes earlier and that the README has the section. Questions ask for the *idea* 
 answer says it in one or two lines. When an exercise genuinely *uses* an old idea (F3 sorting `invoice.pdf.exe` by its real
 extension, from 0b), say so in the README too: that's the strongest kind of recall.
 
+That spaces ideas by *lesson*. `py review.py` spaces them by *day*: the same questions come back 1, 3, 7, 14, 30, 60 and 90 days after the lesson
+they ask about has passed (`grader/recall.py`).
+
 ## The threads
 
 | Idea | First taught | Comes back in | Planned |
@@ -37,9 +40,9 @@ extension, from 0b), say so in the README too: that's the strongest kind of reca
 | **Variables, conditions, loops** | F1, F3 (PowerShell) | p1a–p1f (Python), A2i (a loop in assembly), C6 (loops over data structures) | course5: one lesson each, with "you met this in F3" links |
 | **Functions** | F8 | p1f, B3 (C functions), C6 (methods) | course5 |
 | **Records: objects, rows, structs** | F2, F4 | p4b (dicts), p4g (DataFrame rows), C6b (tuples), B3f (structs) | course5 (dicts) |
-| **Tables, CSV and spreadsheets** | F4, F5 | p4a, p4b, p4g (pandas), p4i (Excel), p4j (cleanup) | course9 |
-| **Grouping and summarising** | F5 | F6 (count per account), p4c (top attackers), p4d, p4g (`groupby`) | course9 |
-| **Text vs numbers (data types)** | F4 (`[int]` on CSV text) | p1b (types), p1e (`input()` gives text), A2f (binary, two's complement), B3c (bytes, the null byte) | course5 |
+| **Tables, CSV and spreadsheets** | F4, F5 | p4a, p4b, p4g (pandas), p4i (Excel), p4j (cleanup) | course9, trackG (tables, joins) |
+| **Grouping and summarising** | F5 | F6 (count per account), p4c (top attackers), p4d, p4g (`groupby`) | course9, trackG (`GROUP BY`) |
+| **Text vs numbers (data types)** | F4 (`[int]` on CSV text) | p1b (types), p1e (`input()` gives text), A2f (binary, two's complement), B3c (bytes, the null byte) | course5, trackG (`CAST`) |
 | **Logs and detection** | 0f (reading messages), F6 (event 4625) | p4c (web access log), p4d (SSH brute force) | course7, course8 (system logs) |
 | **Passwords and authentication** | 0e (accounts), F6 (brute force) | p4e (leaked passwords), p0b (keys instead of passwords) | course3 (hashing), trackE (crypto) |
 | **Encodings and file formats** | 0b, F7 (zip, XML) | A2f (binary/hex), B3c, the UTF-16 note in 1d | course3 (encoding vs encryption vs hashing), trackE |

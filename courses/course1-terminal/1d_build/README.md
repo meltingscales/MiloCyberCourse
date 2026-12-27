@@ -30,6 +30,10 @@ These work in PowerShell, Git Bash, macOS and Linux. `mv` also **renames**: `mv 
 
 When the *to* is a folder (ending in `\` makes it clear), the file keeps its name and goes inside that folder.
 
+![cp leaves a.txt in the first folder and adds one in the second; mv takes it out of the first folder](cp-and-mv.svg)
+
+In words: after `cp` the file is in both folders. After `mv` it's only in the second one.
+
 **This folder is a practice area.** Nothing here is important. If you make a mess, GitHub Desktop can undo it: right-click
 the changed files → **Discard changes**. That puts this folder back to how it was.
 

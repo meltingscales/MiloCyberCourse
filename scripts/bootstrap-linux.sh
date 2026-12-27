@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Install everything MiloCyberCourse needs on Debian / Ubuntu / WSL. Uses sudo for apt, only if something is missing.
+# Install everything MiloCyberCourse needs on Debian / Ubuntu / WSL (apt) or CachyOS / Arch (pacman).
+# Uses sudo for the package manager, only if something is missing.
 #
 #   bash scripts/bootstrap-linux.sh                      # what the core courses need
 #   bash scripts/bootstrap-linux.sh --track c            # + gcc and gdb (trackB-C)
@@ -61,37 +62,55 @@ find_java21() {
   done
 }
 
-if ! command -v apt-get >/dev/null; then
-  echo "This script supports Debian/Ubuntu (apt). On other distros install the same things by hand:"
+# What each distro calls the same things. (apt first: Debian also has a "pacman", and it's the game.)
+if command -v apt-get >/dev/null; then
+  PM=apt
+  PKG_PYTHON=(python3) PKG_VENV=(python3-venv python3-pip) PKG_TK=(python3-tk) PKG_CC=(build-essential) PKG_JAVA=(openjdk-21-jre)
+elif command -v pacman >/dev/null; then
+  PM=pacman
+  PKG_PYTHON=(python) PKG_VENV=(python python-pip) PKG_TK=(tk) PKG_CC=(base-devel) PKG_JAVA=(jre21-openjdk)   # Arch's python includes venv
+else
+  echo "This script supports Debian/Ubuntu (apt) and CachyOS/Arch (pacman). On other distros install the same things by hand:"
   echo "  git python3 python3-tk gcc gdb java-21 + the files listed in this script."
   exit 1
 fi
 
-say "apt packages"
+install_packages() {
+  if [[ $PM == apt ]]; then
+    sudo apt-get update -qq
+    sudo apt-get install -y -qq "$@"
+  elif ! sudo pacman -S --noconfirm "$@"; then
+    # Not `pacman -Sy <package>`: refreshing the list without upgrading everything can break an Arch system.
+    echo "pacman couldn't install these. If it said 404 or \"target not found\", your package list is old:"
+    echo "  update the whole system with  sudo pacman -Syu  then run this script again."
+    return 1
+  fi
+}
+
+say "$PM packages"
 need=()
 have git     && skip git                || need+=(git)
 have curl    && skip curl               || need+=(curl)
-have python3 && skip python3            || need+=(python3)
-py_has 'import venv, ensurepip' && skip "python3 venv + pip" || need+=(python3-venv python3-pip)
-py_has 'import tkinter'         && skip "python3 tkinter"    || need+=(python3-tk)
+have python3 && skip python3            || need+=("${PKG_PYTHON[@]}")
+py_has 'import venv, ensurepip' && skip "python3 venv + pip" || need+=("${PKG_VENV[@]}")
+py_has 'import tkinter'         && skip "python3 tkinter"    || need+=("${PKG_TK[@]}")
 if [[ $TRACK_C == 1 ]]; then
-  { have gcc && have make; } && skip "gcc + make" || need+=(build-essential)
+  { have gcc && have make; } && skip "gcc + make" || need+=("${PKG_CC[@]}")
   have gdb     && skip gdb                || need+=(gdb)
 fi
 JAVA21=""
 if [[ $ARCHITECTURE == 1 ]]; then
   [[ $REINSTALL == 0 ]] && JAVA21="$(find_java21)"
-  [[ -n "$JAVA21" ]] && skip "Java 21+ ($JAVA21)" || need+=(openjdk-21-jre)
+  [[ -n "$JAVA21" ]] && skip "Java 21+ ($JAVA21)" || need+=("${PKG_JAVA[@]}")
 fi
 if (( ${#need[@]} )); then
   echo "    installing: ${need[*]}   (asks for your password: that's sudo)"
-  sudo apt-get update -qq
-  sudo apt-get install -y -qq "${need[@]}"
+  install_packages "${need[@]}"
 fi
 
 if [[ $ARCHITECTURE == 1 ]]; then
   [[ -n "$JAVA21" ]] || JAVA21="$(find_java21)"
-  [[ -n "$JAVA21" ]] || { echo "No Java 21+ found after installing openjdk-21-jre"; exit 1; }
+  [[ -n "$JAVA21" ]] || { echo "No Java 21+ found after installing ${PKG_JAVA[*]}"; exit 1; }
   ln -sf "$JAVA21" "$MILO_DIR/java"   # pinned: other Java versions on PATH are too old for Logisim 5
 
   say "Logisim-evolution $LOGISIM_VERSION jar (used by the grader) -> $MILO_DIR/logisim-evolution.jar"
@@ -126,7 +145,11 @@ DESKTOP
         skip "LC3Tools $LC3TOOLS_VERSION"
       else
         if ! ldconfig -p 2>/dev/null | grep -q 'libfuse\.so\.2'; then   # AppImages need FUSE 2
-          sudo apt-get install -y -qq libfuse2t64 2>/dev/null || sudo apt-get install -y -qq libfuse2 || true
+          if [[ $PM == apt ]]; then
+            sudo apt-get install -y -qq libfuse2t64 2>/dev/null || sudo apt-get install -y -qq libfuse2 || true
+          else
+            install_packages fuse2 || true
+          fi
         fi
         curl -fsSL -o "$APPIMAGE" \
           "https://github.com/chiragsakhuja/lc3tools/releases/download/v$LC3TOOLS_VERSION/LC3Tools-$LC3TOOLS_VERSION.AppImage"

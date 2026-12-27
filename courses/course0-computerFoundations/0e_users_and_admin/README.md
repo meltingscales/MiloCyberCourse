@@ -36,6 +36,18 @@ admin rights, Windows dims the screen and asks *"Do you want to allow this app t
 **UAC**, User Account Control). Ask yourself: *did I just do something that should need this?* Installing a program: yes.
 Opening a PDF, a photo or a spreadsheet: **no**. A prompt you didn't expect is a reason to click **No**.
 
+```mermaid
+flowchart TD
+    U["Windows asks: allow this app<br>to make changes?"] --> Q1{"Did I just start something<br>that changes the whole PC?"}
+    Q1 -->|"no, or not sure"| N["Click No"]
+    Q1 -->|"yes, for example<br>an installer"| Q2{"Did it come from<br>the maker's website<br>or an app store?"}
+    Q2 -->|"no, or not sure"| N
+    Q2 -->|"yes"| Y["Click Yes"]
+```
+
+In words: click Yes only if you started something that changes the whole PC *and* you know where it came from (0c).
+In every other case, click No. You can always start it again later.
+
 **4. Least privilege.** If malware runs while you're logged in, it gets *your* rights. With a standard account it can mess up
 your files; with admin rights it can take over the whole computer and hide itself. So security teams give people and
 programs the least access that lets them do their job. You'll see this idea in almost every later course.

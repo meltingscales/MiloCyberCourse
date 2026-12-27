@@ -92,7 +92,8 @@ them after `course0`–`course9`.
 | `trackD-webSecurity`          | README ideas: DjangoGirls, bWAPP | 🚧 stub                                   |
 | `trackE-crypto`               | README ideas: cryptopals, TLS/SSL basics | 🚧 stub                           |
 | `trackF-powershell`           | new (owner request 2026-12-19)  | ✅ F1–F8. Opens after course1, not course5: it needs no Python |
-| `trackG+`                     | `courses/README.md` "ideas for future tracks": Docker, VMs, Android, CWE classification, HTB, local LLMs, ... | 🚧 assign letters as each one is started |
+| `trackG-sql`                  | new (owner request 2026-12-27)  | 🚧 planned: see [Phase 6b](#phase-6b-trackg-sql). Opens after course1: it needs no Python |
+| `trackH+`                     | `courses/README.md` "ideas for future tracks": Docker, VMs, Android, CWE classification, HTB, local LLMs, ... | 🚧 assign letters as each one is started |
 
 **Track item IDs:** the track letter + the old ID: `2g` → `A2g`, `3e` → `B3e`, `6h` → `C6h`. Use them in the
 `@pytest.mark.item(...)` marker, in test function names (`test_A2g_add`), and as the course name `trackA-architecture`.
@@ -198,11 +199,13 @@ These answer "the autograder can't tell me which kind of problem I have" and the
 - [x] **Bootstrap scripts by stage** (done 2026-12-19): the default install covers the core path only (Git, Python, VS Code, pytest;
       GitHub Desktop is installed by hand in Setup step 3, before the repo exists).
       Java/Logisim, gcc and WSL are opt-in track flags (`--track architecture`, `--track c`, `--track all`; `-Track` on Windows).
-      Both scripts also skip anything already installed. CI uses `--track all`. Keep `bootstrap-linux.sh` and `bootstrap-windows.ps1` in sync (CLAUDE.md rule).
+      Both scripts also skip anything already installed. CI uses `--track all`. The Linux script supports apt and pacman (CachyOS, Arch; 2026-12-27). Keep `bootstrap-linux.sh` and `bootstrap-windows.ps1` in sync (CLAUDE.md rule).
 - [x] **A `check` command** (done 2026-12-19): `py check.py 0a` (several ids, or a course like `course1`), a Python file at the repo
       root instead of `check.ps1` / `check.sh`: `.ps1` files are blocked by Windows' default execution policy, and one file works everywhere.
       It runs pytest with conftest's `--item=` option, which selects by the `item` marker's exact ID, not `-k`, because `-k` matches substrings.
       Unknown ids get a "did you mean". course0/1 docs and `answers.txt` headers use it.
+- [x] **"My answers" page** (owner request 2026-12-27): after grading, GitHub renders the learner's answered questions to `my-answers.html` and replaces it in the fork's `my-answers` release.
+      Documented in `guide/CHECKING-YOUR-WORK.md`. Still to confirm in Milo's fork: the release job only runs in forks.
 - [x] **Reference outputs leak into the solutions folder** (fixed 2026-12-19: `run_py` deletes what a reference program creates, and the tree check uses `git ls-files`) (found in Phase 0, and it predates the rename): running the grader
       locally runs the 4h/4i/4j reference scripts, which write `attacks.png`, `grades.png`, `report.xlsx` and `signups_clean.csv`
       next to themselves in the solutions checkout. The end-of-run whole-tree check then reports them as "MISSING FILE" in the
@@ -234,7 +237,8 @@ Git moves to course6, but grading and syncing currently need a fork and a push. 
 - [x] Links from the README, `courses/README.md`, Start here and Getting updates.
 - [x] Pages turned on (source: GitHub Actions, not "deploy from a branch", which publishes GitHub's own plain version instead), live site checked, repo homepage link set (2026-12-27).
 - [ ] Pilot: does Milo read on the website, on GitHub or in VS Code? Is it clear that exercises happen on the PC?
-- [ ] Diagrams for the rest of course0 and course1 (Phase 1b).
+- [x] Diagrams for all of course0 and course1 (2026-12-27).
+- [ ] Diagrams for trackF, then the parked courses and tracks A–C as they are rewritten. The goal is one per main idea, not only one per lesson.
 
 ## Certification mapping *(addendum patch 01)*
 
@@ -365,15 +369,38 @@ Courses 0 and 1 are the pilot for the addendum. Finish and try this with Milo be
       add the lesson template's "Assumed knowledge" + "Time" + "Stop point" to each item, and state each track's prerequisites from the core path.
 - [ ] Turn the remaining future-course ideas (`courses/README.md`, "ideas for future tracks") into track stubs (🚧) in `curriculum.toml`. trackD and trackE are already there.
 
+### Phase 6b: trackG SQL
+*(Owner request 2026-12-27.)* SQL with **SQLite**, because Python 3.12 brings it along: `py -m sqlite3 shop.db` opens a database, so there's nothing to install and no server.
+It opens after course1. Each lesson has a small practice database, and the learner writes `.sql` files. The grader runs the learner's and the reference query on the shipped
+database *and* on variants with other data, and compares the rows (order only when the task asks for one).
+
+```mermaid
+flowchart LR
+    G1["G1–G3<br>basics"] --> G4["G4–G5<br>joins"] --> G6["G6–G7<br>text and types"] --> P["G8–G11<br>projects"] --> A["G12<br>assessment"]
+```
+
+- [ ] **Helper:** `py sql.py shop.db query.sql` prints the result as a table with column names and explains common errors. (Python's own SQLite prompt shows bare rows without names.)
+- [ ] **Basics:** G1 tables, rows, `SELECT`, `LIMIT` (F4's spreadsheet again); G2 `WHERE` and `ORDER BY`, `NULL`; G3 `COUNT`, `SUM`, `AVG`, `GROUP BY`, `HAVING` (F5's `Group-Object` again).
+- [ ] **Joins:** G4 keys and `INNER JOIN`; G5 `LEFT JOIN`, and finding rows with no match. Draw both with matching rows, not only circles.
+- [ ] **Text and types:** G6 `||`, `UPPER`, `TRIM`, `SUBSTR`, `REPLACE`, `LIKE`; G7 `CAST`, why `'10' < '9'`, integer division, `ROUND`, and time between two dates with `julianday`.
+- [ ] **Projects**, each with several tables, slightly messy data, and a short written summary:
+  - [ ] G8 **Auto shop:** average wait from drop-off to pick-up, the slowest kinds of job, profit per job (labor and parts against price), the busiest mechanic, unpaid invoices.
+  - [ ] G9 **Fishery yields:** a yield table by species and season, catch per hour at sea, share of quota used, boats that didn't report, weights typed as text (`"1,250 kg"`).
+  - [ ] G10 **Login audit** (new pick): accounts with the most failed logins, a success right after many failures, logins by people who have left (a join with the staff list). F6 again, in SQL.
+  - [ ] G11 **Patch inventory** (new pick): computers missing a critical patch, days overdue, the riskiest department, devices nobody owns. F4 again, across tables.
+- [ ] G12 course assessment. SQL *injection* belongs to `trackD-webSecurity`, which can then assume this track.
+
 ### Phase 7: skill tree and motivation *(addendum patch 04)*
-All of it lives in the **CLI** (owner decision 2026-12-27), as part of the progress map: an XP bar, the level, today's quest and new badges after `py check.py`.
-- [ ] **TOML:** XP comes from an item's `minutes` by default, with an optional `xp` in `curriculum.toml` to override it. Quests and badges go in a new `achievements.toml`: id, title, description, and a
+All of it lives in the **CLI** (owner decision 2026-12-27), as part of the progress map: an XP bar, the level, today's quest and new badges after `py check.py`, and the same on the "My answers" HTML page (owner request 2026-12-27).
+- [x] **TOML** (2026-12-27): XP comes from an item's `minutes` by default, with an optional `xp` in `curriculum.toml` to override it. Quests and badges go in a new `achievements.toml`: id, title, description, and a
       condition made of item ids, courses or review counts (e.g. "first script" = `F1` passed). `check_curriculum.py` rejects unknown ids. Nothing earned is stored in the TOML; it's calculated.
-- [ ] The bar works in Windows PowerShell 5.1 and in the CI log: plain characters if the terminal can't show `█`, and no color needed to read it.
-- [ ] **Skill tree** drawn from `curriculum.toml`'s `requires`, with optional tracks labeled. It shows prerequisites, the next activity, reviews due, skill level and milestones.
-- [ ] **XP and levels** (Beginner, Apprentice, Practitioner) for first success, delayed recall, independent work and cumulative assessments. Each piece of evidence counts once, so repeating it earns nothing.
-- [ ] **Quests and badges:** a daily recall quest, a weekly mixed lab, optional side quests, milestone badges (first script, network diagnosis, simulated investigation), and an end-of-course "boss battle", which *is* that course's cumulative review.
-- [ ] No streak loss, no penalty for a break, no speed rewards. Badges are kept for good and shown separately from *current* mastery.
+- [x] The bar uses only plain characters, so it works in Windows PowerShell 5.1 and in the CI log.
+- [x] **Skill tree** (2026-12-27) drawn from `curriculum.toml`'s `requires`, with optional tracks as branches: done, open, locked (and what unlocks it) or being written. The grader also shows the next lesson and reviews due.
+- [ ] Skill level per concept (Phase 8's table) in the tree, once there is evidence beyond passed lessons and reviews.
+- [x] **XP and levels** (Beginner, Apprentice, Practitioner) for first success and delayed recall (2026-12-27); cumulative assessments join as lessons of their own. Each piece of evidence counts once, so repeating it earns nothing.
+- [x] **Badges and the daily recall quest** (2026-12-27). Add a badge with each new course.
+- [ ] A weekly mixed lab, optional side quests, badges for network diagnosis and a simulated investigation, and an end-of-course "boss battle", which *is* that course's cumulative review.
+- [x] No streak loss, no penalty for a break, no speed rewards. Badges are kept for good and shown separately from *current* mastery.
 
 ### Phase 8: assessment, capstones and role readiness *(addendum patch 06)*
 Skill levels, used by the review, the skill tree and the coverage report:
@@ -385,7 +412,11 @@ Skill levels, used by the review, the skill tree and the coverage report:
 | Application | does a relevant task independently | graded exercise passed without hints |
 | Transfer | uses it on a new problem, explains the choice, troubleshoots | cumulative lab or capstone, with mentor sign-off |
 
-- [ ] **After each course** (written with the course): a graded review mixing earlier courses, an independent lab, a talk about blockers, and retakes with fresh questions.
+- [ ] **Quiz at the end of every lesson** (owner request 2026-12-27): 3–5 questions on that lesson's ideas, `quiz.txt`, graded with `check_answers`. In course0 and course1 most lessons' `answers.txt`
+      already is one; check that each covers every main idea, and add a `quiz.txt` to the mainly hands-on ones (1d, 1e) and to trackF.
+- [ ] **Assessment at the end of every course** (owner request 2026-12-27), its own item in `curriculum.toml`, written with the course: 15–25 questions covering every lesson plus a few from earlier courses,
+      and an independent hands-on task. Two or more versions, so a retake has fresh questions. The result names the lessons to reread, not only a score. The mentor talk about blockers comes after it.
+      Start with course0 and course1. This is also Phase 7's "boss battle".
 - [ ] **Mentor sign-offs** recorded in the state file against a short written rubric: reasoning, accuracy, safety, communication.
 - [ ] **Portfolio:** network diagnosis report, synthetic log investigation, incident timeline, Python or PowerShell security report, and lab vulnerability remediation summary. Each belongs to the course that teaches it (course2, 7, 7, 9/trackF, 8).
 - [ ] **Capstone:** a fictional or authorized environment with incomplete information and a written scope. No testing of third-party systems.
@@ -395,15 +426,16 @@ Skill levels, used by the review, the skill tree and the coverage report:
 Done 2026-12-19: "Remember?" in every lesson (spaced by lesson distance), `recalls` checked, [concept map](CONCEPT-MAP.md), "Connects to".
 The rest was on hold until Milo's feedback on "Remember?". The addendum is that feedback: keep "Remember?", and build the calendar-based review too.
 It's Milo's **highest-priority learning feature**, so it is part of Phase 1b.
-- [ ] `py review.py`: 5–10 due questions from passed lessons, weighted by how overdue they are, earlier misses and how many later lessons depend on them.
+- [x] `py review.py` (2026-12-27): up to 7 due questions a day (`--more` for another round), from passed lessons, weighted by how overdue they are, earlier misses and how many later lessons depend on them.
       Milo answers first, then sees the answer and marks it correct, partial or incorrect; using a hint makes it "assisted". Reuse the "Remember?" questions, with separate prompts only where needed.
-- [ ] **Schedule:** same day, then about 1, 3, 7, 14, 30, 60 and 90 days. Correct and unaided moves up a step, partial or assisted shortens the interval, incorrect restarts it and links to the lesson.
+- [x] **Schedule:** same day, then about 1, 3, 7, 14, 30, 60 and 90 days. Correct and unaided moves up a step, partial or assisted shortens the interval, incorrect restarts it and links to the lesson.
       The clock starts when the lesson first passes, recorded in the state file (this replaces the earlier idea of reading the date from git).
       After a break the queue is capped at the daily size; nothing resets.
-- [ ] **Data per question:** stable question and concept ids, last result, hint use, last reviewed, next due, interval, skill level. Concept ids come from the concept map.
+- [x] **Data per question:** id (`0b#1`), last result ("assisted" = used the hint), last reviewed, next due, interval, misses. Backup and restore: `py review.py --backup FILE` / `--restore FILE`.
+- [ ] Concept ids (from the concept map) and skill level, when the skill tree needs them. A map from old lesson ids to new ones, at the first rename.
 - [ ] **Harder over time:** later reviews ask for more (explain, then find it in a diagram, then interpret a simulated problem, then solve an unfamiliar one). Start with recall questions and add the harder kinds per concept.
-- [ ] The progress map shows reviews due, concepts to reinforce and long-term retention.
-- [ ] Tests: the schedule, date boundaries, missed reviews, repeated failures, saving and loading, and that an answer seen in a solution doesn't count as unaided.
+- [x] Every `py check.py` says how many reviews are due; `py review.py --status` shows lessons to reread and how many questions were remembered a month on.
+- [x] Tests (`tests/test_recall.py`, on Linux and Windows): the schedule, date boundaries, missed reviews, repeated failures, saving and loading, and that using a hint doesn't count as unaided.
 - [ ] A short graded review at each mentor checkpoint, mixing every earlier course: the same thing as Phase 8's "after each course" review.
 - [ ] "Remember?" for the parked courses and tracks A–C, as each is rewritten to the lesson template (Phases 2, 5, 6).
 
@@ -419,6 +451,7 @@ It's Milo's **highest-priority learning feature**, so it is part of Phase 1b.
 * Introduces at most two new concepts, both taught in the README.
 * `requires`, `minutes` and `core/optional` are set in `curriculum.toml`.
 * Has "Why it matters", a readiness check, a picture or worked example (with a text version), layered hints, an "Explain it back" prompt and the feedback command *(from Phase 1b on)*.
+* Has at least one diagram, ideally one per main idea, and ends with a quick quiz. Its course ends with an assessment.
 * Has certification markers, or is marked "not mapped" *(once `certifications.toml` exists)*.
 * Pilot blockers for the lesson are fixed and retested.
 * The guided lab runs with plain `py guided.py` and prints ✓/✗ with hints.
@@ -448,6 +481,9 @@ It's Milo's **highest-priority learning feature**, so it is part of Phase 1b.
 
 | Date       | Decision | By |
 |------------|----------|----|
+| 2026-12-27 | The learner's answered questions are published as an HTML page in a release of their fork, after every push. | Henry |
+| 2026-12-27 | New `trackG-sql` planned (SQLite, opens after course1), with four projects: auto shop, fishery yields, login audit, patch inventory. A quiz ends every lesson and an assessment ends every course. Diagrams wherever possible. | Henry |
+| 2026-12-27 | `py review.py` built: calendar-based spaced review from the "Remember?" questions. | Henry |
 | 2026-12-27 | Decision 8: a moderate subset of Network+ and Security+, as a taste; the rest is marked outside study. | Henry |
 | 2026-12-27 | XP bars, quests and achievements live in the CLI, defined in TOML. | Henry |
 | 2026-12-27 | Decision 6: lessons published as a static website on GitHub Pages, reading only; everything dynamic stays in the CLI. Built with mdBook. Diagrams are Mermaid or SVG. | Henry |

@@ -1,0 +1,90 @@
+# Levels and badges. grader/game.py calculates them from passed lessons and reviews; nothing earned is ever stored here.
+#
+# XP: a passed lesson gives its longest time estimate in curriculum.toml (`minutes`), or its `xp` there if set, or 30.
+#     A review question gives a little more each time it is remembered after a longer gap than before (grader/recall.py).
+#     Everything counts once, so there is nothing to gain from repeating or rushing, and nothing is lost by taking a break.
+#
+# [[level]]        name, xp (where it starts; the first one starts at 0)
+# [[achievement]]  id, title, text, and exactly one condition:
+#                    needs       lesson or course ids that must all be passed
+#                    lessons     this many lessons passed, any lessons
+#                    remembered  this many review questions still known after a month's gap
+# scripts/check_curriculum.py checks this file.
+
+[[level]]
+name = "Beginner"
+xp = 0
+
+[[level]]
+name = "Apprentice"
+xp = 400
+
+[[level]]
+name = "Practitioner"
+xp = 2000
+
+[[achievement]]
+id = "first-step"
+title = "First step"
+text = "Pass your first lesson"
+lessons = 1
+
+[[achievement]]
+id = "not-fooled"
+title = "Not fooled"
+text = "Spot a disguised file (0b) and a fake process (0d)"
+needs = ["0b", "0d"]
+
+[[achievement]]
+id = "solid-ground"
+title = "Solid ground"
+text = "Finish computer foundations (course0)"
+needs = ["course0"]
+
+[[achievement]]
+id = "path-finder"
+title = "Pathfinder"
+text = "Find your way around folders without the mouse (1b, 1c, 1d)"
+needs = ["1b", "1c", "1d"]
+
+[[achievement]]
+id = "terminal"
+title = "At home in the terminal"
+text = "Finish terminal foundations (course1)"
+needs = ["course1"]
+
+[[achievement]]
+id = "first-script"
+title = "Automator"
+text = "Write your first script (F1)"
+needs = ["F1"]
+
+[[achievement]]
+id = "log-reader"
+title = "Log detective"
+text = "Find a password-guessing attack in a security log (F6)"
+needs = ["F6"]
+
+[[achievement]]
+id = "toolsmith"
+title = "Toolsmith"
+text = "Finish the PowerShell track (trackF)"
+needs = ["trackF"]
+
+[[achievement]]
+id = "it-stuck"
+title = "It stuck"
+text = "Still know 5 review questions after a month"
+remembered = 5
+
+[[achievement]]
+id = "long-memory"
+title = "Long memory"
+text = "Still know 30 review questions after a month"
+remembered = 30
+
+[[achievement]]
+id = "twenty-five"
+title = "Halfway up the staircase"
+text = "Pass 25 lessons, in any course"
+lessons = 25
