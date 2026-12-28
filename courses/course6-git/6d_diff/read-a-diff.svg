@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 250" width="700" height="250" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">How to read a diff</title>
+  <desc id="d">Six lines of a diff. A line with a minus sign was there before, a line with a plus sign is there now, and lines without a sign didn&#x27;t change.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="700" height="250" rx="8" fill="#ffffff"/>
+  <rect x="20" y="25" width="400" height="34" fill="#ffffff" stroke="#c9d5e0" stroke-width="1"/>
+  <text x="34" y="47" text-anchor="start" fill="#5a6975" font-size="15">diff --git a/bikes.txt b/bikes.txt</text>
+  <text x="445" y="47" text-anchor="start" fill="#5a6975" font-size="15" font-family="Segoe UI, Arial, sans-serif">which file</text>
+  <rect x="20" y="59" width="400" height="34" fill="#ffffff" stroke="#c9d5e0" stroke-width="1"/>
+  <text x="34" y="81" text-anchor="start" fill="#5a6975" font-size="15">@@ -1,3 +1,3 @@</text>
+  <text x="445" y="81" text-anchor="start" fill="#5a6975" font-size="15" font-family="Segoe UI, Arial, sans-serif">where in the file</text>
+  <rect x="20" y="93" width="400" height="34" fill="#ffffff" stroke="#c9d5e0" stroke-width="1"/>
+  <text x="34" y="115" text-anchor="start" fill="#16232f" font-size="15"> city bike 480</text>
+  <text x="445" y="115" text-anchor="start" fill="#5a6975" font-size="15" font-family="Segoe UI, Arial, sans-serif">didn&#x27;t change</text>
+  <rect x="20" y="127" width="400" height="34" fill="#fde8dc" stroke="#c9d5e0" stroke-width="1"/>
+  <text x="34" y="149" text-anchor="start" fill="#b3400e" font-size="15" font-weight="bold">-kids bike 210</text>
+  <text x="445" y="149" text-anchor="start" fill="#b3400e" font-size="15" font-family="Segoe UI, Arial, sans-serif">was there before</text>
+  <rect x="20" y="161" width="400" height="34" fill="#ddf0e2" stroke="#c9d5e0" stroke-width="1"/>
+  <text x="34" y="183" text-anchor="start" fill="#1f6b3a" font-size="15" font-weight="bold">+kids bike 225</text>
+  <text x="445" y="183" text-anchor="start" fill="#1f6b3a" font-size="15" font-family="Segoe UI, Arial, sans-serif">is there now</text>
+  <rect x="20" y="195" width="400" height="34" fill="#ffffff" stroke="#c9d5e0" stroke-width="1"/>
+  <text x="34" y="217" text-anchor="start" fill="#16232f" font-size="15"> tandem 1250</text>
+  <text x="445" y="217" text-anchor="start" fill="#5a6975" font-size="15" font-family="Segoe UI, Arial, sans-serif">didn&#x27;t change</text>
+</svg>

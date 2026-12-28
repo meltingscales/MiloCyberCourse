@@ -1,0 +1,63 @@
+# 6m: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 6m
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Where does Git keep the history of a project?
+#    a) in the hidden folder .git   b) in the Downloads folder   c) only on GitHub   d) in the names of the files
+q1: FILLMEIN
+
+# q2. Which command turns an ordinary folder into a repository?
+q2: FILLMEIN
+
+# q3. Which command stages only   prices.txt ?
+q3: FILLMEIN
+
+# q4. Which command shows the history, one line per commit?
+q4: FILLMEIN
+
+# q5. A diff shows   -lock 25   and   +lock 29   What costs a lock now? (only the number)
+q5: FILLMEIN
+
+# q6. Which command shows one commit with its changes? Its id is   a1b2c3d
+q6: FILLMEIN
+
+# q7. You didn't commit your changes in   notes.txt   and want the last committed version back. Which command?
+q7: FILLMEIN
+
+# q8. Which command brings you to the existing branch   main ?
+q8: FILLMEIN
+
+# q9. The branch   sale   is merged. Which command deletes the branch?
+q9: FILLMEIN
+
+# q10. You're stuck in a conflict and want to go back to before the merge. Which command?
+q10: FILLMEIN
+
+# q11. Which command gets new commits from the server AND merges them into your branch? (no arguments)
+q11: FILLMEIN
+
+# q12. What does   git push --force   do that's dangerous?
+#    a) it's slow   b) it can throw away commits of others on the server   c) it deletes your own folder
+q12: FILLMEIN
+
+# q13. What's the difference between origin and upstream in a fork?
+#    a) origin is your copy on GitHub, upstream is the original   b) they're the same   c) origin is on your PC, upstream is a backup
+q13: FILLMEIN
+
+# q14. What do you do first when a password was pushed to GitHub?
+#    a) write a .gitignore   b) delete the repository   c) change the password
+q14: FILLMEIN
+
+# q15. What does   ssh -T git@github.com   do?
+#    a) it deletes a key   b) it tests whether GitHub knows your key   c) it uploads your commits
+q15: FILLMEIN
+
+# q16. Which command lists only the commits that touched   pay.txt ?
+q16: FILLMEIN
+
+# q17. A commit at three in the night, with a harmless message, changes the payment page. What do you do?
+#    a) call the author a thief   b) delete the history   c) look at what changed, and ask the author in another way
+q17: FILLMEIN
+
+# q18. Git says   'git' is not recognized   Which kind of problem? (setup / folder / typo / permission)
+q18: FILLMEIN

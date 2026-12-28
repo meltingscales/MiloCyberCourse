@@ -1,0 +1,44 @@
+# 6l: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 6l
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Which commit changed the bank account? (the first 7 characters)
+q1: FILLMEIN
+
+# q2. What was the right account?
+q2: FILLMEIN
+
+# q3. How many files did that commit touch?
+q3: FILLMEIN
+
+# q4. At what time was it made? (like 14:30)
+q4: FILLMEIN
+
+# q5. What is wrong with the message of that commit?
+#    a) it has a spelling mistake   b) it tells only the harmless part   c) it's too long
+q5: FILLMEIN
+
+# q6. The author is "Sam". Which detail doesn't fit Sam's other commits?
+#    a) the email address   b) the name   c) the language
+q6: FILLMEIN
+
+# q7. Does this prove that Sam did it?
+#    a) yes, the name is there   b) no: everybody can type any name and address in Git's settings   c) no, because Sam was on holiday
+q7: FILLMEIN
+
+# q8. Which file from that commit tries to steal something from customers?
+q8: FILLMEIN
+
+# q9. Later, Omar edited the payment page too, and didn't notice the false account. On which date? (day and month, like 9 November)
+q9: FILLMEIN
+
+# code. The code that you get when the practice folder is right.
+code: FILLMEIN
+
+# q10. What would have stopped this commit before it was on the website?
+#    a) a longer commit message   b) a pull request that a colleague has to read   c) a faster server
+q10: FILLMEIN
+
+# q11. The page is repaired. What's still open?
+#    a) nothing   b) customers who paid to the false account, and how somebody could push at all   c) only the spelling on the size page
+q11: FILLMEIN

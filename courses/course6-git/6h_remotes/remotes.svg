@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" width="760" height="260" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">Push, fetch and pull</title>
+  <desc id="d">On your PC are your folder and your history. The server has a history too. Push goes from your history to the server. Fetch goes from the server to your history. Pull goes from the server to your history and on to your folder.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="260" rx="8" fill="#ffffff"/>
+  <rect x="20" y="40" width="430" height="200" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="35" y="30" text-anchor="start" fill="#16232f" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">your PC</text>
+  <rect x="560" y="40" width="180" height="200" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="575" y="30" text-anchor="start" fill="#16232f" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">the server (origin)</text>
+  <rect x="40" y="75" width="150" height="130" fill="#ffffff" stroke="#c9d5e0" stroke-width="1.5"/>
+  <text x="115" y="145" text-anchor="middle" fill="#16232f" font-size="16" font-family="Segoe UI, Arial, sans-serif">your folder</text>
+  <rect x="280" y="75" width="150" height="130" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="355" y="145" text-anchor="middle" fill="#16232f" font-size="16" font-family="Segoe UI, Arial, sans-serif">your history</text>
+  <rect x="580" y="75" width="140" height="130" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="650" y="145" text-anchor="middle" fill="#16232f" font-size="16" font-family="Segoe UI, Arial, sans-serif">its history</text>
+  <path d="M434 95 L576 95" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <text x="505" y="85" text-anchor="middle" fill="#b3400e" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">push</text>
+  <path d="M576 145 L434 145" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <text x="505" y="135" text-anchor="middle" fill="#b3400e" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">fetch</text>
+  <path d="M576 195 L434 195" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <text x="505" y="185" text-anchor="middle" fill="#b3400e" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">pull</text>
+  <path d="M276 195 L194 195" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <text x="235" y="185" text-anchor="middle" fill="#b3400e" font-size="14" font-family="Segoe UI, Arial, sans-serif">+ merge</text>
+</svg>

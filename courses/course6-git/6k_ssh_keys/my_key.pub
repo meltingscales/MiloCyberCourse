@@ -1,0 +1,1 @@
+FILLMEIN: replace this whole line with your PUBLIC key, the one line from  cat ~\.ssh\id_ed25519.pub

@@ -1,0 +1,34 @@
+# 6d: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 6d
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Before you commit: which setting did Omar stage? (its name, as in the file)
+q1: FILLMEIN
+
+# q2. And which setting is changed, but not staged?
+q2: FILLMEIN
+
+# q3. What should the number of the bank account be? Write the old one.
+q3: FILLMEIN
+
+# code. The code that you get when the practice folder is right.
+code: FILLMEIN
+
+# q4. In a diff, what does a line with + at the front mean?
+#    a) an important line   b) the line is new in this version   c) the line is right   d) two lines were added up
+q4: FILLMEIN
+
+# q5. You changed one word in a line. What does the diff show?
+#    a) only the word   b) one line with +   c) the old line with -, and the new line with +   d) nothing
+q5: FILLMEIN
+
+# q6. You ran   git add   on everything. What does   git diff   show now?
+#    a) all your changes   b) nothing   c) the last commit   d) an error
+q6: FILLMEIN
+
+# q7. Run   git show 98b5206   Which setting did that commit change?
+q7: FILLMEIN
+
+# q8. Why do you read git diff --staged before every commit?
+#    a) Git asks for it   b) it's the last look before a mistake or a secret is in the history   c) it makes the commit smaller
+q8: FILLMEIN

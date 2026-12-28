@@ -19,7 +19,7 @@ One exception: course7-practicalSecurity can be started any time after course3.
 - ✅ **[course3-securityFoundations](course3-securityFoundations/README.md)**: what security protects, risk, controls and layers, who may do what, hashing vs encryption, passwords and MFA, phishing, updates and backups, logs, incidents, the law
 - 🚧 **course4-devEnvironment**: VS Code, source files, running a program, choosing the Python interpreter, reading error messages, the debugger, a setup check
 - 🚧 **course5-pythonFromZero**: Python one concept at a time, with the old course1 projects as milestones
-- 🚧 **course6-git**: version control, GitHub Desktop first, then the command line, then SSH keys
+- ✅ **[course6-git](course6-git/README.md)** (can start right after course3): history and commits, GitHub Desktop first and then the command line; undoing, branches, conflicts, forks, secrets, SSH keys, and an investigation in a webshop's history
 - ✅ **[course7-practicalSecurity](course7-practicalSecurity/README.md)** (can start right after course3): a security desk with tickets: links, email headers, passwords, certificates, changed files, permissions, login logs, DNS, updates, timelines, and a whole case
 - 🚧 **course8-linux**: users and permissions, processes and services, logs, SSH, hardening
 - 🚧 **course9-dataAutomation**: logs, CSVs, Excel reports and charts with Python (the old course4)
@@ -27,11 +27,6 @@ One exception: course7-practicalSecurity can be started any time after course3.
 ## Parked: being reorganised
 
 These are the old courses whose items are moving into the beginner path. They still work and are still graded.
-
-### ✅ [course900-git](course900-git/README.md) (was course0; becomes the final assessment of course6-git)
-
-- **p0a.** Play https://ohmygit.org/, then practice on your own throwaway GitHub repos
-- **p0b.** How to `ssh-keygen` and use git over SSH properly. HTTPS is not recommended unless a corporate firewall demands it.
 
 ### ✅ [course901-programmingBasics](course901-programmingBasics/README.md) (Python) (was course1; becomes milestones in course5-pythonFromZero)
 

@@ -1,0 +1,28 @@
+# 6f: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 6f
+# Multiple choice: write just the letter, like  q1: b
+
+# code. The code that you get when the practice folder is right.
+code: FILLMEIN
+
+# q1. Which command makes a branch called   test   and switches to it at once?
+q1: FILLMEIN
+
+# q2. You're on the branch   test   and commit a change to home.txt. What's in home.txt after   git switch main ?
+#    a) the change   b) the version of main, without the change   c) nothing   d) both versions
+q2: FILLMEIN
+
+# q3. What is HEAD?
+#    a) the first commit   b) where you are now: the commit that your folder shows   c) the server   d) the newest branch
+q3: FILLMEIN
+
+# q4. You want the work of the branch   test   on main. On which branch are you when you type   git merge test ?
+q4: FILLMEIN
+
+# q5. What's special about a merge commit?
+#    a) it has two parents   b) it's always wrong   c) it has no message   d) it can't be undone
+q5: FILLMEIN
+
+# q6. Why do teams work on branches, and not all on main?
+#    a) main is slower   b) a branch is a secret   c) half-finished work can't break what everybody uses
+q6: FILLMEIN

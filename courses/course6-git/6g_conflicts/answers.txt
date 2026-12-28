@@ -1,0 +1,29 @@
+# 6g: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 6g
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. During the merge: between which two lines of signs is YOUR side (main)?
+#    a) <<<<<<< and =======   b) ======= and >>>>>>>
+q1: FILLMEIN
+
+# q2. Which of the two sides is completely right here?
+#    a) main   b) winter   c) neither: each of them has one right line and one old line
+q2: FILLMEIN
+
+# code. The code that you get when the practice folder is right.
+code: FILLMEIN
+
+# q3. When does Git report a conflict?
+#    a) when two branches exist   b) when two branches change the same place in a file in different ways   c) when a file is too big   d) when two people work on the same day
+q3: FILLMEIN
+
+# q4. You're in the middle of a merge and lost. Which command puts everything back as it was before?
+q4: FILLMEIN
+
+# q5. You fixed the file and saved it. What comes next?
+#    a) git merge again   b) git add the file, and git commit   c) delete the other branch   d) nothing
+q5: FILLMEIN
+
+# q6. A colleague always clicks "Accept Current Change", without reading. What goes wrong?
+#    a) nothing   b) Git stops working   c) the work of the other person silently disappears
+q6: FILLMEIN

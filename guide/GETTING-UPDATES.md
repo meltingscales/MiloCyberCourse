@@ -34,18 +34,20 @@ If GitHub Desktop shows conflicted files:
 3. Unsure? Click **Abort merge** in GitHub Desktop: everything goes back to how it was. Then ask your mentor.
 
 <details>
-<summary><b>The command-line way</b> (after course6; this is what you'd do at a job)</summary>
+<summary><b>The command-line way</b> (taught in course6, lesson 6i; this is what you'd do at a job)</summary>
+
+[Lesson 6i](../courses/course6-git/6i_github/README.md) explains every line.
 
 ```bash
 # one time only: tell git where upstream is
-git remote add upstream git@github.com:meltingscales/MiloCyberCourse.git
+git remote add upstream https://github.com/meltingscales/MiloCyberCourse.git
 git remote -v                      # origin = your fork, upstream = the original
 
 # every time you want new material
 git status                         # must be clean: commit your work first!
 git fetch upstream                 # download what's new (changes nothing yet)
 git log --oneline main..upstream/main   # see what's coming
-git merge upstream/main            # bring it into your branch
+git merge --no-edit upstream/main  # bring it into your branch
 git push                           # update your fork on GitHub
 ```
 

@@ -17,6 +17,7 @@ from __future__ import annotations
 import hashlib
 import importlib.util
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -264,7 +265,7 @@ def read_answers(path: Path) -> tuple[dict[str, str], dict[str, str]]:
 def norm_answer(value: str) -> str:
     """Forgiving comparison for typed answers: case, spaces, quotes, a trailing dot or `)`, and \\ vs / don't matter."""
     text = norm(value).replace("\\", "/")
-    text = text.rstrip(".").rstrip(")").strip()
+    text = re.sub(r"(?<=[\w)])\.+$", "", text).rstrip(")").strip()  # (not the dot of `git add .` or `cd ..`)
     if len(text) > 1:
         text = text.rstrip("/")
     return text

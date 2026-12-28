@@ -72,6 +72,9 @@ Tick its checkboxes and add to its decision log as work lands.
   tested in `tests/test_practice_server.py`; keep it bound to 127.0.0.1. Use documentation addresses (192.0.2.x, 198.51.100.x, 203.0.113.x) and example names only.
 * course3-securityFoundations: questions, logs, messages, hashes and the assessment come from the solutions repo's `tools/gen_course3.py`, which imports the course's own `crypto_lab.py` (tested in `tests/test_crypto_lab.py`).
   The three `report-*.txt` files have no end-of-line character, so their hashes are the same on every computer: never edit them by hand.
+* course6-git: the exercises happen in practice repositories that aren't in this repo. `git_lab.py` makes them in `git-practice/`, next to the course folder (`MILO_GIT_PRACTICE` overrides it), checks them, and gives a code for `answers.txt`.
+  Names and dates are fixed, so commit ids are the same everywhere: a change to a lab changes ids in the answers, so rerun the solutions repo's `tools/gen_course6.py`, which reads them from the labs. `tests/test_git_lab.py` solves every lab with the
+  commands from the lessons, on Linux and Windows. 6i's `whoami.txt` and 6k's `my_key.pub` are the learner's own; the solutions repo has the owner's.
 * course7-practicalSecurity: questions, logs, mails, certificates and the assessment come from the solutions repo's `tools/gen_course7.py`, which counts the answers in the logs it makes. `desk.py` (offline: it never opens a link) and
   the practice files are tested in `tests/test_desk.py`. The files in `7e_did_it_change/website/` are the exercise: their hashes must stay the same, so never edit them by hand. Lesson pictures use other examples than the exercise, so they don't give the answers away.
 * trackE-crypto (by-hand part, E1–E11): questions, practice files and the assessment come from the solutions repo's `tools/gen_trackE.py`, which calculates every answer with the track's own workbench `by_hand.py`

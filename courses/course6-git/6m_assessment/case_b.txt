@@ -1,0 +1,18 @@
+# 6m: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 6m
+# Multiple choice: write just the letter, like  q1: b
+
+# c1. Before you change anything: how many commits does main have?
+c1: FILLMEIN
+
+# c2. Who made the commit on the branch new-route?
+c2: FILLMEIN
+
+# c3. Which commit removed a rule from rules.txt? (the first 7 characters)
+c3: FILLMEIN
+
+# c4. Which file in the folder doesn't Git follow yet?
+c4: FILLMEIN
+
+# code. The code that you get when the practice folder is right.
+code: FILLMEIN

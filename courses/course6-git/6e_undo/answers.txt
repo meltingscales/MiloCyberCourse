@@ -1,0 +1,28 @@
+# 6e: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 6e
+# Multiple choice: write just the letter, like  q1: b
+
+# code. The code that you get when the practice folder is right.
+code: FILLMEIN
+
+# q1. You typed nonsense in   plan.txt   and didn't stage it. Which command brings the last committed version back?
+q1: FILLMEIN
+
+# q2. You staged   secret.txt   by accident. Which command takes it out of the staging area, and leaves the file alone?
+q2: FILLMEIN
+
+# q3. What does   git revert   do?
+#    a) it deletes a commit from the history   b) it makes a new commit that does the opposite of an old one   c) it deletes the repository   d) it goes back one day
+q3: FILLMEIN
+
+# q4. Which of these can you NOT get back with Git?
+#    a) a file from a commit of last month   b) a commit that was reverted   c) changes that you never committed, after git restore
+q4: FILLMEIN
+
+# q5. The commit that you want to undo is already on GitHub, and others have it. What do you use?
+#    a) git revert   b) git reset --hard   c) delete the folder .git
+q5: FILLMEIN
+
+# q6. Why is it good for security that a revert leaves the old commit visible?
+#    a) it's faster   b) you can still see what happened, who did it, and when   c) it hides the mistake
+q6: FILLMEIN

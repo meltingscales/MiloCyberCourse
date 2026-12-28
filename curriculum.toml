@@ -5,7 +5,7 @@
 # `py scripts/check_curriculum.py` checks it against the grader's item markers and the course folders; the solutions CI runs it.
 #
 # Fields
-#   [[course]]   id        short id used in `requires` (course0, course900, trackA, ...)
+#   [[course]]   id        short id used in `requires` (course0, course901, trackA, ...)
 #                folder    folder under courses/
 #                group     "core" (the beginner path, in file order) | "parked" (course9NN, being split up) | "track" (optional, later)
 #                status    "planned" (not written yet) | "ready" (graded)
@@ -387,9 +387,99 @@ id = "course6"
 folder = "course6-git"
 title = "Git and GitHub"
 group = "core"
-status = "planned"
-requires = ["course5"]
+status = "ready"
+requires = ["course3"]          # needs no Python, so it may run before or next to course4 and course5
 checkpoint_after = "git"
+
+  [[course.item]]
+  id = "6a"
+  title = "Why version control"
+  minutes = [25, 40]
+  recalls = ["1d", "3k", "3f"]
+
+  [[course.item]]
+  id = "6b"
+  title = "Commits with buttons"
+  requires = ["6a"]
+  minutes = [35, 50]
+  recalls = ["6a", "3i", "0c"]
+
+  [[course.item]]
+  id = "6c"
+  title = "Commits by typing"
+  requires = ["6b"]
+  minutes = [40, 60]
+  recalls = ["6b", "1b", "1e"]
+
+  [[course.item]]
+  id = "6d"
+  title = "Reading a diff"
+  requires = ["6c"]
+  minutes = [30, 45]
+  recalls = ["6c", "0f", "3f"]
+
+  [[course.item]]
+  id = "6e"
+  title = "Undoing things"
+  requires = ["6d"]
+  minutes = [35, 50]
+  recalls = ["6d", "1d", "3k"]
+
+  [[course.item]]
+  id = "6f"
+  title = "Branches and merging"
+  requires = ["6e"]
+  minutes = [40, 60]
+  recalls = ["6e", "6c", "3d"]
+
+  [[course.item]]
+  id = "6g"
+  title = "Merge conflicts"
+  requires = ["6f"]
+  minutes = [35, 50]
+  recalls = ["6f", "6d", "3e"]
+
+  [[course.item]]
+  id = "6h"
+  title = "Working with a server"
+  requires = ["6g"]
+  minutes = [40, 60]
+  recalls = ["6g", "2a", "3i"]
+
+  [[course.item]]
+  id = "6i"
+  title = "GitHub: forks and pull requests"
+  requires = ["6h"]
+  minutes = [45, 70]
+  recalls = ["6h", "6g", "3d"]
+
+  [[course.item]]
+  id = "6j"
+  title = "Secrets don't belong in Git"
+  requires = ["6i"]
+  minutes = [35, 50]
+  recalls = ["6i", "6e", "3g"]
+
+  [[course.item]]
+  id = "6k"
+  title = "SSH keys"
+  requires = ["6j"]
+  minutes = [45, 75]
+  recalls = ["6j", "3g", "2g"]
+
+  [[course.item]]
+  id = "6l"
+  title = "Project: who changed the payment page?"
+  requires = ["6k"]
+  minutes = [60, 100]
+  recalls = ["6c", "6f", "3k"]
+
+  [[course.item]]
+  id = "6m"
+  title = "The assessment"
+  requires = ["6l"]
+  minutes = [60, 100]
+  recalls = ["6l", "6j", "6b"]
 
 [[course]]
 id = "course7"
@@ -500,23 +590,6 @@ status = "planned"
 requires = ["course8"]
 
 # ---------------------------------------------------------------- parked (being split into the path)
-
-[[course]]
-id = "course900"
-folder = "course900-git"
-title = "Git (old course0; becomes the final assessment of course6)"
-group = "parked"
-status = "ready"
-requires = []
-
-  [[course.item]]
-  id = "p0a"
-  title = "Oh My Git!, whoami.txt and a git quiz"
-
-  [[course.item]]
-  id = "p0b"
-  title = "SSH keys and git over SSH"
-  requires = ["p0a"]
 
 [[course]]
 id = "course901"

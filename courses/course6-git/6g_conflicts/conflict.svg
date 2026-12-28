@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 350" width="700" height="350" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">A file with a conflict</title>
+  <desc id="d">Between the first sign and the equals signs: tomato soup, lunch 9.50, your side. Between the equals signs and the last sign: pea soup, lunch 8.50, the other side. The lines above and below are the same on both sides.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="700" height="350" rx="8" fill="#ffffff"/>
+  <rect x="20" y="20" width="330" height="34" fill="#ffffff" stroke="#c9d5e0" stroke-width="1"/>
+  <text x="34" y="42" text-anchor="start" fill="#16232f" font-size="15">Today</text>
+  <rect x="20" y="54" width="330" height="34" fill="#eef1f4" stroke="#c9d5e0" stroke-width="1"/>
+  <text x="34" y="76" text-anchor="start" fill="#5a6975" font-size="15">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</text>
+  <rect x="20" y="88" width="330" height="34" fill="#d5e1ec" stroke="#c9d5e0" stroke-width="1"/>
+  <text x="34" y="110" text-anchor="start" fill="#16232f" font-size="15">tomato soup</text>
+  <rect x="20" y="122" width="330" height="34" fill="#d5e1ec" stroke="#c9d5e0" stroke-width="1"/>
+  <text x="34" y="144" text-anchor="start" fill="#16232f" font-size="15">lunch 9.50</text>
+  <rect x="20" y="156" width="330" height="34" fill="#eef1f4" stroke="#c9d5e0" stroke-width="1"/>
+  <text x="34" y="178" text-anchor="start" fill="#5a6975" font-size="15">=======</text>
+  <rect x="20" y="190" width="330" height="34" fill="#fde8dc" stroke="#c9d5e0" stroke-width="1"/>
+  <text x="34" y="212" text-anchor="start" fill="#16232f" font-size="15">pea soup</text>
+  <rect x="20" y="224" width="330" height="34" fill="#fde8dc" stroke="#c9d5e0" stroke-width="1"/>
+  <text x="34" y="246" text-anchor="start" fill="#16232f" font-size="15">lunch 8.50</text>
+  <rect x="20" y="258" width="330" height="34" fill="#eef1f4" stroke="#c9d5e0" stroke-width="1"/>
+  <text x="34" y="280" text-anchor="start" fill="#5a6975" font-size="15">&gt;&gt;&gt;&gt;&gt;&gt;&gt; spring-menu</text>
+  <rect x="20" y="292" width="330" height="34" fill="#ffffff" stroke="#c9d5e0" stroke-width="1"/>
+  <text x="34" y="314" text-anchor="start" fill="#16232f" font-size="15">Closed on Sunday</text>
+  <text x="375" y="42" text-anchor="start" fill="#5a6975" font-size="15" font-family="Segoe UI, Arial, sans-serif">the same on both sides</text>
+  <text x="375" y="127" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">your side: the branch you&#x27;re on (HEAD)</text>
+  <text x="375" y="229" text-anchor="start" fill="#b3400e" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">the other side: spring-menu</text>
+  <text x="375" y="314" text-anchor="start" fill="#5a6975" font-size="15" font-family="Segoe UI, Arial, sans-serif">the same on both sides</text>
+</svg>

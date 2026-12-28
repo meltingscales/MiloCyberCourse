@@ -56,7 +56,7 @@ Check a lesson from the main course folder: `py check.py E1`.
 * **[course3](../course3-securityFoundations/README.md):** 3f shows *that* encryption works, and this track shows *how*. 3g's guessing is back in E2 and E9, and 3c's "switch off what you don't need" in E6.
 * **[course2](../course2-networks/README.md):** 2g's HTTPS uses all of it: a key exchange (E4), signatures (E5, E6) and a block cipher (E7 to E10).
 * **[trackA (architecture)](../trackA-architecture/README.md):** the bits and XOR of E3, as electronic gates.
-* **[course900 (git)](../course900-git/README.md):** SSH keys are a public and a private key, like in E5.
+* **[course6 (Git)](../course6-git/README.md):** 6k's SSH keys are a public and a private key, like in E5.
 * **[trackB (C)](../trackB-C/README.md):** bytes and letters as numbers.
 * **course5** (🚧): `%` in Python is E1's clock.
 * **Want to watch the big attacks run?** [WhyIsMyCipherVulnerableBro.rs](https://github.com/meltingscales/WhyIsMyCipherVulnerableBro.rs) shows FREAK, Logjam and SWEET32 live in a terminal, on made-up traffic. Some pictures in this track are inspired by it.

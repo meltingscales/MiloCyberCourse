@@ -1,0 +1,34 @@
+# 6k: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 6k
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Which command makes a new key pair of the type ed25519?
+q1: FILLMEIN
+
+# q2. What's the name of the file that you must NEVER share?
+q2: FILLMEIN
+
+# q3. And the name of the file that GitHub gets?
+q3: FILLMEIN
+
+# q4. Somebody gets a copy of your public key. What do you do?
+#    a) nothing: it's public   b) take the key off GitHub at once, and make a new pair   c) change your GitHub password
+q4: FILLMEIN
+
+# q5. Somebody gets a copy of your PRIVATE key. What do you do?
+#    a) nothing: it's public   b) take the key off GitHub at once, and make a new pair   c) change your GitHub password
+q5: FILLMEIN
+
+# q6. What is the passphrase for?
+#    a) it's your GitHub password   b) it makes the key longer   c) a stolen key file is useless without it
+q6: FILLMEIN
+
+# q7. The first time, SSH shows a fingerprint and asks if you want to continue. What do you do?
+#    a) type yes without reading   b) compare it with the one on GitHub's own page   c) type no, and stop
+q7: FILLMEIN
+
+# q8. Which command tests whether GitHub knows your key?
+q8: FILLMEIN
+
+# q9. What's the SSH address of the repository   https://github.com/meltingscales/MiloCyberCourse ?
+q9: FILLMEIN

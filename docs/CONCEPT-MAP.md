@@ -28,14 +28,14 @@ they ask about has passed (`grader/recall.py`).
 | Idea | First taught | Comes back in | Planned |
 |---|---|---|---|
 | **Files, extensions and real file types** | 0b | 1d (moving files), F3 (sort by extension; `invoice.pdf.exe` → Programs), F7 (a `.docx` is a zip), p4i (so is an `.xlsx`), 7b (attachments, macros) | course8 |
-| **Disguise and lookalikes** | 0b (`invoice.pdf.exe`), 0d (`svch0st.exe`) | F3, p4l (phishing triage), 3h (phishing), 7a (lookalike domains), 7b | course9 |
+| **Disguise and lookalikes** | 0b (`invoice.pdf.exe`), 0d (`svch0st.exe`) | F3, p4l (phishing triage), 3h (phishing), 7a (lookalike domains), 7b, 6l (almost the same mail address) | course9 |
 | **Programs vs processes** | 0a, 0d | 1e (running a program starts a process), B3e (attacking a running program) | course8: services |
-| **Users and privilege** | 0e | F1 (execution policy), F6 (why `admin` is the target), p0b (SSH keys), B3e (injected commands run with the program's rights), 3d (access review), 3e (authentication vs authorization) | course8 (sudo, file permissions) |
-| **The current folder and paths** | 1b, 1c, 1e | every trackF script; F7 (`Resolve-Path`), p4a (opening a CSV by name), p1e | course4 (VS Code's terminal folder), course8 |
+| **Users and privilege** | 0e | F1 (execution policy), F6 (why `admin` is the target), 6k (SSH keys), B3e (injected commands run with the program's rights), 3d (access review), 3e (authentication vs authorization) | course8 (sudo, file permissions) |
+| **The current folder and paths** | 1b, 1c, 1e | every trackF script; F7 (`Resolve-Path`), p4a (opening a CSV by name), p1e, 6c ("not a git repository"), 6i (`../original.git`) | course4 (VS Code's terminal folder), course8 |
 | **PATH and how commands are found** | 1f | F1 (`.\script.ps1`), the setup check | course4, course8 (`$PATH` on Linux) |
-| **Reading errors; kinds of problem** | 0f | 1f ("not recognized"), F1, the grader's `SETUP:`/`SYNTAX:` labels, [When you're stuck](../guide/WHEN-YOU-ARE-STUCK.md), p1d (debugger) | course4 (tracebacks) |
+| **Reading errors; kinds of problem** | 0f | 1f ("not recognized"), F1, the grader's `SETUP:`/`SYNTAX:` labels, [When you're stuck](../guide/WHEN-YOU-ARE-STUCK.md), p1d (debugger), 6c to 6h (Git's messages name the next step) | course4 (tracebacks) |
 | **Shells and terminals** | 1a, 1g | trackF (PowerShell scripts), trackB (bash in WSL) | course8 |
-| **Local vs remote** | 0c | 2a (clients and servers), 2b (localhost), p0b (SSH: logging in to another computer) | course8 |
+| **Local vs remote** | 0c | 2a (clients and servers), 2b (localhost), 6k (SSH keys), 6b (commit isn't push), 6h (clone, fetch, pull) | course8 |
 | **Automation: write it once, run it often** | 1a ("why type?") | F1 (scripts), every trackF and p4 item | course9 |
 | **Variables, conditions, loops** | F1, F3 (PowerShell) | p1a–p1f (Python), A2i (a loop in assembly), C6 (loops over data structures) | course5: one lesson each, with "you met this in F3" links |
 | **Functions** | F8 | p1f, B3 (C functions), C6 (methods) | course5 |
@@ -47,20 +47,20 @@ they ask about has passed (`grader/recall.py`).
 | **What should be there but isn't** | G5 (`LEFT JOIN`) | G9 (missing reports), G11 (missing patches: every pair first), 7e (a file that's gone) | course8 (hardening checks) |
 | **Ids that point at things** | 0d (PID) | G4 (primary and foreign keys), B3 (pointers), C6 (linked structures), 7i (CVE numbers) | course5 |
 | **Logs and detection** | 0f (reading messages), F6 (event 4625) | 3j (who, what, when, from where), G10 (login audit), p4c (web access log), p4d (SSH brute force), 7g (a whole week), 7k | course8 (system logs) |
-| **Passwords and authentication** | 0e (accounts), F6 (brute force) | G10 (guessed passwords, spraying, accounts of leavers), p4e (leaked passwords), p0b (keys instead of passwords), 3g (salts, guessing, MFA), E9 (trying every key), 7c (counting possibilities), 7f (401) | course8 |
+| **Passwords and authentication** | 0e (accounts), F6 (brute force) | G10 (guessed passwords, spraying, accounts of leavers), p4e (leaked passwords), 6k (keys instead of passwords), 3g (salts, guessing, MFA), E9 (trying every key), 7c (counting possibilities), 7f (401) | course8 |
 | **Encodings and file formats** | 0b, F7 (zip, XML) | A2f (binary/hex), B3c, the UTF-16 note in 1d, 3f (encoding vs hashing vs encryption), E3 (letters as bits) | course5 (text and bytes) |
 | **Memory and data structures** | p1b (lists) | C6a (dynamic array), A2k (an array in LC-3), B3b (`malloc`), B3e (overflowing a buffer) | course5 (lists) |
 | **Addresses: who is this?** | 2b (private or public), 2c (same network?) | 2h (firewall rules), 2j, F6 and G10 (source addresses in a log), p4c, p4d, 7g (inside or outside) | course8 |
 | **Reading a name or link** | 2d (from the right) | 2g (certificates are about names), 3h, p4l (phishing triage), 7a, 7d (whose certificate?) | course9 |
-| **Ports and listening programs** | 2e | 2h, 2j, p0b (SSH, port 22) | course8 (services) |
+| **Ports and listening programs** | 2e | 2h, 2j, 6k (SSH, port 22) | course8 (services) |
 | **HTTP: requests, headers, status codes** | 2f | 2i, p4c (web access log), 7h (the Network tab), 7f (401 and 403) | trackD |
-| **Layers: no single control is enough** | 2h (what a firewall can't do), 2c (segmentation) | 2g (the lock isn't trust), 3c (prevent, detect, recover), 3d (defense in depth) | course8 |
+| **Layers: no single control is enough** | 2h (what a firewall can't do), 2c (segmentation) | 2g (the lock isn't trust), 3c (prevent, detect, recover), 3d (defense in depth), 6i (a second reader) | course8 |
 | **Diagnose step by step, near to far** | 0f (kinds of problem) | 1f ("not recognized"), 2j (the checklist), p1d (debugger) | course4, course8 |
-| **What are we protecting? (CIA)** | 3a | 3f (hash = integrity, encryption = confidentiality), 3i (backup = availability), 3m, 7e (integrity) | course8 |
+| **What are we protecting? (CIA)** | 3a | 3f (hash = integrity, encryption = confidentiality), 3i (backup = availability), 3m, 7e (integrity), 6d (*what* changed) | course8 |
 | **Risk: how likely, how bad** | 3b | 3i (which update first), 3m, G11 (the riskiest department), 7i (score against urgency) | course8 |
 | **Ask who needs it: fewer doors, fewer rights** | 0e, 2e | 3c (attack surface), 3d, 3m, 7f (a folder open to everybody) | course8 (hardening) |
-| **Hashes and keys** | 3f | 3g (stored passwords), 2g (certificates), p0b (SSH keys), p4e, E4–E6 (sharing a key, public and private keys), 7e (`Get-FileHash`, a baseline) | course6 (commit ids), trackE's Python part |
-| **Incidents: contain first, write a timeline** | 3k | 3m, p4d (timeline of a break-in), 7j, 7k | course9 |
+| **Hashes and keys** | 3f | 3g (stored passwords), 2g (certificates), 6k (SSH keys), p4e, E4–E6 (sharing a key, public and private keys), 7e (`Get-FileHash`, a baseline), 6a (commit ids) | trackE's Python part |
+| **Incidents: contain first, write a timeline** | 3k | 3m, p4d (timeline of a break-in), 7j, 7k, 6j (a leaked password), 6l (an investigation) | course9 |
 | **Counting on a clock (remainders)** | E1 | E2 (letters), E4, E5, E6 (powers), E7 (turning bits) | course5 (`%`) |
 | **Easy one way, hard the other way** | 3f (a hash has no way back), E1 | E4 (which power?), E6 (factoring) | trackE's Python part |
 | **Patterns that shine through** | E2 (counting letters) | E6 (why padding), E10 (ECB, collisions) | trackE's Python part |
@@ -68,6 +68,9 @@ they ask about has passed (`grader/recall.py`).
 | **Bits and XOR** | E3 | E7, E8, A2 (gates), B3 | trackE's Python part |
 | **A record of when all is well** | 3j (know what's normal) | 7e (a baseline of hashes), 7g | course8, course9 |
 | **Clocks and time zones** | 7j | 7k | course8 (system logs), course9 |
+| **A history that remembers: who, when, why** | 6a | 6e (undo without hiding), 6j (deleted isn't gone), 6l | course8 (configuration in Git), course9 |
+| **Try it next to the real thing** | 6f (branches) | 6g, 6i (pull requests), 6l (a repair on a branch) | course5, course8 |
+| **A name isn't proof** | 7b (who a mail says it's from) | 3h, 6c (Git believes any name), 6l | course8 |
 | **Permission and scope** | 2e, 3l | B3e, 3m, 7h (only your own network) | trackD |
 
 ## When you add or change a lesson

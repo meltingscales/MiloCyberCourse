@@ -1,0 +1,32 @@
+# 6c: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 6c
+# Multiple choice: write just the letter, like  q1: b
+
+# code. The code that you get when the practice folder is right.
+code: FILLMEIN
+
+# q1. Which command shows what changed, what's staged, and which branch you're on?
+q1: FILLMEIN
+
+# q2. Which command puts   plan.txt   in the staging area?
+q2: FILLMEIN
+
+# q3. And which command makes a commit with the message   Add the plan ?
+q3: FILLMEIN
+
+# q4. Which command shows the history with one line per commit?
+q4: FILLMEIN
+
+# q5. git status says   Untracked files: budget.txt   What does that mean?
+#    a) the file is damaged   b) Git sees it, but it has never been in a commit   c) the file is hidden   d) somebody deleted it
+q5: FILLMEIN
+
+# q6. The history fills the window, and the prompt doesn't come back. Which key gets you out?
+q6: FILLMEIN
+
+# q7. Git says   fatal: not a git repository   Which kind of problem is that? (setup / folder / typo / permission)
+q7: FILLMEIN
+
+# q8. Your commits on GitHub are public. Which email address is best for them?
+#    a) your private one   b) your work one   c) the noreply address that GitHub gives you   d) somebody else's
+q8: FILLMEIN

@@ -808,60 +808,125 @@ Two different things that happen to give the same result, like two people with t
 ## Git and GitHub
 
 ### Git
-A program that records the history of a folder: every saved version of every file, who changed it and why. Course6 teaches it properly.
+A program that records the history of a folder: every saved version of every file, who changed it and why.
 
-*See also:* [repository](#repository), [commit](#commit).  *Lesson:* course6 (being written).
+*See also:* [repository](#repository), [commit](#commit).  *Lesson:* [6a](../course6-git/6a_history/README.md).
 
 ### repository
 A folder that Git is tracking, together with its whole history. Short form: **repo**. This course is a repo.
 
-*See also:* [commit](#commit), [clone](#clone).  *Lesson:* course6 (being written).
+*See also:* [commit](#commit), [clone](#clone).  *Lesson:* [6a](../course6-git/6a_history/README.md).
 
 ### commit
 A saved snapshot of the repo, with a short message saying what changed. "To commit" is to make one.
 
-*See also:* [push](#push), [repository](#repository).  *Lesson:* course6 (being written).
+*See also:* [push](#push), [repository](#repository).  *Lesson:* [6a](../course6-git/6a_history/README.md).
 
 ### GitHub
 A website that stores Git repos online, so you can back them up, share them, and run automatic checks on them.
 
-*See also:* [Git](#git), [repository](#repository).  *Lesson:* course6 (being written).
+*See also:* [Git](#git), [repository](#repository).  *Lesson:* [6i](../course6-git/6i_github/README.md).
 
 ### GitHub Desktop
 A GitHub app with buttons for the common Git actions (clone, commit, push, pull). You'll use it first, before typing Git commands.
 
-*See also:* [commit](#commit), [GitHub](#github).  *Lesson:* course6 (being written).
+*See also:* [commit](#commit), [GitHub](#github).  *Lesson:* [6b](../course6-git/6b_commits/README.md).
 
 ### fork
 Your own copy of someone else's repo on GitHub. You work in your fork; the original stays untouched.
 
-*See also:* [upstream](#upstream), [clone](#clone).  *Lesson:* course6 (being written).
+*See also:* [upstream](#upstream), [clone](#clone).  *Lesson:* [6i](../course6-git/6i_github/README.md).
 
 ### clone
 Downloading a repo from GitHub to your computer, with its history, so you can work on it.
 
-*See also:* [fork](#fork), [pull](#pull).  *Lesson:* course6 (being written).
+*See also:* [fork](#fork), [pull](#pull).  *Lesson:* [6h](../course6-git/6h_remotes/README.md).
 
 ### push
 Sending your new commits from your computer up to GitHub.
 
-*See also:* [commit](#commit), [pull](#pull).  *Lesson:* course6 (being written).
+*See also:* [commit](#commit), [pull](#pull).  *Lesson:* [6b](../course6-git/6b_commits/README.md).
 
 ### pull
 Bringing new commits down from GitHub to your computer.
 
-*See also:* [push](#push), [merge conflict](#merge-conflict).  *Lesson:* course6 (being written).
+*See also:* [push](#push), [merge conflict](#merge-conflict).  *Lesson:* [6h](../course6-git/6h_remotes/README.md).
 
 ### upstream
 The original repo your fork was copied from (here: `meltingscales/MiloCyberCourse`). New course material appears there first.
 
-*See also:* [fork](#fork), [pull](#pull).  *Lesson:* course6 (being written).
+*See also:* [fork](#fork), [pull](#pull).  *Lesson:* [6i](../course6-git/6i_github/README.md).
 
 ### merge conflict
 When the same lines of a file were changed in two places and Git can't tell which version to keep, so it asks you.
 See [Getting updates](../../guide/GETTING-UPDATES.md).
 
-*See also:* [pull](#pull), [commit](#commit).  *Lesson:* course6 (being written).
+*See also:* [pull](#pull), [commit](#commit).  *Lesson:* [6g](../course6-git/6g_conflicts/README.md).
+
+### staging area
+The list of what will be in the next commit. In GitHub Desktop it's the checkbox next to each file; in the terminal it's `git add`.
+
+*See also:* [commit](#commit), [diff](#diff).  *Lesson:* [6b](../course6-git/6b_commits/README.md).
+
+### untracked file
+A file in the folder that Git sees, but that was never in a commit.
+
+*Example:* `git status` lists a new `notes.txt` under "Untracked files".  *See also:* [.gitignore](#gitignore), [staging area](#staging-area).  *Lesson:* [6c](../course6-git/6c_command_line/README.md).
+
+### diff
+The difference between two versions, line by line: `-` was there before, `+` is there now.
+
+*Example:* `-lock 25` and `+lock 29`: the price went up.  *See also:* [commit](#commit), [staging area](#staging-area).  *Lesson:* [6d](../course6-git/6d_diff/README.md).
+
+### revert
+A new commit that does the opposite of an old one. The old one stays in the history, so everybody can see what happened.
+
+*Example:* `git revert 9f2c41a`  *See also:* [commit](#commit), [repository](#repository).  *Lesson:* [6e](../course6-git/6e_undo/README.md).
+
+### branch
+A line of commits with a name, next to the others. You try something there, while `main` keeps working.
+
+*See also:* [merge](#merge), [HEAD](#head).  *Lesson:* [6f](../course6-git/6f_branches/README.md).
+
+### merge
+Bringing the work of one branch into another.
+
+*Example:* On main: `git merge new-colors`  *See also:* [branch](#branch), [merge conflict](#merge-conflict).  *Lesson:* [6f](../course6-git/6f_branches/README.md).
+
+### HEAD
+Where you are now in a Git history: the commit that your folder shows.
+
+*See also:* [branch](#branch), [commit](#commit).  *Lesson:* [6f](../course6-git/6f_branches/README.md).
+
+### remote
+Another copy of a repository that yours knows by a name, usually on a server. The place that you cloned from is called `origin`.
+
+*Example:* `git remote -v` lists them.  *See also:* [clone](#clone), [upstream](#upstream).  *Lesson:* [6h](../course6-git/6h_remotes/README.md).
+
+### pull request
+A question to the owner of a repository on GitHub: here is my change, will you take it? The owner reads the diff, and decides.
+
+*See also:* [fork](#fork), [branch](#branch).  *Lesson:* [6i](../course6-git/6i_github/README.md).
+
+### .gitignore
+A file with the names of files that Git should leave alone, one pattern per line.
+
+*Example:* `*.log` stands for every file that ends in .log.  *See also:* [untracked file](#untracked-file), [secret](#secret).  *Lesson:* [6j](../course6-git/6j_secrets/README.md).
+
+### secret
+Something that gives access: a password, a private key, a code. It never belongs in a repository.
+
+*See also:* [.gitignore](#gitignore), [password manager](#password-manager).  *Lesson:* [6j](../course6-git/6j_secrets/README.md).
+
+### SSH
+A protected way to work on another computer, or to send data to it. It stands for Secure Shell.
+
+*See also:* [SSH key](#ssh-key), [port](#port).  *Lesson:* [6k](../course6-git/6k_ssh_keys/README.md).
+
+### SSH key
+A pair of files that proves who you are, in place of a password. The one ending in `.pub` may be public. The other one stays on your PC.
+
+*See also:* [SSH](#ssh), [public key and private key](#public-key-and-private-key).  *Lesson:* [6k](../course6-git/6k_ssh_keys/README.md).
 
 ## How this course works
 

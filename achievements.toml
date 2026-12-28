@@ -84,6 +84,24 @@ text = "Finish security foundations, assessment included (course3)"
 needs = ["course3"]
 
 [[achievement]]
+id = "first-merge"
+title = "Two become one"
+text = "Merge a branch, and solve a conflict (6f, 6g)"
+needs = ["6f", "6g"]
+
+[[achievement]]
+id = "history-detective"
+title = "History detective"
+text = "Find the commit that changed the payment page (6l)"
+needs = ["6l"]
+
+[[achievement]]
+id = "committed"
+title = "Committed"
+text = "Finish Git and GitHub, assessment included (course6)"
+needs = ["course6"]
+
+[[achievement]]
 id = "link-inspector"
 title = "Link inspector"
 text = "See through five tricks in links and three mails (7a, 7b)"
