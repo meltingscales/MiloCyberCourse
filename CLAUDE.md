@@ -110,7 +110,7 @@ Tick its checkboxes and add to its decision log as work lands.
 * `--report=FILE` (`grader/report.py`) writes the learner's XP, badges, skill tree and answered questions as an HTML page. `check_answers` / `check_quiz` fill `helpers.GRADED`, so a new
   question file shows up by itself; the question text is the comment block directly above each answer. It never shows the right answer.
   `autograder.yml` uploads it as a run artifact, and in forks the `publish-answers` job puts it in the `my-answers` release.
-* `tests/` tests the course's own tools (`python3 -m pytest tests`; CI: `.github/workflows/tools.yml`, on Linux and Windows). Learners' runs don't collect it.
+* `tests/` tests the course's own tools (`python3 -m pytest tests`; CI: `.github/workflows/tools.yml`, on Linux and Windows; its `powershell-5` job also grades trackF with Windows PowerShell 5.1). Learners' runs don't collect it.
 * `scripts/check_setup.py` is the learner's setup check (stdlib only): one line per tool with what it's for and the next step.
 * A folder containing `BUILD-HERE.md` is one the learner builds themselves (e.g. 1d). The whole-tree check in `conftest.py` skips it,
   because the reference holds the finished result that a fresh skeleton can't have yet.
