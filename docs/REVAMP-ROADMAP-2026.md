@@ -6,14 +6,14 @@
 [Development Addendum 02](MiloCyberCourse_Development_Addendum_02.docx.md) ("the addendum" below). Read both first. This file turns them into work.
 **Status:** started 2026-12-17. Tick the checkboxes as phases land, and record decisions in the [decision log](#decision-log).
 
-**Where we are (2026-12-27):** course0, course1, course2, trackF and trackG are ready. Daily review, XP and badges, the website and the "My answers" page work.
-Nothing has been piloted with Milo yet, and three courses are waiting for that.
+**Where we are (2026-12-28):** course0 to course3, trackF and trackG are ready. Daily review, XP and badges, the website and the "My answers" page work.
+Milo has been asked to pilot 0a–0c. Nothing has been piloted yet, and four courses are waiting for that.
 
 **Next, in this order:**
 1. **Pilot** course0 and course1 with Milo (Phases 0 and 1), and fix what blocks. Content can go on meanwhile, but not far: see the rule at the top of [Phases](#phases).
 2. **The rest of Phase 1b:** assessments for course0 and course1, the new template sections in their lessons, and hints in layers. 0a–0c stay as they are until Milo has tried them.
-3. **`course3-securityFoundations`** (Phase 3), which opens course7.
-4. **course4 and course5** (Phase 2): the next step on the core path, and the biggest piece of work.
+3. **course4 and course5** (Phase 2): the next step on the core path, and the biggest piece of work. Better after the first pilot results.
+4. **course7** (Phase 3), which is open now that course3 exists.
 
 ## The problem in one paragraph
 
@@ -356,7 +356,7 @@ Courses 0 and 1 are the pilot for the addendum. Finish and try this with Milo be
 
 ### Phase 3: networks, security foundations, practical security *(priority 6)*
 - [x] `course2-networks` (2026-12-27): 2a–2k, the feedback's whole Course 1 list, a taste of Network+ (masks, DHCP, NAT, segmentation), a diagnosis project and an assessment.
-- [ ] `course3-securityFoundations` from the feedback's Course 2 list. Mainly concepts, so mostly
+- [x] `course3-securityFoundations` (2026-12-28): 3a–3n, the feedback's whole Course 2 list, a review-and-incident project and an assessment. Mainly concepts, so mostly
       README + quizzes, plus deterministic offline hands-on tasks: label encode / hash / encrypt examples, sort controls and risks, read a short log,
       put the steps of an incident in order. It builds on course2: segmentation (2c), certificates (2g), firewalls (2h). Ends with an assessment (versions A and B).
 - [ ] `course7-practicalSecurity`: the feedback's Course 6 list, with no or very little code (it can run before or alongside course5).
@@ -400,6 +400,16 @@ flowchart LR
   - [x] G11 **Patch inventory** (new pick): computers missing a critical patch, days overdue, the riskiest department, devices nobody owns. F4 again, across tables.
 - [x] G12 course assessment. SQL *injection* belongs to `trackD-webSecurity`, which can then assume this track.
 
+### Phase 6c: trackE crypto
+*(Owner idea 2026-12-28, not started.)* First by hand, then in Python. The by-hand part needs no programming, so it can open after course3 (3f teaches encoding, hashing and keys); the Python part after course5.
+
+- [ ] **By hand, on paper or in a spreadsheet:** counting with remainders (a clock), Caesar and XOR; Diffie–Hellman with small numbers; **RSA with tiny primes**: choose p and q, work out n, φ(n) and the private key d,
+      encrypt a number, decrypt it, then break a classmate's key by factoring n, which shows why real primes are huge.
+- [ ] **DES rounds by hand:** one or two Feistel rounds of *simplified* DES (8-bit blocks, 10-bit key), checked step by step by the grader; then why DES itself is dead (56-bit keys), and what AES does differently.
+- [ ] **In Python:** [cryptopals](https://cryptopals.com/) set 1, then set 2: each lesson teaches the idea first and links to the challenge instead of copying its text. Our own test data for the grader.
+- [ ] Every lesson says it plainly: made by hand is for learning, never for real secrets.
+- [ ] An assessment in two versions. Generated numbers, so a retake is always fresh.
+
 ### Phase 7: skill tree and motivation *(addendum patch 04)*
 All of it lives in the **CLI** (owner decision 2026-12-27), as part of the progress map: an XP bar, the level, today's quest and new badges after `py check.py`, and the same on the "My answers" HTML page (owner request 2026-12-27).
 - [x] **TOML** (2026-12-27): XP comes from an item's `minutes` by default, with an optional `xp` in `curriculum.toml` to override it. Quests and badges go in a new `achievements.toml`: id, title, description, and a
@@ -427,9 +437,9 @@ Skill levels, used by the review, the skill tree and the coverage report:
       already is one (course2 and trackG have them everywhere); check that each covers every main idea, and add a `quiz.txt` to the mainly hands-on ones (1d, 1e) and to trackF.
 - [ ] **Assessment at the end of every course** (owner request 2026-12-27), its own item in `curriculum.toml`, written with the course: 15–25 questions covering every lesson plus a few from earlier courses,
       and an independent hands-on task. Two or more versions, so a retake has fresh questions. The result names the lessons to reread, not only a score. The mentor talk about blockers comes after it.
-      Done for trackG (G12) and course2 (2k), with shared helpers (`either`, `check_assessment`). Still to do: course0, course1, trackF, then each new course. This is also Phase 7's "boss battle".
+      Done for trackG (G12), course2 (2k) and course3 (3n), with shared helpers (`either`, `check_assessment`). Still to do: course0, course1, trackF, then each new course. This is also Phase 7's "boss battle".
 - [ ] **Mentor sign-offs** recorded in the state file against a short written rubric: reasoning, accuracy, safety, communication.
-- [ ] **Portfolio** (the network diagnosis report is in 2j; the rest is open): network diagnosis report, synthetic log investigation, incident timeline, Python or PowerShell security report, and lab vulnerability remediation summary. Each belongs to the course that teaches it (course2, 7, 7, 9/trackF, 8).
+- [ ] **Portfolio** (the network diagnosis report is in 2j, a one-page security review with a timeline in 3m; the rest is open): network diagnosis report, synthetic log investigation, incident timeline, Python or PowerShell security report, and lab vulnerability remediation summary. Each belongs to the course that teaches it (course2, 7, 7, 9/trackF, 8).
 - [ ] **Capstone:** a fictional or authorized environment with incomplete information and a written scope. No testing of third-party systems.
 - [ ] **Role map:** likely junior duties at Drakonix Systems (security operations, automation, vulnerabilities, risk/compliance) matched to lessons and evidence. On hold (decision 7). Production work stays authorized and supervised.
 
@@ -492,6 +502,8 @@ It's Milo's **highest-priority learning feature**, so it is part of Phase 1b.
 
 | Date       | Decision | By |
 |------------|----------|----|
+| 2026-12-28 | trackE gets a by-hand part (RSA with tiny primes, simplified DES rounds) before cryptopals. It can open after course3; the Python part after course5. | Henry |
+| 2026-12-28 | `course3-securityFoundations` built (3a–3n) while Milo pilots 0a–0c. Mostly reading, deciding and explaining; the hands-on parts are a risk register in a spreadsheet, a small encoding/hashing/encryption lab, and made-up logs and messages. | Claude, for Henry |
 | 2026-12-27 | Decision 7 on hold: the course stays separate from Drakonix Systems' needs for now. Nothing is planned around CSSLP or OSCP yet. | Henry |
 | 2026-12-27 | Milo is asked to pilot 0a–0c. `py feedback.py` built for it, and mentioned in the learner's first steps. | Henry |
 | 2026-12-27 | `course2-networks` built (2a–2k), before the rest of Phase 1b, because the core path stopped after course1. Hands-on work uses the learner's own commands plus a local practice server (127.0.0.1 only); questions use saved, made-up output. It follows the new template parts (Why it matters, Explain it back) and ends with an assessment in two versions. | Claude, for Henry |

@@ -42,6 +42,10 @@ id = "first-programming"
 title = "After the first programming module (exact lesson set when course5 is written)"
 
 [[checkpoint]]
+id = "security-foundations"
+title = "After security foundations"
+
+[[checkpoint]]
 id = "git"
 title = "After Git"
 
@@ -246,8 +250,106 @@ id = "course3"
 folder = "course3-securityFoundations"
 title = "Security foundations"
 group = "core"
-status = "planned"
+status = "ready"
 requires = ["course2"]
+checkpoint_after = "security-foundations"
+
+  [[course.item]]
+  id = "3a"
+  title = "What security protects"
+  minutes = [20, 30]
+  recalls = ["2j", "2g", "0e"]
+
+  [[course.item]]
+  id = "3b"
+  title = "Threats, weak spots and risk"
+  requires = ["3a"]
+  minutes = [30, 45]
+  recalls = ["3a", "2h", "2e"]
+
+  [[course.item]]
+  id = "3c"
+  title = "Controls and the attack surface"
+  requires = ["3b"]
+  minutes = [25, 35]
+  recalls = ["3b", "3a", "2e"]
+
+  [[course.item]]
+  id = "3d"
+  title = "Least privilege and layers"
+  requires = ["3c"]
+  minutes = [25, 35]
+  recalls = ["3c", "0e", "2c"]
+
+  [[course.item]]
+  id = "3e"
+  title = "Who are you, and what may you do?"
+  requires = ["3d"]
+  minutes = [25, 35]
+  recalls = ["3d", "2f", "3a"]
+
+  [[course.item]]
+  id = "3f"
+  title = "Encoding, hashing and encryption"
+  requires = ["3e"]
+  minutes = [40, 60]
+  recalls = ["3e", "2g", "0b"]
+
+  [[course.item]]
+  id = "3g"
+  title = "Passwords and MFA"
+  requires = ["3f"]
+  minutes = [30, 45]
+  recalls = ["3f", "3d", "0e"]
+
+  [[course.item]]
+  id = "3h"
+  title = "Phishing and social engineering"
+  requires = ["3g"]
+  minutes = [30, 45]
+  recalls = ["3g", "2d", "0b"]
+
+  [[course.item]]
+  id = "3i"
+  title = "Updates and backups"
+  requires = ["3h"]
+  minutes = [25, 35]
+  recalls = ["3h", "3c", "3a"]
+
+  [[course.item]]
+  id = "3j"
+  title = "Logs: what happened?"
+  requires = ["3i"]
+  minutes = [30, 45]
+  recalls = ["3i", "3e", "2b"]
+
+  [[course.item]]
+  id = "3k"
+  title = "When it goes wrong: incident response"
+  requires = ["3j"]
+  minutes = [30, 45]
+  recalls = ["3j", "3h", "0f"]
+
+  [[course.item]]
+  id = "3l"
+  title = "The law and the rules"
+  requires = ["3k"]
+  minutes = [20, 30]
+  recalls = ["3k", "3d", "2e"]
+
+  [[course.item]]
+  id = "3m"
+  title = "Project: a security review"
+  requires = ["3l"]
+  minutes = [60, 90]
+  recalls = ["3l", "3b", "2j"]
+
+  [[course.item]]
+  id = "3n"
+  title = "The assessment"
+  requires = ["3m"]
+  minutes = [45, 75]
+  recalls = ["3m", "3f", "3c"]
 
 [[course]]
 id = "course4"

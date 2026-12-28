@@ -66,6 +66,24 @@ text = "Solve five network problems with one checklist (2j)"
 needs = ["2j"]
 
 [[achievement]]
+id = "not-today"
+title = "Not today"
+text = "Sort five messages into real and fake (3h)"
+needs = ["3h"]
+
+[[achievement]]
+id = "advisor"
+title = "Trusted advisor"
+text = "Review a small company's security, then handle its incident (3m)"
+needs = ["3m"]
+
+[[achievement]]
+id = "defender"
+title = "Defender"
+text = "Finish security foundations, assessment included (course3)"
+needs = ["course3"]
+
+[[achievement]]
 id = "first-script"
 title = "Automator"
 text = "Write your first script (F1)"

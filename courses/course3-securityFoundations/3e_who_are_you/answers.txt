@@ -1,0 +1,32 @@
+# 3e: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 3e
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. You type your password to open your laptop. Authentication or authorization?
+q1: FILLMEIN
+
+# q2. You're logged in, but you can't open the folder Salaries. Authentication or authorization?
+q2: FILLMEIN
+
+# q3. At the airport: which one is showing your passport?
+#    a) authentication   b) authorization
+q3: FILLMEIN
+
+# q4. And which one is the boarding pass, which lets you onto one flight?
+#    a) authentication   b) authorization
+q4: FILLMEIN
+
+# q5. Which HTTP status code fits "I know who you are, but you may not see this"?
+#    a) 401   b) 403   c) 404   d) 500
+q5: FILLMEIN
+
+# q6. Read roles.txt. May Kim change an invoice? (yes or no)
+q6: FILLMEIN
+
+# q7. Still in roles.txt: Omar moves from Sales to Finance. What is the right change?
+#    a) give Omar the role Finance as well   b) give Omar a new account   c) give Omar the role Finance, and take Sales away
+q7: FILLMEIN
+
+# q8. On a website you see your order at  /order/1001 . You change the address to  /order/1002  and see somebody else's order. What did the website forget?
+#    a) authentication   b) encryption   c) authorization
+q8: FILLMEIN

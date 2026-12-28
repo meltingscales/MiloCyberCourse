@@ -1,0 +1,47 @@
+# 3m: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 3m
+# Multiple choice: write just the letter, like  q1: b
+
+# p1. Read company.txt. Which port should be closed to the internet first? Write the number.
+p1: FILLMEIN
+
+# p2. Everybody at the shop is administrator. Which idea does that break?
+#    a) integrity   b) least privilege   c) encoding
+p2: FILLMEIN
+
+# p3. All twelve people log in as "shop". What can the log not tell you?
+#    a) what time it was   b) which file was opened   c) who did it
+p3: FILLMEIN
+
+# p4. Ransomware hits the webshop computer. What happens to the backup?
+#    a) it's safe   b) it's probably lost as well   c) it updates itself
+p4: FILLMEIN
+
+# p5. What is missing in how the shop stores its customers' passwords?
+#    a) a salt and slow hashing   b) Base64   c) a longer file name
+p5: FILLMEIN
+
+# p6. Calculate the scores in company.txt. Which risk is the highest? Write its id, like r1.
+p6: FILLMEIN
+
+# p7. The shop has money for one thing this month. Which one makes the highest risk smaller?
+#    a) a new logo   b) a second camera at the front door   c) a new computer with a system that still gets updates
+p7: FILLMEIN
+
+# p8. Read incident-log.txt. At what time did the attacker get in? (like 21:05)
+p8: FILLMEIN
+
+# p9. From which address?
+p9: FILLMEIN
+
+# p10. It's 23:50, and you're the first to see this log. What do you do FIRST?
+#    a) reinstall the computer   b) take the computer off the network, and call the owner   c) wait until Monday   d) write the report
+p10: FILLMEIN
+
+# p11. Which part of CIA is broken when the attacker reads customers.csv?
+#    a) confidentiality   b) integrity   c) availability
+p11: FILLMEIN
+
+# p12. Would MFA have stopped this attack?
+#    a) no: MFA only helps against viruses   b) most likely: a guessed password alone wouldn't be enough
+p12: FILLMEIN

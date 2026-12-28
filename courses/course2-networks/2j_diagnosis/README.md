@@ -77,10 +77,10 @@ Write your answers in [`answers.txt`](answers.txt), save, and check: `py check.p
 
 **For your portfolio (not graded):** write a short report about one ticket, for a colleague who knows nothing about networks. Four lines are enough:
 
-> **Problem:** what did the person notice?
-> **What I checked:** which steps worked, and which one failed?
-> **Cause:** what is wrong, and how do I know?
-> **Next step:** what should be done, and by whom?
+> * **Problem:** what did the person notice?
+> * **What I checked:** which steps worked, and which one failed?
+> * **Cause:** what is wrong, and how do I know?
+> * **Next step:** what should be done, and by whom?
 
 ## Common mistakes
 | You see or think | It means | Fix |

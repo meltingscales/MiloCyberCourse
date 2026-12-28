@@ -1,0 +1,76 @@
+# 3n: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 3n
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. A student changes a grade in the school's system. Which part of CIA is broken?
+#    a) confidentiality   b) integrity   c) availability
+q1: FILLMEIN
+
+# q2. A website is down on the busiest day of the year. Which part?
+#    a) confidentiality   b) integrity   c) availability
+q2: FILLMEIN
+
+# q3. A group that steals card numbers from webshops is:
+#    a) a threat   b) a vulnerability   c) an asset   d) a control
+q3: FILLMEIN
+
+# q4. Risk A: likelihood 5, impact 2. Risk B: likelihood 3, impact 3. Which is higher? (a or b)
+q4: FILLMEIN
+
+# q5. A spare laptop in the cupboard, ready to use:
+#    a) prevents   b) detects   c) helps you recover
+q5: FILLMEIN
+
+# q6. A server listens on five ports, and only one is needed. What do you do?
+#    a) open five more   b) nothing: more is better   c) close the other four
+q6: FILLMEIN
+
+# q7. The firewall fails, but the malware still can't install itself, because the user isn't administrator. What is that called?
+#    a) defense in depth   b) phishing   c) availability
+q7: FILLMEIN
+
+# q8. Your badge opens the front door, but not the server room. Authentication or authorization?
+q8: FILLMEIN
+
+# q9. Which one needs the right key to get the text back?
+#    a) hashing   b) encryption   c) encoding
+q9: FILLMEIN
+
+# q10. Two files have the same SHA-256 hash. What do you know?
+#    a) they have the same name   b) their contents are the same   c) they're both safe
+q10: FILLMEIN
+
+# q11. A shop's stolen password table has slow, salted hashes. Your password there was  summer2026 . Are you safe?
+#    a) yes, it's hashed   b) no: a common password is still guessed, only slower   c) yes, because of the salt
+q11: FILLMEIN
+
+# q12. What helps most when a password was stolen on another site?
+#    a) you used a different one here   b) you used capitals   c) you changed your username
+q12: FILLMEIN
+
+# q13. Your "bank" calls and asks for the code on your phone. What do you do?
+#    a) read it out   b) hang up, and call the number on your bank card   c) give half of it
+q13: FILLMEIN
+
+# q14. Which update do you install first?
+#    a) new emoji in the chat program   b) a hole in the web server that attackers already use   c) a faster start screen
+q14: FILLMEIN
+
+# q15. Why do computers in a company need the same, right time?
+#    a) to put the lines of different logs in the right order   b) it looks better   c) for the lunch break
+q15: FILLMEIN
+
+# q16. After an incident, the attacker's extra account still exists. Which step was forgotten?
+#    a) prepare   b) detect   c) remove the cause
+q16: FILLMEIN
+
+# q17. You have written permission to test server A. You notice that server B looks weak too. What do you do?
+#    a) test it as well   b) leave it alone, and mention it to your contact person   c) test it, but carefully
+q17: FILLMEIN
+
+# q18. Which port does HTTPS normally use?
+q18: FILLMEIN
+
+# q19. A program starts when you double-click it. What gives it its rights?
+#    a) its size   b) the folder it's in   c) the account that started it
+q19: FILLMEIN

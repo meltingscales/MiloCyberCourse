@@ -1,0 +1,40 @@
+# 3k: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 3k
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Disconnecting an infected laptop from the network. Which step?
+#    a) prepare   b) detect   c) contain   d) remove the cause   e) recover   f) learn
+q1: FILLMEIN
+
+# q2. Writing a list of phone numbers, before anything happens. Which step?
+#    a) prepare   b) detect   c) contain   d) remove the cause   e) recover   f) learn
+q2: FILLMEIN
+
+# q3. Putting clean files back from the backup. Which step?
+#    a) prepare   b) detect   c) contain   d) remove the cause   e) recover   f) learn
+q3: FILLMEIN
+
+# q4. Deleting the attacker's extra account, and installing the missing update. Which step?
+#    a) prepare   b) detect   c) contain   d) remove the cause   e) recover   f) learn
+q4: FILLMEIN
+
+# q5. A meeting two weeks later: what do we change? Which step?
+#    a) prepare   b) detect   c) contain   d) remove the cause   e) recover   f) learn
+q5: FILLMEIN
+
+# q6. Read incident.txt. At what time did Mia report it? (like 09:30)
+q6: FILLMEIN
+
+# q7. When was the laptop taken off the network? (like 09:30)
+q7: FILLMEIN
+
+# q8. How many minutes were between the click and the report?
+q8: FILLMEIN
+
+# q9. Somebody wants to wipe and reinstall the laptop at 09:25. Why is it better to wait?
+#    a) it's too much work   b) wiping destroys the traces that show what happened   c) laptops don't like it
+q9: FILLMEIN
+
+# q10. In a timeline you write "09:06 Mia opened the link". Why not "Mia stupidly opened the link"?
+#    a) it's too long   b) a report has facts, and people who get blamed stop reporting
+q10: FILLMEIN

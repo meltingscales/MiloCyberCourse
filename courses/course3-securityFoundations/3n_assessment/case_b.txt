@@ -1,0 +1,26 @@
+# 3n: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 3n
+# Multiple choice: write just the letter, like  q1: b
+
+# c1. Read story-b.txt. Which computer was encrypted first? Write its name.
+c1: FILLMEIN
+
+# c2. Which missing thing did the malware use?
+#    a) an update that was available for 60 days   b) a stolen badge   c) a guessed password
+c2: FILLMEIN
+
+# c3. Nobody can open the files anymore. Which part of CIA is broken?
+#    a) confidentiality   b) integrity   c) availability
+c3: FILLMEIN
+
+# c4. Which backup can they use?
+#    a) the disk that was plugged in to FS01   b) the one in the cloud, from Sunday   c) none
+c4: FILLMEIN
+
+# c5. What stopped it from reaching the machines in the workshop?
+#    a) luck   b) they are on their own network   c) the antivirus
+c5: FILLMEIN
+
+# c6. They restore the files, but don't install the update. What happens?
+#    a) nothing: it's over   b) the same thing can happen again   c) the files get faster
+c6: FILLMEIN

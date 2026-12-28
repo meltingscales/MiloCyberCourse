@@ -1,0 +1,33 @@
+# 3c: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 3c
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. A lock on the door. Its main job:
+#    a) prevents   b) detects   c) helps you recover
+q1: FILLMEIN
+
+# q2. An alarm that goes off when a door opens at night. Its main job:
+#    a) prevents   b) detects   c) helps you recover
+q2: FILLMEIN
+
+# q3. A copy of all files on another disk. Its main job:
+#    a) prevents   b) detects   c) helps you recover
+q3: FILLMEIN
+
+# q4. A list of all logins that somebody checks every morning. Its main job:
+#    a) prevents   b) detects   c) helps you recover
+q4: FILLMEIN
+
+# q5. Read office.txt. Which port is open to the whole internet, although only the staff use it? Write the number.
+q5: FILLMEIN
+
+# q6. Still in office.txt: which program should be removed, because nobody uses it anymore? Write its name.
+q6: FILLMEIN
+
+# q7. What does removing it do?
+#    a) it makes the attack surface smaller   b) it makes the backups better   c) nothing, since nobody used it
+q7: FILLMEIN
+
+# q8. An old machine can't be updated anymore, and the factory can't do without it. What is a good mitigation?
+#    a) ignore it   b) put it on its own network, where hardly anything can reach it   c) write its password on it
+q8: FILLMEIN

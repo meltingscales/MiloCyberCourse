@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" width="800" height="330" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">What to look at in a message</title>
+  <desc id="d">An email from alert at coastbank.example.secure-login.example. Note 1: the sender really belongs to secure-login.example. Note 2: hurry. Note 3: it asks for a password. Note 4: the link goes to the same strange domain.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="800" height="330" rx="8" fill="#ffffff"/>
+  <rect x="20" y="20" width="500" height="290" fill="#f7fafc" stroke="#33506b" stroke-width="1.5"/>
+  <text x="36" y="52" text-anchor="start" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif">From: Coastbank Security</text>
+  <text x="36" y="74" font-size="14" fill="#16232f">alert@coastbank.example.<tspan font-weight="bold" fill="#b3400e">secure-login.example</tspan></text>
+  <circle cx="500" cy="70" r="12" fill="#b3400e"/>
+  <text x="500" y="75" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">1</text>
+  <text x="36" y="112" text-anchor="start" fill="#16232f" font-size="17" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">Your account will be CLOSED today</text>
+  <circle cx="500" cy="107" r="12" fill="#b3400e"/>
+  <text x="500" y="112" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">2</text>
+  <text x="36" y="152" text-anchor="start" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif">We noticed a strange login. Confirm your password</text>
+  <text x="36" y="174" text-anchor="start" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif">within 2 hours, or your account will be closed.</text>
+  <circle cx="500" cy="150" r="12" fill="#b3400e"/>
+  <text x="500" y="155" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">3</text>
+  <rect x="36" y="200" width="210" height="40" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="141" y="226" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">Confirm my account</text>
+  <text x="36" y="270" font-size="13" fill="#16232f">https://coastbank.example.<tspan font-weight="bold" fill="#b3400e">secure-login.example</tspan>/confirm</text>
+  <text x="36" y="292" text-anchor="start" fill="#5a6975" font-size="13" font-family="Segoe UI, Arial, sans-serif">(shown when the mouse is on the button)</text>
+  <circle cx="500" cy="266" r="12" fill="#b3400e"/>
+  <text x="500" y="271" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">4</text>
+  <text x="540" y="68" text-anchor="start" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif">not the bank&#x27;s domain:</text>
+  <text x="540" y="87" text-anchor="start" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif">read it from the right</text>
+  <text x="540" y="112" text-anchor="start" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif">hurry and fear</text>
+  <text x="540" y="147" text-anchor="start" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif">asks for a password:</text>
+  <text x="540" y="166" text-anchor="start" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif">a real bank doesn&#x27;t</text>
+  <text x="540" y="264" text-anchor="start" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif">the link goes to the</text>
+  <text x="540" y="283" text-anchor="start" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif">same strange domain</text>
+</svg>

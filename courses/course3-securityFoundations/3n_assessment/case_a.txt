@@ -1,0 +1,25 @@
+# 3n: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 3n
+# Multiple choice: write just the letter, like  q1: b
+
+# c1. Read story-a.txt. Whose account did the attacker use?
+c1: FILLMEIN
+
+# c2. From which address?
+c2: FILLMEIN
+
+# c3. How did the attacker get the password?
+#    a) by guessing it many times   b) with a phishing message   c) from the backup
+c3: FILLMEIN
+
+# c4. The attacker read payroll.xlsx. Which part of CIA is broken?
+#    a) confidentiality   b) integrity   c) availability
+c4: FILLMEIN
+
+# c5. What would most likely have stopped the login?
+#    a) a bigger screen   b) MFA   c) a longer log
+c5: FILLMEIN
+
+# c6. It's 10:45. What is the first thing to do?
+#    a) switch off Nora's account for now, and end its sessions   b) write the final report   c) buy new laptops
+c6: FILLMEIN

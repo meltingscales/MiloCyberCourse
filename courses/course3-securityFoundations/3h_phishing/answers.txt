@@ -1,0 +1,38 @@
+# 3h: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 3h
+# Multiple choice: write just the letter, like  q1: b
+
+# m1. Read inbox.txt. Message 1:
+#    a) looks fine   b) phishing
+m1: FILLMEIN
+
+# m2. Message 2:
+#    a) looks fine   b) phishing
+m2: FILLMEIN
+
+# m3. Message 3:
+#    a) looks fine   b) phishing
+m3: FILLMEIN
+
+# m4. Message 4:
+#    a) looks fine   b) phishing
+m4: FILLMEIN
+
+# m5. Message 5:
+#    a) looks fine   b) phishing
+m5: FILLMEIN
+
+# q6. In message 1, which domain does the link really go to? Write only the registered name (like example.org).
+q6: FILLMEIN
+
+# q7. Which trick does message 3 use most?
+#    a) a prize   b) authority and hurry: the boss needs it now   c) a broken attachment
+q7: FILLMEIN
+
+# q8. What is the best way to check message 3?
+#    a) reply to it and ask   b) call the boss on the number you already know   c) call the number in the message
+q8: FILLMEIN
+
+# q9. You clicked, and typed your password. What do you do FIRST?
+#    a) tell nobody and hope   b) wait to see if something happens   c) report it right away, and change the password
+q9: FILLMEIN

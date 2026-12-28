@@ -298,8 +298,89 @@ A guard that allows or blocks network traffic, by rules about addresses and port
 
 ## Security
 
+### asset
+Something worth protecting: data, a computer, money, or a good reputation.
+
+### CIA
+Confidentiality, integrity and availability, the three things security protects: only the right people can read it, it's still right, and people can use it when they need it.
+
+### threat
+Someone or something that could cause harm: a criminal group, a careless mistake, a fire.
+
+### vulnerability
+A weak spot that can be used to cause harm, like a program with a security hole, or a door that doesn't lock.
+
+### exploit
+The trick or tool that uses a [vulnerability](#vulnerability) to get in or do damage.
+
+### risk
+How likely it is that something bad happens, together with how bad it would be. Often written as a score: likelihood × impact.
+
+### control
+Anything that makes a [risk](#risk) smaller: a lock, an update, an alarm, a backup, a rule. Also called a mitigation or a safeguard.
+
+### attack surface
+All the places where somebody could try to get in: open ports, programs, accounts, devices and people. Fewer is better.
+
+### defense in depth
+Several different layers of protection, so that one failure isn't a disaster.
+
+### authentication
+Proving who you are, for example with a password or a fingerprint. It comes before [authorization](#authorization).
+
+### authorization
+What you may do once the system knows who you are, for example read a file but not change it.
+
+### encoding
+Writing data in another form, like Base64, so it can be sent or stored. Anybody can turn it back, so it keeps nothing secret.
+
+### hash
+A short fingerprint of data, made by a function like SHA-256. The same data always gives the same hash, and you can't get the data back from it.
+
+### salt
+A random text that is added to a password before hashing it, so two people with the same password get different hashes.
+
+### multi-factor authentication (MFA)
+Proving who you are in two or more different ways: something you know (a password), have (a phone, a security key) or are (a fingerprint).
+
+### password manager
+A program that makes and remembers a different, long password for every site. You only remember one.
+
+### phishing
+A fake message that tries to get your password, your money or a click. It often pretends to be a bank, a boss or a delivery service.
+
+### social engineering
+Tricking people instead of computers, for example by pretending to be a colleague in a hurry. [Phishing](#phishing) is one kind.
+
+### backup
+A separate copy of your files that you can go back to. The 3-2-1 rule: 3 copies, on 2 kinds of storage, 1 of them somewhere else.
+
+### ransomware
+Malware that encrypts your files and asks for money to give them back.
+
+### event
+One thing that happened, written as one line in a [log file](#log-file).
+
+### incident
+Something that harms security or is about to, such as a stolen account, malware or a lost laptop.
+
+### incident response
+The planned way to deal with an [incident](#incident): prepare, detect, contain, remove the cause, recover, learn.
+
+### containment
+Stopping an [incident](#incident) from getting worse, for example by taking an infected computer off the network.
+
+### scope
+The list of what a security tester may test, when and how. Everything that isn't on it is forbidden.
+
+### responsible disclosure
+Telling the owner about a weak spot privately and giving them time to fix it, before anybody else hears about it.
+
 ### encryption
 Scrambling data so that only somebody with the right key can read it.
+
+### key (encryption)
+The secret that locks and unlocks [encrypted](#encryption) data. Whoever has the key can read the data.
 
 ### HTTPS
 HTTP inside an encrypted connection, so nobody in between can read or change it. It doesn't mean that the site itself is honest.

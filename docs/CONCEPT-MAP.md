@@ -28,9 +28,9 @@ they ask about has passed (`grader/recall.py`).
 | Idea | First taught | Comes back in | Planned |
 |---|---|---|---|
 | **Files, extensions and real file types** | 0b | 1d (moving files), F3 (sort by extension; `invoice.pdf.exe` → Programs), F7 (a `.docx` is a zip), p4i (so is an `.xlsx`) | course7: malicious attachments |
-| **Disguise and lookalikes** | 0b (`invoice.pdf.exe`), 0d (`svch0st.exe`) | F3, p4l (phishing triage) | course3 (social engineering), course7 |
+| **Disguise and lookalikes** | 0b (`invoice.pdf.exe`), 0d (`svch0st.exe`) | F3, p4l (phishing triage), 3h (phishing) | course7 |
 | **Programs vs processes** | 0a, 0d | 1e (running a program starts a process), B3e (attacking a running program) | course8: services |
-| **Users and privilege** | 0e | F1 (execution policy), F6 (why `admin` is the target), p0b (SSH keys), B3e (injected commands run with the program's rights) | course3 (authn vs authz), course8 (sudo, file permissions) |
+| **Users and privilege** | 0e | F1 (execution policy), F6 (why `admin` is the target), p0b (SSH keys), B3e (injected commands run with the program's rights), 3d (access review), 3e (authentication vs authorization) | course8 (sudo, file permissions) |
 | **The current folder and paths** | 1b, 1c, 1e | every trackF script; F7 (`Resolve-Path`), p4a (opening a CSV by name), p1e | course4 (VS Code's terminal folder), course8 |
 | **PATH and how commands are found** | 1f | F1 (`.\script.ps1`), the setup check | course4, course8 (`$PATH` on Linux) |
 | **Reading errors; kinds of problem** | 0f | 1f ("not recognized"), F1, the grader's `SETUP:`/`SYNTAX:` labels, [When you're stuck](../guide/WHEN-YOU-ARE-STUCK.md), p1d (debugger) | course4 (tracebacks) |
@@ -46,16 +46,22 @@ they ask about has passed (`grader/recall.py`).
 | **Missing values** | G2 (`NULL`) | G5 (rows without a match), G8 (unpaid jobs, cars still in the shop), G9 (trips without a report), G11 (computers without a patch), p4j (cleanup) | course5 (`None`), course9 |
 | **What should be there but isn't** | G5 (`LEFT JOIN`) | G9 (missing reports), G11 (missing patches: every pair first) | course7, course8 (hardening checks) |
 | **Ids that point at things** | 0d (PID) | G4 (primary and foreign keys), B3 (pointers), C6 (linked structures) | course7 |
-| **Logs and detection** | 0f (reading messages), F6 (event 4625) | G10 (login audit), p4c (web access log), p4d (SSH brute force) | course7, course8 (system logs) |
-| **Passwords and authentication** | 0e (accounts), F6 (brute force) | G10 (guessed passwords, spraying, accounts of leavers), p4e (leaked passwords), p0b (keys instead of passwords) | course3 (hashing), trackE (crypto) |
-| **Encodings and file formats** | 0b, F7 (zip, XML) | A2f (binary/hex), B3c, the UTF-16 note in 1d | course3 (encoding vs encryption vs hashing), trackE |
+| **Logs and detection** | 0f (reading messages), F6 (event 4625) | 3j (who, what, when, from where), G10 (login audit), p4c (web access log), p4d (SSH brute force) | course7, course8 (system logs) |
+| **Passwords and authentication** | 0e (accounts), F6 (brute force) | G10 (guessed passwords, spraying, accounts of leavers), p4e (leaked passwords), p0b (keys instead of passwords), 3g (salts, guessing, MFA) | trackE (crypto) |
+| **Encodings and file formats** | 0b, F7 (zip, XML) | A2f (binary/hex), B3c, the UTF-16 note in 1d, 3f (encoding vs hashing vs encryption) | trackE |
 | **Memory and data structures** | p1b (lists) | C6a (dynamic array), A2k (an array in LC-3), B3b (`malloc`), B3e (overflowing a buffer) | course5 (lists) |
 | **Addresses: who is this?** | 2b (private or public), 2c (same network?) | 2h (firewall rules), 2j, F6 and G10 (source addresses in a log), p4c, p4d | course7, course8 |
-| **Reading a name or link** | 2d (from the right) | 2g (certificates are about names), p4l (phishing triage) | course3, course7 |
+| **Reading a name or link** | 2d (from the right) | 2g (certificates are about names), 3h, p4l (phishing triage) | course7 |
 | **Ports and listening programs** | 2e | 2h, 2j, p0b (SSH, port 22) | course8 (services) |
 | **HTTP: requests, headers, status codes** | 2f | 2i, p4c (web access log) | course7, trackD |
-| **Layers: no single control is enough** | 2h (what a firewall can't do), 2c (segmentation) | 2g (the lock isn't trust) | course3 (defense in depth), course8 |
+| **Layers: no single control is enough** | 2h (what a firewall can't do), 2c (segmentation) | 2g (the lock isn't trust), 3c (prevent, detect, recover), 3d (defense in depth) | course8 |
 | **Diagnose step by step, near to far** | 0f (kinds of problem) | 1f ("not recognized"), 2j (the checklist), p1d (debugger) | course4, course8 |
+| **What are we protecting? (CIA)** | 3a | 3f (hash = integrity, encryption = confidentiality), 3i (backup = availability), 3m | course7, course8 |
+| **Risk: how likely, how bad** | 3b | 3i (which update first), 3m, G11 (the riskiest department) | course7, course8 |
+| **Ask who needs it: fewer doors, fewer rights** | 0e, 2e | 3c (attack surface), 3d, 3m | course8 (hardening) |
+| **Hashes and keys** | 3f | 3g (stored passwords), 2g (certificates), p0b (SSH keys), p4e | course6 (commit ids), course7 (`Get-FileHash`), trackE |
+| **Incidents: contain first, write a timeline** | 3k | 3m, p4d (timeline of a break-in) | course7, course9 |
+| **Permission and scope** | 2e, 3l | B3e, 3m | course7, trackD |
 
 ## When you add or change a lesson
 

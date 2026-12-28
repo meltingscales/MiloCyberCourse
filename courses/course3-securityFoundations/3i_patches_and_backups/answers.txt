@@ -1,0 +1,32 @@
+# 3i: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 3i
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Read updates.txt. Which update goes first? Write its letter.
+q1: FILLMEIN
+
+# q2. Which one can wait the longest? Write its letter.
+q2: FILLMEIN
+
+# q3. Why do many attacks come right AFTER an update is published?
+#    a) the update shows attackers where the hole is, and many people wait   b) updates contain viruses   c) that's a coincidence
+q3: FILLMEIN
+
+# q4. The 3-2-1 rule: how many copies should be somewhere else (another building, or the cloud)?
+q4: FILLMEIN
+
+# q5. The backup disk is always plugged in. Ransomware hits the PC. What happens to the backup?
+#    a) nothing: it's a backup   b) it will probably be encrypted too   c) it becomes faster
+q5: FILLMEIN
+
+# q6. You delete a photo by accident. Your folder syncs to the cloud right away. Is the synced copy a real backup?
+#    a) yes, always   b) no: the deletion is synced too, unless the service keeps old versions
+q6: FILLMEIN
+
+# q7. How do you know that a backup works?
+#    a) the program says 100%   b) the disk is nearly full   c) you restore a file from it, and open it
+q7: FILLMEIN
+
+# q8. Which part of CIA does a backup protect most?
+#    a) confidentiality   b) integrity   c) availability
+q8: FILLMEIN

@@ -1,0 +1,76 @@
+# 3n: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 3n
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. A colleague can read everybody's salary by mistake. Which part of CIA is broken?
+#    a) confidentiality   b) integrity   c) availability
+q1: FILLMEIN
+
+# q2. A disk breaks, and there's no copy. Which part?
+#    a) confidentiality   b) integrity   c) availability
+q2: FILLMEIN
+
+# q3. A web server with a known hole that nobody fixed. The hole is:
+#    a) a threat   b) an asset   c) a vulnerability   d) a control
+q3: FILLMEIN
+
+# q4. Risk A: likelihood 2, impact 5. Risk B: likelihood 4, impact 3. Which is higher? (a or b)
+q4: FILLMEIN
+
+# q5. A smoke detector:
+#    a) prevents   b) detects   c) helps you recover
+q5: FILLMEIN
+
+# q6. Which one makes the attack surface smaller?
+#    a) removing a program that nobody uses   b) a louder alarm   c) a bigger disk
+q6: FILLMEIN
+
+# q7. The printer's account can read all documents in the company. What is wrong?
+#    a) nothing   b) it has more access than it needs   c) the printer is too old
+q7: FILLMEIN
+
+# q8. A fingerprint opens your phone. Authentication or authorization?
+q8: FILLMEIN
+
+# q9. c2VjcmV0  is Base64 for "secret". Who can read it?
+#    a) only the person with the key   b) nobody   c) everybody
+q9: FILLMEIN
+
+# q10. A download page shows a SHA-256 hash. What is it for?
+#    a) to check that your file is exactly the published one   b) to make the download faster   c) to encrypt your file
+q10: FILLMEIN
+
+# q11. What does a salt do?
+#    a) it encrypts the password   b) the same password gets a different hash for each person   c) it makes the password longer to type
+q11: FILLMEIN
+
+# q12. Which two together are MFA?
+#    a) a password and the name of your pet   b) a PIN and a password   c) a password and a security key that you plug in
+q12: FILLMEIN
+
+# q13. "Your parcel is waiting! Pay 1.99 within 2 hours:  post.example.delivery-fee.example ". Who owns that link?
+#    a) post.example   b) delivery-fee.example
+q13: FILLMEIN
+
+# q14. Which backup survives ransomware best?
+#    a) a disk that isn't connected   b) a second folder on the same PC   c) a USB disk that's always plugged in
+q14: FILLMEIN
+
+# q15. Forty accounts have one failed login each, all from one address, within a minute. What is it most likely?
+#    a) forty people who made a typo   b) one attacker trying one password on many accounts   c) a broken keyboard
+q15: FILLMEIN
+
+# q16. What comes first when a PC is infected?
+#    a) the meeting about what we learned   b) restoring files   c) taking it off the network
+q16: FILLMEIN
+
+# q17. A friend asks you to "test" the Wi-Fi of the café. What do you need first?
+#    a) written permission from the café   b) a faster laptop   c) your friend's permission
+q17: FILLMEIN
+
+# q18. nslookup turns a name into ...? (two words)
+q18: FILLMEIN
+
+# q19. A file is called  photo.jpg.exe . What is it?
+#    a) a photo   b) a program   c) a folder
+q19: FILLMEIN

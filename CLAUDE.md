@@ -70,6 +70,8 @@ Tick its checkboxes and add to its decision log as work lands.
   the failure message turns them into "Worth rereading: G4".
 * course2-networks: questions, made-up command output and the assessment come from the solutions repo's `tools/gen_course2.py`. Its `practice_server.py` (127.0.0.1:8080, for 2e and 2f) is
   tested in `tests/test_practice_server.py`; keep it bound to 127.0.0.1. Use documentation addresses (192.0.2.x, 198.51.100.x, 203.0.113.x) and example names only.
+* course3-securityFoundations: questions, logs, messages, hashes and the assessment come from the solutions repo's `tools/gen_course3.py`, which imports the course's own `crypto_lab.py` (tested in `tests/test_crypto_lab.py`).
+  The three `report-*.txt` files have no end-of-line character, so their hashes are the same on every computer: never edit them by hand.
 * Before the learner knows Python (course0, course1), lessons use plain-text `answers.txt` files (`key: value` lines, questions as
   `#` comments) graded by `check_answers(rel)`. The reference may list alternatives as `a | b` and add `#hint key: text` lines, which
   the failure message shows. `read_text_any` reads UTF-16 too (Windows PowerShell 5's `>`). These files are generated into both repos
