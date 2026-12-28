@@ -6,14 +6,14 @@
 [Development Addendum 02](MiloCyberCourse_Development_Addendum_02.docx.md) ("the addendum" below). Read both first. This file turns them into work.
 **Status:** started 2026-12-17. Tick the checkboxes as phases land, and record decisions in the [decision log](#decision-log).
 
-**Where we are (2026-12-28):** course0 to course3, trackF and trackG are ready. Daily review, XP and badges, the website and the "My answers" page work.
-Milo has been asked to pilot 0a–0c. Nothing has been piloted yet, and four courses are waiting for that.
+**Where we are (2026-12-28):** course0 to course3, course7, trackE's by-hand part, trackF and trackG are ready. Daily review, XP and badges, the website and the "My answers" page work.
+Milo has been asked to pilot 0a–0c. Nothing has been piloted yet, and everything since course0 is waiting for that.
 
 **Next, in this order:**
 1. **Pilot** course0 and course1 with Milo (Phases 0 and 1), and fix what blocks. Content can go on meanwhile, but not far: see the rule at the top of [Phases](#phases).
 2. **The rest of Phase 1b:** assessments for course0 and course1, the new template sections in their lessons, and hints in layers. 0a–0c stay as they are until Milo has tried them.
 3. **course4 and course5** (Phase 2): the next step on the core path, and the biggest piece of work. Better after the first pilot results.
-4. **course7** (Phase 3), which is open now that course3 exists.
+4. **course6** (Git), then **course8** (Linux), which needs course6 and course7.
 
 ## The problem in one paragraph
 
@@ -359,7 +359,7 @@ Courses 0 and 1 are the pilot for the addendum. Finish and try this with Milo be
 - [x] `course3-securityFoundations` (2026-12-28): 3a–3n, the feedback's whole Course 2 list, a review-and-incident project and an assessment. Mainly concepts, so mostly
       README + quizzes, plus deterministic offline hands-on tasks: label encode / hash / encrypt examples, sort controls and risks, read a short log,
       put the steps of an incident in order. It builds on course2: segmentation (2c), certificates (2g), firewalls (2h). Ends with an assessment (versions A and B).
-- [ ] `course7-practicalSecurity`: the feedback's Course 6 list, with no or very little code (it can run before or alongside course5).
+- [x] `course7-practicalSecurity` (2026-12-28): 7a–7l, a security desk where each lesson is a ticket, a whole case as the project (7k) and an assessment in two versions. Planned as: the feedback's Course 6 list, with no or very little code (it can run before or alongside course5).
       Light versions of 4d (read a login log by eye, find the repeated failures), 4e (compare passwords), 4l (phishing indicators),
       plus `Get-FileHash`/`sha256sum`, browser certificate inspection, and an incident timeline. Same safe synthetic data rules as course4.
 - [ ] **Mentor checkpoints:** after networking and after the first practical security project.
@@ -440,7 +440,7 @@ Skill levels, used by the review, the skill tree and the coverage report:
       and an independent hands-on task. Two or more versions, so a retake has fresh questions. The result names the lessons to reread, not only a score. The mentor talk about blockers comes after it.
       Done for trackG (G12), course2 (2k) and course3 (3n), with shared helpers (`either`, `check_assessment`). Still to do: course0, course1, trackF, then each new course. This is also Phase 7's "boss battle".
 - [ ] **Mentor sign-offs** recorded in the state file against a short written rubric: reasoning, accuracy, safety, communication.
-- [ ] **Portfolio** (the network diagnosis report is in 2j, a one-page security review with a timeline in 3m; the rest is open): network diagnosis report, synthetic log investigation, incident timeline, Python or PowerShell security report, and lab vulnerability remediation summary. Each belongs to the course that teaches it (course2, 7, 7, 9/trackF, 8).
+- [ ] **Portfolio** (the network diagnosis report is in 2j, a one-page security review in 3m, and a log investigation with an incident timeline in 7k; the rest is open): network diagnosis report, synthetic log investigation, incident timeline, Python or PowerShell security report, and lab vulnerability remediation summary. Each belongs to the course that teaches it (course2, 7, 7, 9/trackF, 8).
 - [ ] **Capstone:** a fictional or authorized environment with incomplete information and a written scope. No testing of third-party systems.
 - [ ] **Role map:** likely junior duties at Drakonix Systems (security operations, automation, vulnerabilities, risk/compliance) matched to lessons and evidence. On hold (decision 7). Production work stays authorized and supervised.
 
@@ -503,6 +503,7 @@ It's Milo's **highest-priority learning feature**, so it is part of Phase 1b.
 
 | Date       | Decision | By |
 |------------|----------|----|
+| 2026-12-28 | `course7-practicalSecurity` built (7a–7l), before the rest of Phase 1b, on the owner's request. No code: the learner uses a browser, a spreadsheet, the terminal and a small offline tool (`desk.py`). course3 gave the ideas, and course7 gives larger, noisier data to use them on. | Henry |
 | 2026-12-28 | trackE's by-hand part built (E1–E11). Answers are plain text, checked step by step; `by_hand.py` shows every step of a calculation, so learners can find their own mistake. The track counts as ready now; the Python part will be added as later items that require course5. | Claude, for Henry |
 | 2026-12-28 | trackE gets a by-hand part (RSA with tiny primes, simplified DES rounds) before cryptopals. It can open after course3; the Python part after course5. | Henry |
 | 2026-12-28 | `course3-securityFoundations` built (3a–3n) while Milo pilots 0a–0c. Mostly reading, deciding and explaining; the hands-on parts are a risk register in a spreadsheet, a small encoding/hashing/encryption lab, and made-up logs and messages. | Claude, for Henry |

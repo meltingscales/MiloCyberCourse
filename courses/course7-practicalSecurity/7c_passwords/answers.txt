@@ -1,0 +1,38 @@
+# 7c: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 7c
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. How many different passwords of 8 small letters are there? Use the guess command (8 places, 26 possibilities).
+q1: FILLMEIN
+
+# q2. Which of these has more possibilities, if both are random?
+#    a) 12 small letters   b) 8 characters of every kind (95 possibilities each)
+q2: FILLMEIN
+
+# q3. Five random words from a list of 7776 words: how many digits does the number of possibilities have?
+q3: FILLMEIN
+
+# q4. "Winter2026!" has 11 characters, with a capital, digits and a sign. Is it strong?
+#    a) yes: it has more than 8 characters   b) no: a season, a year and a sign are among the first things that attackers try   c) yes: it has all four kinds of characters
+q4: FILLMEIN
+
+# q5. Read accounts.txt. Which person's password would be guessed first? Write the name.
+q5: FILLMEIN
+
+# q6. Which person uses the same password for two accounts?
+q6: FILLMEIN
+
+# q7. Why is that a problem, even with a strong password?
+#    a) it isn't a problem   b) if one website leaks it, the attacker tries it on the other one too   c) the two websites will notice each other
+q7: FILLMEIN
+
+# q8. Whose password is the strongest? Write the name.
+q8: FILLMEIN
+
+# q9. A company makes everybody choose a new password every month. What usually happens?
+#    a) nobody can ever break in   b) people choose weaker ones, like Harbor01, Harbor02, Harbor03   c) passwords get longer every month
+q9: FILLMEIN
+
+# q10. What helps most when a password has leaked anyway?
+#    a) a second factor (MFA)   b) a longer user name   c) a capital letter
+q10: FILLMEIN

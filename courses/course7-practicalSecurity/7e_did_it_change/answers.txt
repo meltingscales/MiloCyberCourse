@@ -1,0 +1,34 @@
+# 7e: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 7e
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. How many files are in baseline.txt?
+q1: FILLMEIN
+
+# q2. Compare the hashes of the folder website with baseline.txt. Which file was changed?
+q2: FILLMEIN
+
+# q3. Which file is gone?
+q3: FILLMEIN
+
+# q4. Which file is new?
+q4: FILLMEIN
+
+# q5. Open the changed file, and compare it with pay-original.txt. Which digit is it now, where it used to be a 3?
+q5: FILLMEIN
+
+# q6. Why would an attacker change only that?
+#    a) to annoy the owner   b) customers would pay into the attacker's account, and nobody would notice at first   c) to make the page load faster
+q6: FILLMEIN
+
+# q7. The new file is a program that nobody at the shop knows. What do you do FIRST?
+#    a) rename it   b) open it in the browser to see what it does   c) keep a copy as evidence, and report it
+q7: FILLMEIN
+
+# q8. Where should baseline.txt be kept?
+#    a) nowhere: you can always make a new one   b) on another computer, where somebody who gets into the website can't change it   c) in the same folder as the website
+q8: FILLMEIN
+
+# q9. Which part of CIA do you check with this?
+#    a) confidentiality   b) availability   c) integrity
+q9: FILLMEIN

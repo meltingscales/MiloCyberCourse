@@ -1,0 +1,33 @@
+# 7i: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 7i
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Read inventory.csv and advisories.txt. Which version is newer: 11.9 or 11.10?
+q1: FILLMEIN
+
+# q2. How many computers have a PageReader that EX-2026-01 is about?
+q2: FILLMEIN
+
+# q3. Does EX-2026-03 matter for WEB01? (yes or no)
+q3: FILLMEIN
+
+# q4. Which computer do you update first? Write its name.
+q4: FILLMEIN
+
+# q5. To which version, at least?
+q5: FILLMEIN
+
+# q6. Which computer can wait the longest?
+q6: FILLMEIN
+
+# q7. EX-2026-03 has a score of 8.6 and is being used by attackers. Why isn't it on your list?
+#    a) because web shops can't be updated   b) because nobody here has one of those versions   c) because 8.6 is a low score
+q7: FILLMEIN
+
+# q8. What does the score NOT tell you?
+#    a) how important that computer is for you, and whether attackers can reach it   b) how bad the hole is by itself   c) whether it's a low or a high one
+q8: FILLMEIN
+
+# q9. You can't update VPN01 before tonight. What do you do until then?
+#    a) nothing: tonight is soon enough   b) make it unreachable: turn it off, or let only known addresses in   c) change the background picture
+q9: FILLMEIN

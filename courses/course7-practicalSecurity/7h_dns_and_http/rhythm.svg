@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 216" width="740" height="216" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">A person and a program</title>
+  <desc id="d">A person&#x27;s questions come at uneven moments. The program asks exactly once a minute.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="740" height="216" rx="8" fill="#ffffff"/>
+  <text x="60" y="44" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">one PC: a person</text>
+  <path d="M60 70 L680 70" stroke="#c3d0dc" stroke-width="2" fill="none"/>
+  <circle cx="92.7" cy="70.0" r="6" fill="#5b86ad" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="104.8" cy="70.0" r="6" fill="#5b86ad" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="201.2" cy="70.0" r="6" fill="#5b86ad" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="285.6" cy="70.0" r="6" fill="#5b86ad" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="297.7" cy="70.0" r="6" fill="#5b86ad" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="301.8" cy="70.0" r="6" fill="#5b86ad" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="466.4" cy="70.0" r="6" fill="#5b86ad" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="549.1" cy="70.0" r="6" fill="#5b86ad" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="552.9" cy="70.0" r="6" fill="#5b86ad" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="630.1" cy="70.0" r="6" fill="#5b86ad" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="60" y="124" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">one name on another PC: a program</text>
+  <path d="M60 150 L680 150" stroke="#c3d0dc" stroke-width="2" fill="none"/>
+  <circle cx="66.9" cy="150.0" r="6" fill="#b3400e" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="87.6" cy="150.0" r="6" fill="#b3400e" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="108.2" cy="150.0" r="6" fill="#b3400e" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="128.9" cy="150.0" r="6" fill="#b3400e" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="149.6" cy="150.0" r="6" fill="#b3400e" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="170.2" cy="150.0" r="6" fill="#b3400e" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="190.9" cy="150.0" r="6" fill="#b3400e" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="211.6" cy="150.0" r="6" fill="#b3400e" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="232.2" cy="150.0" r="6" fill="#b3400e" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="252.9" cy="150.0" r="6" fill="#b3400e" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="273.6" cy="150.0" r="6" fill="#b3400e" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="294.2" cy="150.0" r="6" fill="#b3400e" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="314.9" cy="150.0" r="6" fill="#b3400e" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="335.6" cy="150.0" r="6" fill="#b3400e" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="356.2" cy="150.0" r="6" fill="#b3400e" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="376.9" cy="150.0" r="6" fill="#b3400e" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="397.6" cy="150.0" r="6" fill="#b3400e" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="418.2" cy="150.0" r="6" fill="#b3400e" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="438.9" cy="150.0" r="6" fill="#b3400e" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="459.6" cy="150.0" r="6" fill="#b3400e" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="480.2" cy="150.0" r="6" fill="#b3400e" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="500.9" cy="150.0" r="6" fill="#b3400e" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="521.6" cy="150.0" r="6" fill="#b3400e" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="542.2" cy="150.0" r="6" fill="#b3400e" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="562.9" cy="150.0" r="6" fill="#b3400e" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="583.6" cy="150.0" r="6" fill="#b3400e" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="604.2" cy="150.0" r="6" fill="#b3400e" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="624.9" cy="150.0" r="6" fill="#b3400e" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="645.6" cy="150.0" r="6" fill="#b3400e" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="666.2" cy="150.0" r="6" fill="#b3400e" stroke="#ffffff" stroke-width="1.2"/>
+  <path d="M60.0 176 L60.0 184" stroke="#33506b" stroke-width="1.5" fill="none"/>
+  <text x="60" y="202" text-anchor="middle" fill="#16232f" font-size="13">10:00</text>
+  <path d="M163.3 176 L163.3 184" stroke="#33506b" stroke-width="1.5" fill="none"/>
+  <text x="163" y="202" text-anchor="middle" fill="#16232f" font-size="13">10:05</text>
+  <path d="M266.7 176 L266.7 184" stroke="#33506b" stroke-width="1.5" fill="none"/>
+  <text x="267" y="202" text-anchor="middle" fill="#16232f" font-size="13">10:10</text>
+  <path d="M370.0 176 L370.0 184" stroke="#33506b" stroke-width="1.5" fill="none"/>
+  <text x="370" y="202" text-anchor="middle" fill="#16232f" font-size="13">10:15</text>
+  <path d="M473.3 176 L473.3 184" stroke="#33506b" stroke-width="1.5" fill="none"/>
+  <text x="473" y="202" text-anchor="middle" fill="#16232f" font-size="13">10:20</text>
+  <path d="M576.7 176 L576.7 184" stroke="#33506b" stroke-width="1.5" fill="none"/>
+  <text x="577" y="202" text-anchor="middle" fill="#16232f" font-size="13">10:25</text>
+  <path d="M680.0 176 L680.0 184" stroke="#33506b" stroke-width="1.5" fill="none"/>
+  <text x="680" y="202" text-anchor="middle" fill="#16232f" font-size="13">10:30</text>
+</svg>

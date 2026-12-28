@@ -28,5 +28,5 @@ Also here: the **[Glossary](GLOSSARY.md)**, plain meanings for every technical w
 
 * **course1** puts these ideas to work in the terminal: moving files (0b), running programs (0d), reading errors (0f).
 * **[trackF](../trackF-powershell/README.md)** sorts a downloads folder by real extension (0b's `invoice.pdf.exe` again) and hunts failed logons on admin accounts (0e).
-* **[course3](../course3-securityFoundations/README.md)** and **course7** (🚧) build the security side: disguised files, lookalike processes, least privilege.
+* **[course3](../course3-securityFoundations/README.md)** and **[course7](../course7-practicalSecurity/README.md)** build the security side: disguised files, lookalike processes, least privilege.
 * The [concept map](../../docs/CONCEPT-MAP.md) shows every link between courses.

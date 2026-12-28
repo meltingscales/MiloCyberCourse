@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 185" width="700" height="185" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">Which part of a link shows the owner?</title>
+  <desc id="d">https://coastbank.example.member-area.example/login. The host ends at the first single slash, and its last two parts, member-area.example, are the owner.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="700" height="185" rx="8" fill="#ffffff"/>
+  <rect x="24" y="60" width="75.2" height="38" fill="#ffffff" stroke="#c3d0dc" stroke-width="1.5"/>
+  <text x="28" y="84" font-size="14" fill="#16232f">https://</text>
+  <rect x="99.2" y="60" width="169.20000000000002" height="38" fill="#e6edf4" stroke="#c3d0dc" stroke-width="1.5"/>
+  <text x="103.2" y="84" font-size="14" fill="#16232f">coastbank.example.</text>
+  <rect x="268.40000000000003" y="60" width="178.6" height="38" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="272.40000000000003" y="84" font-size="14" fill="#b3400e" font-weight="bold">member-area.example</text>
+  <rect x="447.0" y="60" width="56.400000000000006" height="38" fill="#ffffff" stroke="#c3d0dc" stroke-width="1.5"/>
+  <text x="451.0" y="84" font-size="14" fill="#16232f">/login</text>
+  <rect x="503.4" y="60" width="141.0" height="38" fill="#ffffff" stroke="#c3d0dc" stroke-width="1.5"/>
+  <text x="507.4" y="84" font-size="14" fill="#16232f">?from=coastbank</text>
+  <path d="M99.2 48 L99.2 40 L447.0 40 L447.0 48" stroke="#33506b" stroke-width="2" fill="none"/>
+  <text x="273.1" y="30" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">the host: from // to the next /</text>
+  <path d="M357.70000000000005 128 L357.70000000000005 102" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <text x="357.70000000000005" y="148" text-anchor="middle" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif">the last two parts:</text>
+  <text x="357.70000000000005" y="168" text-anchor="middle" fill="#b3400e" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">THE OWNER</text>
+  <text x="183.8" y="128" text-anchor="middle" fill="#5a6975" font-size="15" font-family="Segoe UI, Arial, sans-serif">in front: the owner</text>
+  <text x="183.8" y="147" text-anchor="middle" fill="#5a6975" font-size="15" font-family="Segoe UI, Arial, sans-serif">can write anything</text>
+  <text x="545.7" y="128" text-anchor="middle" fill="#5a6975" font-size="15" font-family="Segoe UI, Arial, sans-serif">path and the rest:</text>
+  <text x="545.7" y="147" text-anchor="middle" fill="#5a6975" font-size="15" font-family="Segoe UI, Arial, sans-serif">says nothing about the owner</text>
+</svg>

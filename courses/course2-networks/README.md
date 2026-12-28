@@ -46,6 +46,6 @@ In words: first networks and addresses, then names and ports, then the web and f
 * **[trackF (PowerShell)](../trackF-powershell/README.md):** F6 reads a security log with an IP address on every line. Now you know what those are.
 * **[trackG (SQL)](../trackG-sql/README.md):** G10 finds attackers by their source address.
 * **[course3](../course3-securityFoundations/README.md)** builds on 2c, 2g and 2h: segmentation, encryption and defense in depth.
-* **course7** (🚧) uses 2d for suspicious links, 2g for certificates and 2f for web server logs.
+* **[course7](../course7-practicalSecurity/README.md)** uses 2d for suspicious links, 2g for certificates and 2f for web server logs.
 * **course8** (🚧) runs real services on Linux: 2e's listening ports and 2h's rules come back.
 * The [concept map](../../docs/CONCEPT-MAP.md) shows every link between courses.

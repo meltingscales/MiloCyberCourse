@@ -41,7 +41,7 @@ In words: first what matters and what can go wrong, then how to protect it, then
 
 > **This is a taste of Security+, not a preparation for it.** You'll know many of its ideas after this course. The exam asks for much more.
 
-**Next course:** course4: your development environment (🚧 being written), and course7: practical security (🚧), which can start right after this one. See the [course list](../README.md).
+**Next course:** [course7: practical security](../course7-practicalSecurity/README.md), which starts right here. course4: your development environment is being written (🚧). See the [course list](../README.md).
 
 ## Connects to
 
@@ -49,7 +49,7 @@ In words: first what matters and what can go wrong, then how to protect it, then
 * **[course2](../course2-networks/README.md):** names (2d), ports (2e), certificates (2g) and firewalls (2h) are used all the time here.
 * **[trackF (PowerShell)](../trackF-powershell/README.md)** and **[trackG (SQL)](../trackG-sql/README.md):** F6 and G10 find 3j's break-in pattern in a much longer log, automatically. G11 is 3i's list of waiting updates.
 * **[course904](../course904-pythonExcel/README.md):** p4e counts leaked passwords (3g), and p4l sorts phishing mails with rules (3h).
-* **course7** (🚧) turns all of this into practice: suspicious links, hashes, login logs, a timeline.
+* **[course7](../course7-practicalSecurity/README.md)** turns all of this into practice: suspicious links, hashes, login logs, a timeline.
 * **course8** (🚧) uses 3c, 3d and 3i to make a Linux server safer.
 * **[trackE (cryptography)](../trackE-crypto/README.md)** shows what's inside 3f's encryption, with a pencil. It opens right after this course.
 * The [concept map](../../docs/CONCEPT-MAP.md) shows every link between courses.

@@ -1,0 +1,38 @@
+# 7b: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 7b
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Mail 1: which domain sent it? (From the From line.)
+q1: FILLMEIN
+
+# q2. Mail 1: what do you do with it?
+#    a) nothing special: the domain fits, the checks passed, and Tom had ordered something   b) delete it: attachments are always dangerous   c) report it as phishing
+q2: FILLMEIN
+
+# q3. Mail 2 seems to come from Ruth. To which domain does your answer really go?
+q3: FILLMEIN
+
+# q4. Mail 2: what is the result of the dmarc check?
+q4: FILLMEIN
+
+# q5. What does that result mean here?
+#    a) the message says harborbikes.example, but it wasn't sent by that domain's mail servers   b) the attachment has a virus   c) Ruth typed the wrong password
+q5: FILLMEIN
+
+# q6. Mail 3 passed all three checks. Which domain did they check?
+q6: FILLMEIN
+
+# q7. So is mail 3 safe?
+#    a) yes: it's from HR   b) no: the checks only prove that it really comes from harborbikes-staff.example, and anybody can register that name   c) yes: three times pass
+q7: FILLMEIN
+
+# q8. Mail 3: what is the extension of the attachment?
+q8: FILLMEIN
+
+# q9. What is special about that kind of file?
+#    a) it can only be opened by HR   b) it's an empty document   c) it's a document that can contain a small program (a macro)
+q9: FILLMEIN
+
+# q10. Pia gets mail 2. What does she do?
+#    a) she answers, and asks if it's really Ruth   b) she calls Ruth on the number she already has, and reports the mail   c) she pays: Ruth is the director
+q10: FILLMEIN

@@ -397,6 +397,54 @@ Trying one common password on many different accounts. Each account fails only o
 ### patch
 An update that fixes a problem in a program, often a security hole. "Patching" means installing them.
 
+### lookalike domain
+A name that's made to look like another one, with a typo, an extra word, or a letter from another alphabet.
+
+### defang
+To write a dangerous link so that nobody can click it by accident: `hxxps://bad[.]example`.
+
+### email headers
+The technical lines above a mail: who it says it's from, where an answer goes, and what the mail server checked.
+
+### macro
+A small program inside a document, for example in a `.docm` or `.xlsm` file. Attackers use them, so don't enable them in a file you didn't expect.
+
+### passphrase
+A password made of several words that were picked by chance. Long, and still easy to remember.
+
+### credential stuffing
+Trying names and passwords that leaked from one website on many other ones. It works when people use a password twice.
+
+### self-signed certificate
+A [certificate](#certificate) that was signed by its own maker, so nobody else vouches for it. Normal on your own router, and not on a public website.
+
+### baseline
+A record of how things are when all is well, for example a list of [hashes](#hash), to compare with later.
+
+### permission
+What an account may do with a file or folder: read it, change it, delete it, or give rights to others.
+
+### group
+A set of accounts that get rights together, so you don't have to give them to each person.
+
+### false alarm
+Something that looks like an attack and isn't, like a program that keeps using an old password.
+
+### developer tools
+A part of every browser that shows what a page does behind the screen. Open it with `F12`.
+
+### beacon
+A program that reports to its owner again and again, at fixed times. Malware does it, and some normal programs do too.
+
+### CVE
+The public number of one security hole, like CVE-2026-12345, so everybody knows which one is meant.
+
+### CVSS score
+How bad a security hole is by itself, from 0 to 10. It doesn't say how important it is for *you*.
+
+### UTC
+The world's standard time. It has no summer time, and it's the same everywhere, so logs from different places can be compared.
+
 ## Cryptography
 
 ### cipher

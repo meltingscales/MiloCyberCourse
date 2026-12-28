@@ -72,6 +72,8 @@ Tick its checkboxes and add to its decision log as work lands.
   tested in `tests/test_practice_server.py`; keep it bound to 127.0.0.1. Use documentation addresses (192.0.2.x, 198.51.100.x, 203.0.113.x) and example names only.
 * course3-securityFoundations: questions, logs, messages, hashes and the assessment come from the solutions repo's `tools/gen_course3.py`, which imports the course's own `crypto_lab.py` (tested in `tests/test_crypto_lab.py`).
   The three `report-*.txt` files have no end-of-line character, so their hashes are the same on every computer: never edit them by hand.
+* course7-practicalSecurity: questions, logs, mails, certificates and the assessment come from the solutions repo's `tools/gen_course7.py`, which counts the answers in the logs it makes. `desk.py` (offline: it never opens a link) and
+  the practice files are tested in `tests/test_desk.py`. The files in `7e_did_it_change/website/` are the exercise: their hashes must stay the same, so never edit them by hand. Lesson pictures use other examples than the exercise, so they don't give the answers away.
 * trackE-crypto (by-hand part, E1–E11): questions, practice files and the assessment come from the solutions repo's `tools/gen_trackE.py`, which calculates every answer with the track's own workbench `by_hand.py`
   (tested in `tests/test_by_hand.py`, which also checks the numbers and pictures in the lessons). The Python part (cryptopals, TLS) will be later items that require course5.
 * Before the learner knows Python (course0, course1), lessons use plain-text `answers.txt` files (`key: value` lines, questions as

@@ -51,7 +51,7 @@ title = "After Git"
 
 [[checkpoint]]
 id = "first-security-project"
-title = "After the first practical security project (exact lesson set when course7 is written)"
+title = "After the first practical security project (7k)"
 
 # ---------------------------------------------------------------- the beginner path
 
@@ -382,9 +382,92 @@ id = "course7"
 folder = "course7-practicalSecurity"
 title = "Practical beginner cybersecurity"
 group = "core"
-status = "planned"
+status = "ready"
 requires = ["course3"]          # decision 4: may run in parallel with course4-6
 checkpoint_after = "first-security-project"
+
+  [[course.item]]
+  id = "7a"
+  title = "Taking a link apart"
+  minutes = [30, 45]
+  recalls = ["3h", "2d", "2f"]
+
+  [[course.item]]
+  id = "7b"
+  title = "What an email doesn't show you"
+  requires = ["7a"]
+  minutes = [35, 50]
+  recalls = ["7a", "3h", "0b"]
+
+  [[course.item]]
+  id = "7c"
+  title = "How strong is a password?"
+  requires = ["7b"]
+  minutes = [30, 45]
+  recalls = ["7b", "3g", "3a"]
+
+  [[course.item]]
+  id = "7d"
+  title = "Reading a certificate"
+  requires = ["7c"]
+  minutes = [25, 40]
+  recalls = ["7c", "2g", "7a"]
+
+  [[course.item]]
+  id = "7e"
+  title = "Did this file change?"
+  requires = ["7d"]
+  minutes = [35, 50]
+  recalls = ["7d", "3f", "3k"]
+
+  [[course.item]]
+  id = "7f"
+  title = "Who can open what?"
+  requires = ["7e"]
+  minutes = [35, 50]
+  recalls = ["7e", "3e", "3d"]
+
+  [[course.item]]
+  id = "7g"
+  title = "A week of logins"
+  requires = ["7f"]
+  minutes = [45, 70]
+  recalls = ["7f", "3j", "2b"]
+
+  [[course.item]]
+  id = "7h"
+  title = "Watching the network"
+  requires = ["7g"]
+  minutes = [40, 60]
+  recalls = ["7g", "2d", "2f"]
+
+  [[course.item]]
+  id = "7i"
+  title = "Which update first?"
+  requires = ["7h"]
+  minutes = [30, 45]
+  recalls = ["7h", "3i", "3b"]
+
+  [[course.item]]
+  id = "7j"
+  title = "One timeline from three clocks"
+  requires = ["7i"]
+  minutes = [35, 50]
+  recalls = ["7i", "3k", "7e"]
+
+  [[course.item]]
+  id = "7k"
+  title = "Project: the wrong bank account"
+  requires = ["7j"]
+  minutes = [75, 120]
+  recalls = ["7j", "7f", "3k"]
+
+  [[course.item]]
+  id = "7l"
+  title = "The assessment"
+  requires = ["7k"]
+  minutes = [50, 80]
+  recalls = ["7k", "7g", "7c"]
 
 [[course]]
 id = "course8"

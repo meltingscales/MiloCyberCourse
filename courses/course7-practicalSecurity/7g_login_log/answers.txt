@@ -1,0 +1,39 @@
+# 7g: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 7g
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. How many lines of logins.csv say that a login failed?
+q1: FILLMEIN
+
+# q2. Which account has the most failed logins?
+q2: FILLMEIN
+
+# q3. Is that one an attack?
+#    a) yes: so many failures are always an attack   b) no: it's a program in the office that still uses an old password, once every hour   c) yes: it comes from another country
+q3: FILLMEIN
+
+# q4. Which account was attacked by guessing many passwords, very fast?
+q4: FILLMEIN
+
+# q5. How many guesses were there on that account?
+q5: FILLMEIN
+
+# q6. From which address did they come?
+q6: FILLMEIN
+
+# q7. On Wednesday evening, somebody tried one password on every account. From which address?
+q7: FILLMEIN
+
+# q8. Which account did they get into?
+q8: FILLMEIN
+
+# q9. At what time was that? (Like 21:05:10.)
+q9: FILLMEIN
+
+# q10. Why did no alarm go off for that second attack?
+#    a) it was too fast to see   b) the attacker was in the office   c) every account failed only once, and that looks like a typo
+q10: FILLMEIN
+
+# q11. What do you do first about the account in q8?
+#    a) wait and see what happens   b) block it, or reset its password and end its sessions   c) delete the log
+q11: FILLMEIN

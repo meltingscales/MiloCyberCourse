@@ -20,7 +20,7 @@ One exception: course7-practicalSecurity can be started any time after course3.
 - 🚧 **course4-devEnvironment**: VS Code, source files, running a program, choosing the Python interpreter, reading error messages, the debugger, a setup check
 - 🚧 **course5-pythonFromZero**: Python one concept at a time, with the old course1 projects as milestones
 - 🚧 **course6-git**: version control, GitHub Desktop first, then the command line, then SSH keys
-- 🚧 **course7-practicalSecurity**: early cyber wins: suspicious URLs, passwords, certificates, login logs, hashes, an incident timeline (can start after course3)
+- ✅ **[course7-practicalSecurity](course7-practicalSecurity/README.md)** (can start right after course3): a security desk with tickets: links, email headers, passwords, certificates, changed files, permissions, login logs, DNS, updates, timelines, and a whole case
 - 🚧 **course8-linux**: users and permissions, processes and services, logs, SSH, hardening
 - 🚧 **course9-dataAutomation**: logs, CSVs, Excel reports and charts with Python (the old course4)
 

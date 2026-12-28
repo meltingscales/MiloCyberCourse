@@ -1,0 +1,31 @@
+# 7a: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 7a
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Read links.txt. Don't visit the links: take them apart. Which registered name owns link 1? (Two parts, like shop.example.)
+q1: FILLMEIN
+
+# q2. Link 2?
+q2: FILLMEIN
+
+# q3. Link 3 has no registered name. To which address does it really go?
+q3: FILLMEIN
+
+# q4. Link 4: which four characters show that this name has special letters in it?
+q4: FILLMEIN
+
+# q5. Link 5 opens a page of Harbor Bikes first. To which registered name does that page send you on?
+q5: FILLMEIN
+
+# q6. Link 6: which registered name owns it?
+q6: FILLMEIN
+
+# q7. Which two links are what they seem to be: pages of the real Coastbank? Write two numbers, like 2 and 3.
+q7: FILLMEIN
+
+# q8. Write link 2's host safely, so that nobody can click it by accident: put square brackets around every dot.
+q8: FILLMEIN
+
+# q9. A link starts with https and has a lock. What does that tell you?
+#    a) only that the connection is encrypted, to whoever owns that name   b) that the site is honest   c) that the bank checked it
+q9: FILLMEIN

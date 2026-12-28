@@ -84,6 +84,30 @@ text = "Finish security foundations, assessment included (course3)"
 needs = ["course3"]
 
 [[achievement]]
+id = "link-inspector"
+title = "Link inspector"
+text = "See through five tricks in links and three mails (7a, 7b)"
+needs = ["7a", "7b"]
+
+[[achievement]]
+id = "needle"
+title = "Needle in a haystack"
+text = "Find one stolen account in a week of logins (7g)"
+needs = ["7g"]
+
+[[achievement]]
+id = "case-closed"
+title = "Case closed"
+text = "Solve the case of the wrong bank account, from the first mail to the report (7k)"
+needs = ["7k"]
+
+[[achievement]]
+id = "analyst"
+title = "Junior analyst"
+text = "Finish practical security, assessment included (course7)"
+needs = ["course7"]
+
+[[achievement]]
 id = "first-script"
 title = "Automator"
 text = "Write your first script (F1)"

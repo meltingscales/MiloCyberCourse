@@ -42,5 +42,5 @@ Kaggle's free pandas course <https://www.kaggle.com/learn/pandas>,
 
 * [trackF](../trackF-powershell/README.md) F4–F6 do spreadsheet and log jobs in PowerShell; 4a–4d do the same kinds of job in Python.
 * 4i's `.xlsx` is a zip of XML files, like F7's `.docx`.
-* 4c, 4d and 4l are the start of course7's (🚧) practical security.
+* 4c, 4d and 4l are the Python versions of what [course7](../course7-practicalSecurity/README.md) does by eye.
 * The [concept map](../../docs/CONCEPT-MAP.md) shows every link between courses.

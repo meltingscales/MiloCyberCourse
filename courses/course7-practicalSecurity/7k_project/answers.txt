@@ -1,0 +1,55 @@
+# 7k: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 7k
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Part 1, mail.txt and certificate.txt. Which registered name does the link really go to?
+q1: FILLMEIN
+
+# q2. The mail passed spf, dkim and dmarc. Why doesn't that help?
+#    a) the checks were turned off   b) the checks are about harborbikes-mail.example, and that domain belongs to the attacker   c) pass means that it failed
+q2: FILLMEIN
+
+# q3. How many days old was the certificate, when the mail came?
+q3: FILLMEIN
+
+# q4. Part 2, log.txt. At what time (UTC) did Pia send her password? (Like 09:05:10.)
+q4: FILLMEIN
+
+# q5. From which address did the attacker log in as pia?
+q5: FILLMEIN
+
+# q6. How many minutes and seconds are there between q4 and that login? (Like 3:05.)
+q6: FILLMEIN
+
+# q7. Which file could the attacker NOT open? Write only its name.
+q7: FILLMEIN
+
+# q8. Why not?
+#    a) pia's account has no right to that folder: least privilege worked   b) the password was wrong   c) the file didn't exist
+q8: FILLMEIN
+
+# q9. Part 3, hashes.txt. Which file was changed?
+q9: FILLMEIN
+
+# q10. Pia works in Finance. Why could her account change that file?
+#    a) because the attacker knew Tom's password too   b) in S:\Templates, Everyone has the right to change files (7f)   c) because Pia is an administrator
+q10: FILLMEIN
+
+# q11. How many invoices went out with the wrong account number?
+q11: FILLMEIN
+
+# q12. Part 4. What do you do FIRST?
+#    a) block pia's account and end its sessions, and stop sending invoices   b) make a better template   c) write the report
+q12: FILLMEIN
+
+# q13. Who has to hear about it today, outside the company?
+#    a) nobody: it's embarrassing   b) the two customers, before they pay, on a number that you already have   c) everybody, on social media
+q13: FILLMEIN
+
+# q14. Which ONE measure would have stopped the attacker, even with Pia's password?
+#    a) a longer invoice   b) MFA   c) a newer certificate for the web shop
+q14: FILLMEIN
+
+# q15. What did the attacker certainly read, so that you have to look at which personal data was in it?
+#    a) 2026.xlsx   b) customers-unpaid.xlsx   c) letter.docx
+q15: FILLMEIN

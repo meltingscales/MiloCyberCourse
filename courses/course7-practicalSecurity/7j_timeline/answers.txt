@@ -1,0 +1,33 @@
+# 7j: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 7j
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Read sources.txt. The file server writes 09:19:40. What time is that in UTC?
+q1: FILLMEIN
+
+# q2. The firewall writes 08:20:10Z. What was the real time in UTC?
+q2: FILLMEIN
+
+# q3. And its line of 08:30:25Z?
+q3: FILLMEIN
+
+# q4. At what time (UTC) was sam's account turned off?
+q4: FILLMEIN
+
+# q5. Put these in the right order: a = the computer sends 2 MB, b = the mail arrives, c = the file is read, d = Sam tells Omar. Write four letters, like dcba.
+q5: FILLMEIN
+
+# q6. How many minutes and seconds are there between the mail arriving and the first contact with 198.51.100.80? (Like 3:05.)
+q6: FILLMEIN
+
+# q7. Without correcting the clocks, what would you have believed?
+#    a) that the file was read long after the data was sent, so it could not be in it   b) that Omar did it   c) that nothing happened
+q7: FILLMEIN
+
+# q8. Which sentence belongs in a timeline?
+#    a) around half past eight, Sam steals the suppliers   b) Sam was careless again   c) 08:24:15 UTC: the account sam reads suppliers.xlsx (source: FS01)
+q8: FILLMEIN
+
+# q9. Is it certain that suppliers.xlsx was in the 2 MB?
+#    a) yes: it was read just before   b) no: it fits, but no log says what was in it
+q9: FILLMEIN

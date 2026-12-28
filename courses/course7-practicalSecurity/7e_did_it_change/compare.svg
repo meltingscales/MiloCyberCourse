@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 710 250" width="710" height="250" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">Compare two lists of hashes</title>
+  <desc id="d">The hash of news.html is different, map.svg is gone, test.js is new, and the other files are the same.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="710" height="250" rx="8" fill="#ffffff"/>
+  <text x="30" y="30" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">baseline (a good day)</text>
+  <text x="320" y="30" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">today</text>
+  <rect x="30" y="44" width="270" height="28" fill="#ffffff" stroke="#c3d0dc" stroke-width="1.5"/>
+  <text x="40" y="63" text-anchor="start" fill="#16232f" font-size="14">3f9a10c2...</text>
+  <text x="156" y="63" text-anchor="start" fill="#16232f" font-size="14">about.html</text>
+  <rect x="320" y="44" width="270" height="28" fill="#ffffff" stroke="#c3d0dc" stroke-width="1.5"/>
+  <text x="330" y="63" text-anchor="start" fill="#16232f" font-size="14">3f9a10c2...</text>
+  <text x="446" y="63" text-anchor="start" fill="#16232f" font-size="14">about.html</text>
+  <text x="610" y="64" text-anchor="start" fill="#5a6975" font-size="15" font-family="Segoe UI, Arial, sans-serif">same</text>
+  <rect x="30" y="76" width="270" height="28" fill="#ffffff" stroke="#c3d0dc" stroke-width="1.5"/>
+  <text x="40" y="95" text-anchor="start" fill="#16232f" font-size="14">b81e77d0...</text>
+  <text x="156" y="95" text-anchor="start" fill="#16232f" font-size="14">hours.html</text>
+  <rect x="320" y="76" width="270" height="28" fill="#ffffff" stroke="#c3d0dc" stroke-width="1.5"/>
+  <text x="330" y="95" text-anchor="start" fill="#16232f" font-size="14">b81e77d0...</text>
+  <text x="446" y="95" text-anchor="start" fill="#16232f" font-size="14">hours.html</text>
+  <text x="610" y="96" text-anchor="start" fill="#5a6975" font-size="15" font-family="Segoe UI, Arial, sans-serif">same</text>
+  <rect x="30" y="108" width="270" height="28" fill="#fde8dc" stroke="#c3d0dc" stroke-width="1.5"/>
+  <text x="40" y="127" text-anchor="start" fill="#16232f" font-size="14">5c02e9ab...</text>
+  <text x="156" y="127" text-anchor="start" fill="#16232f" font-size="14">map.svg</text>
+  <rect x="320" y="108" width="270" height="28" fill="#f4f6f8" stroke="#c3d0dc" stroke-width="1.5"/>
+  <text x="610" y="128" text-anchor="start" fill="#b3400e" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">gone</text>
+  <rect x="30" y="140" width="270" height="28" fill="#fde8dc" stroke="#c3d0dc" stroke-width="1.5"/>
+  <text x="40" y="159" text-anchor="start" fill="#b3400e" font-size="14" font-weight="bold">e47d3310...</text>
+  <text x="156" y="159" text-anchor="start" fill="#16232f" font-size="14">news.html</text>
+  <rect x="320" y="140" width="270" height="28" fill="#fde8dc" stroke="#c3d0dc" stroke-width="1.5"/>
+  <text x="330" y="159" text-anchor="start" fill="#b3400e" font-size="14" font-weight="bold">17c5f8a4...</text>
+  <text x="446" y="159" text-anchor="start" fill="#16232f" font-size="14">news.html</text>
+  <text x="610" y="160" text-anchor="start" fill="#b3400e" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">changed</text>
+  <rect x="30" y="172" width="270" height="28" fill="#ffffff" stroke="#c3d0dc" stroke-width="1.5"/>
+  <text x="40" y="191" text-anchor="start" fill="#16232f" font-size="14">90ab6f1e...</text>
+  <text x="156" y="191" text-anchor="start" fill="#16232f" font-size="14">shop.html</text>
+  <rect x="320" y="172" width="270" height="28" fill="#ffffff" stroke="#c3d0dc" stroke-width="1.5"/>
+  <text x="330" y="191" text-anchor="start" fill="#16232f" font-size="14">90ab6f1e...</text>
+  <text x="446" y="191" text-anchor="start" fill="#16232f" font-size="14">shop.html</text>
+  <text x="610" y="192" text-anchor="start" fill="#5a6975" font-size="15" font-family="Segoe UI, Arial, sans-serif">same</text>
+  <rect x="30" y="204" width="270" height="28" fill="#f4f6f8" stroke="#c3d0dc" stroke-width="1.5"/>
+  <rect x="320" y="204" width="270" height="28" fill="#fde8dc" stroke="#c3d0dc" stroke-width="1.5"/>
+  <text x="330" y="223" text-anchor="start" fill="#16232f" font-size="14">d2660b9f...</text>
+  <text x="446" y="223" text-anchor="start" fill="#16232f" font-size="14">test.js</text>
+  <text x="610" y="224" text-anchor="start" fill="#b3400e" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">new</text>
+</svg>

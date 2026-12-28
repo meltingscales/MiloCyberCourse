@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">The envelope and the letter</title>
+  <desc id="d">The letter says that it comes from Coastbank. The envelope says that it was sent by mass-mail.example and that dmarc failed. The answer goes to help-point.example.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="300" rx="8" fill="#ffffff"/>
+  <rect x="24" y="50" width="330" height="190" fill="#f3ead7" stroke="#33506b" stroke-width="1.5"/>
+  <path d="M24 50 L189 130 L354 50" stroke="#33506b" stroke-width="1.5" fill="none"/>
+  <text x="24" y="32" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">the envelope: the headers</text>
+  <text x="40" y="165" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">Return-Path:</text>
+  <text x="40" y="184" text-anchor="start" fill="#16232f" font-size="15">bounce@mass-mail.example</text>
+  <rect x="232" y="196" width="108" height="32" fill="none" stroke="#b3400e" stroke-width="2.5" transform="rotate(-6 286 212)"/>
+  <text x="286" y="217" text-anchor="middle" fill="#b3400e" font-size="15" font-weight="bold" transform="rotate(-6 286 212)">dmarc=fail</text>
+  <rect x="400" y="50" width="336" height="190" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="400" y="32" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">the letter: what you see</text>
+  <text x="416" y="78" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">From:</text>
+  <text x="470" y="78" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">Coastbank</text>
+  <text x="470" y="98" text-anchor="start" fill="#16232f" font-size="15">service@coastbank.example</text>
+  <text x="416" y="132" text-anchor="start" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif">Your card will be blocked today.</text>
+  <text x="416" y="154" text-anchor="start" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif">Reply with your card number.</text>
+  <text x="416" y="186" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">Reply-To:</text>
+  <text x="416" y="206" text-anchor="start" fill="#b3400e" font-size="15" font-weight="bold">service@help-point.example</text>
+  <path d="M560 214 L560 262" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <text x="560" y="284" text-anchor="middle" fill="#b3400e" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">your answer goes here, not to the bank</text>
+</svg>

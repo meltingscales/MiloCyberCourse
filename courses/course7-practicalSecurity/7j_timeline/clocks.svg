@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 258" width="740" height="258" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">The order depends on the clocks</title>
+  <desc id="d">As written, data is sent at 15:10 and the file is read at 16:04. In UTC, the file is read at 15:04 and the data is sent at 15:07.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="740" height="258" rx="8" fill="#ffffff"/>
+  <text x="30" y="34" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">as written in the logs</text>
+  <path d="M50 78 L690 78" stroke="#c3d0dc" stroke-width="2" fill="none"/>
+  <circle cx="256.0" cy="78.0" r="8" fill="#5b86ad" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="256.0" y="61" text-anchor="middle" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif">15:10 data is sent</text>
+  <circle cx="590.8" cy="78.0" r="8" fill="#b3400e" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="590.8" y="61" text-anchor="middle" fill="#b3400e" font-size="15" font-family="Segoe UI, Arial, sans-serif">16:04 file is read</text>
+  <text x="30" y="146" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">in UTC, with the clocks corrected</text>
+  <path d="M50 190 L690 190" stroke="#c3d0dc" stroke-width="2" fill="none"/>
+  <circle cx="218.8" cy="190.0" r="8" fill="#b3400e" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="216.79999999999998" y="173" text-anchor="middle" fill="#b3400e" font-size="15" font-family="Segoe UI, Arial, sans-serif">15:04 file is read</text>
+  <circle cx="237.4" cy="190.0" r="8" fill="#5b86ad" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="239.4" y="218" text-anchor="start" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif">15:07 data is sent</text>
+  <text x="101" y="244" text-anchor="middle" fill="#5a6975" font-size="13">14:45</text>
+  <text x="194" y="244" text-anchor="middle" fill="#5a6975" font-size="13">15:00</text>
+  <text x="380" y="244" text-anchor="middle" fill="#5a6975" font-size="13">15:30</text>
+  <text x="566" y="244" text-anchor="middle" fill="#5a6975" font-size="13">16:00</text>
+</svg>

@@ -1,0 +1,71 @@
+# 7l: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 7l
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Which part of a link decides who owns the page?
+#    a) the words after the ?   b) the first word after https://   c) the end of the host, just before the first single slash
+q1: FILLMEIN
+
+# q2. What is everything before an @ in a link?
+#    a) the real address   b) the mail address of the owner   c) only a user name: it says nothing about where you go
+q2: FILLMEIN
+
+# q3. A mail has From: your-bank, and Reply-To: another domain. What does that mean?
+#    a) the mail is encrypted   b) the bank moved   c) your answer goes to somebody else
+q3: FILLMEIN
+
+# q4. dmarc=pass. What do you know?
+#    a) the mail really comes from the domain in the From line   b) the sender is honest   c) the attachment is safe
+q4: FILLMEIN
+
+# q5. What makes a password strong?
+#    a) that it has a sign at the end   b) that it's long and chosen by chance   c) that it's changed every month
+q5: FILLMEIN
+
+# q6. Your browser says that a certificate is for another name. What do you do?
+#    a) continue: names change all the time   b) stop: you may not be talking to the site you wanted   c) restart the computer
+q6: FILLMEIN
+
+# q7. Two files have the same name but different hashes. What do you know?
+#    a) nothing   b) their contents are different   c) one of them has a virus
+q7: FILLMEIN
+
+# q8. The list of good hashes was in the same folder that the attacker could change. What is it worth?
+#    a) just as much   b) more, because it's close by   c) nothing: they could change the list too
+q8: FILLMEIN
+
+# q9. Somebody is logged in, and gets "403 Forbidden". What went wrong?
+#    a) the server is off   b) authentication: we don't know who they are   c) authorization: they may not do this
+q9: FILLMEIN
+
+# q10. A group may change files in a folder, and one member has a DENY for it. Can that person change files?
+#    a) only on Mondays   b) yes: the group wins   c) no: deny wins
+q10: FILLMEIN
+
+# q11. One password is tried on two hundred accounts. What is that called?
+#    a) password spraying   b) phishing   c) a brute-force attack on one account
+q11: FILLMEIN
+
+# q12. An account fails to log in every hour, exactly, from a server in your own office. Most likely?
+#    a) a power cut   b) a program with an old password   c) a very patient attacker abroad
+q12: FILLMEIN
+
+# q13. A computer asks for a strange name exactly every five minutes, day and night. What do you do?
+#    a) fire its user   b) take a closer look at that computer   c) nothing: DNS is always safe
+q13: FILLMEIN
+
+# q14. Two warnings: 9.1 for a program you don't have, and 7.2 for your VPN, which attackers are using now. Which first?
+#    a) the VPN   b) the 9.1   c) both can wait a month
+q14: FILLMEIN
+
+# q15. Why do you write all times in UTC?
+#    a) because local time is secret   b) so that the lines of different computers can be put in one order   c) because it looks more official
+q15: FILLMEIN
+
+# q16. Which sentence belongs in a report?
+#    a) At 10:07 UTC, the account pia logged in from 203.0.113.88 (source: FS01)   b) Pia let the hackers in   c) Somebody probably did something around ten
+q16: FILLMEIN
+
+# q17. Which goes first in an incident?
+#    a) contain   b) learn   c) recover
+q17: FILLMEIN

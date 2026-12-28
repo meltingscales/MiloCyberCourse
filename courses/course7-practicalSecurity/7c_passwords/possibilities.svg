@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">Length beats signs</title>
+  <desc id="d">8 small letters give a number of 12 digits, 8 characters of every kind 16 digits, 12 small letters 17 digits, 5 random words 20 digits, 16 small letters 23 digits.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="720" height="300" rx="8" fill="#ffffff"/>
+  <text x="30" y="30" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">How many possibilities? (Each digit more = ten times as many)</text>
+  <text x="30" y="65" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">8 small letters</text>
+  <text x="30" y="82" text-anchor="start" fill="#5a6975" font-size="13">bqzkwmxe</text>
+  <rect x="190" y="50" width="204" height="32" fill="#b3400e" stroke="none" stroke-width="0"/>
+  <text x="404" y="72" text-anchor="start" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif">12 digits</text>
+  <text x="30" y="113" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">8 of every kind</text>
+  <text x="30" y="130" text-anchor="start" fill="#5a6975" font-size="13">q7#Lw!2x</text>
+  <rect x="190" y="98" width="272" height="32" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="472" y="120" text-anchor="start" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif">16 digits</text>
+  <text x="30" y="161" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">12 small letters</text>
+  <text x="30" y="178" text-anchor="start" fill="#5a6975" font-size="13">bqzkwmxehtcv</text>
+  <rect x="190" y="146" width="289" height="32" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="489" y="168" text-anchor="start" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif">17 digits</text>
+  <text x="30" y="209" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">5 random words</text>
+  <text x="30" y="226" text-anchor="start" fill="#5a6975" font-size="13">lantern-otter-...</text>
+  <rect x="190" y="194" width="340" height="32" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="540" y="216" text-anchor="start" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif">20 digits</text>
+  <text x="30" y="257" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">16 small letters</text>
+  <text x="30" y="274" text-anchor="start" fill="#5a6975" font-size="13">bqzkwmxehtcvrnpa</text>
+  <rect x="190" y="242" width="391" height="32" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="591" y="264" text-anchor="start" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif">23 digits</text>
+</svg>

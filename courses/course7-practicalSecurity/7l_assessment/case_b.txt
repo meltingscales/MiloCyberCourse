@@ -1,0 +1,37 @@
+# 7l: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 7l
+# Multiple choice: write just the letter, like  q1: b
+
+# c1. Read logins-b.csv. How many logins failed in all?
+c1: FILLMEIN
+
+# c2. Which account has the most failed logins?
+c2: FILLMEIN
+
+# c3. From which address did those come?
+c3: FILLMEIN
+
+# c4. Did that attacker get in? (yes or no)
+c4: FILLMEIN
+
+# c5. Another address tried many accounts, once each. Which address?
+c5: FILLMEIN
+
+# c6. Which account did it get into?
+c6: FILLMEIN
+
+# c7. At what time? (Like 19:05:30.)
+c7: FILLMEIN
+
+# c8. Read hashes-{letter}.txt. Which file was changed?
+c8: FILLMEIN
+
+# c9. Which file is new?
+c9: FILLMEIN
+
+# c10. A link in a message: https://parts-pedals.example.order-status.example/track?site=parts-pedals.example
+#  Which registered name does it really go to?
+c10: FILLMEIN
+
+# c11. The office is on UTC + 1 hour. Something happened at 09:47:05 office time. What time is that in UTC?
+c11: FILLMEIN
