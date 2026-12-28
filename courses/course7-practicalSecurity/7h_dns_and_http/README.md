@@ -4,6 +4,8 @@
 
 **Time:** 40–60 min · **Before you start:** [7g: a week of logins](../7g_login_log/README.md)
 
+**Ready?** Can you say what a DNS question is? If not, reread [2d](../../course2-networks/2d_dns/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 

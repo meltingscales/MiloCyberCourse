@@ -4,6 +4,8 @@
 
 **Time:** 20–30 min · **Before you start:** [1e: running programs](../1e_run_programs/README.md)
 
+**Ready?** Can you run `secret.py` from its own folder? If not, reread [1e](../1e_run_programs/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 
@@ -11,6 +13,9 @@ Answer in your head first, then open the answer. Bringing an old idea back is wh
    <details><summary>Answer</summary>In the shell's current folder, not the program's own folder.</details>
 2. From 1c: what do <code>.</code> and <code>..</code> mean in a path?
    <details><summary>Answer</summary><code>.</code> is this folder; <code>..</code> is the folder above.</details>
+
+## Why it matters
+"Not recognized" is the most common message on a new computer. PATH is also a security topic: if a harmful program called `py` comes first in the list, that's the one that runs.
 
 ## You will be able to
 - explain what PATH is and how the shell finds programs
@@ -53,6 +58,17 @@ In words: the shell checks the PATH folders one by one and runs the first match.
 (that stops a planted file named like a real command from running by accident). To run a program that's right here, say so:
 `.\hello.cmd`. In Git Bash and Linux it's `./hello.sh`. This is why a command can work in one place and not another.
 
+## Demo
+
+**Where:** any folder. **Goal:** make the shell fail on purpose, and read what it says.
+
+```powershell
+Get-Command notepad     # found: the Source column shows the folder
+Get-Command notepat     # a typo: "is not recognized"
+```
+
+**You should see** a path that ends in `notepad.exe`, and then a red message. The message is the point: nothing is broken, and there's nothing to undo.
+
 ## Your turn
 
 1. `cd` into `courses\course1-terminal\1f_path`.
@@ -65,6 +81,13 @@ In words: the shell checks the PATH folders one by one and runs the first match.
 |---|---|---|
 | `hello.cmd : The term 'hello.cmd' is not recognized` ... `Suggestion: ... type ".\hello.cmd"` | PowerShell found it here but won't run it without `.\` | type `.\hello.cmd` |
 | `... cannot be loaded because running scripts is disabled` | Windows blocks `.ps1` scripts by default | not needed in this lesson; Setup showed the one-window fix (`Set-ExecutionPolicy -Scope Process Bypass`) |
+
+## Explain it back
+Answer out loud, as if somebody asked you. Then compare.
+
+Explain PATH to somebody with a picture from everyday life.
+
+<details><summary>One good answer</summary>It's like a list of drawers where you look for the scissors. You open them in order, and take the first pair you find. If they're in none of the drawers on the list, you say "we don't have any", even if they're on the table in front of you.</details>
 
 ## Stop point
 ✅ Good place to stop, or carry on with [1g: different shells](../1g_shells/README.md).

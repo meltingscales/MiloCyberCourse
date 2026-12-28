@@ -1,0 +1,63 @@
+# 0g: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 0g
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Which one IS an operating system?
+#    a) PowerPoint   b) iOS   c) Google   d) a USB stick
+q1: FILLMEIN
+
+# q2. You double-click song.mp3 and music starts. What made the sound?
+#    a) the file, by itself   b) the folder   c) the music program that opened the file   d) the website it came from
+q2: FILLMEIN
+
+# q3. Why can't a game just read everything on your disk?
+#    a) disks are too slow   b) it can: nothing stops it   c) games can't read   d) it has to ask the operating system, which can say no
+q3: FILLMEIN
+
+# q4. What is the real extension of holiday.jpg.zip?
+q4: FILLMEIN
+
+# q5. The real name is   salary.xlsx.exe   What does File Explorer show when extensions are hidden?
+#    a) salary   b) salary.exe   c) salary.xlsx.exe   d) salary.xlsx
+q5: FILLMEIN
+
+# q6. You read your mail on a website. Where are the mails? (local / remote)
+q6: FILLMEIN
+
+# q7. What is the riskier moment?
+#    a) a strange file lands in Downloads   b) you open that file   c) you delete that file
+q7: FILLMEIN
+
+# q8. What's the best sign that a download is safe?
+#    a) the button is big and green   b) it's free   c) you went to the maker's website yourself   d) the mail said it's urgent
+q8: FILLMEIN
+
+# q9. You close one of two Notepad windows. What happens?
+#    a) one process ends, the other one keeps running   b) Notepad is uninstalled   c) both windows close   d) the file notepad.exe is deleted
+q9: FILLMEIN
+
+# q10. In which Windows program do you see everything that's running?
+q10: FILLMEIN
+
+# q11. Which name looks most like a fake Windows process?
+#    a) explorer.exe   b) expIorer.exe with a capital i   c) svchost.exe   d) chrome.exe
+q11: FILLMEIN
+
+# q12. You start an installer from the maker's website, and Windows asks if it may make changes. Is that prompt expected? (yes or no)
+q12: FILLMEIN
+
+# q13. Which account do you use for everyday work? (standard / administrator)
+q13: FILLMEIN
+
+# q14. What's the all-powerful account on Linux called?
+q14: FILLMEIN
+
+# q15. Where does a Python error say WHERE the problem is?
+#    a) only in the first word   b) just above the last line   c) nowhere   d) in another file
+q15: FILLMEIN
+
+# q16. "Access is denied": which kind of problem? (setup / folder / typo / permission)
+q16: FILLMEIN
+
+# q17. "SyntaxError: '(' was never closed": which kind of problem? (setup / folder / typo / permission)
+q17: FILLMEIN

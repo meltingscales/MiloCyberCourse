@@ -4,6 +4,8 @@
 
 **Time:** 25–40 min · **Before you start:** [2b: IP addresses](../2b_ip_addresses/README.md)
 
+**Ready?** Can you find your own IP address? If not, reread [2b](../2b_ip_addresses/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 

@@ -7,11 +7,11 @@
 **Status:** started 2026-12-17. Tick the checkboxes as phases land, and record decisions in the [decision log](#decision-log).
 
 **Where we are (2026-12-28):** course0 to course3, course7, trackE's by-hand part, trackF and trackG are ready. Daily review, XP and badges, the website and the "My answers" page work.
-Milo has been asked to pilot 0a–0c. Nothing has been piloted yet, and everything since course0 is waiting for that.
+Phase 1b is built: assessments for course0 and course1, the new template sections, and hints in layers. Milo has been asked to pilot 0a–0c. Nothing has been piloted yet, and everything since course0 is waiting for that.
 
 **Next, in this order:**
 1. **Pilot** course0 and course1 with Milo (Phases 0 and 1), and fix what blocks. Content can go on meanwhile, but not far: see the rule at the top of [Phases](#phases).
-2. **The rest of Phase 1b:** assessments for course0 and course1, the new template sections in their lessons, and hints in layers. 0a–0c stay as they are until Milo has tried them.
+2. **After the 0a–0c pilot:** give 0a–0c the new template sections too (Ready?, Why it matters, Explain it back). They stay as they are until Milo has tried them.
 3. **course4 and course5** (Phase 2): the next step on the core path, and the biggest piece of work. Better after the first pilot results.
 4. **course6** (Git), then **course8** (Linux), which needs course6 and course7.
 
@@ -314,24 +314,25 @@ Courses 0 and 1 are the pilot for the addendum. Finish and try this with Milo be
 
 **Lesson template** (extend `docs/LESSON-TEMPLATE.md`; most of the addendum's ten components are already in it):
 - [x] Add **Why it matters** (one concrete security or everyday example) to the template (2026-12-27; course2 has it).
-- [ ] Add a **readiness check** under "Before you start": one or two quick
+- [x] Add a **readiness check** (2026-12-28; course0 from 0d, course1, 2, 3 and 7 have it) under "Before you start": one or two quick
       questions, with a link to the lesson to reread if they don't go well.
 - [x] Add **Picture** (2026-12-27; in every lesson of course0, 1, 2 and trackG): a labeled diagram, annotated screenshot or side-by-side comparison where it helps. Every picture has a text version, the
       lesson still works when images don't load, and simulated output is labeled as simulated. Use Mermaid for flows and SVG where the layout matters (owner decision);
       check that they show up in the VS Code preview Milo uses as well as on GitHub and the website. First two: 0a (Mermaid) and 1c (SVG).
-- [ ] Demo and guided practice state where to start, what each step is for, what success looks like, and how to reset.
-- [ ] "Your turn" is similar to the guided task but not identical, with less help.
+- [x] (2026-12-28) Demo and guided practice state where to start, what each step is for, what success looks like, and how to reset.
+- [x] (in the template, 2026-12-28) "Your turn" is similar to the guided task but not identical, with less help.
 - [x] Add **Explain it back** to the template (2026-12-27; course2 has it): one teach-back or prediction prompt with a model answer to compare with. It isn't graded; the mentor can ask for it at a checkpoint.
 - [x] Every lesson ends with the feedback command: the grader suggests it when a lesson first passes, so the lesson pages don't need it (2026-12-27).
-- [ ] Bring 0a–0f and 1a–1g up to the new template (they still lack Why it matters and Explain it back). course2 still needs the readiness check, and layered hints, once those exist. Released `answers.txt` files stay as they are, so Milo's answers survive the sync.
+- [x] Bring 0d–0f and 1a–1g up to the new template (2026-12-28).
+- [ ] The same for 0a–0c, once Milo has piloted them. Released `answers.txt` files stay as they are, so Milo's answers survive the sync.
 
 **Help** (patch 03):
-- [ ] **Hints in layers:** `py check.py 0b --hint` shows the next layer each time: a nudge, then the tool or lesson to look at, then a partial example, then the
+- [x] **Hints in layers** (2026-12-28, `grader/hints.py`, for every lesson with questions): `py check.py 0b --hint` shows the next layer each time: a nudge, then the tool or lesson to look at, then a partial example, then the
       worked solution, which needs a clear confirmation. The current `#hint` line becomes the first layer. Hint use is recorded without scolding, and counts as "assisted".
-- [ ] Glossary entries get an acronym expansion, a short example, related terms and the lesson that teaches them. Glossary links are the Markdown
+- [x] (2026-12-28) Glossary entries get an acronym expansion, a short example, related terms and the lesson that teaches them. Glossary links are the Markdown
       source of the website's tooltips, so the first paragraph has to make sense on its own.
-- [ ] Failure messages link to the lesson's "Common errors" (left over from the failure categories above) and say how to retry or reset.
-- [ ] Try it: a learner recovers from one setup, one concept and one syntax error using only the course's own guidance.
+- [x] (2026-12-28, the WHAT NOW block) Failure messages link to the lesson's "Common errors" (left over from the failure categories above) and say how to retry or reset.
+- [ ] Try it: a learner recovers from one setup, one concept and one syntax error using only the course's own guidance. (Simulated on 2026-12-28, and the messages lead to the fix. Still to do with Milo.)
 
 **Feedback** (patch 05):
 - [x] `py feedback.py 0b` (2026-12-27): the addendum's six questions, about a minute, every one skippable, separate from the grade, no account. Saves the lesson id,
@@ -438,7 +439,7 @@ Skill levels, used by the review, the skill tree and the coverage report:
       already is one (course2 and trackG have them everywhere); check that each covers every main idea, and add a `quiz.txt` to the mainly hands-on ones (1d, 1e) and to trackF.
 - [ ] **Assessment at the end of every course** (owner request 2026-12-27), its own item in `curriculum.toml`, written with the course: 15–25 questions covering every lesson plus a few from earlier courses,
       and an independent hands-on task. Two or more versions, so a retake has fresh questions. The result names the lessons to reread, not only a score. The mentor talk about blockers comes after it.
-      Done for trackG (G12), course2 (2k) and course3 (3n), with shared helpers (`either`, `check_assessment`). Still to do: course0, course1, trackF, then each new course. This is also Phase 7's "boss battle".
+      Done for course0 (0g), course1 (1h), course2 (2k), course3 (3n), course7 (7l), trackE (E11) and trackG (G12), with shared helpers (`either`, `check_assessment`). Still to do: trackF, then each new course. This is also Phase 7's "boss battle".
 - [ ] **Mentor sign-offs** recorded in the state file against a short written rubric: reasoning, accuracy, safety, communication.
 - [ ] **Portfolio** (the network diagnosis report is in 2j, a one-page security review in 3m, and a log investigation with an incident timeline in 7k; the rest is open): network diagnosis report, synthetic log investigation, incident timeline, Python or PowerShell security report, and lab vulnerability remediation summary. Each belongs to the course that teaches it (course2, 7, 7, 9/trackF, 8).
 - [ ] **Capstone:** a fictional or authorized environment with incomplete information and a written scope. No testing of third-party systems.
@@ -503,6 +504,7 @@ It's Milo's **highest-priority learning feature**, so it is part of Phase 1b.
 
 | Date       | Decision | By |
 |------------|----------|----|
+| 2026-12-28 | Phase 1b built. Hints in layers are made from the existing `#hint` lines, lesson pages and reference answers, so no lesson needs extra text. An assessment stops after layer 2, because version B is its help. Hint use costs no XP. course0 and course1 now end with an assessment (0g, 1h). 0a–0c wait for the pilot. | Henry |
 | 2026-12-28 | `course7-practicalSecurity` built (7a–7l), before the rest of Phase 1b, on the owner's request. No code: the learner uses a browser, a spreadsheet, the terminal and a small offline tool (`desk.py`). course3 gave the ideas, and course7 gives larger, noisier data to use them on. | Henry |
 | 2026-12-28 | trackE's by-hand part built (E1–E11). Answers are plain text, checked step by step; `by_hand.py` shows every step of a calculation, so learners can find their own mistake. The track counts as ready now; the Python part will be added as later items that require course5. | Claude, for Henry |
 | 2026-12-28 | trackE gets a by-hand part (RSA with tiny primes, simplified DES rounds) before cryptopals. It can open after course3; the Python part after course5. | Henry |

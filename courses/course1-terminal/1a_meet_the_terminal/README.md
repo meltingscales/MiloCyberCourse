@@ -4,6 +4,8 @@
 
 **Time:** 20–30 min · **Before you start:** [course0](../../course0-computerFoundations/README.md)
 
+**Ready?** Can you explain what a program does when it "runs"? If not, reread [0d](../../course0-computerFoundations/0d_processes/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 
@@ -11,6 +13,9 @@ Answer in your head first, then open the answer. Bringing an old idea back is wh
    <details><summary>Answer</summary>From the bottom up: the last line says <em>what</em> went wrong, the lines above say <em>where</em>.</details>
 2. From 0d: when you open a terminal window, what does the operating system start?
    <details><summary>Answer</summary>A process: a running copy of the shell program, with its own PID.</details>
+
+## Why it matters
+The servers that run websites, and most security tools, have no buttons at all. Typing is how you talk to them.
 
 ## You will be able to
 - open a terminal and read its prompt
@@ -77,13 +82,15 @@ window, and when it's finished the shell shows a new prompt. **No prompt yet mea
 
 ## Demo
 
-Try these in the VS Code terminal, one at a time:
+**Where:** the VS Code terminal, in any folder. **Goal:** see that a command answers, with and without an argument. Try these one at a time:
 
 ```powershell
 echo "hello terminal"     # prints its argument back
 Get-Date                  # prints today's date and time (no arguments)
 whoami                    # prints your computer name and user name
 ```
+
+**You should see** your text, the date, and a name like `laptop\milo`, each followed by a new prompt. Nothing on your PC changes, so there's nothing to undo.
 
 Press **↑** a few times to see them again. Lines starting with `#` are comments for you; you don't type those.
 
@@ -101,6 +108,13 @@ py check.py 1a
 | `The term 'Get-Dat' is not recognized` | a typo in the command name | press ↑, fix it, Enter |
 | `>>` appears and nothing happens | you opened a quote `"` and didn't close it | press Ctrl+C and type the command again |
 | Ctrl+C didn't copy text | in a terminal, Ctrl+C means "stop" | select text with the mouse; right-click (or Ctrl+Shift+C in some terminals) copies |
+
+## Explain it back
+Answer out loud, as if somebody asked you. Then compare.
+
+What's the difference between the terminal, the shell and the prompt?
+
+<details><summary>One good answer</summary>The terminal is the window. The shell is the program in it that runs your commands. The prompt is the text the shell shows when it's your turn.</details>
 
 ## Stop point
 ✅ Good place to stop, or carry on with [1b: looking around](../1b_look_around/README.md).

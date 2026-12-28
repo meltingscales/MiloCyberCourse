@@ -5,6 +5,8 @@
 The grader can tell you *that* something is wrong, but not always *what kind* of wrong.
 Go down this list in order: the early checks are quick and catch most problems. Each one says how to recognise it and what to do.
 
+**Stuck on one question?** Get a hint, one step at a time: `py check.py 0b --hint` (use your lesson's name; [how it works](CHECKING-YOUR-WORK.md#hints-one-step-at-a-time)).
+
 **Rule of thumb:** if you've been stuck for more than twice the lesson's estimated time, stop and ask your mentor.
 That means the course skipped a step, and telling us is how it gets fixed.
 
@@ -47,7 +49,7 @@ Run your program yourself on the input from the hint and compare the result with
 
 **Signs:** you can't even start, or you don't know what a word in the lesson means.
 
-**Try:** look up the word in the [Glossary](../courses/course0-computerFoundations/GLOSSARY.md), and re-read the lessons listed in "Before you start".
+**Try:** look up the word in the [Glossary](../courses/course0-computerFoundations/GLOSSARY.md), and re-read the lessons listed in "Before you start". Under each word are related words and the lesson that teaches it.
 If the lesson uses something no earlier lesson taught, **that's the course's fault, not yours.** Tell your mentor, or write it down with `py feedback.py 0a` (use your lesson's name).
 
 ## 6. Is it just too advanced right now?

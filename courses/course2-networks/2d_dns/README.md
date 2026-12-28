@@ -4,6 +4,8 @@
 
 **Time:** 25–40 min · **Before you start:** [2c: the same network or not](../2c_same_network/README.md)
 
+**Ready?** Can you say what a default gateway is for? If not, reread [2c](../2c_same_network/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 

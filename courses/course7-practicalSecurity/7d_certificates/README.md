@@ -4,6 +4,8 @@
 
 **Time:** 25–40 min · **Before you start:** [7c: how strong is a password?](../7c_passwords/README.md)
 
+**Ready?** Can you explain what the lock in the address bar means? If not, reread [2g](../../course2-networks/2g_https/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 

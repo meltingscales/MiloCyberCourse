@@ -4,6 +4,8 @@
 
 **Time:** 40–60 min · **Before you start:** [2e: ports, TCP and UDP](../2e_ports/README.md)
 
+**Ready?** Can you say which port HTTPS uses? If not, reread [2e](../2e_ports/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 

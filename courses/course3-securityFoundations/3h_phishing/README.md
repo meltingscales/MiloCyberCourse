@@ -4,6 +4,8 @@
 
 **Time:** 30–45 min · **Before you start:** [3g: passwords and MFA](../3g_passwords/README.md)
 
+**Ready?** Can you explain what MFA adds to a password? If not, reread [3g](../3g_passwords/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 

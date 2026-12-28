@@ -4,6 +4,8 @@
 
 **Time:** 35–50 min · **Before you start:** [7i: which update first?](../7i_updates/README.md)
 
+**Ready?** Can you say what belongs in a timeline, and what doesn't? If not, reread [3k](../../course3-securityFoundations/3k_incident_response/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 

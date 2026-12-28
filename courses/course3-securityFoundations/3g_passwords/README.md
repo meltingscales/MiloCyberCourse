@@ -4,6 +4,8 @@
 
 **Time:** 30–45 min · **Before you start:** [3f: encoding, hashing and encryption](../3f_encode_hash_encrypt/README.md)
 
+**Ready?** Can you say what a hash is? If not, reread [3f](../3f_encode_hash_encrypt/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 

@@ -93,7 +93,8 @@ def give(lesson: str, title: str, path: Path) -> None:
 
 
 def export(path: Path) -> None:
-    entries = recall.load(path).get("feedback", [])
+    state = recall.load(path)
+    entries, hints = state.get("feedback", []), state.get("hints", {})
     if not entries:
         print(f"No feedback yet. After a lesson, try:  {PY} feedback.py 0a")
         return
@@ -106,6 +107,8 @@ def export(path: Path) -> None:
             if key in entry["answers"]:
                 answer = entry["answers"][key]
                 print(f"  {question.split('?')[0]}? {'; '.join(answer) if isinstance(answer, list) else answer}")
+        if used := hints.get(entry["lesson"]):
+            print(f"  Hints used: {', '.join(f'{q} ({n})' for q, n in sorted(used.items()))}")
         print()
 
 

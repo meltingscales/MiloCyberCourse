@@ -94,14 +94,41 @@ When the grader can tell which, the hint starts with a label:
 Without a label, it's a wrong answer: the hint says what was expected.
 [When you're stuck](WHEN-YOU-ARE-STUCK.md) helps with the rest.
 
+## Hints, one step at a time
+
+Stuck on a question? Ask for a hint. The next time you ask, you get a little more:
+
+```powershell
+py check.py 0b --hint       # a hint for one answer that isn't right yet
+py check.py 0b q2 --hint    # the same, for question q2
+```
+
+```mermaid
+flowchart LR
+    A["1. a nudge"] --> B["2. where to look<br>in the lesson"] --> C["3. a piece<br>of the answer"] --> D["4. the answer,<br>only if you type yes"]
+```
+
+In words: first a nudge, then the part of the lesson that explains it, then a piece of the answer, and at last the answer itself. That one only comes after you type `yes`.
+
+* Try again after each hint. You remember what you worked out yourself much better.
+* Using hints costs no XP. The course remembers which ones you used, only on this PC (in `.milo`), so you can try those lessons again some other day.
+  They're also in the text that `py feedback.py --export` makes, because they show us which question needs a better explanation.
+* An assessment stops after hint 2: its other version is there for a second try.
+* Hints are for lessons with questions. For programs that you write, the last column of the table is the hint.
+
+When something is wrong, the grader also prints **WHAT NOW**: where the usual mistakes of that lesson are explained, and how to try again.
+
+**Start a file over:** in GitHub Desktop, right-click the file in the list on the left and choose **Discard changes**. It goes back to your last commit.
+Did you already commit it? Then type over your answers, or ask your mentor.
+
 ## Your progress map
 
 When you check **everything** (`py check.py`, with no lesson after it), the grader ends with your skill tree: the beginner path from top to bottom, and the optional branches that open along the way:
 
 ```
 Your skill tree (+- is an optional branch):
-  course0      ######......  3/6     Computer foundations
-  course1      ............  0/7     Terminal and filesystem foundations  (after course0)
+  course0      #####.......  3/7     Computer foundations
+  course1      ............  0/8     Terminal and filesystem foundations  (after course0)
   +- trackF    ............  0/8     PowerShell for Windows: everyday automation  (after course1)
   course2      ............  0/11    How the internet and networks work  (after course1)
 

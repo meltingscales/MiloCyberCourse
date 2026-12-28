@@ -4,6 +4,8 @@
 
 **Time:** 30–45 min · **Before you start:** [3i: updates and backups](../3i_patches_and_backups/README.md)
 
+**Ready?** Can you read an error message from the last line up? If not, reread [0f](../../course0-computerFoundations/0f_reading_errors/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 

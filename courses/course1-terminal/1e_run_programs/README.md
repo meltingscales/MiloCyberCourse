@@ -4,6 +4,8 @@
 
 **Time:** 20–30 min · **Before you start:** [1d: making, copying and moving](../1d_build/README.md)
 
+**Ready?** Can you go to a lesson's folder and back with `cd`? If not, reread [1b](../1b_look_around/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 
@@ -11,6 +13,9 @@ Answer in your head first, then open the answer. Bringing an old idea back is wh
    <details><summary>Answer</summary>No. <code>mv</code> moves; <code>cp</code> would have left the original.</details>
 2. From 0f: what are the four kinds of problem behind most beginner errors?
    <details><summary>Answer</summary>Setup, folder (wrong place), typo, and permission.</details>
+
+## Why it matters
+"It worked a minute ago!" Very often, nothing is broken: you're only standing in another folder.
 
 ## You will be able to
 - run a program from the terminal, with and without arguments
@@ -43,6 +48,17 @@ flowchart TD
 In words: it's the same program both times. The first time the shell is in `C:\work`, so the program finds `sales.txt` there.
 The second time the shell is in `C:\`, so the program looks for `C:\sales.txt`, which doesn't exist.
 
+## Demo
+
+**Where:** the main course folder. **Goal:** give the same program two different arguments.
+
+```powershell
+py check.py 1a          # check.py is a program too, and 1a is its argument
+py check.py 0a 0b       # the same program, now with two arguments
+```
+
+**You should see** a table each time, with different lessons in it. Checking changes nothing in your answers, so run it as often as you like.
+
 ## Your turn
 
 The program [`secret.py`](secret.py) reads the file `clue.txt` and tells you a secret word.
@@ -64,6 +80,13 @@ The program [`secret.py`](secret.py) reads the file `clue.txt` and tells you a s
 |---|---|---|
 | `can't open file '...secret.py': No such file or directory` | Python can't find `secret.py` from where you are | `cd` into the lesson folder, or give the full path |
 | `'py' is not recognized` | Python isn't installed or the terminal is old | see [Setup](../../../guide/SETUP.md#5-check-it-worked); reopen the terminal |
+
+## Explain it back
+Answer out loud, as if somebody asked you. Then compare.
+
+A colleague's program says "No such file", but the file is right next to the program. What do you ask?
+
+<details><summary>One good answer</summary>"In which folder is your terminal?" A program looks in the current folder, and not in its own folder.</details>
 
 ## Stop point
 ✅ Good place to stop, or carry on with [1f: PATH and "not recognized"](../1f_path/README.md).

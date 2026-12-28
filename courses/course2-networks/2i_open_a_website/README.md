@@ -4,6 +4,8 @@
 
 **Time:** 20–35 min · **Before you start:** [2h: firewalls](../2h_firewalls/README.md)
 
+**Ready?** Can you say what DNS, a port and a certificate do, in one sentence each? If not, reread [2d](../2d_dns/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 

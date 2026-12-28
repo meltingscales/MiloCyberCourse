@@ -4,6 +4,8 @@
 
 **Time:** 30–45 min · **Before you start:** [3a: what security protects](../3a_what_we_protect/README.md)
 
+**Ready?** Can you name the three goals: C, I and A? If not, reread [3a](../3a_what_we_protect/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 

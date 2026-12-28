@@ -38,7 +38,7 @@ needs = ["0b", "0d"]
 [[achievement]]
 id = "solid-ground"
 title = "Solid ground"
-text = "Finish computer foundations (course0)"
+text = "Finish computer foundations, assessment included (course0)"
 needs = ["course0"]
 
 [[achievement]]
@@ -50,7 +50,7 @@ needs = ["1b", "1c", "1d"]
 [[achievement]]
 id = "terminal"
 title = "At home in the terminal"
-text = "Finish terminal foundations (course1)"
+text = "Finish terminal foundations, assessment included (course1)"
 needs = ["course1"]
 
 [[achievement]]

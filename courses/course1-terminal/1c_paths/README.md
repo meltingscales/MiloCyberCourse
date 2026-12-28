@@ -4,6 +4,8 @@
 
 **Time:** 20–35 min · **Before you start:** [1b: looking around](../1b_look_around/README.md)
 
+**Ready?** Can you go into the folder `courses` and back out, by typing? If not, reread [1b](../1b_look_around/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 
@@ -11,6 +13,9 @@ Answer in your head first, then open the answer. Bringing an old idea back is wh
    <details><summary>Answer</summary><code>pwd</code></details>
 2. From 0e: where does Windows keep each user's own files?
    <details><summary>Answer</summary>In <code>C:\Users\&lt;name&gt;</code>. This lesson calls it the home folder.</details>
+
+## Why it matters
+"Which file do you mean?" A path is the exact answer. In a log, it's often the only clue to where something happened: `C:\Users\kim\Downloads\label.pdf.exe`.
 
 ## You will be able to
 - write the absolute path of a file
@@ -64,12 +69,23 @@ Together: `..\..\Downloads`.
 
 ## Demo
 
+This demo uses the folders from the diagram, so **read it, and don't type it**: your PC doesn't have a `letters` folder. After each line, say where you are before you read the comment.
+
 ```powershell
 cd ~                        # go home
 pwd                         # C:\Users\milo
 cd Documents\letters        # relative: from home, down two folders
 cd ..\..\Downloads          # up two, then into Downloads
 cd C:\Users\milo\Documents  # absolute: works from anywhere
+```
+
+**Try the same thing in the course,** from the main course folder. **You should see** `guide` at the end of the last line:
+
+```powershell
+cd courses\course1-terminal   # down two folders
+cd ..\..\guide                # up two, then into guide
+pwd                           # ...\MiloCyberCourse\guide
+cd ..                         # back to the main course folder
 ```
 
 ## Your turn
@@ -82,6 +98,13 @@ Open [`answers.txt`](answers.txt). The questions use the folder diagram above. A
 | starting a relative path with the folder you're already in | a relative path starts *inside* the current folder |
 | one `..` too few or too many | count the levels on the diagram: each `..` climbs exactly one |
 | spaces in a path break the command | put the whole path in quotes: `cd "C:\My Folder"` |
+
+## Explain it back
+Answer out loud, as if somebody asked you. Then compare.
+
+Why would you ever use an absolute path, if a relative one is shorter?
+
+<details><summary>One good answer</summary>It means the same file wherever you are. So it's the right one for a report, a log, or a message to somebody else. A relative path only makes sense if you know the starting folder.</details>
 
 ## Stop point
 ✅ Good place to stop, or carry on with [1d: making, copying and moving](../1d_build/README.md).

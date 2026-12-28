@@ -4,6 +4,8 @@
 
 **Time:** 75–120 min · **Before you start:** [7j: one timeline from three clocks](../7j_timeline/README.md)
 
+**Ready?** Can you bring times from two clocks to one? If not, reread [7j](../7j_timeline/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 

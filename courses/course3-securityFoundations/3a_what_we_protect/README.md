@@ -4,6 +4,8 @@
 
 **Time:** 20–30 min · **Before you start:** [course2: networks](../../course2-networks/README.md)
 
+**Ready?** Can you say what a client and a server do? If not, reread [2a](../../course2-networks/2a_what_is_a_network/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 

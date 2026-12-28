@@ -1,0 +1,24 @@
+# 1h: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 1h
+# Multiple choice: write just the letter, like  q1: b
+
+# c1. How many FOLDERS are directly inside office-b?
+c1: FILLMEIN
+
+# c2. One note names the color for the box. What's the relative path to that note, starting from office-b?
+c2: FILLMEIN
+
+# c3. Which color does it name?
+c3: FILLMEIN
+
+# c4. You're in the folder cellar. What's the relative path to open_box.py?
+c4: FILLMEIN
+
+# c5. Run the program while you're in the folder scripts. It fails. Which kind of problem is that? (setup / folder / typo / permission)
+c5: FILLMEIN
+
+# c6. Now run it from the folder cellar, with the right color. What's the code word?
+c6: FILLMEIN
+
+# c7. You're in office-b. Type the command that MOVES the list from garden into cellar. (Only write it down; you don't have to run it.)
+c7: FILLMEIN

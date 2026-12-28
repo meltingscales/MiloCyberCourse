@@ -4,6 +4,8 @@
 
 **Time:** 35–50 min · **Before you start:** [7e: did this file change?](../7e_did_it_change/README.md)
 
+**Ready?** Can you tell authentication from authorization? If not, reread [3e](../../course3-securityFoundations/3e_who_are_you/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 

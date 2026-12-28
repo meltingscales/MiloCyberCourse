@@ -4,6 +4,8 @@
 
 **Time:** 15–25 min · **Before you start:** [0a: operating systems](../0a_operating_system/README.md), [0c: local and remote](../0c_local_and_remote/README.md)
 
+**Ready?** Can you name one thing that a program has to ask the operating system for? If not, reread [0a](../0a_operating_system/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 
@@ -11,6 +13,9 @@ Answer in your head first, then open the answer. Bringing an old idea back is wh
    <details><summary>Answer</summary>The number the operating system gives each running process, so it can tell them apart.</details>
 2. From 0b: what decides what Windows does when you double-click <code>report.docx.exe</code>?
    <details><summary>Answer</summary>The last extension, <code>.exe</code>: Windows runs it as a program.</details>
+
+## Why it matters
+One click on Yes can give a program the whole computer. This lesson is about the ten seconds before that click.
 
 ## You will be able to
 - explain what an administrator account can do that a standard account can't
@@ -68,6 +73,13 @@ Open [`answers.txt`](answers.txt), answer every question, save, then check: `py 
 |---|---|
 | "admin is safer because it can fix things" | admin rights help *whatever is running*, including malware |
 | clicking Yes on every UAC prompt | ask "should what I just did need this?" first |
+
+## Explain it back
+Answer out loud, as if somebody asked you. Then compare.
+
+Why shouldn't you be an administrator all day, if you trust yourself?
+
+<details><summary>One good answer</summary>It isn't about you. Every program that you start gets your rights, also a bad one that you open by accident. With fewer rights, it can break less.</details>
 
 ## Stop point
 ✅ Good place to stop, or carry on with [0f: reading error messages](../0f_reading_errors/README.md).

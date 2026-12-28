@@ -1,0 +1,59 @@
+# 1h: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 1h
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. In   code notes.txt   which word is the argument?
+q1: FILLMEIN
+
+# q2. Which key brings back your last command, so you can fix a typo in it?
+q2: FILLMEIN
+
+# q3. Your terminal shows   >>   and waits. What do you do?
+#    a) wait longer   b) press Ctrl+C and type it again   c) restart the PC   d) press Tab
+q3: FILLMEIN
+
+# q4. Which command shows the text inside   notes.txt ?
+q4: FILLMEIN
+
+# q5. You're in   C:\work   and type   cd photos   Where are you now? (the full path)
+q5: FILLMEIN
+
+# q6. Is   C:\work\music\list.txt   an absolute or a relative path? (absolute / relative)
+q6: FILLMEIN
+
+# q7. You're in   C:\work\bills   Which file is   ..\photos\cat.jpg ? (the full path)
+q7: FILLMEIN
+
+# q8. You're in   C:\work\bills\2026\may   What's the relative path to   C:\work\bills\total.txt ?
+q8: FILLMEIN
+
+# q9. After   cp plan.txt old   (old is a folder), where is plan.txt?
+#    a) only in old   b) only where it was   c) deleted   d) in both places
+q9: FILLMEIN
+
+# q10. You deleted a file with   rm   by mistake. Is it in the Recycle Bin? (yes or no)
+q10: FILLMEIN
+
+# q11. A program works in one folder, and says "No such file" in another. What's the first thing to check?
+#    a) the virus scanner   b) the current folder   c) the internet   d) the screen
+q11: FILLMEIN
+
+# q12. You just installed a tool, but its command is "not recognized". What do you try first?
+#    a) open a new terminal   b) reinstall Windows   c) copy it to the desktop   d) wait a day
+q12: FILLMEIN
+
+# q13. What do you call the list of folders where the shell looks for programs?
+q13: FILLMEIN
+
+# q14. Which shell shows   C:\work>   without PS in front?
+q14: FILLMEIN
+
+# q15. In WSL, how do you write   C:\work ?
+q15: FILLMEIN
+
+# q16. Notepad is open in three windows. How many processes can that be?
+#    a) none   b) three   c) it depends on the file   d) always one
+q16: FILLMEIN
+
+# q17. "No module named 'pandas'": which kind of problem? (setup / folder / typo / permission)
+q17: FILLMEIN

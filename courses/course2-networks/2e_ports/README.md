@@ -4,6 +4,8 @@
 
 **Time:** 30–45 min · **Before you start:** [2d: DNS](../2d_dns/README.md)
 
+**Ready?** Can you look up a name with `nslookup`? If not, reread [2d](../2d_dns/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 

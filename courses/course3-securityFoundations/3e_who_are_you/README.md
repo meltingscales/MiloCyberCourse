@@ -4,6 +4,8 @@
 
 **Time:** 25–35 min · **Before you start:** [3d: least privilege and layers](../3d_layers/README.md)
 
+**Ready?** Can you say what least privilege means? If not, reread [0e](../../course0-computerFoundations/0e_users_and_admin/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 

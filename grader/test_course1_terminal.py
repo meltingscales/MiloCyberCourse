@@ -1,7 +1,7 @@
 """course1-terminal: answers.txt files (helpers.check_answers), plus 1d's folder-building task."""
 import pytest
 
-from helpers import check_answers, learner, read_text_any, reference
+from helpers import check_answers, check_assessment, either, learner, read_text_any, reference
 
 C = "course1-terminal"
 P = "courses/course1-terminal"
@@ -59,3 +59,13 @@ def test_1d_built_tree():
     for new, old in moved.items():
         assert not (base / old).exists(), f"1d_build/{old} is still there: MOVE it with mv (cp leaves the original behind)"
     assert (base / "inbox/todo.txt").is_file(), "1d_build/inbox/todo.txt is gone: COPY it with cp (mv takes the original away)"
+
+
+@pytest.mark.item(C, "1h", "assessment", files=[f"{P}/1h_assessment/quiz_a.txt"], retake=[f"{P}/1h_assessment/quiz_b.txt"])
+def test_1h_quiz(note):
+    either(note, check_assessment, f"{P}/1h_assessment/quiz_a.txt", f"{P}/1h_assessment/quiz_b.txt")
+
+
+@pytest.mark.item(C, "1h", "assessment", files=[f"{P}/1h_assessment/case_a.txt"], retake=[f"{P}/1h_assessment/case_b.txt"])
+def test_1h_case(note):
+    either(note, check_assessment, f"{P}/1h_assessment/case_a.txt", f"{P}/1h_assessment/case_b.txt")

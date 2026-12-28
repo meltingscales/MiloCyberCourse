@@ -34,7 +34,8 @@ A course's own README (not a lesson's) ends with **Connects to**: where its idea
 [concept map](CONCEPT-MAP.md).
 
 
-1. **Before you start** (assumed knowledge): links to the exact earlier lessons.
+1. **Before you start** (assumed knowledge): links to the exact earlier lessons. Under it, the readiness check: `**Ready?** Can you ...? If not, reread [5c](...) first.`
+   Ask for one thing the learner can *do* that this lesson needs, and don't repeat a "Remember?" question.
 2. **Remember?** (spaced recall; every lesson except a path's first): 2–3 questions with the answer hidden in `<details>`, from the
    previous lesson or two, one 3–6 lessons back, and one from an earlier course. List those lesson ids in `recalls` in `curriculum.toml`.
    How to choose them, and which ideas connect: the [concept map](CONCEPT-MAP.md).
@@ -44,11 +45,11 @@ A course's own README (not a lesson's) ends with **Connects to**: where its idea
 5. **The idea**: the concept explained directly, with an analogy from everyday or office work where it helps.
    External links go in "Want more?" at the end, never in place of the explanation.
    When the lesson uses an earlier idea in a new way, say so ("this is 0b again: ..."): that's the strongest kind of recall.
-6. **Demo**: walk through `demo.py` line by line.
+6. **Demo**: walk through `demo.py` line by line. A demo and a guided lab say **where** to start (which folder), the **goal**, what you **should see**, and how to start over.
 7. **Predict**: what `predict.py` asks, and how to check it.
 8. **Guided practice**: how to run `guided.py`, and what its ✓/✗ output means.
-9. **Your turn**: the graded exercise, with its exact input/output spec.
-10. **Common errors**: the 3–5 most likely error messages for *this* lesson, what each means, and the fix. Include at least one
+9. **Your turn**: the graded exercise, with its exact input/output spec. It's like the demo or the guided task, but never the same, and with less help.
+10. **Common mistakes** (or **Common errors**; the grader's WHAT NOW block looks for either heading): the 3–5 most likely error messages for *this* lesson, what each means, and the fix. Include at least one
    "wrong folder" case and one "typo/syntax" case where they apply. Link to [When you're stuck](../guide/WHEN-YOU-ARE-STUCK.md) for the rest.
 11. **Time**: a typical range ("20–40 min"), plus: "if you're past double this, stop and ask your mentor; that's information, not failure."
 12. **Quick quiz**: 3–5 questions on this lesson's ideas, graded with `check_answers` (`quiz.txt`). In a lesson whose exercise already is an
@@ -56,6 +57,16 @@ A course's own README (not a lesson's) ends with **Connects to**: where its idea
     **Explain it back**: one question to answer out loud, with a model answer in `<details>`. Not graded; the mentor can ask it at a checkpoint.
 13. **Stop point**: "Good place to stop" or "Keep going", and any mentor checkpoint.
 14. **Optional challenge**: clearly marked; never needed for later lessons.
+
+## Hints
+
+`py check.py 5d --hint` gives hints in four layers, and `grader/hints.py` makes them from what's already there. Good hints need three things from you:
+
+* Each question has a `#hint` line in the solutions repo. Name the numbered part when there is one ("The idea, part 3: ..."), because layer 2 then shows that part of the page.
+* "The idea" has numbered parts, each starting with `**1. ...**`.
+* Choices are written `a) ...   b) ...` or `(yes or no)` or `(setup / folder / typo)`, so layer 3 can take some away.
+
+A glossary entry has a definition that makes sense on its own (it becomes the tooltip), then a line with an example, related words and the lesson that teaches it.
 
 ## Writing rules
 
@@ -82,6 +93,8 @@ A course's own README (not a lesson's) ends with **Connects to**: where its idea
 
 **Time:** 20–40 min · **Before you start:** [5c comparisons](../5c_comparisons/README.md), [5b booleans](../5b_booleans/README.md)
 
+**Ready?** Can you write a comparison that is `False`? If not, reread [5c](../5c_comparisons/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 
@@ -103,7 +116,7 @@ Answer in your head first, then open the answer. Bringing an old idea back is wh
 ...
 
 ## Demo
-Open `demo.py` and run it (▶ in VS Code, or `py demo.py` in the terminal). ...
+**Where:** this lesson's folder. **Goal:** ... Open `demo.py` and run it (▶ in VS Code, or `py demo.py` in the terminal). **You should see** ... To start over: ...
 
 ## Predict
 Open `predict.py` and write what you think each snippet prints. Check: `py check.py 5d`

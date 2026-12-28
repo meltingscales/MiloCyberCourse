@@ -41,6 +41,7 @@ All courses, with every lesson listed: **[courses/README.md](courses/README.md)*
 ### Reference
 
 * **[Daily review](guide/CHECKING-YOUR-WORK.md#your-daily-review-5-minutes)**: `py review.py`, 5 minutes a day to remember what you learned
+* **[Hints](guide/CHECKING-YOUR-WORK.md#hints-one-step-at-a-time)**: `py check.py 0b --hint`, one small step at a time, when you're stuck on a question
 * **[Lesson feedback](guide/CHECKING-YOUR-WORK.md#tell-us-how-the-lesson-went-1-minute)**: `py feedback.py 0a`, 1 minute after a lesson to say what was clear and where you got stuck
 * **[Glossary](courses/course0-computerFoundations/GLOSSARY.md)**: plain meanings for every technical word in the course
 

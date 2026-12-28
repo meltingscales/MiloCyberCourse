@@ -9,7 +9,7 @@ State: <course folder>/.milo/state.json (gitignored, personal):
      "lessons": {"0a": {"passed": "2026-12-27"}},
      "reviews": {"0b#1": {"step": 2, "due": "2026-12-30", "last": "2026-12-27", "best": 2, "result": "correct", "misses": 0}},
      "feedback": [{"lesson": "0a", "date": "2026-12-27", "version": "abc1234", "answers": {"clarity": "clear"}}]}
-"feedback" is only there once feedback.py has saved something.
+"feedback" is only there once feedback.py has saved something, and "hints" once `check.py --hint` has (see hints.py).
 "0b#1" is question 1 of the Remember? section in lesson 0b. Add new questions at the end of a section, so the numbers stay put.
 Stdlib only.
 """

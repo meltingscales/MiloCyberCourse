@@ -4,6 +4,8 @@
 
 **Time:** 20–30 min · **Before you start:** [course1: the terminal](../../course1-terminal/README.md)
 
+**Ready?** Can you open a terminal, and run a command with an argument? If not, reread [1a](../../course1-terminal/1a_meet_the_terminal/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 

@@ -6,7 +6,7 @@ The first course on the beginner path. It assumes only everyday computer use: if
 It gives you a picture of what the computer is doing, before later courses ask you to control it by typing.
 
 **Before you start:** read the [getting-started pages](../../guide/START-HERE.md) and do [Setup](../../guide/SETUP.md) with your mentor.
-**Total time:** about 2–3 hours, spread over a few sessions. Every lesson says where a good stopping point is.
+**Total time:** about 3–4 hours, spread over a few sessions. Every lesson says where a good stopping point is.
 
 Each lesson is a `README.md` to read and an `answers.txt` to fill in. No programming yet.
 Check a lesson from the main course folder with `py check.py 0a` (change `0a` to the lesson).
@@ -19,6 +19,7 @@ Check a lesson from the main course folder with `py check.py 0a` (change `0a` to
 | 0d | [Processes](0d_processes/README.md) | running programs, Task Manager, fake process names | 20–30 min |
 | 0e | [Users and administrators](0e_users_and_admin/README.md) | admin rights, the "make changes" prompt, least privilege | 15–25 min |
 | 0f | [Reading error messages](0f_reading_errors/README.md) | reading errors bottom-up, four kinds of problem | 25–40 min |
+| 0g | [The assessment](0g_assessment/README.md) | everything above, on new questions and a strange PC; two versions | 30–50 min |
 
 Also here: the **[Glossary](GLOSSARY.md)**, plain meanings for every technical word in the course.
 

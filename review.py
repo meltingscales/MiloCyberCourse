@@ -103,6 +103,8 @@ def status(state: dict) -> None:
     weak = sorted({by_id[i].source for i, r in reviews.items() if r["result"] != "correct"})
     if weak:
         print(f"Worth rereading:        {', '.join(weak)}")
+    if assisted := sorted(state.get("hints", {}).keys() & state["lessons"].keys()):
+        print(f"Passed with hints:      {', '.join(assisted)}  (that's fine: try one again without, some other day)")
 
 
 def main() -> int:

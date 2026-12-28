@@ -4,6 +4,8 @@
 
 **Time:** 20–30 min · **Before you start:** [0a: operating systems](../0a_operating_system/README.md)
 
+**Ready?** Can you say what a program is, and what a file is? If not, reread [0a](../0a_operating_system/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 
@@ -11,6 +13,9 @@ Answer in your head first, then open the answer. Bringing an old idea back is wh
    <details><summary>Answer</summary>No. Downloading only copied the installer onto your computer. Running it is what installs (and that's the risky moment).</details>
 2. From 0b: why is it dangerous that Windows hides extensions?
    <details><summary>Answer</summary><code>invoice.pdf.exe</code> shows up as <code>invoice.pdf</code>, so a program can pass for a document.</details>
+
+## Why it matters
+"My computer is slow" and "is there something strange running?" have the same first step: look at the list of processes. It's also where malware has to show itself.
 
 ## You will be able to
 - explain the difference between a program and a process
@@ -74,6 +79,13 @@ Read it as: a process of the program `explorer.exe`, with PID 4120, is using abo
 |---|---|
 | comparing memory numbers as text (`98,304` vs `412,880`) | compare the whole number; the commas just group thousands |
 | missing the fake name | compare each name letter by letter with the real Windows ones in the same list |
+
+## Explain it back
+Answer out loud, as if somebody asked you. Then compare.
+
+A friend sees ten Chrome lines in Task Manager and thinks it's a virus. What do you say?
+
+<details><summary>One good answer</summary>Chrome is one program, but it runs as many processes, about one per tab. So ten lines are normal. A name that's <em>almost</em> right, like <code>chr0me.exe</code>, would be a reason to look further.</details>
 
 ## Stop point
 ✅ Good place to stop, or carry on with [0e: users and administrators](../0e_users_and_admin/README.md).

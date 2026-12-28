@@ -4,6 +4,8 @@
 
 **Time:** 35–50 min · **Before you start:** [7d: reading a certificate](../7d_certificates/README.md)
 
+**Ready?** Can you say why the same file always has the same hash? If not, reread [3f](../../course3-securityFoundations/3f_encode_hash_encrypt/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 

@@ -4,6 +4,8 @@
 
 **Time:** 25–35 min · **Before you start:** [3b: threats, weak spots and risk](../3b_risk/README.md)
 
+**Ready?** Can you explain what a risk is made of? If not, reread [3b](../3b_risk/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 

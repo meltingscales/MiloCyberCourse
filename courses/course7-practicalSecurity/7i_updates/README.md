@@ -4,6 +4,8 @@
 
 **Time:** 30–45 min · **Before you start:** [7h: watching the network](../7h_dns_and_http/README.md)
 
+**Ready?** Can you say what decides which update goes first? If not, reread [3i](../../course3-securityFoundations/3i_patches_and_backups/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 

@@ -4,6 +4,8 @@
 
 **Time:** 40–60 min · **Before you start:** [3e: who are you, and what may you do?](../3e_who_are_you/README.md)
 
+**Ready?** Can you tell authentication from authorization? If not, reread [3e](../3e_who_are_you/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 

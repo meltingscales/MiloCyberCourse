@@ -4,6 +4,8 @@
 
 **Time:** 35–50 min · **Before you start:** [7a: taking a link apart](../7a_links/README.md)
 
+**Ready?** Can you find the owner in a long link? If not, reread [7a](../7a_links/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 

@@ -4,6 +4,8 @@
 
 **Time:** 25–35 min · **Before you start:** [3c: controls and the attack surface](../3c_controls/README.md)
 
+**Ready?** Can you give an example of a control that prevents something? If not, reread [3c](../3c_controls/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 

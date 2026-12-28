@@ -26,7 +26,7 @@ hints and `FILLMEIN`. The learner is encouraged to use the `git` CLI eventually,
   also goes in `GUIDE` in the script. Preview: `python3 scripts/build_site.py --open`. Pages must read well on GitHub, in VS Code *and* there.
 * `courses/README.md`: the full course and item list (✅ ready / 🚧 planned). Each course README starts with a breadcrumb.
 * `courses/course0-computerFoundations/GLOSSARY.md`: plain-language definitions, one `###` heading per term so pages can
-  link to `GLOSSARY.md#term`. Link a jargon word to it the first time a page uses it, and add every new lesson's "New words".
+  link to `GLOSSARY.md#term`: a definition that makes sense on its own (the tooltip), then a line with an example, *See also* words and the lesson. Link a jargon word to it the first time a page uses it, and add every new lesson's "New words".
 * Write for the roadmap's learner profile: everyday computer user, no programming/terminal/Git background. Windows-first commands (`py check.py 0a`).
 
 ## Spaced recall and linking concepts (every lesson, every course)
@@ -79,13 +79,16 @@ Tick its checkboxes and add to its decision log as work lands.
 * Before the learner knows Python (course0, course1), lessons use plain-text `answers.txt` files (`key: value` lines, questions as
   `#` comments) graded by `check_answers(rel)`. The reference may list alternatives as `a | b` and add `#hint key: text` lines, which
   the failure message shows. `read_text_any` reads UTF-16 too (Windows PowerShell 5's `>`). These files are generated into both repos
-  by the solutions repo's `tools/gen_course01.py`; edit questions there, not by hand. Never put the literal word FILLMEIN in a
+  by the solutions repo's `tools/gen_course01.py` (also the assessments 0g and 1h, their practice PC and offices); edit questions there, not by hand. Never put the literal word FILLMEIN in a
   comment of a file the grader checks: `has_fillmein` would report a finished-but-wrong lesson as TODO instead of FAIL.
 * `grader/progress.py` prints the "YOUR PROGRESS" map after a full run (only when every curriculum.toml item was graded) and
   prefixes a FAIL with "tip: do X first" when its `requires` aren't done. It reads `curriculum.toml` next to the grader.
 * `check.py` (repo root) is how learners run the grader: `py check.py 0a` = `pytest --item=0a` (exact item ID, or a course
   like `course0`/`trackA`; write `--item=` with `=`, since with a space pytest takes the value for a path before conftest loads).
   Lesson docs say `py check.py 0a`, not `-k`, which matches substrings.
+* `py check.py 0b --hint` (`grader/hints.py`): hints in four layers for lessons with question files: the `#hint` line, the part of the page that it names, fewer choices or first letters, and the answer
+  after typing yes. Nothing extra is written per lesson, so keep "The idea" in numbered parts and let `#hint` name the part. Assessments (`*_a.txt` / `*_b.txt`) stop after layer 2. Use is kept under `hints`
+  in the state file, costs no XP, and shows in `review.py --status` and `feedback.py --export`. The same module prints the WHAT NOW block after a FAIL. `tests/test_hints.py` tries every question in the course.
 * `conftest.py` labels a failure's Details as `SETUP:` (a package in requirements.txt is missing, or no solutions repo) or
   `SYNTAX:` (one of the item's .py `files` doesn't compile; also gcc's "does not compile"), before the TODO/FAIL decision.
 * `run_py` deletes any file a reference program creates in the solutions checkout, and the whole-tree check only looks at files

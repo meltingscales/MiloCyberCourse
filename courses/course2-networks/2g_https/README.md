@@ -4,6 +4,8 @@
 
 **Time:** 25–35 min · **Before you start:** [2f: HTTP](../2f_http/README.md)
 
+**Ready?** Can you point at the host in a URL? If not, reread [2f](../2f_http/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 

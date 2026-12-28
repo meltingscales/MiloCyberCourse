@@ -1,0 +1,31 @@
+# 0g: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 0g
+# Multiple choice: write just the letter, like  q1: b
+
+# c1. In Kim's Downloads folder, one file is a program that pretends to be a document. Write its full name.
+c1: FILLMEIN
+
+# c2. Kim's PC hides extensions. Which name did Kim see?
+c2: FILLMEIN
+
+# c3. Before Kim clicked Download, was that file local or remote? (local / remote)
+c3: FILLMEIN
+
+# c4. One process has a fake name. Which one?
+c4: FILLMEIN
+
+# c5. What is the PID of that fake process?
+c5: FILLMEIN
+
+# c6. Which process uses the most memory? Write its PID.
+c6: FILLMEIN
+
+# c7. Kim only wanted to look at a PDF. What's the right answer to the question on the screen? (yes or no)
+c7: FILLMEIN
+
+# c8. Kim did click No. Kim has a standard account. What can the fake process still do?
+#    a) nothing at all   b) change Kim's own files   c) install programs for everybody   d) read every user's files
+c8: FILLMEIN
+
+# c9. Which kind of problem is the message at the end? (setup / folder / typo / permission)
+c9: FILLMEIN

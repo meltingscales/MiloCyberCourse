@@ -4,6 +4,8 @@
 
 **Time:** 25–40 min · **Before you start:** [2a: what a network is](../2a_what_is_a_network/README.md)
 
+**Ready?** Can you say what a router connects? If not, reread [2a](../2a_what_is_a_network/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 

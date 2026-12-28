@@ -34,6 +34,7 @@ from pathlib import Path
 import pytest
 
 import game
+import hints
 import recall
 import report as answers_page
 
@@ -388,6 +389,11 @@ def pytest_terminal_summary(terminalreporter):
         f"PASS {counts['PASS']}  FAIL {counts['FAIL']}  MISSING {counts['MISSING']}  TODO {counts['TODO']}  SKIP {counts['SKIP']}"
         f"   ({counts['PASS']}/{len(entries)} done)"
     )
+    what_now = [] if STRICT else hints.next_steps(entries)
+    if what_now:
+        tr.write_sep("-", "WHAT NOW")
+        for line in what_now:
+            tr.write_line(line)
     if progress:
         tr.write_sep("-", "YOUR PROGRESS")
         for line in progress:
@@ -418,6 +424,8 @@ def pytest_terminal_summary(terminalreporter):
                 f"**{counts['PASS']}/{len(entries)} done** - PASS {counts['PASS']}, FAIL {counts['FAIL']}, MISSING {counts['MISSING']}, "
                 f"TODO {counts['TODO']}, SKIP {counts['SKIP']}\n\n"
             )
+            if what_now:
+                fh.write("### 🔎 What now\n\n```\n" + "\n".join(what_now) + "\n```\n\n")
             if progress:
                 fh.write("### 🧭 Your progress\n\n```\n" + "\n".join(progress) + "\n```\n\n")
             if game_lines:

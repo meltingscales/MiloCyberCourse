@@ -4,6 +4,8 @@
 
 **Time:** 25–35 min · **Before you start:** [2g: HTTPS and certificates](../2g_https/README.md)
 
+**Ready?** Can you say what a port is? If not, reread [2e](../2e_ports/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 

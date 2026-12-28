@@ -4,6 +4,8 @@
 
 **Time:** 25–35 min · **Before you start:** [3h: phishing and social engineering](../3h_phishing/README.md)
 
+**Ready?** Can you say what a vulnerability is? If not, reread [3b](../3b_risk/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 

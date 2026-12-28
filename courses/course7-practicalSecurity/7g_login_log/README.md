@@ -4,6 +4,8 @@
 
 **Time:** 45–70 min · **Before you start:** [7f: who can open what?](../7f_permissions/README.md)
 
+**Ready?** Can you find who, what, when and from where in a line of a log? If not, reread [3j](../../course3-securityFoundations/3j_logs/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 

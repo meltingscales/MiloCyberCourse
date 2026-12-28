@@ -6,7 +6,7 @@ Control the computer by typing. Every later course uses the terminal, and so doe
 This course uses **PowerShell** (Windows), and its commands mostly work in Linux too. Lesson 1g compares the shells.
 
 **Before you start:** [course0](../course0-computerFoundations/README.md).
-**Total time:** about 3–4 hours, spread over a few sessions.
+**Total time:** about 4–5 hours, spread over a few sessions.
 **Mentor checkpoint** at the end: go over course0 and course1 together before moving on.
 
 Lessons that have you make, move or copy things do it inside their own folder. Nothing outside it is touched, and if you
@@ -22,6 +22,7 @@ make a mess, GitHub Desktop's **Discard changes** puts the folder back. Check a 
 | 1e | [Running programs](1e_run_programs/README.md) | running a program with arguments; why the folder matters | 20–30 min |
 | 1f | [PATH and "not recognized"](1f_path/README.md) | how the shell finds programs; `.\` | 20–30 min |
 | 1g | [Different shells](1g_shells/README.md) | PowerShell, cmd, Git Bash, WSL, Linux side by side | 15–25 min |
+| 1h | [The assessment](1h_assessment/README.md) | everything above, and a code word hidden in an office; two versions | 40–60 min |
 
 **Next course:** [course2: networks](../course2-networks/README.md).
 **Open now:** [trackF: PowerShell for Windows](../trackF-powershell/README.md), an optional track that turns these commands into useful scripts.

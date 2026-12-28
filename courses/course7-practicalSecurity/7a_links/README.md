@@ -4,6 +4,8 @@
 
 **Time:** 30–45 min · **Before you start:** [course3: security foundations](../../course3-securityFoundations/README.md)
 
+**Ready?** Can you read who owns a name, starting from the right? If not, reread [2d](../../course2-networks/2d_dns/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 

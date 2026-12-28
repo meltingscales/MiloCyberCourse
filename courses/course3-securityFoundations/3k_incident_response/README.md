@@ -4,6 +4,8 @@
 
 **Time:** 30–45 min · **Before you start:** [3j: logs: what happened?](../3j_logs/README.md)
 
+**Ready?** Can you find a row of failed logins in a log? If not, reread [3j](../3j_logs/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 

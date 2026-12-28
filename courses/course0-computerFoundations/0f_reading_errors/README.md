@@ -4,6 +4,8 @@
 
 **Time:** 25–40 min · **Before you start:** [0a](../0a_operating_system/README.md)–[0e](../0e_users_and_admin/README.md), and [When you're stuck](../../../guide/WHEN-YOU-ARE-STUCK.md)
 
+**Ready?** Can you say who may change the whole computer, and who may not? If not, reread [0e](../0e_users_and_admin/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 
@@ -11,6 +13,9 @@ Answer in your head first, then open the answer. Bringing an old idea back is wh
    <details><summary>Answer</summary>Least privilege: anything that runs while you're logged in gets your rights, so malware can do less damage.</details>
 2. From 0c: is a file on a website local or remote?
    <details><summary>Answer</summary>Remote, until you download it. Then the copy is local.</details>
+
+## Why it matters
+You'll see hundreds of error messages in this course, and so does everybody who works with computers. Knowing where to look turns "it's broken" into "line 7, a typo".
 
 ## You will be able to
 - find the important part of an error message (where, and what)
@@ -73,12 +78,18 @@ code it can't understand is a typo, and "not allowed" is a permission problem.
 | reading only the first line of a traceback | start at the last line, then look just above it |
 | "No module named ..." counted as a typo | it means something isn't installed: that's **setup** |
 
+## Explain it back
+Answer out loud, as if somebody asked you. Then compare.
+
+Somebody sends you a photo of a long error message. Which part do you read first, and what do you look for?
+
+<details><summary>One good answer</summary>The last line: it says what went wrong. Then the lines just above it, for the file and the line number. And then: setup, folder, typo or permission?</details>
+
 ## Stop point
-🎉 That's the end of course0. Take a break, then tell your mentor you've finished it.
-Next is **[course1: the terminal](../../course1-terminal/README.md)**.
+🎉 That was the last new topic of course0. Take a break, ideally a day, and then do [0g: the assessment](../0g_assessment/README.md).
 
 ## Optional challenge
 Next time any program shows you an error, try to say which of the four kinds it is before you do anything else. (Not graded.)
 
 ---
-← [0e: users and administrators](../0e_users_and_admin/README.md) · Next course: **[course1: the terminal →](../../course1-terminal/README.md)**
+← [0e: users and administrators](../0e_users_and_admin/README.md) · Next: **[0g: the assessment →](../0g_assessment/README.md)**

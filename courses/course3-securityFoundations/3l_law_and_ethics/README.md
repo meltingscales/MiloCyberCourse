@@ -4,6 +4,8 @@
 
 **Time:** 20–30 min · **Before you start:** [3k: when it goes wrong: incident response](../3k_incident_response/README.md)
 
+**Ready?** Can you put the steps of an incident in order? If not, reread [3k](../3k_incident_response/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 

@@ -1,0 +1,60 @@
+# 1h: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 1h
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. In   py backup.py photos --fast   which word is the command?
+q1: FILLMEIN
+
+# q2. How many arguments does that command have?
+q2: FILLMEIN
+
+# q3. You ran a command and there's no new prompt. What does that mean?
+#    a) the PC is broken   b) the program is still running   c) you have to log in   d) the command worked
+q3: FILLMEIN
+
+# q4. You're lost. Which command shows the folder you're in?
+q4: FILLMEIN
+
+# q5. You're in   C:\work\photos\2026   and type   cd ..   Where are you now? (the full path)
+q5: FILLMEIN
+
+# q6. Is   ..\music\list.txt   an absolute or a relative path? (absolute / relative)
+q6: FILLMEIN
+
+# q7. You're in   C:\work\photos   Which file is   ..\bills\may.pdf ? (the full path)
+q7: FILLMEIN
+
+# q8. You're in   C:\work\photos\2026   What's the relative path to   C:\work\todo.txt ?
+q8: FILLMEIN
+
+# q9. After   mv plan.txt old   (old is a folder), where is plan.txt?
+#    a) in both places   b) only in old   c) only where it was   d) deleted
+q9: FILLMEIN
+
+# q10. Which command renames   a.txt   to   b.txt ?
+#    a) cp a.txt b.txt   b) mkdir b.txt   c) mv a.txt b.txt   d) rename-it a.txt
+q10: FILLMEIN
+
+# q11. A program opens   data.csv   by its plain name. In which folder does it look?
+#    a) the folder of the program   b) the Downloads folder   c) every folder   d) the current folder of the terminal
+q11: FILLMEIN
+
+# q12. You type   pyy   and get "is not recognized". What's the most likely cause?
+#    a) a typo   b) no internet   c) the file is missing   d) you need administrator rights
+q12: FILLMEIN
+
+# q13. Type exactly what runs the program   start.cmd   from the current folder in PowerShell.
+q13: FILLMEIN
+
+# q14. Which shell shows   milo@laptop MINGW64 ~ $ ?
+q14: FILLMEIN
+
+# q15. In Git Bash, how do you write   C:\work ?
+q15: FILLMEIN
+
+# q16. Which file is a program?
+#    a) list.txt.pdf   b) list.exe.txt   c) list.txt   d) list.txt.exe
+q16: FILLMEIN
+
+# q17. "Permission denied: 'C:\Windows\test.txt'": which kind of problem? (setup / folder / typo / permission)
+q17: FILLMEIN

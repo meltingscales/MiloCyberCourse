@@ -4,6 +4,8 @@
 
 **Time:** 30–45 min · **Before you start:** [7b: what an email doesn't show you](../7b_email_headers/README.md)
 
+**Ready?** Can you say why every site needs its own password? If not, reread [3g](../../course3-securityFoundations/3g_passwords/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 

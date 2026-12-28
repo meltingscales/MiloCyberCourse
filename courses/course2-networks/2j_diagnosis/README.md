@@ -4,6 +4,8 @@
 
 **Time:** 45–75 min · **Before you start:** [2i: what happens when you open a website](../2i_open_a_website/README.md)
 
+**Ready?** Can you tell in order what happens when you open a website? If not, reread [2i](../2i_open_a_website/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 

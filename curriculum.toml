@@ -103,6 +103,13 @@ requires = []
   minutes = [25, 40]
   recalls = ["0e", "0c"]
 
+  [[course.item]]
+  id = "0g"
+  title = "The assessment"
+  requires = ["0f"]
+  minutes = [30, 50]
+  recalls = ["0f", "0d", "0b"]
+
 [[course]]
 id = "course1"
 folder = "course1-terminal"
@@ -159,6 +166,13 @@ checkpoint_after = "terminal"
   requires = ["1f"]
   minutes = [15, 25]
   recalls = ["1f", "0a"]
+
+  [[course.item]]
+  id = "1h"
+  title = "The assessment"
+  requires = ["1g"]
+  minutes = [40, 60]
+  recalls = ["1g", "1c", "0e"]
 
 [[course]]
 id = "course2"

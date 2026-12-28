@@ -4,6 +4,8 @@
 
 **Time:** 60–90 min · **Before you start:** [3l: the law and the rules](../3l_law_and_ethics/README.md)
 
+**Ready?** Can you give a risk a score, and pick a control for it? If not, reread [3b](../3b_risk/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 
