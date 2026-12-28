@@ -1005,6 +1005,83 @@ Making a system safer by closing what nobody needs: ports, accounts, rights.
 
 *See also:* [attack surface](#attack-surface), [defense in depth](#defense-in-depth).  *Lesson:* [8m](../course8-linux/8m_hardening/README.md).
 
+## Inside the computer
+
+### logic gate
+A tiny circuit that gets one or two bits, and gives one bit back. All calculating in a computer is made of gates.
+
+*Example:* an AND gate gives 1 only when both inputs are 1.  *See also:* [bit](#bit), [truth table](#truth-table), [XOR](#xor).  *Lesson:* [A2a](../trackA-architecture/2a_gates/README.md).
+
+### truth table
+A table with one row for every possible input, and what comes out. Two circuits with the same truth table do the same job.
+
+*See also:* [logic gate](#logic-gate).  *Lesson:* [A2a](../trackA-architecture/2a_gates/README.md).
+
+### binary
+Numbers with only the digits 0 and 1. The places are worth 1, 2, 4, 8 and so on.
+
+*Example:* 101 in binary is 4 + 1, so 5.  *See also:* [bit](#bit), [hexadecimal (hex)](#hexadecimal-hex).  *Lesson:* [A2f](../trackA-architecture/2f_numbers/README.md).
+
+### hexadecimal (hex)
+Numbers with 16 digits: 0 to 9, then A to F for 10 to 15. One hex digit is exactly four bits, so it's a short way to write bits.
+
+*Example:* `x2F` or `0x2F` is 2 × 16 + 15, so 47.  *See also:* [binary](#binary), [hash](#hash).  *Lesson:* [A2f](../trackA-architecture/2f_numbers/README.md).
+
+### two's complement
+The usual way to write negative numbers in bits. Turn every bit around and add 1, and a number becomes negative.
+
+*Example:* in 4 bits, 2 is 0010 and -2 is 1110.  *See also:* [binary](#binary), [overflow](#overflow).  *Lesson:* [A2f](../trackA-architecture/2f_numbers/README.md).
+
+### carry
+What you take along to the next column when you add and the sum has two digits.
+
+*Example:* 7 + 5 is 12: write 2, carry 1.  *See also:* [binary](#binary), [overflow](#overflow).  *Lesson:* [A2c](../trackA-architecture/2c_half_adder/README.md).
+
+### overflow
+A result that needs more bits than there are. The part that doesn't fit is lost, so the number is wrong.
+
+*Example:* 255 + 1 in 8 bits gives 0.  *See also:* [carry](#carry), [two's complement](#twos-complement).  *Lesson:* [A2e](../trackA-architecture/2e_adder4/README.md).
+
+### register
+A place inside the CPU that holds one number. There are only a few, and calculating happens there.
+
+*Example:* R0 to R7 in the LC-3.  *See also:* [memory address](#memory-address).  *Lesson:* [A2g](../trackA-architecture/2g_add/README.md).
+
+### memory address
+The number of a place in memory. Programs use it to find their data.
+
+*Example:* `x3000`, where LC-3 programs start.  *See also:* [register](#register), [pointer](#pointer).  *Lesson:* [A2g](../trackA-architecture/2g_add/README.md).
+
+### machine code
+The instructions of a program as numbers, the way the CPU reads them.
+
+*Example:* `x1867` means `ADD R4, R1, #7` for an LC-3.  *See also:* [assembly language](#assembly-language), [compiler](#compiler).  *Lesson:* [A2g](../trackA-architecture/2g_add/README.md).
+
+### assembly language
+The instructions of a CPU written as words, one for each line. A program called an assembler turns them into machine code.
+
+*Example:* `ADD R3, R4, #5`.  *See also:* [machine code](#machine-code), [register](#register).  *Lesson:* [A2g](../trackA-architecture/2g_add/README.md).
+
+### condition codes
+Three bits in the LC-3 that say if the last result was negative (N), zero (Z) or positive (P). A jump can depend on them.
+
+*See also:* [condition](#condition), [loop](#loop).  *Lesson:* [A2i](../trackA-architecture/2i_multiply/README.md).
+
+### trap
+A call from a program to the operating system, for example to print something or to read a key.
+
+*Example:* `PUTS` prints a text.  *See also:* [operating system](#operating-system).  *Lesson:* [A2j](../trackA-architecture/2j_hello/README.md).
+
+### array
+Values that lie next to each other in memory, so you can go from one to the next.
+
+*Example:* the numbers 12, -4, 30 at the addresses x4000, x4001 and x4002.  *See also:* [pointer](#pointer), [memory address](#memory-address).  *Lesson:* [A2k](../trackA-architecture/2k_max/README.md).
+
+### pointer
+A value that is the address of something else. You follow it to get to the thing itself.
+
+*Example:* a register that holds x4001, where the number -4 is stored.  *See also:* [memory address](#memory-address), [array](#array).  *Lesson:* [A2k](../trackA-architecture/2k_max/README.md).
+
 ## How this course works
 
 ### lesson

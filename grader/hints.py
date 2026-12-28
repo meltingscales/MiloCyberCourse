@@ -50,7 +50,7 @@ def lesson_pages() -> dict[str, Path]:
     """{lesson id: its README.md} for every lesson that has a folder of its own."""
     courses = tomllib.loads(CURRICULUM.read_text(encoding="utf-8"))["course"]
     return {item["id"]: page for course in courses for item in course.get("item", [])
-            for page in (ROOT / "courses" / course["folder"]).glob(f"{item['id']}_*/README.md")}
+            if (page := recall.lesson_page(ROOT, course["folder"], item["id"]))}
 
 
 def _question_files(folder: Path) -> list[Path]:

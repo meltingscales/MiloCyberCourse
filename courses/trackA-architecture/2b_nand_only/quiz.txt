@@ -1,0 +1,17 @@
+# A2b: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py A2b
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Both inputs of a NOR gate are connected to A, and A is 0. What comes out?
+q1: FILLMEIN
+
+# q2. m = A OR B, and out = NOT m. What is out when A is 0 and B is 1?
+q2: FILLMEIN
+
+# q3. Two circuits look very different inside, but have the same truth table. What follows?
+#    a) one of them is wrong   b) they do the same job   c) they have the same number of gates
+q3: FILLMEIN
+
+# q4. Why is it practical that everything can be built from NAND?
+#    a) a factory needs only one kind of part   b) NAND gates need no power   c) the circuits have fewer gates
+q4: FILLMEIN

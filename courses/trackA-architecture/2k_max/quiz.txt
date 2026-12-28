@@ -1,0 +1,16 @@
+# A2k: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py A2k
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. R1 is x4000. Which address does   LDR R3, R1, #2   read?
+q1: FILLMEIN
+
+# q2. You start with best = 0, and all the numbers in the array are negative. What comes out?
+q2: FILLMEIN
+
+# q3. A - B is negative. What does that mean?
+#    a) A is smaller than B   b) A is bigger than B   c) A is negative
+q3: FILLMEIN
+
+# q4. R1 holds the address of a number in the array. What do you add to R1 to get to the next one?
+q4: FILLMEIN

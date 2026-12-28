@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 335" width="720" height="335" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">The LC-3: eight registers, the PC, and memory</title>
+  <desc id="d">On the left the CPU with R0 to R7. R4 is 2 and R3 is 7. The PC is x3001. On the right, memory: x3000 holds ADD R3, R4, #5; x3001 holds ADD R3, R3, R3, and the PC points at it; x3002 holds HALT.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="720" height="335" rx="8" fill="#ffffff"/>
+  <rect x="20" y="45" width="270" height="270" fill="#f7f9fb" stroke="#33506b" stroke-width="1.5"/>
+  <text x="35" y="35" text-anchor="start" fill="#16232f" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">CPU</text>
+  <rect x="35" y="65" width="36" height="28" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="53" y="84" text-anchor="middle" fill="#16232f" font-size="14">R0</text>
+  <rect x="71" y="65" width="74" height="28" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="108" y="84" text-anchor="middle" fill="#16232f" font-size="15">0</text>
+  <rect x="35" y="99" width="36" height="28" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="53" y="118" text-anchor="middle" fill="#16232f" font-size="14">R1</text>
+  <rect x="71" y="99" width="74" height="28" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="108" y="118" text-anchor="middle" fill="#16232f" font-size="15">0</text>
+  <rect x="35" y="133" width="36" height="28" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="53" y="152" text-anchor="middle" fill="#16232f" font-size="14">R2</text>
+  <rect x="71" y="133" width="74" height="28" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="108" y="152" text-anchor="middle" fill="#16232f" font-size="15">0</text>
+  <rect x="35" y="167" width="36" height="28" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="53" y="186" text-anchor="middle" fill="#16232f" font-size="14">R3</text>
+  <rect x="71" y="167" width="74" height="28" fill="#fde8dc" stroke="#33506b" stroke-width="1.5"/>
+  <text x="108" y="186" text-anchor="middle" fill="#16232f" font-size="15">7</text>
+  <rect x="160" y="65" width="36" height="28" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="178" y="84" text-anchor="middle" fill="#16232f" font-size="14">R4</text>
+  <rect x="196" y="65" width="74" height="28" fill="#fde8dc" stroke="#33506b" stroke-width="1.5"/>
+  <text x="233" y="84" text-anchor="middle" fill="#16232f" font-size="15">2</text>
+  <rect x="160" y="99" width="36" height="28" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="178" y="118" text-anchor="middle" fill="#16232f" font-size="14">R5</text>
+  <rect x="196" y="99" width="74" height="28" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="233" y="118" text-anchor="middle" fill="#16232f" font-size="15">0</text>
+  <rect x="160" y="133" width="36" height="28" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="178" y="152" text-anchor="middle" fill="#16232f" font-size="14">R6</text>
+  <rect x="196" y="133" width="74" height="28" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="233" y="152" text-anchor="middle" fill="#16232f" font-size="15">0</text>
+  <rect x="160" y="167" width="36" height="28" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="178" y="186" text-anchor="middle" fill="#16232f" font-size="14">R7</text>
+  <rect x="196" y="167" width="74" height="28" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="233" y="186" text-anchor="middle" fill="#16232f" font-size="15">0</text>
+  <rect x="35" y="215" width="36" height="28" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="53" y="234" text-anchor="middle" fill="#16232f" font-size="14">PC</text>
+  <rect x="71" y="215" width="74" height="28" fill="#fde8dc" stroke="#33506b" stroke-width="1.5"/>
+  <text x="108" y="234" text-anchor="middle" fill="#16232f" font-size="15">x3001</text>
+  <text x="35" y="270" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">PC: the address of the</text>
+  <text x="35" y="288" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">next instruction</text>
+  <text x="430" y="35" text-anchor="start" fill="#16232f" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">memory</text>
+  <text x="420" y="84" text-anchor="end" fill="#16232f" font-size="15">x3000</text>
+  <rect x="430" y="60" width="80" height="38" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="470" y="84" text-anchor="middle" fill="#16232f" font-size="15">x1725</text>
+  <text x="522" y="84" text-anchor="start" fill="#5a6975" font-size="14">ADD R3, R4, #5</text>
+  <text x="420" y="122" text-anchor="end" fill="#16232f" font-size="15">x3001</text>
+  <rect x="430" y="98" width="80" height="38" fill="#fde8dc" stroke="#33506b" stroke-width="1.5"/>
+  <text x="470" y="122" text-anchor="middle" fill="#16232f" font-size="15">x16C3</text>
+  <text x="522" y="122" text-anchor="start" fill="#5a6975" font-size="14">ADD R3, R3, R3</text>
+  <text x="420" y="160" text-anchor="end" fill="#16232f" font-size="15">x3002</text>
+  <rect x="430" y="136" width="80" height="38" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="470" y="160" text-anchor="middle" fill="#16232f" font-size="15">xF025</text>
+  <text x="522" y="160" text-anchor="start" fill="#5a6975" font-size="14">HALT</text>
+  <text x="420" y="198" text-anchor="end" fill="#16232f" font-size="15">x3003</text>
+  <rect x="430" y="174" width="80" height="38" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="470" y="198" text-anchor="middle" fill="#16232f" font-size="15">x0000</text>
+  <text x="522" y="198" text-anchor="start" fill="#5a6975" font-size="14"></text>
+  <text x="420" y="236" text-anchor="end" fill="#16232f" font-size="15">...</text>
+  <rect x="430" y="212" width="80" height="38" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="470" y="236" text-anchor="middle" fill="#16232f" font-size="15"></text>
+  <text x="522" y="236" text-anchor="start" fill="#5a6975" font-size="14"></text>
+  <path d="M145 229 L330 229 L330 117 L358 117" stroke="#b3400e" stroke-width="2" fill="none"/>
+  <text x="430" y="285" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">65,536 places. Each one has an</text>
+  <text x="430" y="303" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">address, and holds 16 bits.</text>
+</svg>

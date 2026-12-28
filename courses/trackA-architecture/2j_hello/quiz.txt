@@ -1,0 +1,17 @@
+# A2j: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py A2j
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. How many words of memory does   .STRINGZ "cat"   take?
+q1: FILLMEIN
+
+# q2. Which one puts the ADDRESS of a label into a register? (LD or LEA)
+q2: FILLMEIN
+
+# q3. The 0 at the end of a string was overwritten. What does PUTS do?
+#    a) it prints nothing   b) it goes on, and prints what's behind the string   c) it stops at the last letter
+q3: FILLMEIN
+
+# q4. Why does the string come after HALT?
+#    a) otherwise the CPU would run the letters as instructions   b) strings have to be at the end of memory   c) it's only prettier
+q4: FILLMEIN

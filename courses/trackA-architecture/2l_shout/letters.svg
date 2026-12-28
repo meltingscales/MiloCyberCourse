@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 180" width="700" height="180" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">The numbers of the characters</title>
+  <desc id="d">0 to 9 are 48 to 57. A to Z are 65 to 90. a to z are 97 to 122. A small letter is 32 more than its big one.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="700" height="180" rx="8" fill="#ffffff"/>
+  <rect x="158.8" y="70" width="59.39999999999998" height="40" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="162.8" y="96" text-anchor="start" fill="#16232f" font-size="16" font-weight="bold">0</text>
+  <text x="214.2" y="96" text-anchor="end" fill="#16232f" font-size="16" font-weight="bold">9</text>
+  <text x="158.8" y="130" text-anchor="middle" fill="#5a6975" font-size="14">48</text>
+  <text x="218.2" y="130" text-anchor="middle" fill="#5a6975" font-size="14">57</text>
+  <rect x="271.0" y="70" width="165.0" height="40" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="275.0" y="96" text-anchor="start" fill="#16232f" font-size="16" font-weight="bold">A</text>
+  <text x="432.0" y="96" text-anchor="end" fill="#16232f" font-size="16" font-weight="bold">Z</text>
+  <text x="271.0" y="130" text-anchor="middle" fill="#5a6975" font-size="14">65</text>
+  <text x="436.0" y="130" text-anchor="middle" fill="#5a6975" font-size="14">90</text>
+  <rect x="482.2" y="70" width="164.99999999999994" height="40" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="486.2" y="96" text-anchor="start" fill="#16232f" font-size="16" font-weight="bold">a</text>
+  <text x="643.1999999999999" y="96" text-anchor="end" fill="#16232f" font-size="16" font-weight="bold">z</text>
+  <text x="482.2" y="130" text-anchor="middle" fill="#5a6975" font-size="14">97</text>
+  <text x="647.1999999999999" y="130" text-anchor="middle" fill="#5a6975" font-size="14">122</text>
+  <path d="M40 110 L673.5999999999999 110" stroke="#33506b" stroke-width="2" fill="none"/>
+  <path d="M490.2 65 L490.2 40 L279.0 40" stroke="#b3400e" stroke-width="2" fill="none"/>
+  <path d="M279.0 40 L279.0 66" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <text x="384.6" y="32" text-anchor="middle" fill="#b3400e" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">32 less</text>
+  <text x="40" y="160" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">In between, and at both ends, there are other characters: space is 32, ! is 33, ? is 63.</text>
+</svg>

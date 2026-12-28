@@ -106,13 +106,18 @@ def parse_remember(readme: str) -> list[tuple[int, str, str]]:
     return [(int(n), _plain(q), _plain(a)) for n, q, a in _QUESTION.findall(section.group(1))] if section else []
 
 
+def lesson_page(root: Path, folder: str, iid: str) -> Path | None:
+    """The README of a lesson: 0a -> 0a_*/, and A2a -> 2a_*/ (tracks A to C and the parked courses kept their old folder names)."""
+    return next((page for prefix in (iid, iid[1:]) for page in (root / "courses" / folder).glob(f"{prefix}_*/README.md")), None)
+
+
 def load_course(root: Path) -> tuple[list[Question], dict[str, int]]:
     """Every review question in course order, and {lesson id: how many later lessons build on it}."""
     courses = tomllib.loads((root / "curriculum.toml").read_text(encoding="utf-8"))["course"]
     items = {i["id"]: (i, c) for c in courses for i in c.get("item", [])}
     pages = {}
     for iid, (_, course) in items.items():
-        for page in (root / "courses" / course["folder"]).glob(f"{iid}_*/README.md"):
+        if page := lesson_page(root, course["folder"], iid):
             pages[iid] = page
     questions = []
     for iid, page in pages.items():

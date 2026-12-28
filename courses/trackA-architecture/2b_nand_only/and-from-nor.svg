@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 240" width="700" height="240" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">AND, built only from NOR gates</title>
+  <desc id="d">A goes into both inputs of a NOR gate, which gives not A. B goes into both inputs of another one, which gives not B. Both results go into a third NOR gate, and its output is A AND B.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="700" height="240" rx="8" fill="#ffffff"/>
+  <text x="40" y="66" text-anchor="start" fill="#16232f" font-size="16">A</text>
+  <path d="M58 60 L110 60" stroke="#33506b" stroke-width="2" fill="none"/>
+  <path d="M156 45 L110 45 L110 75 L156 75" stroke="#33506b" stroke-width="2" fill="none"/>
+  <circle cx="110" cy="60" r="4" fill="#33506b"/>
+  <path d="M150 35 h12 q32 2 48 25 q-16 23 -48 25 h-12 q14 -25 0 -50 z" fill="#eef3f8" stroke="#16232f" stroke-width="2"/>
+  <circle cx="215" cy="60" r="5" fill="#ffffff" stroke="#16232f" stroke-width="2"/>
+  <text x="232" y="50" text-anchor="start" fill="#b3400e" font-size="14">not A</text>
+  <path d="M220 60 L330 60 L330 100 L405 100" stroke="#33506b" stroke-width="2" fill="none"/>
+  <text x="40" y="176" text-anchor="start" fill="#16232f" font-size="16">B</text>
+  <path d="M58 170 L110 170" stroke="#33506b" stroke-width="2" fill="none"/>
+  <path d="M156 155 L110 155 L110 185 L156 185" stroke="#33506b" stroke-width="2" fill="none"/>
+  <circle cx="110" cy="170" r="4" fill="#33506b"/>
+  <path d="M150 145 h12 q32 2 48 25 q-16 23 -48 25 h-12 q14 -25 0 -50 z" fill="#eef3f8" stroke="#16232f" stroke-width="2"/>
+  <circle cx="215" cy="170" r="5" fill="#ffffff" stroke="#16232f" stroke-width="2"/>
+  <text x="232" y="160" text-anchor="start" fill="#b3400e" font-size="14">not B</text>
+  <path d="M220 170 L330 170 L330 130 L405 130" stroke="#33506b" stroke-width="2" fill="none"/>
+  <path d="M400 90 h12 q32 2 48 25 q-16 23 -48 25 h-12 q14 -25 0 -50 z" fill="#eef3f8" stroke="#16232f" stroke-width="2"/>
+  <circle cx="465" cy="115" r="5" fill="#ffffff" stroke="#16232f" stroke-width="2"/>
+  <path d="M470 115 L530 115" stroke="#33506b" stroke-width="2" fill="none"/>
+  <text x="540" y="120" text-anchor="start" fill="#16232f" font-size="16">out = A AND B</text>
+  <text x="20" y="220" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">Step 1: turn A and B around.</text>
+  <text x="400" y="220" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">Step 2: NOR of the two.</text>
+</svg>

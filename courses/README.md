@@ -73,7 +73,7 @@ Everyday Windows automation, one useful script per lesson. No Python needed.
 - **F8.** Project: convert a folder of Word documents to Markdown, with an index spreadsheet
 - **F9.** The assessment: three scripts from an empty file, and 18 questions, in two versions
 
-### ✅ [trackA-architecture](trackA-architecture/README.md) (was course2-LC3-and-logisim)
+### ✅ [trackA-architecture](trackA-architecture/README.md) (opens after course5)
 
 - **A2a.** Logic gates in Logisim: AND, OR, NOT, XOR, NOR, NAND
 - **A2b.** Rebuild NOT, AND, OR, NOR and XOR from NAND gates only (NAND is universal)
@@ -87,6 +87,7 @@ Everyday Windows automation, one useful script per lesson. No Python needed.
 - **A2j.** LC-3: hello world (`.STRINGZ` + `PUTS`)
 - **A2k.** LC-3: largest number in an array (`LDR`, comparisons)
 - **A2l.** LC-3: SHOUT (keyboard input with `GETC`, uppercase, `OUT`)
+- **A2m.** The assessment: a circuit, a program and 18 questions, in two versions
 - Graded with headless Logisim-evolution (truth tables) and a small Python LC-3 assembler/simulator (`grader/lc3.py`).
 - Background material: https://github.com/meltingscales/cs-350/tree/master/Logisim (Logisim circuits from IIT ARC LC-3/C tutoring)
 - Ideas for later: subroutines + the stack (`JSR`/`RET`), a 4-bit ALU (ADD/AND/NOT + mux), building an LC-3 datapath in Logisim.

@@ -54,6 +54,12 @@ text = "Finish terminal foundations, assessment included (course1)"
 needs = ["course1"]
 
 [[achievement]]
+id = "down-to-the-gates"
+title = "Down to the gates"
+text = "Finish the architecture track, assessment included (trackA)"
+needs = ["trackA"]
+
+[[achievement]]
 id = "connected"
 title = "Connected"
 text = "Finish networks, assessment included (course2)"

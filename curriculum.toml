@@ -802,7 +802,7 @@ requires = []
 [[course]]
 id = "trackA"
 folder = "trackA-architecture"
-title = "Logic gates, Logisim and LC-3 assembly (old course2)"
+title = "Logic gates, Logisim and LC-3 assembly"
 group = "track"
 status = "ready"
 requires = ["course5"]
@@ -810,60 +810,91 @@ requires = ["course5"]
   [[course.item]]
   id = "A2a"
   title = "Logic gates in Logisim"
+  minutes = [30, 45]
+  recalls = ["0d", "3f"]
 
   [[course.item]]
   id = "A2b"
   title = "Everything from NAND"
   requires = ["A2a"]
+  minutes = [45, 75]
+  recalls = ["A2a", "0f"]
 
   [[course.item]]
   id = "A2c"
   title = "Half adder"
   requires = ["A2a"]
+  minutes = [20, 35]
+  recalls = ["A2a", "3a"]
 
   [[course.item]]
   id = "A2d"
   title = "Full adder"
   requires = ["A2c"]
+  minutes = [30, 50]
+  recalls = ["A2c", "A2a", "3b"]
 
   [[course.item]]
   id = "A2e"
   title = "4-bit ripple-carry adder"
   requires = ["A2d"]
+  minutes = [45, 75]
+  recalls = ["A2d", "A2c", "1c"]
 
   [[course.item]]
   id = "A2f"
   title = "Binary, hex, two's complement, hand-assembling LC-3"
+  minutes = [45, 70]
+  recalls = ["3f", "0b", "2b"]
 
   [[course.item]]
   id = "A2g"
   title = "LC-3: add"
   requires = ["A2f"]
+  minutes = [30, 45]
+  recalls = ["A2f", "0a", "1e"]
 
   [[course.item]]
   id = "A2h"
   title = "LC-3: subtract"
   requires = ["A2g"]
+  minutes = [25, 40]
+  recalls = ["A2g", "A2f", "3f"]
 
   [[course.item]]
   id = "A2i"
   title = "LC-3: multiply with a loop"
   requires = ["A2g"]            # ADD + a loop counter; no subtraction needed
+  minutes = [35, 60]
+  recalls = ["A2g", "A2f", "0d"]
 
   [[course.item]]
   id = "A2j"
   title = "LC-3: hello world"
   requires = ["A2f"]            # .STRINGZ + PUTS; no arithmetic needed
+  minutes = [25, 40]
+  recalls = ["A2f", "0c", "3g"]
 
   [[course.item]]
   id = "A2k"
   title = "LC-3: largest number in an array"
-  requires = ["A2h"]
+  requires = ["A2h", "A2i"]     # subtract to compare, and a loop
+  minutes = [45, 75]
+  recalls = ["A2h", "A2g", "3c"]
 
   [[course.item]]
   id = "A2l"
   title = "LC-3: SHOUT (GETC/OUT)"
-  requires = ["A2h", "A2j"]     # "subtract x20" is the 2h technique; output like 2j
+  requires = ["A2h", "A2i", "A2j"]     # "subtract x20" is the 2h technique; a loop like 2i; output like 2j
+  minutes = [45, 75]
+  recalls = ["A2j", "A2h", "2e"]
+
+  [[course.item]]
+  id = "A2m"
+  title = "The assessment"
+  requires = ["A2e", "A2i", "A2k", "A2l"]
+  minutes = [60, 120]
+  recalls = ["A2l", "A2i", "A2e"]
 
 [[course]]
 id = "trackB"

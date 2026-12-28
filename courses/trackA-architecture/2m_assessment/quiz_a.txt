@@ -1,0 +1,61 @@
+# A2m: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py A2m
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. A is 1 and B is 1. What does NAND give?
+q1: FILLMEIN
+
+# q2. Which gate gives 1 only when the inputs are different?
+q2: FILLMEIN
+
+# q3. How many rows does a truth table with 5 inputs have?
+q3: FILLMEIN
+
+# q4. You have only NAND gates. What do you connect to both inputs of one gate to get NOT A?
+q4: FILLMEIN
+
+# q5. How do you show that two circuits do the same job?
+#    a) count the gates   b) compare the colors of the wires   c) compare their truth tables
+q5: FILLMEIN
+
+# q6. What is 0110 + 0011 in binary? (4 bits)
+q6: FILLMEIN
+
+# q7. Which input does a full adder have that a half adder doesn't? (its name in your circuit)
+q7: FILLMEIN
+
+# q8. A 4-bit adder gets 1000 + 1000. What is S?
+q8: FILLMEIN
+
+# q9. What is x2F in decimal?
+q9: FILLMEIN
+
+# q10. What is the 4-bit two's complement number 1110 in decimal?
+q10: FILLMEIN
+
+# q11. Which register holds the address of the next instruction? (two letters)
+q11: FILLMEIN
+
+# q12. R1 is 4. What is in R1 after   ADD R1, R1, R1   , done twice?
+q12: FILLMEIN
+
+# q13. LC-3 has no instruction to subtract. Which two instructions make R2 negative? (as: X and Y)
+q13: FILLMEIN
+
+# q14. After   ADD R3, R3, #-1   R3 is -1. Which of these jumps?
+#    a) BRz   b) BRzp   c) BRn
+q14: FILLMEIN
+
+# q15. How does PUTS know where the string ends?
+#    a) at a word that is 0   b) at the first space   c) it knows the length
+q15: FILLMEIN
+
+# q16. R1 is x5000. Which address does   LDR R0, R1, #3   read?
+q16: FILLMEIN
+
+# q17. A is 65. Which number is F?
+q17: FILLMEIN
+
+# q18. What is the difference between a program and a process?
+#    a) none   b) a process is a program that is running   c) a program is always bigger
+q18: FILLMEIN

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 205" width="640" height="205" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">The string cat in memory</title>
+  <desc id="d">PET is the name of address x3003. There is 99, the number of c. Then 97 for a, 116 for t, and 0 for the end. LEA gives the address x3003, LD gives the value 99.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="640" height="205" rx="8" fill="#ffffff"/>
+  <text x="197" y="40" text-anchor="middle" fill="#5a6975" font-size="14">x3003</text>
+  <rect x="150" y="50" width="95" height="45" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="197" y="78" text-anchor="middle" fill="#16232f" font-size="16" font-weight="bold">99</text>
+  <text x="197" y="118" text-anchor="middle" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif">c</text>
+  <text x="292" y="40" text-anchor="middle" fill="#5a6975" font-size="14">x3004</text>
+  <rect x="245" y="50" width="95" height="45" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="292" y="78" text-anchor="middle" fill="#16232f" font-size="16" font-weight="bold">97</text>
+  <text x="292" y="118" text-anchor="middle" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif">a</text>
+  <text x="387" y="40" text-anchor="middle" fill="#5a6975" font-size="14">x3005</text>
+  <rect x="340" y="50" width="95" height="45" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="387" y="78" text-anchor="middle" fill="#16232f" font-size="16" font-weight="bold">116</text>
+  <text x="387" y="118" text-anchor="middle" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif">t</text>
+  <text x="482" y="40" text-anchor="middle" fill="#5a6975" font-size="14">x3006</text>
+  <rect x="435" y="50" width="95" height="45" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="482" y="78" text-anchor="middle" fill="#16232f" font-size="16" font-weight="bold">0</text>
+  <text x="482" y="118" text-anchor="middle" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif">the end</text>
+  <text x="20" y="78" text-anchor="start" fill="#16232f" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">PET</text>
+  <path d="M60 72 L145 72" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <text x="20" y="155" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">LEA R0, PET</text>
+  <text x="150" y="155" text-anchor="start" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif">R0 = x3003, the address. That&#x27;s what PUTS wants.</text>
+  <text x="20" y="185" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">LD R0, PET</text>
+  <text x="150" y="185" text-anchor="start" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif">R0 = 99, the value there. That&#x27;s what OUT wants.</text>
+</svg>

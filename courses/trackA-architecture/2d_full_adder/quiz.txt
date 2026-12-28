@@ -1,0 +1,15 @@
+# A2d: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py A2d
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What is 1 + 1 + 1 in binary?
+q1: FILLMEIN
+
+# q2. A is 1, B is 0 and Cin is 1. What is S?
+q2: FILLMEIN
+
+# q3. And what is Cout?
+q3: FILLMEIN
+
+# q4. Can both half adders inside a full adder give a carry at the same time? (yes or no)
+q4: FILLMEIN

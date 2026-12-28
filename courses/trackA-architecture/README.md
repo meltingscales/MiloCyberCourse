@@ -2,17 +2,25 @@
 
 [README](../../README.md) › [Courses](../README.md) › **trackA-architecture**
 
-> **Later track** (see the [course list](../README.md)). This was course2-LC3-and-logisim. It is optional, and you can start it once you have finished course5-pythonFromZero,
-> and it still works and is still graded. Item IDs in the grader now start with `A` (e.g. `A2g`).
+> **Later track** (see the [course list](../README.md)). It's optional, and you can start it once you have finished course5-pythonFromZero.
+> Lesson ids start with `A`: the folder `2a_gates` is lesson **A2a**, and you check it with `py check.py A2a`.
 
 Every program you've written runs on billions of transistors arranged into **logic gates**.
-In this course you build the gates yourself, combine them into circuits that add numbers,
+In this track you build the gates yourself, combine them into circuits that add numbers,
 then program **LC-3**: a small, complete computer used in universities to teach how CPUs actually work.
 Once you know what the machine does, reverse engineering, exploits, and C pointers stop being magic.
 
-```bash
-pytest grader/test_trackA_architecture.py
+**Before you start:** [course3](../course3-securityFoundations/README.md) for the "Remember?" questions, and course5 (Python) for loops and `if`, which come back here one level down.
+**Total time:** about 8–14 hours, over several sessions.
+
+```mermaid
+flowchart LR
+    G["A2a, A2b<br>gates"] --> AD["A2c–A2e<br>adders"] --> Z["A2m<br>assessment"]
+    N["A2f<br>numbers in bits"] --> P["A2g–A2i<br>calculate, loop"] --> L["A2k, A2l<br>arrays, keyboard"] --> Z
+    N --> H["A2j<br>Hello, LC-3!"] --> L
 ```
+
+In words: there are two ways in. The gates (A2a to A2e) and the programs (A2f to A2l) don't need each other, so you can start with the one you like better. The assessment needs both.
 
 ## Setup
 
@@ -30,30 +38,22 @@ LC3Tools <https://github.com/chiragsakhuja/lc3tools/releases>. In a pinch there'
 
 ## Part 1: Logisim (2a–2e)
 
-Each `.circ` file already has its **input and output pins placed and labeled**. Open it in Logisim-evolution,
-add gates, wire them up, and **File → Save**. Don't rename the pins: the grader finds them by label.
-Use the hand tool (poke tool) to click inputs and watch the outputs change.
+Each `.circ` file already has its **input and output pins placed and labeled**. You add the gates and the wires.
 The grader runs every combination of inputs and compares your outputs with the reference circuit.
 
-| Item | File | Build |
-|---|---|---|
-| 2a | `2a_gates/gates.circ` | One output per gate: AND, OR, NOT_A, XOR, NOR, NAND (use Logisim's built-in gates) |
-| 2b | `2b_nand_only/nand_only.circ` | NOT_A, AND, OR, NOR, XOR again, but using **only NAND gates**. NAND is "universal": every other gate (so every computer) can be built from it. |
-| 2c | `2c_half_adder/half_adder.circ` | Half adder: add bits A + B → sum S and carry C |
-| 2d | `2d_full_adder/full_adder.circ` | Full adder: A + B + Cin → S, Cout. Hint: two half adders + an OR. Bonus: build 2c as a *subcircuit* (Project → Add Circuit) and reuse it. |
-| 2e | `2e_adder4/adder4.circ` | 4-bit ripple-carry adder: 4-bit A + 4-bit B + Cin → 4-bit S, Cout. Chain four full adders; use **Splitters** to break a 4-bit wire into bits. |
+| # | Lesson | You'll build | Time |
+|---|--------|--------------|------|
+| A2a | [Logic gates](2a_gates/README.md) | one output for each gate, and your first truth table | 30–45 min |
+| A2b | [Everything from NAND](2b_nand_only/README.md) | the same outputs with only one kind of gate | 45–75 min |
+| A2c | [The half adder](2c_half_adder/README.md) | a circuit that adds two bits | 20–35 min |
+| A2d | [The full adder](2d_full_adder/README.md) | one that adds three, built from parts | 30–50 min |
+| A2e | [Adding whole numbers](2e_adder4/README.md) | a 4-bit adder, and an overflow | 45–75 min |
 
-The adders must be built from gates: the grader rejects Logisim's built-in Adder component.
+These six gates are all you need:
 
-### The gates (2a)
+![The symbols of the six gates: AND, OR and NOT in the first row, NAND, NOR and XOR in the second](2a_gates/gates.svg)
 
-A gate gets bits on the left, and gives one bit on the right:
-
-![The symbols of the six gates: AND, OR and NOT in the first row, NAND, NOR and XOR in the second](gates.svg)
-
-In words: AND gives 1 when both inputs are 1. OR gives 1 when at least one is. XOR gives 1 when they're different. NOT has one input, and turns it around. The **small circle** at an output also means "turned around", so NAND is an AND with a NOT behind it, and NOR is an OR with a NOT behind it.
-
-A **truth table** has one row for every possible input, and shows what comes out. For all six gates:
+In words: AND gives 1 when both inputs are 1. OR gives 1 when at least one is. XOR gives 1 when they're different. NOT turns its input around, and so does the small circle at an output. Their **truth table**, with one row for every possible input:
 
 | A | B | AND | OR | NOT_A | NAND | NOR | XOR |
 |---|---|---|---|---|---|---|---|
@@ -62,66 +62,11 @@ A **truth table** has one row for every possible input, and shows what comes out
 | 1 | 0 | 0 | 1 | 0 | 1 | 0 | 1 |
 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
 
-Read it row by row. The third one says: when A is 1 and B is 0, then AND gives 0, OR gives 1, NOT_A gives 0, and so on. Two inputs have 4 rows (2 × 2), and three inputs have 8. In Logisim, click the inputs with the poke tool, and compare your circuit with every row.
+And this is where it goes, four full adders in a row:
 
-### Gates behind gates (2b)
+![Four full adders in a row. Each gets two bits from above and gives one sum bit below. The carry goes from right to left, from Cin to Cout](2e_adder4/ripple.svg)
 
-When the output of one gate goes into the next one, give the wire between them a name, and its own column in the table:
-
-![A and B go into an AND gate. Its output, the wire m, goes into a NOT gate. One NAND gate does the same.](combine.svg)
-
-| A | B | m = A AND B | out = NOT m |
-|---|---|---|---|
-| 0 | 0 | 0 | 1 |
-| 0 | 1 | 0 | 1 |
-| 1 | 0 | 0 | 1 |
-| 1 | 1 | 1 | 0 |
-
-In words: the last column is the same as the column NAND above. **Two circuits with the same truth table do the same job**, whatever is inside. That's the whole idea of 2b: find circuits made only of NAND gates that have the same columns as NOT_A, AND, OR, NOR and XOR.
-
-Where to begin? With NOT_A. You have a gate with two inputs, and only one input A. What could you connect to the second one? Try it, and look at the table. You can use what you've built for the next one.
-
-### Adding (2c, 2d, 2e)
-
-You add binary numbers like on paper, column by column, from the right. In binary, 1 + 1 is `10`: write 0, carry 1.
-
-![0110 plus 0011 in columns, with the carries on top. The last column has two numbers, and the others have three because of the carry](columns.svg)
-
-In words: in the last column there are only two bits to add. In every other column there can be a third one: the carry from the right. So you need two kinds of adder. From outside, they look like this:
-
-![Two boxes. The half adder has the inputs A and B and the outputs S and C. The full adder has the inputs A, B and Cin and the outputs S and Cout](adders.svg)
-
-In words: S is the bit that you write down, and C (or Cout, "carry out") is the bit that you carry to the next column. Cin ("carry in") is the one that came from the right.
-
-**The truth table first, then the circuit.** Copy these two on paper, and fill in the rest. The half adder:
-
-| A | B | A + B | C | S |
-|---|---|---|---|---|
-| 0 | 0 | 0 | 0 | 0 |
-| 0 | 1 | 1 | ? | ? |
-| 1 | 0 | 1 | ? | ? |
-| 1 | 1 | 2, in binary `10` | ? | ? |
-
-The full adder:
-
-| A | B | Cin | how many ones? | Cout | S |
-|---|---|---|---|---|---|
-| 0 | 0 | 0 | 0 | 0 | 0 |
-| 0 | 0 | 1 | ? | ? | ? |
-| 0 | 1 | 0 | ? | ? | ? |
-| 0 | 1 | 1 | ? | ? | ? |
-| 1 | 0 | 0 | ? | ? | ? |
-| 1 | 0 | 1 | ? | ? | ? |
-| 1 | 1 | 0 | ? | ? | ? |
-| 1 | 1 | 1 | 3, in binary `11` | 1 | 1 |
-
-Then look at one output column at a time, and compare it with the table of the six gates. For the half adder, you'll find both columns there.
-
-For 2e, one full adder for each column, and every carry goes to the next one:
-
-![Four full adders in a row. Each gets two bits from above and gives one sum bit below. The carry goes from right to left, from Cin to Cout](ripple.svg)
-
-In words: the adder on the right gets A0, B0 and Cin, the lowest bits. Its carry goes to its left neighbour, and so on, until the last one gives Cout. The carry "ripples" through, so this is called a ripple-carry adder. In the file, A and B are one thick wire of 4 bits each. A **Splitter** (in the folder *Wiring*) takes such a wire apart into bits 0 to 3, and another one puts S together again.
+In words: each box adds one column of two binary numbers, and hands its carry to the box on its left. Everything in the boxes is made of the six gates above.
 
 Learning:
 * Logisim-evolution has a built-in tutorial: **Help → Tutorial**
@@ -132,32 +77,34 @@ Learning:
 
 ## Part 2: numbers (2f)
 
-`2f_numbers/numbers_quiz.py`: binary, hex, two's complement, and reading/writing LC-3 machine code by hand.
+| # | Lesson | You'll learn | Time |
+|---|--------|--------------|------|
+| A2f | [Numbers in bits](2f_numbers/README.md) | binary, hex, negative numbers, and how an instruction becomes a number | 45–70 min |
 
 ## Part 3: LC-3 assembly (2g–2l)
 
 LC-3 has 8 registers (R0–R7), 65,536 words of memory, and just 15 instructions.
-Programs start at `x3000`. The grader sets up registers (and memory or keyboard input), runs your program
-until `HALT`, then checks the result.
+The grader sets up registers (and memory or keyboard input), runs your program until `HALT`, then checks the result.
 
-| Item | File | Task |
-|---|---|---|
-| 2g | `2g_add/add.asm` | R0 = R1 + R2 (one instruction!) |
-| 2h | `2h_subtract/subtract.asm` | R0 = R1 − R2 with no SUB instruction (two's complement) |
-| 2i | `2i_multiply/multiply.asm` | R0 = R1 × R2 with a loop |
-| 2j | `2j_hello/hello.asm` | Print `Hello, LC-3!` with `.STRINGZ` + `PUTS` |
-| 2k | `2k_max/max.asm` | Largest number in an array in memory (`LDR`, loops, comparisons) |
-| 2l | `2l_shout/shout.asm` | Read keys with `GETC`, echo them in UPPERCASE with `OUT` |
+| # | Lesson | Your program | Time |
+|---|--------|--------------|------|
+| A2g | [Your first LC-3 program](2g_add/README.md) | adds two numbers, with one instruction | 30–45 min |
+| A2h | [Subtracting without SUB](2h_subtract/README.md) | R1 - R2, although there's no such instruction | 25–40 min |
+| A2i | [A loop, and a multiplication](2i_multiply/README.md) | R1 × R2 with a loop | 35–60 min |
+| A2j | [Hello, LC-3!](2j_hello/README.md) | prints a text | 25–40 min |
+| A2k | [The largest number in an array](2k_max/README.md) | goes through numbers in memory | 45–75 min |
+| A2l | [SHOUT](2l_shout/README.md) | reads the keyboard, and answers in capitals | 45–75 min |
+| A2m | [The assessment](2m_assessment/README.md) | a circuit, a program and 18 questions, in two versions | 60–120 min |
 
 Two ways to run your code:
 
 * **LC3Tools** (GUI): open the `.asm`, click *Assemble*, switch to the *Simulator*, double-click registers to set them,
-  and **step one instruction at a time**. It's the 1d debugger lesson again, but at the CPU level.
+  and **step one instruction at a time**. It's what a debugger does, but at the CPU level.
 * **The grader's own simulator** (command line):
   ```bash
-  python grader/lc3.py run courses/trackA-architecture/2g_add/add.asm --set R1=3 --set R2=4
-  python grader/lc3.py run courses/trackA-architecture/2i_multiply/multiply.asm --set R1=6 --set R2=7 --trace
-  python grader/lc3.py asm courses/trackA-architecture/2g_add/add.asm      # see the machine code
+  py grader/lc3.py run courses/trackA-architecture/2g_add/add.asm --set R1=3 --set R2=4
+  py grader/lc3.py run courses/trackA-architecture/2i_multiply/multiply.asm --set R1=6 --set R2=7 --trace
+  py grader/lc3.py asm courses/trackA-architecture/2g_add/add.asm      # see the machine code
   ```
 
 Learning:
@@ -168,8 +115,12 @@ Learning:
 * Overview: <https://en.wikipedia.org/wiki/Little_Computer_3>
 * LC3Tools docs and source: <https://github.com/chiragsakhuja/lc3tools>
 
+**Mentor checkpoint (suggested):** after A2m, show your 4-bit adder and your SHOUT program, and explain one of them from start to end.
+
 ## Connects to
 
-* 2f (binary, hex, two's complement) is the bottom layer under F4's "text vs numbers" and trackB's bytes and null byte.
-* 2i's loop and 2k's array are the same ideas as loops and lists in Python (course5) and PowerShell (trackF), one level down.
+* A2f (binary, hex, two's complement) is the bottom layer under F4's "text vs numbers" and trackB's bytes and null byte.
+* A2e's overflow, A2j's 0 at the end of a string and A2k's pointers are what goes wrong in trackB: reading or writing past the end.
+* A2a's XOR and A2f's bits are the tools of [trackE](../trackE-crypto/README.md) (E3, E7, E8).
+* A2i's loop and A2k's array are the same ideas as loops and lists in Python (course5) and PowerShell (trackF), one level down.
 * The [concept map](../../docs/CONCEPT-MAP.md) shows every link between courses.

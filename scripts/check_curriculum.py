@@ -128,7 +128,8 @@ def main() -> int:
             elif r not in prior:
                 err(f"item {iid}: recalls {r}, which doesn't come before it (not reachable through `requires`)")
         if recalls:
-            readmes = sorted((ROOT / "courses" / folder).glob(f"{iid}_*/README.md"))
+            # A2a -> 2a_*/: tracks A to C kept their old folder names
+            readmes = [p for prefix in (iid, iid[1:]) for p in (ROOT / "courses" / folder).glob(f"{prefix}_*/README.md")]
             if readmes and "## Remember?" not in readmes[0].read_text(encoding="utf-8"):
                 err(f"item {iid}: {readmes[0].relative_to(ROOT).as_posix()} has no \"## Remember?\" section")
 

@@ -1,0 +1,16 @@
+# A2h: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py A2h
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What is NOT 0011? (4 bits)
+q1: FILLMEIN
+
+# q2. What is -7 in 4-bit two's complement?
+q2: FILLMEIN
+
+# q3. R2 is 9. Which number is in R1 after   NOT R1, R2 ?
+q3: FILLMEIN
+
+# q4. Why do you use R3 for the minus number, and not R2 itself?
+#    a) R2 is slower   b) the old value of R2 would be lost   c) NOT doesn't work on R2
+q4: FILLMEIN

@@ -37,19 +37,19 @@ they ask about has passed (`grader/recall.py`).
 | **Shells and terminals** | 1a, 1g | trackF (PowerShell scripts), trackB (bash in WSL), 8a, 8c (pipes) | – |
 | **Local vs remote** | 0c | 2a (clients and servers), 2b (localhost), 6k (SSH keys), 6b (commit isn't push), 6h (clone, fetch, pull), 8l | – |
 | **Automation: write it once, run it often** | 1a ("why type?") | F1 (scripts), every trackF and p4 item, 8h, 8j | course9 |
-| **Variables, conditions, loops** | F1, F3 (PowerShell) | p1a–p1f (Python), A2i (a loop in assembly), C6 (loops over data structures), 8h (shell variables) | course5: one lesson each, with "you met this in F3" links |
+| **Variables, conditions, loops** | F1, F3 (PowerShell) | p1a–p1f (Python), A2i (a loop in assembly), A2l (is it in the range?), C6 (loops over data structures), 8h (shell variables) | course5: one lesson each, with "you met this in F3" links |
 | **Functions** | F8 | p1f, B3 (C functions), C6 (methods) | course5 |
 | **Records: objects, rows, structs** | F2, F4 | p4b (dicts), p4g (DataFrame rows), C6b (tuples), B3f (structs) | course5 (dicts) |
 | **Tables, CSV and spreadsheets** | F4, F5, G1 | G4 and G5 (joining tables), p4a, p4b, p4g (pandas), p4i (Excel), p4j (cleanup) | course9 |
 | **Grouping and summarising** | F5 | F6 (count per account), p4c (top attackers), p4d, p4g (`groupby`), G3 (`GROUP BY`), G8, G9 (per trip, then per boat), 8c (`sort \| uniq -c`) | course9 |
-| **Text vs numbers (data types)** | F4 (`[int]` on CSV text) | p1b (types), p1e (`input()` gives text), A2f (binary, two's complement), B3c (bytes, the null byte), G7 (`CAST`) | course5 |
+| **Text vs numbers (data types)** | F4 (`[int]` on CSV text) | p1b (types), p1e (`input()` gives text), A2f (binary, two's complement), A2j (letters are numbers), B3c (bytes, the null byte), G7 (`CAST`) | course5 |
 | **Missing values** | G2 (`NULL`) | G5 (rows without a match), G8 (unpaid jobs, cars still in the shop), G9 (trips without a report), G11 (computers without a patch), p4j (cleanup) | course5 (`None`), course9 |
 | **What should be there but isn't** | G5 (`LEFT JOIN`) | G9 (missing reports), G11 (missing patches: every pair first), 7e (a file that's gone), 8m (a list of questions) | – |
 | **Ids that point at things** | 0d (PID) | G4 (primary and foreign keys), B3 (pointers), C6 (linked structures), 7i (CVE numbers) | course5 |
 | **Logs and detection** | 0f (reading messages), F6 (event 4625) | 3j (who, what, when, from where), G10 (login audit), p4c (web access log), p4d (SSH brute force), 7g (a whole week), 7k, 8c, 8k (`auth.log`), 8n | – |
 | **Passwords and authentication** | 0e (accounts), F6 (brute force) | G10 (guessed passwords, spraying, accounts of leavers), p4e (leaked passwords), 6k (keys instead of passwords), 3g (salts, guessing, MFA), E9 (trying every key), 7c (counting possibilities), 7f (401), 8l (keys only) | – |
 | **Encodings and file formats** | 0b, F7 (zip, XML) | A2f (binary/hex), B3c, the UTF-16 note in 1d, 3f (encoding vs hashing vs encryption), E3 (letters as bits) | course5 (text and bytes) |
-| **Memory and data structures** | p1b (lists) | C6a (dynamic array), A2k (an array in LC-3), B3b (`malloc`), B3e (overflowing a buffer) | course5 (lists) |
+| **Memory and data structures** | p1b (lists) | C6a (dynamic array), A2g (registers and memory), A2k (an array in LC-3), B3b (`malloc`), B3e (overflowing a buffer) | course5 (lists) |
 | **Addresses: who is this?** | 2b (private or public), 2c (same network?) | 2h (firewall rules), 2j, F6 and G10 (source addresses in a log), p4c, p4d, 7g (inside or outside), 8c, 8i (127.0.0.1 or 0.0.0.0), 8k | – |
 | **Reading a name or link** | 2d (from the right) | 2g (certificates are about names), 3h, p4l (phishing triage), 7a, 7d (whose certificate?) | course9 |
 | **Ports and listening programs** | 2e | 2h, 2j, 6k (SSH, port 22), 8i, 8m | – |
@@ -65,7 +65,11 @@ they ask about has passed (`grader/recall.py`).
 | **Easy one way, hard the other way** | 3f (a hash has no way back), E1 | E4 (which power?), E6 (factoring) | trackE's Python part |
 | **Patterns that shine through** | E2 (counting letters) | E6 (why padding), E10 (ECB, collisions) | trackE's Python part |
 | **Few possibilities = quickly guessed** | F6, 3g | E2 (25 shifts), E6 (small primes), E9 (56 bits), 7c | course9 |
-| **Bits and XOR** | E3 | E7, E8, A2 (gates), B3 | trackE's Python part |
+| **Bits and XOR** | E3, A2a (gates) | E7, E8, A2b, A2c (adding), A2f, B3 | trackE's Python part |
+| **Address or value?** | A2j (`LEA` and `LD`), A2k (a pointer) | B3 (pointers in C), B3e, C6 (linked structures) | – |
+| **When it doesn't fit: overflow, a missing end** | A2e (carry out), A2j (the 0 at the end) | B3c (the null byte), B3e (a buffer overflow) | – |
+| **Test the edges: 0, one, the biggest** | A2i (a loop with 0 rounds) | A2k, A2l (the borders of a range) | course5 |
+| **Build it from parts that work** | A2b, A2d (a circuit as a box) | A2e, F8 (functions) | course5 |
 | **A record of when all is well** | 3j (know what's normal) | 7e (a baseline of hashes), 7g, 8m | course9 |
 | **Clocks and time zones** | 7j | 7k, 8k, 8n | course9 |
 | **A history that remembers: who, when, why** | 6a | 6e (undo without hiding), 6j (deleted isn't gone), 6l, 8m (settings in Git) | course9 |

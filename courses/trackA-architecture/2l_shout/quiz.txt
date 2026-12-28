@@ -1,0 +1,16 @@
+# A2l: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py A2l
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. a is 97. Which number is d?
+q1: FILLMEIN
+
+# q2. What do you subtract from a small letter to get the big one? (decimal)
+q2: FILLMEIN
+
+# q3. Why can't you write   ADD R0, R0, #-97 ?
+#    a) R0 can't be negative   b) ADD can't subtract   c) -97 doesn't fit into the 5 bits after #
+q3: FILLMEIN
+
+# q4. Does GETC show the typed character on the screen? (yes or no)
+q4: FILLMEIN

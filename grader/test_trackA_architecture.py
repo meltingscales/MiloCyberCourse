@@ -3,7 +3,7 @@ import random
 import pytest
 
 import logisim
-from helpers import check_quiz, learner, reference
+from helpers import check_answers, check_assessment, check_quiz, either, has_fillmein, learner, reference
 from lc3 import AsmError, LC3Error, run_source, signed
 
 C = "trackA-architecture"
@@ -141,14 +141,19 @@ def test_A2j_hello():
 
 @pytest.mark.item(C, "A2k", "LC-3: array max", files=[MAX])
 def test_A2k_max():
+    compare_arrays(MAX)
+
+
+def compare_arrays(rel):
+    """R1 = where the numbers are, R2 = how many. Compares R0 for several arrays."""
     rng = random.Random(3)
     arrays = [[5], [1, 9, 3], [-4, -2, -9], [0, -1], [7, 7, 7]] + \
              [[rng.randint(-3000, 3000) for _ in range(rng.randint(1, 20))] for _ in range(8)]
     for values in arrays:
         memory = {0x4000 + i: v for i, v in enumerate(values)}
         regs = {1: 0x4000, 2: len(values)}
-        expected = signed(run(MAX, "ref", regs=regs, memory=memory).reg[0])
-        got = signed(run(MAX, "mine", regs=regs, memory=memory).reg[0])
+        expected = signed(run(rel, "ref", regs=regs, memory=memory).reg[0])
+        got = signed(run(rel, "mine", regs=regs, memory=memory).reg[0])
         assert got == expected, f"array {values}: R0 should be {expected}, got {got}"
 
 
@@ -158,3 +163,45 @@ def test_A2l_shout(text):
     expected = run(SHOUT, "ref", stdin=text).out
     got = run(SHOUT, "mine", stdin=text).out
     assert got == expected, f"typing {text!r} should print {expected!r}, printed {got!r}"
+
+
+# ---------------- the quick quiz of each lesson (2f's exercise is one already) ----------------
+LESSONS = ["2a_gates", "2b_nand_only", "2c_half_adder", "2d_full_adder", "2e_adder4", "2g_add", "2h_subtract", "2i_multiply",
+           "2j_hello", "2k_max", "2l_shout"]
+
+
+@pytest.mark.parametrize("rel", [
+    pytest.param(f"{P}/{lesson}/quiz.txt", id="A" + lesson[:2], marks=pytest.mark.item(C, f"A{lesson[:2]}", "quick quiz", files=[f"{P}/{lesson}/quiz.txt"]))
+    for lesson in LESSONS])
+def test_A_quiz(note, rel):
+    note(f"{check_answers(rel)} answers correct")
+
+
+# ---------------- 2m: the assessment ----------------
+A2M = f"{P}/2m_assessment"
+
+
+def reread(rel, lessons, check):
+    """Run check(rel), and put the lessons to reread in front of its message once the learner has written something."""
+    try:
+        check(rel)
+    except (AssertionError, pytest.fail.Exception) as err:
+        pytest.fail(("" if has_fillmein(rel) else f"Worth rereading: {lessons}. ") + str(err), pytrace=False)
+
+
+@pytest.mark.item(C, "A2m", "assessment: circuit", files=[f"{A2M}/a1_select.circ"], retake=[f"{A2M}/b1_alarm.circ"])
+def test_A2m_circuit(note):
+    def grade(rel):
+        forbid(rel)
+        compare_circuits(rel)
+    either(note, lambda rel: reread(rel, "A2a, A2b", grade), f"{A2M}/a1_select.circ", f"{A2M}/b1_alarm.circ")
+
+
+@pytest.mark.item(C, "A2m", "assessment: program", files=[f"{A2M}/a2_sum_positive.asm"], retake=[f"{A2M}/b2_count_negative.asm"])
+def test_A2m_program(note):
+    either(note, lambda rel: reread(rel, "A2i, A2k", compare_arrays), f"{A2M}/a2_sum_positive.asm", f"{A2M}/b2_count_negative.asm")
+
+
+@pytest.mark.item(C, "A2m", "assessment: questions", files=[f"{A2M}/quiz_a.txt"], retake=[f"{A2M}/quiz_b.txt"])
+def test_A2m_quiz(note):
+    either(note, check_assessment, f"{A2M}/quiz_a.txt", f"{A2M}/quiz_b.txt")

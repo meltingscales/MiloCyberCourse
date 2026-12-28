@@ -1,0 +1,16 @@
+# A2c: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py A2c
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What is 1 + 1 in binary?
+q1: FILLMEIN
+
+# q2. What is 0011 + 0001 in binary? (4 bits)
+q2: FILLMEIN
+
+# q3. Which output of the half adder goes to the next column? (S or C)
+q3: FILLMEIN
+
+# q4. Why is it called HALF an adder?
+#    a) it has no input for a carry from the right   b) it only works half of the time   c) it only adds even numbers
+q4: FILLMEIN

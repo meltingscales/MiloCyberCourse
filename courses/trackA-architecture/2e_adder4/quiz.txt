@@ -1,0 +1,16 @@
+# A2e: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py A2e
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. How many full adders do you need for two numbers of 8 bits?
+q1: FILLMEIN
+
+# q2. A 4-bit adder calculates 1111 + 0001 (Cin is 0). What is S?
+q2: FILLMEIN
+
+# q3. And what is Cout?
+q3: FILLMEIN
+
+# q4. Which full adder has to wait the longest until its result is right?
+#    a) the one for the lowest bits   b) all wait equally long   c) the one for the highest bits
+q4: FILLMEIN
