@@ -99,7 +99,7 @@ them after `course0`–`course9`.
 | `trackB-C`                    | `course3-C`                | Moved in Phase 0, kept whole (C, memory, exploitation) |
 | `trackC-dataStructures`       | `course6-dataStructures`   | Moved in Phase 0, kept whole                    |
 | `trackD-webSecurity`          | README ideas: DjangoGirls, bWAPP | 🚧 stub                                   |
-| `trackE-crypto`               | README ideas: cryptopals, TLS/SSL basics | 🚧 stub                           |
+| `trackE-crypto`               | Owner idea 2026-12-28 (by hand); README ideas: cryptopals, TLS/SSL basics | ✅ by-hand part (E1–E11), opens after course3. 🚧 Python part, after course5 |
 | `trackF-powershell`           | new (owner request 2026-12-19)  | ✅ F1–F8. Opens after course1, not course5: it needs no Python |
 | `trackG-sql`                  | new (owner request 2026-12-27)  | ✅ ready (G1–G12): see [Phase 6b](#phase-6b-trackg-sql). Opens after course1: it needs no Python |
 | `trackH+`                     | `courses/README.md` "ideas for future tracks": Docker, VMs, Android, CWE classification, HTB, local LLMs, ... | 🚧 assign letters as each one is started |
@@ -401,14 +401,15 @@ flowchart LR
 - [x] G12 course assessment. SQL *injection* belongs to `trackD-webSecurity`, which can then assume this track.
 
 ### Phase 6c: trackE crypto
-*(Owner idea 2026-12-28, not started.)* First by hand, then in Python. The by-hand part needs no programming, so it can open after course3 (3f teaches encoding, hashing and keys); the Python part after course5.
+*(Owner idea 2026-12-28. The by-hand part is built: E1–E11.)* First by hand, then in Python. The by-hand part needs no programming, so it can open after course3 (3f teaches encoding, hashing and keys); the Python part after course5.
 
-- [ ] **By hand, on paper or in a spreadsheet:** counting with remainders (a clock), Caesar and XOR; Diffie–Hellman with small numbers; **RSA with tiny primes**: choose p and q, work out n, φ(n) and the private key d,
+- [x] E1–E6 **By hand, on paper or in a spreadsheet:** counting with remainders (a clock), Caesar and XOR; Diffie–Hellman with small numbers; **RSA with tiny primes**: choose p and q, work out n, φ(n) and the private key d,
       encrypt a number, decrypt it, then break a classmate's key by factoring n, which shows why real primes are huge.
-- [ ] **DES rounds by hand:** one or two Feistel rounds of *simplified* DES (8-bit blocks, 10-bit key), checked step by step by the grader; then why DES itself is dead (56-bit keys), and what AES does differently.
+- [x] E7–E10 **DES rounds by hand:** one or two Feistel rounds of *simplified* DES (8-bit blocks, 10-bit key), checked step by step by the grader; then why DES itself is dead (56-bit keys), and what AES does differently.
 - [ ] **In Python:** [cryptopals](https://cryptopals.com/) set 1, then set 2: each lesson teaches the idea first and links to the challenge instead of copying its text. Our own test data for the grader.
-- [ ] Every lesson says it plainly: made by hand is for learning, never for real secrets.
-- [ ] An assessment in two versions. Generated numbers, so a retake is always fresh.
+- [x] The track page, E6 and E9 say it plainly: made by hand is for learning, never for real secrets.
+- [x] E11: an assessment in two versions (15 calculations, 15 questions). For more practice, `py by_hand.py practice <topic>` asks a new question each time.
+- [x] Real attacks scaled down, inspired by the owner's [WhyIsMyCipherVulnerableBro.rs](https://github.com/meltingscales/WhyIsMyCipherVulnerableBro.rs): letter frequencies (E2), Logjam (E4), FREAK (E6), SWEET32 (E10). In the Python part, learners could run that program next to their own code.
 
 ### Phase 7: skill tree and motivation *(addendum patch 04)*
 All of it lives in the **CLI** (owner decision 2026-12-27), as part of the progress map: an XP bar, the level, today's quest and new badges after `py check.py`, and the same on the "My answers" HTML page (owner request 2026-12-27).
@@ -502,6 +503,7 @@ It's Milo's **highest-priority learning feature**, so it is part of Phase 1b.
 
 | Date       | Decision | By |
 |------------|----------|----|
+| 2026-12-28 | trackE's by-hand part built (E1–E11). Answers are plain text, checked step by step; `by_hand.py` shows every step of a calculation, so learners can find their own mistake. The track counts as ready now; the Python part will be added as later items that require course5. | Claude, for Henry |
 | 2026-12-28 | trackE gets a by-hand part (RSA with tiny primes, simplified DES rounds) before cryptopals. It can open after course3; the Python part after course5. | Henry |
 | 2026-12-28 | `course3-securityFoundations` built (3a–3n) while Milo pilots 0a–0c. Mostly reading, deciding and explaining; the hands-on parts are a risk register in a spreadsheet, a small encoding/hashing/encryption lab, and made-up logs and messages. | Claude, for Henry |
 | 2026-12-27 | Decision 7 on hold: the course stays separate from Drakonix Systems' needs for now. Nothing is planned around CSSLP or OSCP yet. | Henry |

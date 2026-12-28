@@ -1,0 +1,63 @@
+# E11: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py E11
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. A colleague says: "it's safe, it's in Base64". What do you answer?
+#    a) right, nobody can read that   b) that's encoding: anybody can turn it back   c) only if the text is long
+q1: FILLMEIN
+
+# q2. A shift cipher is a clock. How many hours does it have?
+#    a) 25   b) 12   c) 26
+q2: FILLMEIN
+
+# q3. In a long English text where every letter was swapped, the letter q is the most common. What is q, most likely?
+#    a) z   b) q   c) e
+q3: FILLMEIN
+
+# q4. You know a letter, and its encrypted version. It was made by XOR. What can you calculate?
+#    a) the key for that letter   b) the next letter   c) nothing
+q4: FILLMEIN
+
+# q5. Which key is right for a one-time pad?
+#    a) a sentence from a famous book   b) a strong password, repeated   c) random, as long as the message, never used before
+q5: FILLMEIN
+
+# q6. Somebody listened to a whole Diffie-Hellman exchange with real, big numbers. What can they do?
+#    a) calculate the secret in a minute   b) read the messages after a day   c) nothing useful: finding a secret number from what was sent takes far too long
+q6: FILLMEIN
+
+# q7. Your public key is on your website. Who can read a message that was encrypted with it?
+#    a) the person who wrote the website   b) everybody who visits the website   c) only you, with your private key
+q7: FILLMEIN
+
+# q8. What is the hard problem behind RSA?
+#    a) finding the two primes, when you only have the product   b) keeping n secret   c) multiplying two big primes
+q8: FILLMEIN
+
+# q9. Why is a real RSA key at least 2048 bits long today?
+#    a) because shorter numbers have been factored, and computers keep getting faster   b) to look professional   c) because of the size of a page
+q9: FILLMEIN
+
+# q10. You shuffle the bits of a block, without any key. What is it good for?
+#    a) it spreads the bits around, so the next step mixes them better   b) it's a safe encryption by itself   c) nothing at all
+q10: FILLMEIN
+
+# q11. In a round, only one half changes. Why does simplified DES need at least two rounds?
+#    a) otherwise one half would leave the machine unencrypted   b) to use up the time   c) because the key has two digits
+q11: FILLMEIN
+
+# q12. Which machine or method ended DES?
+#    a) a virus   b) a computer from 1998 that simply tried all the keys   c) a stolen key
+q12: FILLMEIN
+
+# q13. Which key is the hardest to guess by trying?
+#    a) 128 bits   b) 64 bits   c) 56 bits
+q13: FILLMEIN
+
+# q14. What does CBC do before it encrypts a block?
+#    a) it asks for a new password   b) it mixes the block with the encrypted one before it   c) it throws away every second block
+q14: FILLMEIN
+
+# q15. After a lot of traffic, two blocks of 64 bits come out the same. What is that called?
+#    a) a collision   b) a certificate   c) a round
+q15: FILLMEIN

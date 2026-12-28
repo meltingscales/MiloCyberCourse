@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 255" width="700" height="255" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">The number of keys</title>
+  <desc id="d">10 bits give a number of 4 digits, 56 bits one of 17 digits, and 128 bits one of 39 digits.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="700" height="255" rx="8" fill="#ffffff"/>
+  <text x="30" y="30" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">How many digits does the number of keys have?</text>
+  <text x="30" y="70" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">simplified DES</text>
+  <text x="30" y="88" text-anchor="start" fill="#5a6975" font-size="13" font-family="Segoe UI, Arial, sans-serif">10 bits</text>
+  <rect x="160" y="54" width="44" height="36" fill="#b3400e" stroke="none" stroke-width="0"/>
+  <text x="214" y="78" text-anchor="start" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif">4 digits: 1,024</text>
+  <text x="30" y="126" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">DES</text>
+  <text x="30" y="144" text-anchor="start" fill="#5a6975" font-size="13" font-family="Segoe UI, Arial, sans-serif">56 bits</text>
+  <rect x="160" y="110" width="187" height="36" fill="#b3400e" stroke="none" stroke-width="0"/>
+  <text x="357" y="134" text-anchor="start" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif">17 digits</text>
+  <text x="30" y="182" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">AES</text>
+  <text x="30" y="200" text-anchor="start" fill="#5a6975" font-size="13" font-family="Segoe UI, Arial, sans-serif">128 bits</text>
+  <rect x="160" y="166" width="429" height="36" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="599" y="190" text-anchor="start" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif">39 digits</text>
+  <text x="30" y="236" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">One digit more = ten times as many keys. Orange: all keys can be tried. Blue: nobody can.</text>
+</svg>

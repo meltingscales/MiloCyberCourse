@@ -122,10 +122,22 @@ Everything is built from scratch, and the grader counts operations to check Big-
 - Go through the Django Girls tutorial and sites: https://tutorial.djangogirls.org/ (was the course7-DjangoGirls idea)
 - bWAPP, a deliberately vulnerable web app (was the course8-bWAPP idea)
 
-### 🚧 trackE-crypto
+### ✅ [trackE-crypto](trackE-crypto/README.md) (opens after course3)
 
-- By hand first: RSA with tiny primes, and a few rounds of simplified DES on paper
-- Then in Python: the cryptopals challenges, TLS and SSL basics (see the ideas below)
+Cryptography with paper and a pencil: tiny numbers, every step visible. No programming needed.
+
+- ✅ E1 [Counting on a clock](trackE-crypto/E1_clock/README.md): remainders, and powers in small steps
+- ✅ E2 [Caesar's cipher, and how it breaks](trackE-crypto/E2_caesar/README.md): trying all keys, and counting letters
+- ✅ E3 [Bits and XOR](trackE-crypto/E3_xor/README.md): letters as bits, one-time pads, and why a key is used only once
+- ✅ E4 [Agreeing on a secret in public](trackE-crypto/E4_diffie_hellman/README.md): Diffie–Hellman with small numbers, Logjam
+- ✅ E5 [RSA: make your own keys](trackE-crypto/E5_rsa_keys/README.md): public and private keys, from two tiny primes
+- ✅ E6 [RSA: use it, then break it](trackE-crypto/E6_rsa_use_and_break/README.md): encrypting, factoring, FREAK
+- ✅ E7 [Simplified DES: shuffles and round keys](trackE-crypto/E7_shuffles_and_keys/README.md): blocks, rounds, and two round keys from one key
+- ✅ E8 [Simplified DES: two rounds by hand](trackE-crypto/E8_two_rounds/README.md): every step of a real kind of cipher, on paper
+- ✅ E9 [Why DES died, and what came after](trackE-crypto/E9_why_des_died/README.md): 56 bits, trying every key, AES
+- ✅ E10 [Blocks and patterns](trackE-crypto/E10_blocks_and_patterns/README.md): ECB and CBC, the birthday problem, SWEET32
+- ✅ E11 [The assessment](trackE-crypto/E11_assessment/README.md): 15 calculations and 15 questions, in two versions
+- 🚧 Later, in Python (after course5): the cryptopals challenges, TLS and SSL basics (see the ideas below)
 
 ### ✅ [trackG-sql](trackG-sql/README.md) (opens after course1)
 
@@ -160,7 +172,6 @@ Asking questions of a database with SQL. No Python needed, and nothing extra to 
   - apk code is used from a previous lesson
 - walkthrough of MITRE CWE
   - task: classify 20 different code snippets as either SQL injection, command injection, buffer overflow, or XML XXE
-- cryptopals challenges?
 - Tls and ssl basics
   - c program: init handshake to webserver
   - what are certs? self signed certs?

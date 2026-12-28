@@ -397,6 +397,65 @@ Trying one common password on many different accounts. Each account fails only o
 ### patch
 An update that fixes a problem in a program, often a security hole. "Patching" means installing them.
 
+## Cryptography
+
+### cipher
+A method to encrypt and decrypt, like Caesar's shift, RSA or [AES](#aes).
+
+### plaintext and ciphertext
+The readable text before encryption, and the scrambled text after it.
+
+### remainder (mod)
+What's left after you take away as many whole rounds as you can: 17 mod 5 is 2, because 15 is three rounds of 5. It's how a clock counts.
+
+### frequency analysis
+Breaking a [cipher](#cipher) by counting how often each letter (or block) appears.
+
+### bit
+One 0 or 1, the smallest piece of data. Eight bits together are a byte.
+
+### XOR
+Comparing two bits: the same gives 0, different gives 1. Doing it twice with the same key gives back what you had.
+
+### one-time pad
+[XOR](#xor) with a random key that is as long as the message, secret, and used only once. It can't be broken, but the key is hard to deliver.
+
+### key exchange
+A way for two sides to end up with the same secret key, over a line that others can listen to. Diffie–Hellman is the best known.
+
+### prime number
+A number above 1 that can only be divided by 1 and by itself: 2, 3, 5, 7, 11, 13 ...
+
+### public key and private key
+A pair of keys that belong together. Everybody may use the public one to lock a message, and only the private one opens it.
+
+### factoring
+Finding the [primes](#prime-number) that were multiplied to make a number. It's easy for small numbers, and nobody can do it for very big ones.
+
+### padding
+Extra data that's added to a message before it's encrypted. In RSA it's random, so that the same message never gives the same result twice.
+
+### block cipher
+A [cipher](#cipher) that cuts the data into blocks of the same size, and encrypts them one by one. DES and AES are block ciphers.
+
+### round
+A small set of steps that a [block cipher](#block-cipher) repeats, each time with another piece of the key.
+
+### S-box
+A table in a cipher that replaces a few bits with other bits, in a way that can't be undone with simple arithmetic.
+
+### DES
+A block cipher that was the standard from 1977. Its key of 56 bits is too short: a computer can try them all.
+
+### AES
+The block cipher that almost everything uses today, with keys of 128, 192 or 256 bits. Everybody may know how it works. Only the key is secret.
+
+### block mode (ECB, CBC)
+How a block cipher goes from one block to the next. ECB encrypts every block by itself, so patterns stay visible. CBC mixes each block with the one before it.
+
+### collision
+Two different things that happen to give the same result, like two people with the same birthday, or two encrypted blocks that are equal.
+
 ## Git and GitHub
 
 ### Git

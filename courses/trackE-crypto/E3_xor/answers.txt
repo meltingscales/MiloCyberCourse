@@ -1,0 +1,32 @@
+# E3: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py E3
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Which number is 00001101 in bits?
+q1: FILLMEIN
+
+# q2. Write 77 as 8 bits.
+q2: FILLMEIN
+
+# q3. Which letter is 01001101? (A is 65, B is 66, and so on.)
+q3: FILLMEIN
+
+# q4. What is 1100 XOR 1010?
+q4: FILLMEIN
+
+# q5. Encrypt 01001011 (the letter K) with the key 01101010.
+q5: FILLMEIN
+
+# q6. Decrypt your answer to q5 with the same key. Which letter do you get?
+q6: FILLMEIN
+
+# q7. Two letters were encrypted with the SAME key. They became 11111011 and 11111010.
+#  You happen to know that the first letter is N, so 01001110. What is the key?
+q7: FILLMEIN
+
+# q8. Then what is the second letter?
+q8: FILLMEIN
+
+# q9. What makes a one-time pad impossible to break?
+#    a) the key is random, as long as the message, secret, and used only once   b) XOR is a secret method   c) the key is a very good password
+q9: FILLMEIN

@@ -1,0 +1,33 @@
+# E9: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py E9
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. How many different keys does a key of 10 bits give?
+q1: FILLMEIN
+
+# q2. Try them all: 11110110 became 00111010. How many keys fit? (Use sdes-break.)
+q2: FILLMEIN
+
+# q3. The same key also turned 00000000 into 10111100. Which key fits both pairs?
+q3: FILLMEIN
+
+# q4. How many bits does a DES key have?
+q4: FILLMEIN
+
+# q5. A key gets ONE bit longer. How much more work is it to try all keys?
+#    a) a little more   b) twice as much   c) ten times as much
+q5: FILLMEIN
+
+# q6. In which year did a machine find a DES key in less than three days?
+#    a) 1977   b) 1998   c) 2016
+q6: FILLMEIN
+
+# q7. Which one replaced DES, and is used almost everywhere today?
+q7: FILLMEIN
+
+# q8. What is the smallest key that AES can have, in bits?
+q8: FILLMEIN
+
+# q9. A company writes: "we use our own secret encryption method, much better than AES". What do you think?
+#    a) great: nobody knows how it works   b) worrying: nobody outside had a chance to find its mistakes
+q9: FILLMEIN

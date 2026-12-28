@@ -1,0 +1,31 @@
+# E1: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py E1
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. It's 10 o'clock. What does a 12-hour clock show 5 hours later?
+q1: FILLMEIN
+
+# q2. What is the remainder of 38 on a clock with 7 hours?
+q2: FILLMEIN
+
+# q3. What is 100 mod 9?
+q3: FILLMEIN
+
+# q4. What is 24 mod 6?
+q4: FILLMEIN
+
+# q5. What is the biggest remainder you can get on a clock with 11 hours?
+q5: FILLMEIN
+
+# q6. What is 4^3 mod 5? (4 x 4 x 4, on a clock with 5 hours.)
+q6: FILLMEIN
+
+# q7. What is 3^8 mod 7? Use small steps, or the spreadsheet.
+q7: FILLMEIN
+
+# q8. What is 7^20 mod 13? Use the spreadsheet.
+q8: FILLMEIN
+
+# q9. Somebody says: "on a clock with 12 hours, my number is 5". Can you tell which number they started with?
+#    a) yes: 5   b) no: 5, 17, 29 and many others all give 5   c) yes: 17
+q9: FILLMEIN

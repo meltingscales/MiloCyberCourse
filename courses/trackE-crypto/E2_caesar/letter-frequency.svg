@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 375" width="760" height="375" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">The shape of a text survives a shift</title>
+  <desc id="d">Two bar charts. In English, e is the highest bar. In the encrypted message the same pattern is moved 11 places, and p is the highest.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="375" rx="8" fill="#ffffff"/>
+  <text x="30" y="28" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">How often each letter is used in English</text>
+  <rect x="30" y="86" width="20" height="54" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="40" y="158" text-anchor="middle" fill="#16232f" font-size="16">a</text>
+  <rect x="57" y="130" width="20" height="10" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="67" y="158" text-anchor="middle" fill="#16232f" font-size="16">b</text>
+  <rect x="84" y="122" width="20" height="18" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="94" y="158" text-anchor="middle" fill="#16232f" font-size="16">c</text>
+  <rect x="111" y="112" width="20" height="28" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="121" y="158" text-anchor="middle" fill="#16232f" font-size="16">d</text>
+  <rect x="138" y="56" width="20" height="84" fill="#b3400e" stroke="none" stroke-width="0"/>
+  <text x="148" y="158" text-anchor="middle" fill="#b3400e" font-size="16" font-weight="bold">e</text>
+  <rect x="165" y="125" width="20" height="15" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="175" y="158" text-anchor="middle" fill="#16232f" font-size="16">f</text>
+  <rect x="192" y="127" width="20" height="13" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="202" y="158" text-anchor="middle" fill="#16232f" font-size="16">g</text>
+  <rect x="219" y="100" width="20" height="40" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="229" y="158" text-anchor="middle" fill="#16232f" font-size="16">h</text>
+  <rect x="246" y="94" width="20" height="46" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="256" y="158" text-anchor="middle" fill="#16232f" font-size="16">i</text>
+  <rect x="273" y="139" width="20" height="1" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="283" y="158" text-anchor="middle" fill="#16232f" font-size="16">j</text>
+  <rect x="300" y="135" width="20" height="5" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="310" y="158" text-anchor="middle" fill="#16232f" font-size="16">k</text>
+  <rect x="327" y="114" width="20" height="26" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="337" y="158" text-anchor="middle" fill="#16232f" font-size="16">l</text>
+  <rect x="354" y="124" width="20" height="16" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="364" y="158" text-anchor="middle" fill="#16232f" font-size="16">m</text>
+  <rect x="381" y="96" width="20" height="44" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="391" y="158" text-anchor="middle" fill="#16232f" font-size="16">n</text>
+  <rect x="408" y="90" width="20" height="50" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="418" y="158" text-anchor="middle" fill="#16232f" font-size="16">o</text>
+  <rect x="435" y="127" width="20" height="13" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="445" y="158" text-anchor="middle" fill="#16232f" font-size="16">p</text>
+  <rect x="462" y="139" width="20" height="1" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="472" y="158" text-anchor="middle" fill="#16232f" font-size="16">q</text>
+  <rect x="489" y="100" width="20" height="40" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="499" y="158" text-anchor="middle" fill="#16232f" font-size="16">r</text>
+  <rect x="516" y="98" width="20" height="42" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="526" y="158" text-anchor="middle" fill="#16232f" font-size="16">s</text>
+  <rect x="543" y="80" width="20" height="60" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="553" y="158" text-anchor="middle" fill="#16232f" font-size="16">t</text>
+  <rect x="570" y="122" width="20" height="18" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="580" y="158" text-anchor="middle" fill="#16232f" font-size="16">u</text>
+  <rect x="597" y="133" width="20" height="7" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="607" y="158" text-anchor="middle" fill="#16232f" font-size="16">v</text>
+  <rect x="624" y="124" width="20" height="16" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="634" y="158" text-anchor="middle" fill="#16232f" font-size="16">w</text>
+  <rect x="651" y="139" width="20" height="1" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="661" y="158" text-anchor="middle" fill="#16232f" font-size="16">x</text>
+  <rect x="678" y="127" width="20" height="13" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="688" y="158" text-anchor="middle" fill="#16232f" font-size="16">y</text>
+  <rect x="705" y="139" width="20" height="1" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="715" y="158" text-anchor="middle" fill="#16232f" font-size="16">z</text>
+  <path d="M26 140 L732 140" stroke="#33506b" stroke-width="1.5"/>
+  <text x="30" y="228" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">How often each letter is in message.txt</text>
+  <rect x="30" y="338" width="20" height="7" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="40" y="363" text-anchor="middle" fill="#16232f" font-size="16">a</text>
+  <rect x="57" y="344" width="20" height="1" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="67" y="363" text-anchor="middle" fill="#16232f" font-size="16">b</text>
+  <rect x="84" y="318" width="20" height="27" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="94" y="363" text-anchor="middle" fill="#16232f" font-size="16">c</text>
+  <rect x="111" y="310" width="20" height="35" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="121" y="363" text-anchor="middle" fill="#16232f" font-size="16">d</text>
+  <rect x="138" y="297" width="20" height="48" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="148" y="363" text-anchor="middle" fill="#16232f" font-size="16">e</text>
+  <rect x="165" y="335" width="20" height="10" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="175" y="363" text-anchor="middle" fill="#16232f" font-size="16">f</text>
+  <rect x="192" y="338" width="20" height="7" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="202" y="363" text-anchor="middle" fill="#16232f" font-size="16">g</text>
+  <rect x="219" y="337" width="20" height="8" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="229" y="363" text-anchor="middle" fill="#16232f" font-size="16">h</text>
+  <rect x="246" y="342" width="20" height="3" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="256" y="363" text-anchor="middle" fill="#16232f" font-size="16">i</text>
+  <rect x="273" y="339" width="20" height="6" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="283" y="363" text-anchor="middle" fill="#16232f" font-size="16">j</text>
+  <rect x="300" y="344" width="20" height="1" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="310" y="363" text-anchor="middle" fill="#16232f" font-size="16">k</text>
+  <rect x="327" y="324" width="20" height="21" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="337" y="363" text-anchor="middle" fill="#16232f" font-size="16">l</text>
+  <rect x="354" y="338" width="20" height="7" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="364" y="363" text-anchor="middle" fill="#16232f" font-size="16">m</text>
+  <rect x="381" y="333" width="20" height="12" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="391" y="363" text-anchor="middle" fill="#16232f" font-size="16">n</text>
+  <rect x="408" y="336" width="20" height="9" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="418" y="363" text-anchor="middle" fill="#16232f" font-size="16">o</text>
+  <rect x="435" y="255" width="20" height="90" fill="#b3400e" stroke="none" stroke-width="0"/>
+  <text x="445" y="363" text-anchor="middle" fill="#b3400e" font-size="16" font-weight="bold">p</text>
+  <rect x="462" y="342" width="20" height="3" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="472" y="363" text-anchor="middle" fill="#16232f" font-size="16">q</text>
+  <rect x="489" y="341" width="20" height="4" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="499" y="363" text-anchor="middle" fill="#16232f" font-size="16">r</text>
+  <rect x="516" y="311" width="20" height="34" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="526" y="363" text-anchor="middle" fill="#16232f" font-size="16">s</text>
+  <rect x="543" y="331" width="20" height="14" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="553" y="363" text-anchor="middle" fill="#16232f" font-size="16">t</text>
+  <rect x="570" y="344" width="20" height="1" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="580" y="363" text-anchor="middle" fill="#16232f" font-size="16">u</text>
+  <rect x="597" y="338" width="20" height="7" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="607" y="363" text-anchor="middle" fill="#16232f" font-size="16">v</text>
+  <rect x="624" y="331" width="20" height="14" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="634" y="363" text-anchor="middle" fill="#16232f" font-size="16">w</text>
+  <rect x="651" y="337" width="20" height="8" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="661" y="363" text-anchor="middle" fill="#16232f" font-size="16">x</text>
+  <rect x="678" y="307" width="20" height="38" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="688" y="363" text-anchor="middle" fill="#16232f" font-size="16">y</text>
+  <rect x="705" y="320" width="20" height="25" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="715" y="363" text-anchor="middle" fill="#16232f" font-size="16">z</text>
+  <path d="M26 345 L732 345" stroke="#33506b" stroke-width="1.5"/>
+  <path d="M148 166 C160 200 435 170 445 246" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#head)"/>
+  <text x="462" y="215" text-anchor="start" fill="#b3400e" font-size="15" font-family="Segoe UI, Arial, sans-serif">every letter moved 11 places</text>
+</svg>

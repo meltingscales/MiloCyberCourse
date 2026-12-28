@@ -1,0 +1,31 @@
+# E2: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py E2
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Move every letter of "zebra" 3 places forward. What do you get?
+q1: FILLMEIN
+
+# q2. Read note.txt. What does it say?
+q2: FILLMEIN
+
+# q3. With which shift was it made? (How many places forward?)
+q3: FILLMEIN
+
+# q4. How many shifts can somebody try before they've tried them all? (Not counting the one that changes nothing.)
+q4: FILLMEIN
+
+# q5. Read message.txt. Which letter is in it most often?
+q5: FILLMEIN
+
+# q6. Which letter does it stand for, most likely?
+q6: FILLMEIN
+
+# q7. So how many places forward was every letter moved?
+q7: FILLMEIN
+
+# q8. Decrypt it. Where does the owner keep the keys? (Two or three words are enough: in a small green ...)
+q8: FILLMEIN
+
+# q9. Now every letter gets its own random partner, instead of one shift. That gives far too many keys to try. Is it safe?
+#    a) yes, nobody can try them all   b) no: the most common letter is still the most common one
+q9: FILLMEIN

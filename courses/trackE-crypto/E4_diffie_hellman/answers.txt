@@ -1,0 +1,32 @@
+# E4: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py E4
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. You and Kim agree in public on a clock with 29 hours and the start number 2.
+#  Your secret number is 5. Which number do you send to Kim?
+q1: FILLMEIN
+
+# q2. Kim sends you 24. What is your shared secret?
+q2: FILLMEIN
+
+# q3. Check it from the other side: Kim's secret is 8. Kim takes your number (q1) to the power 8. What comes out?
+q3: FILLMEIN
+
+# q4. Somebody listens to everything you two send. Which numbers do they know?
+#    a) the clock, the start number, and the two numbers you sent   b) only the clock   c) the clock, and both secret numbers
+q4: FILLMEIN
+
+# q5. With small numbers, the listener can try every secret. Another pair uses clock 19 and start number 2, and one of them sends 14. What is their secret number?
+q5: FILLMEIN
+
+# q6. Why doesn't that work with real numbers?
+#    a) the numbers are written in another language   b) the clock has a number of hundreds of digits, so the list would never end   c) the start number is secret
+q6: FILLMEIN
+
+# q7. Somebody in the middle answers you and pretends to be Kim. Does Diffie-Hellman notice?
+#    a) yes, always   b) no: it makes a shared secret, but doesn't prove with whom
+q7: FILLMEIN
+
+# q8. What does HTTPS use to solve that? (2g)
+#    a) a longer secret number   b) a certificate   c) a firewall
+q8: FILLMEIN

@@ -682,10 +682,86 @@ requires = ["course9"]
 [[course]]
 id = "trackE"
 folder = "trackE-crypto"
-title = "Cryptography (cryptopals, TLS basics)"
+title = "Cryptography, by hand first"
 group = "track"
-status = "planned"
-requires = ["course9"]
+status = "ready"
+requires = ["course3"]          # the by-hand part needs no programming (decision 2026-12-28). The Python part (cryptopals, TLS) comes later: its items will require course5
+
+  [[course.item]]
+  id = "E1"
+  title = "Counting on a clock"
+  minutes = [30, 45]
+  recalls = ["3f", "2g"]
+
+  [[course.item]]
+  id = "E2"
+  title = "Caesar's cipher, and how it breaks"
+  requires = ["E1"]
+  minutes = [30, 45]
+  recalls = ["E1", "3g", "3f"]
+
+  [[course.item]]
+  id = "E3"
+  title = "Bits and XOR"
+  requires = ["E2"]
+  minutes = [40, 60]
+  recalls = ["E2", "E1", "3f"]
+
+  [[course.item]]
+  id = "E4"
+  title = "Agreeing on a secret in public"
+  requires = ["E3"]
+  minutes = [40, 60]
+  recalls = ["E3", "E1", "2g"]
+
+  [[course.item]]
+  id = "E5"
+  title = "RSA: make your own keys"
+  requires = ["E4"]
+  minutes = [40, 60]
+  recalls = ["E4", "E3", "3f"]
+
+  [[course.item]]
+  id = "E6"
+  title = "RSA: use it, then break it"
+  requires = ["E5"]
+  minutes = [45, 70]
+  recalls = ["E5", "E2"]
+
+  [[course.item]]
+  id = "E7"
+  title = "Simplified DES: shuffles and round keys"
+  requires = ["E6"]
+  minutes = [35, 50]
+  recalls = ["E6", "E3", "E2"]
+
+  [[course.item]]
+  id = "E8"
+  title = "Simplified DES: two rounds by hand"
+  requires = ["E7"]
+  minutes = [60, 90]
+  recalls = ["E7", "E3", "E5"]
+
+  [[course.item]]
+  id = "E9"
+  title = "Why DES died, and what came after"
+  requires = ["E8"]
+  minutes = [30, 45]
+  recalls = ["E8", "E6", "3g"]
+
+  [[course.item]]
+  id = "E10"
+  title = "Blocks and patterns"
+  requires = ["E9"]
+  minutes = [35, 50]
+  recalls = ["E9", "E6", "E2"]
+
+  [[course.item]]
+  id = "E11"
+  title = "The assessment"
+  requires = ["E10"]
+  minutes = [60, 100]
+  recalls = ["E10", "E5", "E1"]
 
 [[course]]
 id = "trackF"

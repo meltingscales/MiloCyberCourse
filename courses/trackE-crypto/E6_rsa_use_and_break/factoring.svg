@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">How much work is factoring by trying?</title>
+  <desc id="d">4 digits: 52 tries. 13 digits: 1 million. 15 digits: 10 million. 617 digits: a number with 309 digits. The bars grow by one step for every ten times as much work.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="320" rx="8" fill="#ffffff"/>
+  <text x="30" y="30" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">Numbers to try, until you find the first prime</text>
+  <text x="30" y="71" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">4 digits</text>
+  <text x="30" y="89" text-anchor="start" fill="#5a6975" font-size="13" font-family="Segoe UI, Arial, sans-serif">3233</text>
+  <rect x="170" y="55" width="55" height="36" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="235" y="79" text-anchor="start" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif">52</text>
+  <text x="30" y="129" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">13 digits</text>
+  <text x="30" y="147" text-anchor="start" fill="#5a6975" font-size="13" font-family="Segoe UI, Arial, sans-serif">1000036000099</text>
+  <rect x="170" y="113" width="192" height="36" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="372" y="137" text-anchor="start" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif">1 million</text>
+  <text x="30" y="187" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">15 digits</text>
+  <text x="30" y="205" text-anchor="start" fill="#5a6975" font-size="13" font-family="Segoe UI, Arial, sans-serif">100000980001501</text>
+  <rect x="170" y="171" width="224" height="36" fill="#5b86ad" stroke="none" stroke-width="0"/>
+  <text x="404" y="195" text-anchor="start" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif">10 million</text>
+  <text x="30" y="245" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">617 digits</text>
+  <text x="30" y="263" text-anchor="start" fill="#5a6975" font-size="13" font-family="Segoe UI, Arial, sans-serif">a real key</text>
+  <rect x="170" y="229" width="300" height="36" fill="#b3400e" stroke="none" stroke-width="0"/>
+  <path d="M452 223 L436 271" stroke="#ffffff" stroke-width="8" fill="none"/>
+  <rect x="470" y="229" width="80" height="36" fill="#b3400e" stroke="none" stroke-width="0"/>
+  <path d="M550 247 L600 247" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <text x="180" y="253" text-anchor="start" fill="#ffffff" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">a 1 with 308 zeros behind it</text>
+  <text x="612" y="253" text-anchor="start" fill="#b3400e" font-size="15" font-family="Segoe UI, Arial, sans-serif">far off the page</text>
+  <text x="30" y="300" text-anchor="start" fill="#5a6975" font-size="15" font-family="Segoe UI, Arial, sans-serif">Each step to the right means ten times as much work, not a little more.</text>
+</svg>

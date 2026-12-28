@@ -5,7 +5,7 @@
 This page lists the big ideas of the course, where each is first taught, and where it comes back. Use it to write each lesson's
 "Remember?" questions and its "Connects to" links ([lesson template](LESSON-TEMPLATE.md), rules in [CLAUDE.md](../CLAUDE.md)).
 
-Item ids: `0b` = core course0 lesson b, `F3` = trackF, `G3` = trackG, `p4c` = parked course904, `A2f` / `B3e` / `C6a` = tracks A / B / C.
+Item ids: `0b` = core course0 lesson b, `F3` = trackF, `G3` = trackG, `E3` = trackE, `p4c` = parked course904, `A2f` / `B3e` / `C6a` = tracks A / B / C.
 *Planned* = a course that isn't written yet: when you write it, use this column and then move the entry into "Comes back in".
 
 ## How recall is scheduled
@@ -47,8 +47,8 @@ they ask about has passed (`grader/recall.py`).
 | **What should be there but isn't** | G5 (`LEFT JOIN`) | G9 (missing reports), G11 (missing patches: every pair first) | course7, course8 (hardening checks) |
 | **Ids that point at things** | 0d (PID) | G4 (primary and foreign keys), B3 (pointers), C6 (linked structures) | course7 |
 | **Logs and detection** | 0f (reading messages), F6 (event 4625) | 3j (who, what, when, from where), G10 (login audit), p4c (web access log), p4d (SSH brute force) | course7, course8 (system logs) |
-| **Passwords and authentication** | 0e (accounts), F6 (brute force) | G10 (guessed passwords, spraying, accounts of leavers), p4e (leaked passwords), p0b (keys instead of passwords), 3g (salts, guessing, MFA) | trackE (crypto) |
-| **Encodings and file formats** | 0b, F7 (zip, XML) | A2f (binary/hex), B3c, the UTF-16 note in 1d, 3f (encoding vs hashing vs encryption) | trackE |
+| **Passwords and authentication** | 0e (accounts), F6 (brute force) | G10 (guessed passwords, spraying, accounts of leavers), p4e (leaked passwords), p0b (keys instead of passwords), 3g (salts, guessing, MFA), E9 (trying every key) | course7 |
+| **Encodings and file formats** | 0b, F7 (zip, XML) | A2f (binary/hex), B3c, the UTF-16 note in 1d, 3f (encoding vs hashing vs encryption), E3 (letters as bits) | course5 (text and bytes) |
 | **Memory and data structures** | p1b (lists) | C6a (dynamic array), A2k (an array in LC-3), B3b (`malloc`), B3e (overflowing a buffer) | course5 (lists) |
 | **Addresses: who is this?** | 2b (private or public), 2c (same network?) | 2h (firewall rules), 2j, F6 and G10 (source addresses in a log), p4c, p4d | course7, course8 |
 | **Reading a name or link** | 2d (from the right) | 2g (certificates are about names), 3h, p4l (phishing triage) | course7 |
@@ -59,8 +59,13 @@ they ask about has passed (`grader/recall.py`).
 | **What are we protecting? (CIA)** | 3a | 3f (hash = integrity, encryption = confidentiality), 3i (backup = availability), 3m | course7, course8 |
 | **Risk: how likely, how bad** | 3b | 3i (which update first), 3m, G11 (the riskiest department) | course7, course8 |
 | **Ask who needs it: fewer doors, fewer rights** | 0e, 2e | 3c (attack surface), 3d, 3m | course8 (hardening) |
-| **Hashes and keys** | 3f | 3g (stored passwords), 2g (certificates), p0b (SSH keys), p4e | course6 (commit ids), course7 (`Get-FileHash`), trackE |
+| **Hashes and keys** | 3f | 3g (stored passwords), 2g (certificates), p0b (SSH keys), p4e, E4–E6 (sharing a key, public and private keys) | course6 (commit ids), course7 (`Get-FileHash`), trackE's Python part |
 | **Incidents: contain first, write a timeline** | 3k | 3m, p4d (timeline of a break-in) | course7, course9 |
+| **Counting on a clock (remainders)** | E1 | E2 (letters), E4, E5, E6 (powers), E7 (turning bits) | course5 (`%`) |
+| **Easy one way, hard the other way** | 3f (a hash has no way back), E1 | E4 (which power?), E6 (factoring) | trackE's Python part |
+| **Patterns that shine through** | E2 (counting letters) | E6 (why padding), E10 (ECB, collisions) | trackE's Python part |
+| **Few possibilities = quickly guessed** | F6, 3g | E2 (25 shifts), E6 (small primes), E9 (56 bits) | course7 |
+| **Bits and XOR** | E3 | E7, E8, A2 (gates), B3 | trackE's Python part |
 | **Permission and scope** | 2e, 3l | B3e, 3m | course7, trackD |
 
 ## When you add or change a lesson

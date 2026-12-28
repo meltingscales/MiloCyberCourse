@@ -1,0 +1,35 @@
+# E5: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py E5
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Which of these is a prime number?
+#    a) 21   b) 23   c) 25   d) 27
+q1: FILLMEIN
+
+# q2. Make your own key pair. Take p = 5 and q = 11. What is n?
+q2: FILLMEIN
+
+# q3. What is phi?
+q3: FILLMEIN
+
+# q4. You want e = 2. Does that work?
+#    a) yes   b) no: 2 divides phi too
+q4: FILLMEIN
+
+# q5. Take e = 3. What is d?
+q5: FILLMEIN
+
+# q6. Check it: what is e x d mod phi?
+q6: FILLMEIN
+
+# q7. Which numbers do you give to everybody?
+#    a) n and e   b) n and d   c) p and q
+q7: FILLMEIN
+
+# q8. Which of these must stay secret?
+#    a) only d   b) d, p, q and phi   c) n and e
+q8: FILLMEIN
+
+# q9. A website sends you its public key over an open line. Is that a problem for secrecy?
+#    a) yes: now everybody can read your messages   b) no: that key only locks, it doesn't unlock
+q9: FILLMEIN

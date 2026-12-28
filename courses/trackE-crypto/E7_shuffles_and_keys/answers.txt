@@ -1,0 +1,29 @@
+# E7: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py E7
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Shuffle the letters of WATER with the table 5 3 1 2 4.
+q1: FILLMEIN
+
+# q2. Your key is 1001110010. What is it after the shuffle P10?
+q2: FILLMEIN
+
+# q3. Cut it into two halves of 5, and turn each half 1 place to the left. Write all 10 bits.
+q3: FILLMEIN
+
+# q4. Use the shuffle P8 on that. What is the first round key, K1? (8 bits.)
+q4: FILLMEIN
+
+# q5. Go back to your answer to q3, and turn each half 2 more places to the left. Write all 10 bits.
+q5: FILLMEIN
+
+# q6. Use P8 again. What is the second round key, K2?
+q6: FILLMEIN
+
+# q7. Does a shuffle alone hide a message well?
+#    a) yes   b) no: the same bits (or letters) are all still there
+q7: FILLMEIN
+
+# q8. Why does every round get its own key?
+#    a) so that the rounds don't all do the same thing   b) so that the key becomes longer and harder to guess   c) because computers like it
+q8: FILLMEIN

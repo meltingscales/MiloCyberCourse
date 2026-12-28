@@ -1,0 +1,54 @@
+# E8: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py E8
+# Multiple choice: write just the letter, like  q1: b
+
+# ip. Encrypt the block 11110110 with your round keys from E7: K1 = 10110001 and K2 = 00110011.
+#  Fix the first wrong step first: the ones after it are built on it.
+#  The block after the first shuffle IP (8 bits):
+ip: FILLMEIN
+
+# r1_ep. ROUND 1. The right half (the last 4 bits of ip), stretched to 8 bits with EP:
+r1_ep: FILLMEIN
+
+# r1_xor. r1_ep XOR K1:
+r1_xor: FILLMEIN
+
+# r1_s0. The first 4 bits of r1_xor through the box S0 (2 bits):
+r1_s0: FILLMEIN
+
+# r1_s1. The last 4 bits of r1_xor through the box S1 (2 bits):
+r1_s1: FILLMEIN
+
+# r1_p4. S0's 2 bits and S1's 2 bits next to each other, shuffled with P4:
+r1_p4: FILLMEIN
+
+# r1_left. The left half (the first 4 bits of ip) XOR r1_p4:
+r1_left: FILLMEIN
+
+# swap. The halves trade places. Write all 8 bits: first the old right half, then r1_left:
+swap: FILLMEIN
+
+# r2_ep. ROUND 2. The new right half (the last 4 bits of swap) through EP:
+r2_ep: FILLMEIN
+
+# r2_xor. r2_ep XOR K2:
+r2_xor: FILLMEIN
+
+# r2_s0. The first 4 bits through S0:
+r2_s0: FILLMEIN
+
+# r2_s1. The last 4 bits through S1:
+r2_s1: FILLMEIN
+
+# r2_p4. S0 and S1 next to each other, through P4:
+r2_p4: FILLMEIN
+
+# r2_left. The left half (the first 4 bits of swap) XOR r2_p4:
+r2_left: FILLMEIN
+
+# out. No trade this time. r2_left, then the right half of swap, through the last shuffle IP-1:
+out: FILLMEIN
+
+# q1. How do you decrypt?
+#    a) with another set of boxes   b) the same steps, but K2 first and then K1   c) you can't
+q1: FILLMEIN

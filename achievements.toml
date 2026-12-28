@@ -126,6 +126,24 @@ text = "Finish the SQL track, assessment included (trackG)"
 needs = ["trackG"]
 
 [[achievement]]
+id = "code-breaker"
+title = "Code breaker"
+text = "Break Caesar's cipher (E2) and somebody's RSA key (E6)"
+needs = ["E2", "E6"]
+
+[[achievement]]
+id = "human-cipher"
+title = "Human cipher machine"
+text = "Encrypt a block by hand, two rounds, every bit (E8)"
+needs = ["E8"]
+
+[[achievement]]
+id = "pencil-and-paper"
+title = "Pencil and paper"
+text = "Finish the by-hand cryptography lessons, assessment included (E1 to E11)"
+needs = ["E11"]
+
+[[achievement]]
 id = "it-stuck"
 title = "It stuck"
 text = "Still know 5 review questions after a month"

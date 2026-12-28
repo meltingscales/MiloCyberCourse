@@ -1,0 +1,35 @@
+# E6: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py E6
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Encrypt the number 7 with your public key from E5 (e = 3, n = 55).
+q1: FILLMEIN
+
+# q2. Somebody sends you 14. Decrypt it with your private key (d = 27, n = 55). Use the spreadsheet or the workbench.
+q2: FILLMEIN
+
+# q3. Now you're the attacker. Somebody's public key is e = 7, n = 77. Which two primes make 77? Write the smaller one.
+q3: FILLMEIN
+
+# q4. And the bigger one?
+q4: FILLMEIN
+
+# q5. So what is their phi?
+q5: FILLMEIN
+
+# q6. And their private key d?
+q6: FILLMEIN
+
+# q7. They received the secret number 37. What was the message?
+q7: FILLMEIN
+
+# q8. Factor 1000036000099 with the workbench. What is the smaller prime?
+q8: FILLMEIN
+
+# q9. What keeps a real RSA key safe?
+#    a) nobody knows the method   b) nobody can factor a number of 617 digits in a useful time   c) the public key is kept secret
+q9: FILLMEIN
+
+# q10. The message is only "yes" or "no", and it's encrypted with plain RSA, exactly as you did here. Why isn't that secret?
+#    a) short words can't be encrypted   b) anybody can encrypt "yes" and "no" with the public key, and compare
+q10: FILLMEIN

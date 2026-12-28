@@ -1,0 +1,48 @@
+# E11: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py E11
+# Multiple choice: write just the letter, like  q1: b
+
+# c1. What is 95 mod 13?
+c1: FILLMEIN
+
+# c2. "vrgtkz" was made by moving every letter 6 places forward. What was the word?
+c2: FILLMEIN
+
+# c3. Diffie-Hellman, clock 19, start number 2. Your secret is 5. What do you send?
+c3: FILLMEIN
+
+# c4. The other side sends 9. What is the shared secret?
+c4: FILLMEIN
+
+# c5. RSA with p = 3, q = 17, e = 3. What is n?
+c5: FILLMEIN
+
+# c6. What is phi?
+c6: FILLMEIN
+
+# c7. What is d?
+c7: FILLMEIN
+
+# c8. Encrypt the number 7 with this public key.
+c8: FILLMEIN
+
+# c9. Somebody else's public key is e = 5, n = 91. Break it: what is their phi?
+c9: FILLMEIN
+
+# c10. And their private key d?
+c10: FILLMEIN
+
+# c11. Simplified DES. The key is 0011011010. What is the first round key K1? (The tables are in tables.txt.)
+c11: FILLMEIN
+
+# c12. The block is 11001001 after IP. Round 1: what comes out of EP?
+c12: FILLMEIN
+
+# c13. What is that XOR K1?
+c13: FILLMEIN
+
+# c14. What do the boxes S0 and S1 give? Write the 4 bits next to each other.
+c14: FILLMEIN
+
+# c15. What is the new left half at the end of round 1?
+c15: FILLMEIN
