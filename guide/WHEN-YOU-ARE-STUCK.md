@@ -48,13 +48,13 @@ Run your program yourself on the input from the hint and compare the result with
 **Signs:** you can't even start, or you don't know what a word in the lesson means.
 
 **Try:** look up the word in the [Glossary](../courses/course0-computerFoundations/GLOSSARY.md), and re-read the lessons listed in "Before you start".
-If the lesson uses something no earlier lesson taught, **that's the course's fault, not yours.** Tell your mentor.
+If the lesson uses something no earlier lesson taught, **that's the course's fault, not yours.** Tell your mentor, or write it down with `py feedback.py 0a` (use your lesson's name).
 
 ## 6. Is it just too advanced right now?
 
 **Signs:** you've done all of the above and still have no idea.
 
-**Try:** stop. Note down which lesson it is and how far you got, and bring it to your next mentor session.
+**Try:** stop. Note down where you got stuck with `py feedback.py 0a` (use your lesson's name; [how it works](CHECKING-YOUR-WORK.md#tell-us-how-the-lesson-went-1-minute)), and bring it to your next mentor session.
 Don't skip ahead on your own: on the beginner path, later lessons build on earlier ones.
 
 ## Asking for help (works for mentors and for the internet)

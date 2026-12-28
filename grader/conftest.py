@@ -336,7 +336,7 @@ def _update_learner(entries, config) -> tuple[list[str], set[str], game.Standing
     if config.option.keyword:  # after `-k`, "all its tests passed" may be only some of a lesson's tests
         return [], set(), None
     today = date.today()
-    state, before, problem = recall.empty_state(), None, None
+    state, before, problem, new = recall.empty_state(), None, None, []
     passes = [i for i, s in item_status(entries).items() if s == "PASS"]
     # The history lives on the learner's PC. On GitHub (and for the solutions repo) only this run counts.
     on_pc = not os.environ.get("GITHUB_ACTIONS") and not STRICT and (ROOT / "review.py").is_file()
@@ -346,9 +346,12 @@ def _update_learner(entries, config) -> tuple[list[str], set[str], game.Standing
             path = recall.state_path(ROOT)
             state = recall.load(path)
             before = game.standing(set(state["lessons"]), state["reviews"])
+        new = [i for i in passes if i not in state["lessons"]]
         if recall.record_passes(state, passes, today) and on_pc:
             recall.save(path, state)
         if on_pc:
+            if new and (ROOT / "feedback.py").is_file():
+                lines.append(f"How was {new[-1]}? Tell us in a minute (optional, not graded):  {_PY} feedback.py {new[-1]}")
             due = min(len(recall.due_questions(*recall.load_course(ROOT), state, today)), recall.left_today(state, today))
             if due:
                 lines.append(f"Daily quest: {due} review question(s) are due. When you're ready:  {_PY} review.py")

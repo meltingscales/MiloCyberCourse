@@ -157,6 +157,21 @@ What you remember comes back after longer and longer gaps; what you forgot comes
 * `py review.py --status` shows what's due and which lessons are worth rereading.
 * Your history is only on this PC, in the hidden folder `.milo`. To keep a copy somewhere else: `py review.py --backup D:\my-review.json`.
 
+## Tell us how the lesson went (1 minute)
+
+The course is still being improved, and you're the best person to say what doesn't work. After a lesson, or when you give up on one, run:
+
+```powershell
+py feedback.py 0a
+```
+
+It asks six questions: how clear the lesson was, how difficult, what made it challenging, where you got stuck, what would have helped, and whether you could finish on your own.
+Type a number or a few words. Press Enter to skip a question, or type `q` to stop.
+
+* It isn't graded and doesn't change your XP. "This confused me" is the most useful thing you can write.
+* It's saved only on this PC, in the hidden folder `.milo`. **Nobody sees it until you send it**: run `py feedback.py --export`, then copy the text into a message to your mentor.
+* Leave out passwords, work or client information, and private details.
+
 ## One more warning you might see
 
 On your PC, the grader also warns about files that exist but that you never committed.

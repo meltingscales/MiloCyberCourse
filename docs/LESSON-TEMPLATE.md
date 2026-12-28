@@ -28,6 +28,7 @@ Also, for every lesson:
 
 ## README.md sections (all required; keep each short)
 
+The grader suggests `py feedback.py <id>` when a lesson first passes, so a lesson page doesn't have to.
 A course ends with an **assessment** item in two versions (models: 2k and G12; see CLAUDE.md).
 A course's own README (not a lesson's) ends with **Connects to**: where its ideas come back in other courses, from the
 [concept map](CONCEPT-MAP.md).

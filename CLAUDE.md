@@ -87,6 +87,8 @@ Tick its checkboxes and add to its decision log as work lands.
 * `review.py` (repo root) is the learner's daily spaced review; the logic is in `grader/recall.py`. It parses the "## Remember?" sections, so keep their
   format (`1. From 0b: question` + an indented `<details><summary>Answer</summary>...</details>`), and add questions at the end: ids are `<lesson>#<number>`.
   conftest records passed lessons in the learner's `.milo/state.json` (gitignored; never in CI or strict mode).
+* `feedback.py` (repo root) asks six optional questions about a lesson and saves them under `feedback` in the same state file; `--export` prints them for the mentor. The grader suggests it when a
+  lesson first passes. The repo is public: never commit raw feedback, only the actionable blockers, in `docs/revamp/PILOT-LOG.md`.
 * XP, levels, badges and the skill tree: `grader/game.py`, with the rules in `achievements.toml` and an optional `xp` per item in `curriculum.toml`. They are calculated from
   passed lessons and reviews, never stored. Shown after every grader run, by `review.py`, and on the "My answers" page. No streaks, no speed rewards, nothing is ever lost.
 * `--report=FILE` (`grader/report.py`) writes the learner's XP, badges, skill tree and answered questions as an HTML page. `check_answers` / `check_quiz` fill `helpers.GRADED`, so a new

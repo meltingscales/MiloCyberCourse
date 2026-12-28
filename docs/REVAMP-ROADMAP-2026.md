@@ -11,7 +11,7 @@ Nothing has been piloted with Milo yet, and three courses are waiting for that.
 
 **Next, in this order:**
 1. **Pilot** course0 and course1 with Milo (Phases 0 and 1), and fix what blocks. Content can go on meanwhile, but not far: see the rule at the top of [Phases](#phases).
-2. **The rest of Phase 1b:** assessments for course0 and course1, the new template sections in their lessons, `py feedback.py`, and hints in layers.
+2. **The rest of Phase 1b:** assessments for course0 and course1, the new template sections in their lessons, and hints in layers. 0a–0c stay as they are until Milo has tried them.
 3. **`course3-securityFoundations`** (Phase 3), which opens course7.
 4. **course4 and course5** (Phase 2): the next step on the core path, and the biggest piece of work.
 
@@ -322,8 +322,8 @@ Courses 0 and 1 are the pilot for the addendum. Finish and try this with Milo be
 - [ ] Demo and guided practice state where to start, what each step is for, what success looks like, and how to reset.
 - [ ] "Your turn" is similar to the guided task but not identical, with less help.
 - [x] Add **Explain it back** to the template (2026-12-27; course2 has it): one teach-back or prediction prompt with a model answer to compare with. It isn't graded; the mentor can ask for it at a checkpoint.
-- [ ] End each lesson with the feedback command (below).
-- [ ] Bring 0a–0f and 1a–1g up to the new template (they still lack Why it matters and Explain it back). course2 still needs the readiness check, layered hints and feedback command, once those exist. Released `answers.txt` files stay as they are, so Milo's answers survive the sync.
+- [x] Every lesson ends with the feedback command: the grader suggests it when a lesson first passes, so the lesson pages don't need it (2026-12-27).
+- [ ] Bring 0a–0f and 1a–1g up to the new template (they still lack Why it matters and Explain it back). course2 still needs the readiness check, and layered hints, once those exist. Released `answers.txt` files stay as they are, so Milo's answers survive the sync.
 
 **Help** (patch 03):
 - [ ] **Hints in layers:** `py check.py 0b --hint` shows the next layer each time: a nudge, then the tool or lesson to look at, then a partial example, then the
@@ -334,10 +334,10 @@ Courses 0 and 1 are the pilot for the addendum. Finish and try this with Milo be
 - [ ] Try it: a learner recovers from one setup, one concept and one syntax error using only the course's own guidance.
 
 **Feedback** (patch 05):
-- [ ] `py feedback.py 0b`: the addendum's six questions, about a minute, every one skippable, separate from the grade, no account. Saves the lesson id,
+- [x] `py feedback.py 0b` (2026-12-27): the addendum's six questions, about a minute, every one skippable, separate from the grade, no account. Saves the lesson id,
       course version (commit) and date to the state file. Reminds Milo not to paste secrets, client data or personal details.
-- [ ] `py feedback.py --export` prints it as text to send to Henry. Henry or an agent moves actionable blockers to the pilot log. This repo is public, so raw feedback isn't committed.
-- [ ] The pilot log gets the kinds the addendum adds (**missing visual**, **needs practice**) and a **Retested** column: Milo tries the fixed lesson, or an equivalent task, without help.
+- [x] `py feedback.py --export` (2026-12-27) prints it as text to send to Henry. Henry or an agent moves actionable blockers to the pilot log. This repo is public, so raw feedback isn't committed.
+- [x] The pilot log has the kinds the addendum adds (**missing visual**, **needs practice**) and a **Retested** column: Milo tries the fixed lesson, or an equivalent task, without help.
 
 **Review** (patch 02): build `py review.py`; see [spaced recall](#continuous-spaced-recall-addendum-patch-02).
 
@@ -431,7 +431,7 @@ Skill levels, used by the review, the skill tree and the coverage report:
 - [ ] **Mentor sign-offs** recorded in the state file against a short written rubric: reasoning, accuracy, safety, communication.
 - [ ] **Portfolio** (the network diagnosis report is in 2j; the rest is open): network diagnosis report, synthetic log investigation, incident timeline, Python or PowerShell security report, and lab vulnerability remediation summary. Each belongs to the course that teaches it (course2, 7, 7, 9/trackF, 8).
 - [ ] **Capstone:** a fictional or authorized environment with incomplete information and a written scope. No testing of third-party systems.
-- [ ] **Role map:** likely junior duties at Drakonix Systems (security operations, automation, vulnerabilities, risk/compliance) matched to lessons and evidence. Needs open decision 7. Production work stays authorized and supervised.
+- [ ] **Role map:** likely junior duties at Drakonix Systems (security operations, automation, vulnerabilities, risk/compliance) matched to lessons and evidence. On hold (decision 7). Production work stays authorized and supervised.
 
 ### Continuous: spaced recall *(addendum patch 02)*
 Done 2026-12-19: "Remember?" in every lesson (spaced by lesson distance), `recalls` checked, [concept map](CONCEPT-MAP.md), "Connects to".
@@ -470,7 +470,7 @@ It's Milo's **highest-priority learning feature**, so it is part of Phase 1b.
 * The solved version is in the solutions repo at the same path; solutions CI (strict) is green.
 * `courses/README.md`, the course's README and `curriculum.toml` agree; `scripts/check_curriculum.py` and `scripts/check_links.py` pass.
 
-## Open decisions (only 7 still needs the owner)
+## Open decisions (none block current work)
 
 1. ~~Shift the numbering by +1 (feedback "Course −1" = repo `course0`)?~~ **Yes** (2026-12-17).
 2. ~~Park the old courses as `course9NN` with `p`-prefixed item IDs?~~ **Yes** (2026-12-17).
@@ -484,7 +484,7 @@ It's Milo's **highest-priority learning feature**, so it is part of Phase 1b.
 
 6. ~~Web pages for the lessons?~~ **Yes, a static site on GitHub Pages, for reading only** (2026-12-27). Everything dynamic (exercises, grader, `review.py`, feedback) stays in the CLI,
    because using real tools is the skill being taught. Rejected: a web app with in-browser labs and accounts (a second grader, and hosting to look after). See [Course website](#course-website-github-pages).
-7. **Role map:** which junior duties at Drakonix Systems should Phase 8 aim at? Only the owner knows. *Open.*
+7. **Role map:** which junior duties at Drakonix Systems should Phase 8 aim at? **On hold** (owner, 2026-12-27): the course stays separate from Drakonix's needs for now. Nothing is planned around CSSLP or OSCP yet. Ask again before starting the role map.
 8. ~~How far should the course go to cover Network+ and Security+ itself?~~ **A moderate subset, as a taste of each** (2026-12-27). The owner hasn't taken either exam, so the official outline
    decides what exists and the coverage report shows what we skipped. Finishing the course is **not** exam preparation on its own; anyone booking an exam also needs a full outside study course.
 
@@ -492,6 +492,8 @@ It's Milo's **highest-priority learning feature**, so it is part of Phase 1b.
 
 | Date       | Decision | By |
 |------------|----------|----|
+| 2026-12-27 | Decision 7 on hold: the course stays separate from Drakonix Systems' needs for now. Nothing is planned around CSSLP or OSCP yet. | Henry |
+| 2026-12-27 | Milo is asked to pilot 0a–0c. `py feedback.py` built for it, and mentioned in the learner's first steps. | Henry |
 | 2026-12-27 | `course2-networks` built (2a–2k), before the rest of Phase 1b, because the core path stopped after course1. Hands-on work uses the learner's own commands plus a local practice server (127.0.0.1 only); questions use saved, made-up output. It follows the new template parts (Why it matters, Explain it back) and ends with an assessment in two versions. | Claude, for Henry |
 | 2026-12-27 | trackG finished: projects G9–G11 (each adds one new idea: `WITH`, a self-join, `CROSS JOIN`) and the first course assessment, G12. An assessment has a version A and B; each part passes when either is right, and a wrong part names the lessons to reread. Reuse this pattern for course0 and course1. | Claude, for Henry |
 | 2026-12-27 | trackG's first part built (G1–G8). Learners run queries with `py sql.py G1`; each query gets a fresh in-memory copy of made-up data, so nothing to install or break. The grader also runs them on other data. | Claude, for Henry |
