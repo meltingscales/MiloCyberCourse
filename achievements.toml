@@ -158,7 +158,7 @@ needs = ["F6"]
 [[achievement]]
 id = "toolsmith"
 title = "Toolsmith"
-text = "Finish the PowerShell track (trackF)"
+text = "Finish the PowerShell track, assessment included (trackF)"
 needs = ["trackF"]
 
 [[achievement]]

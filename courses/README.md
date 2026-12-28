@@ -71,6 +71,7 @@ Everyday Windows automation, one useful script per lesson. No Python needed.
 - **F6.** Reading a security log: count failed logons (event 4625) per account and alert on password guessing
 - **F7.** Word to text: a `.docx` is a zip of XML; read it without Word (plus converting to PDF with Word, optional)
 - **F8.** Project: convert a folder of Word documents to Markdown, with an index spreadsheet
+- **F9.** The assessment: three scripts from an empty file, and 18 questions, in two versions
 
 ### ✅ [trackA-architecture](trackA-architecture/README.md) (was course2-LC3-and-logisim)
 

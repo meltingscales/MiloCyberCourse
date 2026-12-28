@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 
 import trackf_data as data
-from helpers import learner, ps_error, read_text_any, reference, run_ps
+from helpers import check_assessment, either, has_fillmein, learner, ps_error, read_text_any, reference, run_ps
 
 C = "trackF-powershell"
 P = f"courses/{C}"
@@ -203,3 +203,34 @@ def test_F8_convert_all(tmp_path, seed):
     for md in sorted((runs["ref"][0] / "converted").glob("*.md")):
         same_lines(text_lines(runs["mine"][0] / "converted" / md.name, f"converted\\{md.name}"), text_lines(md, md.name), f"converted\\{md.name}")
     same_csv(runs, "converted/index.csv")
+
+
+# ---------------- F9: the assessment ----------------
+F9 = f"{P}/F9_assessment"
+PARTS = [("a1_sort_camera", "b1_clean_shared", "F2, F3"), ("a2_overdue", "b2_unused", "F4, F5"), ("a3_vpn", "b3_doors", "F6")]
+
+
+@pytest.mark.parametrize("a,b,lessons", [
+    pytest.param(a, b, lessons, id=a.split("_")[0][1:], marks=pytest.mark.item(C, "F9", "assessment", files=[f"{F9}/{a}.ps1"], retake=[f"{F9}/{b}.ps1"])) for a, b, lessons in PARTS])
+def test_F9_script(tmp_path, note, a, b, lessons):
+    def grade(rel):
+        name = Path(rel).stem
+        source, make = data.F9_FILES[name]
+        try:
+            for seed in SEEDS:
+                base = tmp_path / f"{name}{seed}"
+                base.mkdir()
+                runs = run_both(base, rel, lambda folder: make(folder / source, seed))
+                same_output(runs, f"{name}.ps1")
+                if name[1] == "1":
+                    same_tree(runs, source)
+                if name[1] == "2":
+                    same_csv(runs, "overdue.csv" if name[0] == "a" else "unused.csv")
+        except (AssertionError, pytest.fail.Exception) as err:
+            pytest.fail(("" if has_fillmein(rel) else f"Worth rereading: {lessons}. ") + str(err), pytrace=False)
+    either(note, grade, f"{F9}/{a}.ps1", f"{F9}/{b}.ps1")
+
+
+@pytest.mark.item(C, "F9", "assessment", files=[f"{F9}/quiz_a.txt"], retake=[f"{F9}/quiz_b.txt"])
+def test_F9_quiz(note):
+    either(note, check_assessment, f"{F9}/quiz_a.txt", f"{F9}/quiz_b.txt")

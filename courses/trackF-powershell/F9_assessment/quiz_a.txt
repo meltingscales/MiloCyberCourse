@@ -1,0 +1,64 @@
+# F9: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py F9
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What does the execution policy RemoteSigned do?
+#    a) it blocks all scripts   b) your own scripts run, and downloaded ones need a signature   c) it makes attacks impossible
+q1: FILLMEIN
+
+# q2. $city = "Oslo"   What does   "Hello $city"   give?
+q2: FILLMEIN
+
+# q3. What does   | Out-Null   at the end of a line do?
+#    a) it deletes the file   b) it throws away what the command would print   c) it stops the script
+q3: FILLMEIN
+
+# q4. Which property of a file has its size in bytes?
+q4: FILLMEIN
+
+# q5. Inside   ForEach-Object { }   : what do you type for "the object we're on now"?
+q5: FILLMEIN
+
+# q6. Which cmdlet keeps only the first three objects, with   -First 3 ?
+q6: FILLMEIN
+
+# q7. photo.JPG:   is   $file.Extension -in ".jpg", ".png"   true or false?
+q7: FILLMEIN
+
+# q8. Where does   $count = 0   belong, if you count files in a loop?
+#    a) before the loop   b) inside the loop   c) after the loop
+q8: FILLMEIN
+
+# q9. In a CSV, one row has 9 and one has 100. You sort by that column without [int], biggest first. Which one is on top?
+q9: FILLMEIN
+
+# q10. Which switch of Export-Csv prevents the strange first line   #TYPE ... ?
+q10: FILLMEIN
+
+# q11. Which cmdlet makes one pile for each team, with .Name and .Count?
+q11: FILLMEIN
+
+# q12. After Group-Object, where are the rows of one pile? (the name of the property)
+q12: FILLMEIN
+
+# q13. Which event number does Windows write for a FAILED logon?
+q13: FILLMEIN
+
+# q14. One account, 40 failed logons in five minutes. What is it probably?
+#    a) a typo   b) a brute-force attack   c) a full disk
+q14: FILLMEIN
+
+# q15. What is a .docx really?
+#    a) a picture   b) a zip file with XML in it   c) plain text
+q15: FILLMEIN
+
+# q16. Where do you put a function in a script?
+#    a) above the first line that uses it   b) always at the end   c) in another folder
+q16: FILLMEIN
+
+# q17. You type   tidy.ps1   and PowerShell says that it isn't recognized, although the file is in this folder. What do you type?
+q17: FILLMEIN
+
+# q18. A script says that it can't find   loans.csv   , and the file is next to the script. What's the most likely reason?
+#    a) the file is damaged   b) your terminal is in another folder   c) PowerShell can't read CSV files
+q18: FILLMEIN

@@ -60,6 +60,7 @@ Tick its checkboxes and add to its decision log as work lands.
   does) and `ps_error` (the first error, with its line). Each test runs the learner's and the reference script in separate temp
   folders on the same practice files, from `grader/trackf_data.py` (seed 0 = the shipped files, which the solutions repo's
   `tools/gen_trackF.py` writes into both repos; other seeds = variants), and compares stdout and files. Any stderr fails.
+  F9 is the assessment: its questions are in `tools/gen_trackF.py`, its tasks are the comments of the scripts, and its practice files are `F9_FILES` in `trackf_data.py`.
   Scripts must work in both PowerShell 5.1 and 7: `Export-Csv -NoTypeInformation`, explicit sorting, ASCII data.
 * trackG-sql: learners run queries with `sql.py` (repo root); it and the grader share `grader/sqlrun.py` (runs one query on a fresh in-memory SQLite copy, explains errors).
   The databases come from `grader/trackg_data.py` (seed 0 = the shipped `*.db.sql`: run that file after changing it; other seeds = variants, each checked so that the usual

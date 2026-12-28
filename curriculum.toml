@@ -1100,6 +1100,13 @@ requires = ["course1"]          # opens early: it builds on the terminal and nee
   minutes = [60, 90]
   recalls = ["F7", "F4", "F3"]
 
+  [[course.item]]
+  id = "F9"
+  title = "The assessment"
+  requires = ["F8"]
+  minutes = [60, 120]
+  recalls = ["F8", "F6", "F4"]
+
 [[course]]
 id = "trackG"
 folder = "trackG-sql"

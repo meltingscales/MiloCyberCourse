@@ -101,6 +101,62 @@ def f6_log(seed: int = 0) -> str:
     return "\n".join(lines) + "\n"
 
 
+# ---------- F9: the assessment (a = version A, b = version B) ----------
+CAMERA = ["beach.jpg", "bridge.png", "castle.jpg", "dog.gif", "harbor.jpg", "lake.png", "market.jpg", "sunset.jpg", "tower.png", "train.jpg", "winter.gif", "zoo.jpg"]
+SHARED = ["agenda.docx", "backup.zip", "client.LOG", "draft.tmp", "install.log", "invoice.pdf", "logo.png", "old-site.zip", "plan.xlsx", "print.tmp", "server.log", "README"]
+
+
+def f9_folder(folder: Path, names: list[str], seed: int) -> None:
+    """Files with different sizes, and none of exactly 20000 bytes (the border in version A)."""
+    rng = random.Random(seed + 900)
+    chosen = names[:9] if seed == 0 else rng.sample(names, rng.randint(6, 11))
+    folder.mkdir(parents=True, exist_ok=True)
+    for name, size in zip(chosen, rng.sample([n for n in range(300, 40000) if n != 20000], len(chosen))):
+        (folder / name).write_bytes(b"x" * size)
+
+
+def f9_loans_rows(seed: int = 0) -> list[dict]:
+    """Borrowed devices. days_out are all different. One is exactly 30 (not overdue), and one is 100 or more, so text sorting goes wrong."""
+    rng = random.Random(seed + 920)
+    n = 14 if seed == 0 else rng.randint(8, 16)
+    days = [rng.randint(100, 140), 30, 31, *rng.sample([d for d in range(5, 99) if d not in (30, 31)], n - 3)]
+    rng.shuffle(days)
+    return [{"device": f"{rng.choice(['Laptop', 'Tablet', 'Camera', 'Projector'])}-{100 + i}", "borrower": who, "department": rng.choice(["Sales", "Finance", "Design", "Support"]),
+             "days_out": str(days[i]), "value": str(rng.randint(8, 150) * 10)} for i, who in enumerate(rng.sample(OWNERS, n))]
+
+
+def f9_accounts_rows(seed: int = 0) -> list[dict]:
+    """Accounts with the days since their last login, all different. One is exactly 90 (unused)."""
+    rng = random.Random(seed + 930)
+    n = 14 if seed == 0 else rng.randint(8, 16)
+    days = [rng.randint(200, 400), 90, 89, *rng.sample([d for d in range(5, 190) if d not in (89, 90)], n - 3)]
+    rng.shuffle(days)
+    return [{"account": who, "department": rng.choice(["Sales", "Finance", "Design", "Support"]), "days_since_login": str(days[i]), "is_admin": rng.choice(["yes", "no", "no"]),
+             "mailbox_mb": str(rng.randint(5, 900))} for i, who in enumerate(rng.sample(OWNERS, n))]
+
+
+def f9_log(version: str, seed: int = 0) -> str:
+    """A: a VPN log, B: a log of doors. The counts of what was refused are all different. One reaches the limit of 8 (seed 0: exactly)."""
+    rng = random.Random(seed + (940 if version == "a" else 950))
+    who = [f"203.0.113.{n}" for n in rng.sample(range(2, 250), 6)] if version == "a" else [str(n) for n in rng.sample(range(1000, 1999), 6)]
+    counts = [8 if seed == 0 else rng.randint(9, 14), *rng.sample(range(1, 8), 4 if seed == 0 else rng.randint(1, 4))]
+    events = [(w, True) for w, n in zip(who, counts) for _ in range(n)] + [(rng.choice(who), False) for _ in range(rng.randint(12, 25))]
+    rng.shuffle(events)
+    lines = []
+    for i, (w, refused) in enumerate(events):
+        stamp = f"2026-12-03 {8 + i // 60:02d}:{i % 60:02d}:{rng.randint(10, 59)}"
+        lines.append(f"{stamp} Result={'denied' if refused else 'allowed'} User={rng.choice(ACCOUNTS)} From={w}" if version == "a" else
+                     f"{stamp} Door={rng.choice(['Workshop', 'Storage', 'Server-room'])} Badge={w} Status={'refused' if refused else 'opened'}")
+    return "\n".join(lines) + "\n"
+
+
+F9_FILES = {"a1_sort_camera": ("camera", lambda path, seed: f9_folder(path, CAMERA, seed)), "b1_clean_shared": ("shared", lambda path, seed: f9_folder(path, SHARED, seed)),
+            "a2_overdue": ("loans.csv", lambda path, seed: path.write_text(csv_text(f9_loans_rows(seed)), encoding="ascii", newline="\n")),
+            "b2_unused": ("accounts.csv", lambda path, seed: path.write_text(csv_text(f9_accounts_rows(seed)), encoding="ascii", newline="\n")),
+            "a3_vpn": ("vpn.log", lambda path, seed: path.write_text(f9_log("a", seed), encoding="ascii", newline="\n")),
+            "b3_doors": ("doors.log", lambda path, seed: path.write_text(f9_log("b", seed), encoding="ascii", newline="\n"))}
+
+
 # ---------- F7, F8: Word documents (.docx = a zip of XML files) ----------
 W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 _CONTENT_TYPES = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>

@@ -59,11 +59,12 @@ their text comes out, the rest is skipped.)
 | `index.csv` has one row with all the files in it | you made one object for all documents | add one `[pscustomobject]` per document, inside the loop |
 
 ## Stop point
-🎉 trackF done. Show your mentor `converted` and `index.csv`, made from your own documents.
+🎉 That was the last new topic of trackF. Show your mentor `converted` and `index.csv`, made from your own documents.
+Take a break, ideally a day, and then do [F9: the assessment](../F9_assessment/README.md).
 
 ## Optional challenge
 Make the folder names parameters: start the script with `param($Inbox = "inbox", $Out = "converted")` and use `$Inbox` and `$Out`
 everywhere. Then `.\convert-all.ps1 -Inbox C:\Users\you\Documents\Letters` converts any folder.
 
 ---
-← [F7: Word to text](../F7_docx_to_text/README.md) · Back to **[trackF](../README.md)**
+← [F7: Word to text](../F7_docx_to_text/README.md) · Next: **[F9: the assessment →](../F9_assessment/README.md)**

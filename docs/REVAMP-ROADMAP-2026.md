@@ -100,7 +100,7 @@ them after `course0`–`course9`.
 | `trackC-dataStructures`       | `course6-dataStructures`   | Moved in Phase 0, kept whole                    |
 | `trackD-webSecurity`          | README ideas: DjangoGirls, bWAPP | 🚧 stub                                   |
 | `trackE-crypto`               | Owner idea 2026-12-28 (by hand); README ideas: cryptopals, TLS/SSL basics | ✅ by-hand part (E1–E11), opens after course3. 🚧 Python part, after course5 |
-| `trackF-powershell`           | new (owner request 2026-12-19)  | ✅ F1–F8. Opens after course1, not course5: it needs no Python |
+| `trackF-powershell`           | new (owner request 2026-12-19)  | ✅ F1–F9. Opens after course1, not course5: it needs no Python |
 | `trackG-sql`                  | new (owner request 2026-12-27)  | ✅ ready (G1–G12): see [Phase 6b](#phase-6b-trackg-sql). Opens after course1: it needs no Python |
 | `trackH+`                     | `courses/README.md` "ideas for future tracks": Docker, VMs, Android, CWE classification, HTB, local LLMs, ... | 🚧 assign letters as each one is started |
 
@@ -247,6 +247,7 @@ Git moves to course6, but grading and syncing currently need a fork and a push. 
 - [x] Pages turned on (source: GitHub Actions, not "deploy from a branch", which publishes GitHub's own plain version instead), live site checked, repo homepage link set (2026-12-27).
 - [ ] Pilot: does Milo read on the website, on GitHub or in VS Code? Is it clear that exercises happen on the PC?
 - [x] Diagrams for all of course0 and course1 (2026-12-27).
+- [x] Diagrams and truth tables for trackA's part 1 (Logisim) (2026-12-28).
 - [ ] Diagrams for trackF, then the parked courses and tracks A–C as they are rewritten. The goal is one per main idea, not only one per lesson.
 
 ## Certification mapping *(addendum patch 01)*
@@ -440,7 +441,7 @@ Skill levels, used by the review, the skill tree and the coverage report:
       already is one (course2 and trackG have them everywhere); check that each covers every main idea, and add a `quiz.txt` to the mainly hands-on ones (1d, 1e) and to trackF.
 - [ ] **Assessment at the end of every course** (owner request 2026-12-27), its own item in `curriculum.toml`, written with the course: 15–25 questions covering every lesson plus a few from earlier courses,
       and an independent hands-on task. Two or more versions, so a retake has fresh questions. The result names the lessons to reread, not only a score. The mentor talk about blockers comes after it.
-      Done for course0 (0g), course1 (1h), course2 (2k), course3 (3n), course6 (6m), course7 (7l), course8 (8o), trackE (E11) and trackG (G12), with shared helpers (`either`, `check_assessment`). Still to do: trackF, then each new course. This is also Phase 7's "boss battle".
+      Done for course0 (0g), course1 (1h), course2 (2k), course3 (3n), course6 (6m), course7 (7l), course8 (8o), trackE (E11), trackF (F9) and trackG (G12), with shared helpers (`either`, `check_assessment`). Still to do: each new course. This is also Phase 7's "boss battle".
 - [ ] **Mentor sign-offs** recorded in the state file against a short written rubric: reasoning, accuracy, safety, communication.
 - [ ] **Portfolio** (the network diagnosis report is in 2j, a one-page security review in 3m, and a log investigation with an incident timeline in 7k; the rest is open): network diagnosis report, synthetic log investigation, incident timeline, Python or PowerShell security report, and lab vulnerability remediation summary. Each belongs to the course that teaches it (course2, 7, 7, 9/trackF, 8).
 - [ ] **Capstone:** a fictional or authorized environment with incomplete information and a written scope. No testing of third-party systems.
@@ -505,6 +506,7 @@ It's Milo's **highest-priority learning feature**, so it is part of Phase 1b.
 
 | Date       | Decision | By |
 |------------|----------|----|
+| 2026-12-28 | trackF has its assessment (F9): three scripts written from an empty file, because the lessons only had gaps to fill, and 18 questions. Version A and B, like G12. | Henry |
 | 2026-12-28 | `course8-linux` built (8a–8o). Exercises happen in the learner's own Ubuntu (WSL). `linux_lab.py` makes them, checks results and gives a code, like course6's `git_lab.py`. Lessons about users, packages, services, cron and SSH change that real Ubuntu; hardening, the break-in and the assessment use a copy of a server's disk. CI solves all of them, on a real Ubuntu. | Henry |
 | 2026-12-28 | `course6-git` built (6a–6m), before course4 and course5, on the owner's request. It needs no Python, so it opens after course3, like course7. Learners practise in small repositories that `git_lab.py` makes next to the course folder; it checks them and gives a code for `answers.txt`, because the grader on GitHub can't see those folders. The parked `course900-git` is deleted, and its content moved into the lessons. | Henry |
 | 2026-12-28 | Phase 1b built. Hints in layers are made from the existing `#hint` lines, lesson pages and reference answers, so no lesson needs extra text. An assessment stops after layer 2, because version B is its help. Hint use costs no XP. course0 and course1 now end with an assessment (0g, 1h). 0a–0c wait for the pilot. | Henry |

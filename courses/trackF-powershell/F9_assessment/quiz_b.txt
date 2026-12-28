@@ -1,0 +1,67 @@
+# F9: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py F9
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Which command allows your own scripts to run, with   -Scope CurrentUser RemoteSigned   behind it?
+q1: FILLMEIN
+
+# q2. Why write a name once in a variable at the top, and not five times in the script?
+#    a) it's faster   b) you change it in one place   c) PowerShell demands it
+q2: FILLMEIN
+
+# q3. Which cmdlet writes a text into a file, and replaces what was there?
+q3: FILLMEIN
+
+# q4. What goes through the pipeline from   Get-ChildItem   to the next command?
+#    a) plain text   b) objects with properties   c) copies of the files
+q4: FILLMEIN
+
+# q5. Which cmdlet adds up numbers, with   -Property Length -Sum ?
+q5: FILLMEIN
+
+# q6. Which switch of Sort-Object puts the biggest one first?
+q6: FILLMEIN
+
+# q7. In   if / elseif / else   : how many of the branches run?
+#    a) all that fit   b) only the first one that fits   c) always two
+q7: FILLMEIN
+
+# q8. Why do you try a script that moves files on a COPY of the folder?
+#    a) copies are faster   b) if it goes wrong, you still have the original   c) PowerShell can't move originals
+q8: FILLMEIN
+
+# q9. Everything in a CSV is text. What do you put in front of   $_.days   to compare it as a number?
+q9: FILLMEIN
+
+# q10. Which cmdlet keeps only the rows that fit a condition?
+q10: FILLMEIN
+
+# q11. Which cmdlet makes a web page with a table?
+q11: FILLMEIN
+
+# q12. Why the @( ) in   @($rows).Count ?
+#    a) it sorts the rows   b) you also get a right number when there's one row or none   c) it makes a comment
+q12: FILLMEIN
+
+# q13. $line -match "User=(\S+)"   was true. Where is the name now?
+q13: FILLMEIN
+
+# q14. What does   \S+   mean in a pattern?
+#    a) the letter S   b) one or more characters that aren't spaces   c) a number
+q14: FILLMEIN
+
+# q15. In which file inside a .docx is the text?
+#    a) word/document.xml   b) text.txt   c) [Content_Types].xml
+q15: FILLMEIN
+
+# q16. function Get-Total($Path) { ... }   What is $Path?
+#    a) the result   b) what you give to the function when you call it   c) the name of the script
+q16: FILLMEIN
+
+# q17. A file is called   invoice.pdf.exe   What is it?
+#    a) a PDF   b) a program   c) a zip file
+q17: FILLMEIN
+
+# q18. Which path is absolute?
+#    a) reports\may.csv   b) ..\may.csv   c) C:\reports\may.csv
+q18: FILLMEIN
