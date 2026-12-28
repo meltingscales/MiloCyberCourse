@@ -248,7 +248,8 @@ Git moves to course6, but grading and syncing currently need a fork and a push. 
 - [ ] Pilot: does Milo read on the website, on GitHub or in VS Code? Is it clear that exercises happen on the PC?
 - [x] Diagrams for all of course0 and course1 (2026-12-27).
 - [x] Diagrams and truth tables for trackA's part 1 (Logisim) (2026-12-28).
-- [ ] Diagrams for trackF, then the parked courses and tracks A–C as they are rewritten. The goal is one per main idea, not only one per lesson.
+- [x] Diagrams for all of trackF (2026-12-28).
+- [ ] Diagrams for the parked courses and tracks A–C as they are rewritten. The goal is one per main idea, not only one per lesson.
 
 ## Certification mapping *(addendum patch 01)*
 
@@ -437,8 +438,8 @@ Skill levels, used by the review, the skill tree and the coverage report:
 | Application | does a relevant task independently | graded exercise passed without hints |
 | Transfer | uses it on a new problem, explains the choice, troubleshoots | cumulative lab or capstone, with mentor sign-off |
 
-- [ ] **Quiz at the end of every lesson** (owner request 2026-12-27): 3–5 questions on that lesson's ideas, `quiz.txt`, graded with `check_answers`. In course0 and course1 most lessons' `answers.txt`
-      already is one (course2 and trackG have them everywhere); check that each covers every main idea, and add a `quiz.txt` to the mainly hands-on ones (1d, 1e) and to trackF.
+- [x] **Quiz at the end of every lesson** (owner request 2026-12-27, done 2026-12-28 for every lesson so far; new lessons bring their own): 3–5 questions on that lesson's ideas, `quiz.txt`, graded with `check_answers`. In course0 and course1 most lessons' `answers.txt`
+      already is one (course2 and trackG have them everywhere); 1e's covers every main idea, and 1d and F1–F8 have a `quiz.txt`.
 - [ ] **Assessment at the end of every course** (owner request 2026-12-27), its own item in `curriculum.toml`, written with the course: 15–25 questions covering every lesson plus a few from earlier courses,
       and an independent hands-on task. Two or more versions, so a retake has fresh questions. The result names the lessons to reread, not only a score. The mentor talk about blockers comes after it.
       Done for course0 (0g), course1 (1h), course2 (2k), course3 (3n), course6 (6m), course7 (7l), course8 (8o), trackE (E11), trackF (F9) and trackG (G12), with shared helpers (`either`, `check_assessment`). Still to do: each new course. This is also Phase 7's "boss battle".
@@ -506,6 +507,7 @@ It's Milo's **highest-priority learning feature**, so it is part of Phase 1b.
 
 | Date       | Decision | By |
 |------------|----------|----|
+| 2026-12-28 | F1–F8 follow the whole lesson template now: diagrams, a quick quiz, "Ready?", "Why it matters" and "Explain it back". course4 and course5 wait for the pilot of course0 and course1. | Agent |
 | 2026-12-28 | trackF has its assessment (F9): three scripts written from an empty file, because the lessons only had gaps to fill, and 18 questions. Version A and B, like G12. | Henry |
 | 2026-12-28 | `course8-linux` built (8a–8o). Exercises happen in the learner's own Ubuntu (WSL). `linux_lab.py` makes them, checks results and gives a code, like course6's `git_lab.py`. Lessons about users, packages, services, cron and SSH change that real Ubuntu; hardening, the break-in and the assessment use a copy of a server's disk. CI solves all of them, on a real Ubuntu. | Henry |
 | 2026-12-28 | `course6-git` built (6a–6m), before course4 and course5, on the owner's request. It needs no Python, so it opens after course3, like course7. Learners practise in small repositories that `git_lab.py` makes next to the course folder; it checks them and gives a code for `answers.txt`, because the grader on GitHub can't see those folders. The parked `course900-git` is deleted, and its content moved into the lessons. | Henry |

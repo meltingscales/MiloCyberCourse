@@ -1,0 +1,15 @@
+# F4: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py F4
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. A CSV has the prices 20, 100 and 3. You sort them, biggest first, WITHOUT [int]. Which one is on top?
+q1: FILLMEIN
+
+# q2. You want the computers that have Windows 11 AND less than 20 GB free. What goes between the two conditions?
+q2: FILLMEIN
+
+# q3. people.csv has the columns name, city and phone. Inside   Where-Object { }   , how do you write the city of the current row?
+q3: FILLMEIN
+
+# q4. Which cmdlet decides which columns are in the new file, and in which order?
+q4: FILLMEIN

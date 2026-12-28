@@ -90,6 +90,9 @@ Every folder you make must contain at least one file, because Git (and so GitHub
 | `my_project\docs\todo.txt` is missing | the copy went somewhere else | `ls` to find it; `mv` it into place |
 | grader: `notes.txt should contain hello` | the file is empty or has other text | `echo hello > my_project\notes.txt` (this replaces its contents) |
 
+## Quick quiz
+Answer the questions in [`quiz.txt`](quiz.txt) without looking back. Save, then check: `py check.py 1d`.
+
 ## Explain it back
 Answer out loud, as if somebody asked you. Then compare.
 

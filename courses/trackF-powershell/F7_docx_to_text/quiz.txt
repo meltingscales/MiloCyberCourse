@@ -1,0 +1,17 @@
+# F7: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py F7
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. How can you look inside an .xlsx file without Excel?
+#    a) you can't   b) rename a copy to .txt, and open it   c) rename a copy to .zip, and open it
+q1: FILLMEIN
+
+# q2. What is the .InnerText of this paragraph?   <w:p><w:r><w:t>Lock </w:t></w:r><w:r><w:t>your screen</w:t></w:r></w:p>
+q2: FILLMEIN
+
+# q3. Why did Word probably cut that sentence into two pieces?
+#    a) it was too long   b) the formatting changes there   c) they're two paragraphs
+q3: FILLMEIN
+
+# q4. Which cmdlet turns   letter.docx   into its full path, starting at the drive?
+q4: FILLMEIN

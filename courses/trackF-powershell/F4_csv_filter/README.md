@@ -4,6 +4,8 @@
 
 **Time:** 40–60 min · **Before you start:** [F3: tidy a downloads folder](../F3_tidy_downloads/README.md)
 
+**Ready?** Can you write an `if` with `-in` or `-ne`? If not, reread [F3](../F3_tidy_downloads/README.md) first.
+
 ## Remember?
 1. In F3, what does `foreach ($file in $files) { ... }` do?
    <details><summary>Answer</summary>It runs the code in <code>{ }</code> once for each item, with <code>$file</code> being the current one.</details>
@@ -11,6 +13,9 @@
    <details><summary>Answer</summary><code>$_.Name</code></details>
 3. From 1c: is `assets.csv` a relative or an absolute path, and where will PowerShell look for it?
    <details><summary>Answer</summary>Relative: PowerShell looks in the current folder.</details>
+
+## Why it matters
+Computers that didn't get updates are the first ones an attacker tries. The list of all computers has 400 rows, and you need the 12 that matter.
 
 ## You will be able to
 - read a spreadsheet saved as CSV, filter its rows, and save a new one
@@ -30,9 +35,17 @@ Import-Csv assets.csv | Where-Object { $_.os -eq "Windows 10" }
 ```
 Join conditions with `-or` ("either") and `-and` ("both").
 
+![Four computers. Only the two rows with Windows 10 are left after Where-Object](where.svg)
+
+In words: `Where-Object` asks the question for each row. If the answer is yes, the whole row goes on, with all its columns. If not, it's left out. The file `assets.csv` itself doesn't change.
+
 **3. Everything in a CSV is text.** So `"100"` and `"31"` are compared like words, letter by letter, and `"100"` comes first because
 `1` is less than `3`. Put `[int]` in front to turn the text into a number: `[int]$_.days_since_patch -gt 30`.
 To sort by the number: `Sort-Object { [int]$_.days_since_patch } -Descending`.
+
+![The same four values, biggest first. As text: 6, 44, 31, 100. As numbers: 100, 44, 31, 6](text-or-number.svg)
+
+In words: as text, 6 is on top and 100 at the bottom, because text is compared from the first character on, and 1 comes before 6. As numbers, 100 is on top.
 
 **4. Save it:** `Select-Object computer, owner, ...` keeps those columns in that order, and
 `Export-Csv -Path needs_attention.csv -NoTypeInformation` writes the file. (Without `-NoTypeInformation`, Windows PowerShell
@@ -58,6 +71,16 @@ Then check: `py check.py F4`.
 | a first line `#TYPE System.Management.Automation.PSCustomObject` | Windows PowerShell's extra line | add `-NoTypeInformation` to `Export-Csv` |
 | the columns are in a different order, or `os` is still there | `Select-Object` decides the columns | `Select-Object computer, owner, days_since_patch, disk_free_gb` |
 | `Export-Csv : The process cannot access the file` | the CSV is open in Excel | close it in Excel, run again |
+
+## Quick quiz
+Answer the questions in [`quiz.txt`](quiz.txt) without looking back. Save, then check: `py check.py F4`.
+
+## Explain it back
+Answer out loud, as if somebody asked you. Then compare.
+
+A colleague sorts a CSV by days, and says: "The longest is 9 days." But you saw a 120 in the file. What happened?
+
+<details><summary>One good answer</summary>The days were sorted as text, and 9 comes after 1. With [int] in front, they're compared as numbers, and 120 is on top.</details>
 
 ## Stop point
 ✅ Good place to stop.

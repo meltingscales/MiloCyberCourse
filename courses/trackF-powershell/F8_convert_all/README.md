@@ -4,6 +4,8 @@
 
 **Time:** 60–90 min · **Before you start:** [F7: Word to text](../F7_docx_to_text/README.md) (and everything before it)
 
+**Ready?** Does your script from F7 pass? If not, finish [F7](../F7_docx_to_text/README.md) first: this lesson uses its steps for every file.
+
 ## Remember?
 1. From F7: what is a `.docx` file really, and where is its text?
    <details><summary>Answer</summary>A zip file of XML files. The text is in <code>word/document.xml</code>, one <code>&lt;w:p&gt;</code> per paragraph.</details>
@@ -11,6 +13,9 @@
    <details><summary>Answer</summary><code>Export-Csv</code> with <code>-NoTypeInformation</code>.</details>
 3. From F3: how do you count how many times something happened inside a loop?
    <details><summary>Answer</summary>Set a variable to 0 before the loop, and add one inside it: <code>$n = $n + 1</code>.</details>
+
+## Why it matters
+One file by hand is fine. Two hundred aren't. This is the difference between "I can do it" and "I have a tool for it".
 
 ## You will be able to
 - write a function and call it
@@ -33,6 +38,15 @@ function Get-DocxParagraphs($Path) {
 `$Path` is the function's input. Every object the function outputs is its result, so `foreach ($p in Get-DocxParagraphs $file.FullName)`
 loops over the paragraphs of one document. (The name follows PowerShell's verb-noun pattern, like the cmdlets in F2.)
 
+```mermaid
+flowchart LR
+    S["your loop:<br>next file"] -->|"$Path"| F["Get-DocxParagraphs<br>opens the zip,<br>reads the XML"]
+    F -->|"one object for<br>each paragraph:<br>Style, Text"| L["your loop:<br>uses the result"]
+    L -->|"next file"| S
+```
+
+In words: the loop gives the function a path. The function does the work inside, and gives back objects with a `Style` and a `Text`. The loop doesn't need to know *how* it's done.
+
 **2. Headings have a style.** A heading paragraph has a `<w:pStyle w:val="Heading1"/>` element inside it. Find it with
 `$paragraph.GetElementsByTagName("w:pStyle")`, and read its value with `.GetAttribute("w:val")`.
 
@@ -42,6 +56,14 @@ VS Code shows a preview of a `.md` file (Ctrl+Shift+V), and so does GitHub: this
 **4. The plan**, all from earlier lessons: make the `converted` folder (F1), loop over the `.docx` files sorted by name (F2, F3),
 use `if` on each paragraph's style (F3), count headings, paragraphs and words (F3), write each `.md` (F1), and collect one row
 per document for `index.csv` (F4, F5).
+
+```mermaid
+flowchart LR
+    I["folder<br>inbox"] --> D["each .docx"] --> P["each paragraph:<br>which style?"] --> M["its .md file"]
+    P --> C["counters"] --> R["one row in<br>index.csv"]
+```
+
+In words: there are two loops, one inside the other. The outer one goes through the documents, the inner one through the paragraphs of one document. At the end of each document, you have one `.md` file and one row for the index.
 
 ## Your turn
 Finish [`convert-all.ps1`](convert-all.ps1), run `.\convert-all.ps1`, and open the files in `converted`
@@ -57,6 +79,16 @@ their text comes out, the rest is skipped.)
 | `#` missing in front of headings | the style didn't match | the style names are exactly `Heading1` and `Heading2` |
 | the word counts are a little off | headings must count too | add each paragraph's words, headings included |
 | `index.csv` has one row with all the files in it | you made one object for all documents | add one `[pscustomobject]` per document, inside the loop |
+
+## Quick quiz
+Answer the questions in [`quiz.txt`](quiz.txt) without looking back. Save, then check: `py check.py F8`.
+
+## Explain it back
+Answer out loud, as if somebody asked you. Then compare.
+
+Why is the code that opens the zip in a function, and not directly in the loop?
+
+<details><summary>One good answer</summary>It has one job and one name, so the loop stays easy to read. If something is wrong with it, I fix it in one place. And I can use it in another script.</details>
 
 ## Stop point
 🎉 That was the last new topic of trackF. Show your mentor `converted` and `index.csv`, made from your own documents.

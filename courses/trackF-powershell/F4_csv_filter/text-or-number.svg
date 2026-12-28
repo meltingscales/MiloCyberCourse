@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 235" width="760" height="235" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">Sorted as text, and sorted as numbers</title>
+  <desc id="d">Biggest first. As text: 6, 44, 31, 100. As numbers: 100, 44, 31, 6.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="235" rx="8" fill="#ffffff"/>
+  <rect x="60" y="55" width="180" height="30" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="70" y="75" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold">days (as text)</text>
+  <rect x="60" y="85" width="180" height="30" fill="#fde8dc" stroke="#33506b" stroke-width="1.5"/>
+  <text x="70" y="105" text-anchor="start" fill="#16232f" font-size="15">6</text>
+  <rect x="60" y="115" width="180" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="70" y="135" text-anchor="start" fill="#16232f" font-size="15">44</text>
+  <rect x="60" y="145" width="180" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="70" y="165" text-anchor="start" fill="#16232f" font-size="15">31</text>
+  <rect x="60" y="175" width="180" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="70" y="195" text-anchor="start" fill="#16232f" font-size="15">100</text>
+  <rect x="420" y="55" width="180" height="30" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="430" y="75" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold">days (as numbers)</text>
+  <rect x="420" y="85" width="180" height="30" fill="#fde8dc" stroke="#33506b" stroke-width="1.5"/>
+  <text x="430" y="105" text-anchor="start" fill="#16232f" font-size="15">100</text>
+  <rect x="420" y="115" width="180" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="430" y="135" text-anchor="start" fill="#16232f" font-size="15">44</text>
+  <rect x="420" y="145" width="180" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="430" y="165" text-anchor="start" fill="#16232f" font-size="15">31</text>
+  <rect x="420" y="175" width="180" height="30" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="430" y="195" text-anchor="start" fill="#16232f" font-size="15">6</text>
+  <text x="60" y="35" text-anchor="start" fill="#16232f" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">Sort-Object days</text>
+  <text x="420" y="35" text-anchor="start" fill="#16232f" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">Sort-Object { [int]$_.days }</text>
+  <text x="255" y="100" text-anchor="start" fill="#16232f" font-size="14" font-family="Segoe UI, Arial, sans-serif">6 comes after 4,</text>
+  <text x="255" y="118" text-anchor="start" fill="#16232f" font-size="14" font-family="Segoe UI, Arial, sans-serif">3 and 1, like letters</text>
+  <text x="615" y="100" text-anchor="start" fill="#16232f" font-size="14" font-family="Segoe UI, Arial, sans-serif">100 is the</text>
+  <text x="615" y="118" text-anchor="start" fill="#16232f" font-size="14" font-family="Segoe UI, Arial, sans-serif">biggest number</text>
+</svg>

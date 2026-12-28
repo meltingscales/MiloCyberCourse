@@ -4,6 +4,8 @@
 
 **Time:** 30–45 min · **Before you start:** [course1](../../course1-terminal/README.md) ([1d](../../course1-terminal/1d_build/README.md), [1f](../../course1-terminal/1f_path/README.md))
 
+**Ready?** Can you go into a lesson's folder with `cd`, and back again? If not, reread [1b](../../course1-terminal/1b_look_around/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Pulling an old idea back out is what makes it stick.
 
@@ -13,6 +15,9 @@ Answer in your head first, then open the answer. Pulling an old idea back out is
    <details><summary>Answer</summary><code>mkdir</code>. In PowerShell it's a short name for <code>New-Item -ItemType Directory</code>.</details>
 3. From 0e: what does *least privilege* mean?
    <details><summary>Answer</summary>Give a person or a program only the access it needs, nothing more.</details>
+
+## Why it matters
+The tenth new project folder this month, and again somebody forgot the `docs` folder. A script makes the same folders every time, in one second.
 
 ## You will be able to
 - write a script and run it from the terminal
@@ -37,6 +42,15 @@ New-Item -ItemType Directory -Force -Path "$ProjectName\docs"
 Inside double quotes, `$ProjectName` is replaced by its value, so this makes `lighthouse\docs`. Change the first line and
 every folder name changes with it. `-Force` means "don't complain if it already exists", so the script can run twice.
 
+```mermaid
+flowchart LR
+    V["$Name = #quot;garden#quot;<br>(written once)"] --> A["#quot;$Name\docs#quot;"] --> A1["garden\docs"]
+    V --> B["#quot;$Name\photos#quot;"] --> B1["garden\photos"]
+    V --> C["#quot;Files of $Name#quot;"] --> C1["Files of garden"]
+```
+
+In words: the name is written in one place. Everywhere else is `$Name`, and PowerShell puts the value in. Change `garden` to `kitchen`, and all three change.
+
 **3. Writing text into a file:** `Set-Content -Path <file> -Value <text>` makes the file (or replaces it) with that text.
 `Write-Output <text>` prints a line. `| Out-Null` after a command throws away what it would print, to keep the output tidy.
 
@@ -48,6 +62,17 @@ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 Answer `Y`. **RemoteSigned** means: scripts you write run, and scripts *downloaded from the internet* must be signed
 by their author. It's a seatbelt against running a downloaded script by accident, not a security wall: anyone can still type the
 same commands by hand. (That's why attackers who get a PowerShell prompt don't care about it. Remember that in course7.)
+
+```mermaid
+flowchart TD
+    S["you run a script"] --> Q{"where is<br>it from?"}
+    Q -->|"you wrote it"| R["it runs"]
+    Q -->|"downloaded"| G{"signed by<br>its author?"}
+    G -->|"yes"| R
+    G -->|"no"| N["PowerShell refuses"]
+```
+
+In words: with RemoteSigned, your own scripts run. A downloaded script only runs if its author signed it.
 
 ## Try it
 In the VS Code terminal, go to this lesson's folder and run one command by hand first:
@@ -76,6 +101,16 @@ Look at the `lighthouse` folder it made (in VS Code's file list, or with `ls lig
 | the folder is called `$ProjectName` | you used single quotes `'...'` | variables only work inside double quotes `"..."` |
 
 If you've been at this for more than 90 minutes, stop and ask your mentor; that's information, not failure.
+
+## Quick quiz
+Answer the questions in [`quiz.txt`](quiz.txt) without looking back. Save, then check: `py check.py F1`.
+
+## Explain it back
+Answer out loud, as if somebody asked you. Then compare.
+
+Why is it better to put the project's name in a variable than to write it in every line?
+
+<details><summary>One good answer</summary>You write it once. When it changes, you change one line, and you can't forget one of the others.</details>
 
 ## Stop point
 ✅ Good place to stop. You've written a real script.

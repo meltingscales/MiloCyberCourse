@@ -4,6 +4,8 @@
 
 **Time:** 40–60 min · **Before you start:** [F2: objects and the pipeline](../F2_pipeline/README.md)
 
+**Ready?** Can you say what `$_.Name` means inside `ForEach-Object { }`? If not, reread [F2](../F2_pipeline/README.md) first.
+
 ## Remember?
 1. In F2, what did the `|` between two commands do?
    <details><summary>Answer</summary>It passed the objects from the first command to the second, one after another.</details>
@@ -11,6 +13,9 @@
    <details><summary>Answer</summary><code>cp</code> copies and leaves the original; <code>mv</code> moves, so the original is gone.</details>
 3. From 0b: which folder should a file called `invoice.pdf.exe` end up in, *Documents* or *Programs*?
    <details><summary>Answer</summary>Programs. Its real extension is the last one, <code>.exe</code>: it's a program pretending to be a PDF.</details>
+
+## Why it matters
+A Downloads folder with 800 files is also a security problem: nobody sees the one program that doesn't belong there.
 
 ## You will be able to
 - repeat steps for every file with a `foreach` loop
@@ -45,6 +50,19 @@ if ($file.Extension -in ".jpg", ".png") {
 Only the first matching branch runs. `-in` checks whether the value is in the list, ignoring upper/lower case, so `.JPG` counts too.
 `-ne` means "not equal".
 
+Together, the loop and the `if` look like this:
+
+```mermaid
+flowchart TD
+    N["take the next file"] --> I{".jpg or .png?"}
+    I -->|"yes"| IM["Images"] --> N
+    I -->|"no"| P{".exe or .msi?"}
+    P -->|"yes"| PR["Programs"] --> N
+    P -->|"no"| E["no folder"] --> N
+```
+
+In words: each file goes in at the top and takes exactly one way down. Then it's the next file's turn, until there are no more files.
+
 **3. Counting:** start a variable at 0 before the loop, and add one inside it: `$moved = $moved + 1`.
 
 ## Try it: work on a copy
@@ -66,6 +84,16 @@ Then check: `py check.py F3`.
 | `Cannot create a file when that file already exists` | the file was already moved on an earlier run | start again with a fresh copy |
 | everything stays where it was | the extension needs its dot | `".pdf"`, not `"pdf"` |
 | `Moved 0 files, left 0` on a second run | the files are already sorted into folders | start again with a fresh copy |
+
+## Quick quiz
+Answer the questions in [`quiz.txt`](quiz.txt) without looking back. Save, then check: `py check.py F3`.
+
+## Explain it back
+Answer out loud, as if somebody asked you. Then compare.
+
+A file is called `party.JPG`. Which way does it take through the `if`, and why?
+
+<details><summary>One good answer</summary>The first one, to Images. -in doesn't look at capitals, and after the first branch that fits, the others aren't tried.</details>
 
 ## Stop point
 ✅ Good place to stop. This script is genuinely useful on your real Downloads folder: try it on a *copy* first.

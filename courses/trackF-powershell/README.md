@@ -21,7 +21,7 @@ Edit the `.ps1` files in VS Code. If it offers the **PowerShell** extension, acc
 
 ## How it's graded
 
-Each lesson has one `.ps1` file to finish. (The assessment, F9, has three scripts and some questions.) Replace every placeholder, run it yourself, then check it from the main course folder:
+Each lesson has one `.ps1` file to finish, and a `quiz.txt` with four short questions. (The assessment, F9, has three scripts and some questions.) Replace every placeholder, run it yourself, then check it from the main course folder:
 `py check.py F1` (change `F1` to the lesson). The grader runs your script in an empty folder with the lesson's practice files,
 then again with *new* practice files it makes up, and compares what it prints and the files it makes with the reference.
 So the script has to really work: printing the right answers for the shipped files isn't enough.

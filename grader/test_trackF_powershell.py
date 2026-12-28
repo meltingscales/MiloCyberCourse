@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 
 import trackf_data as data
-from helpers import check_assessment, either, has_fillmein, learner, ps_error, read_text_any, reference, run_ps
+from helpers import check_answers, check_assessment, either, has_fillmein, learner, ps_error, read_text_any, reference, run_ps
 
 C = "trackF-powershell"
 P = f"courses/{C}"
@@ -203,6 +203,16 @@ def test_F8_convert_all(tmp_path, seed):
     for md in sorted((runs["ref"][0] / "converted").glob("*.md")):
         same_lines(text_lines(runs["mine"][0] / "converted" / md.name, f"converted\\{md.name}"), text_lines(md, md.name), f"converted\\{md.name}")
     same_csv(runs, "converted/index.csv")
+
+
+# ---------------- F1 to F8: the quick quiz of each lesson ----------------
+LESSONS = ["F1_first_script", "F2_pipeline", "F3_tidy_downloads", "F4_csv_filter", "F5_report", "F6_logs", "F7_docx_to_text", "F8_convert_all"]
+
+
+@pytest.mark.parametrize("rel", [
+    pytest.param(f"{P}/{lesson}/quiz.txt", id=lesson[:2], marks=pytest.mark.item(C, lesson[:2], "quick quiz", files=[f"{P}/{lesson}/quiz.txt"])) for lesson in LESSONS])
+def test_F_quiz(note, rel):
+    note(f"{check_answers(rel)} answers correct")
 
 
 # ---------------- F9: the assessment ----------------

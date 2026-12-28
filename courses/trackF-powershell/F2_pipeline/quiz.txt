@@ -1,0 +1,18 @@
+# F2: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py F2
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Three files: a.txt (100 bytes), b.txt (900) and c.txt (500). What comes out of   Get-ChildItem | Sort-Object Length | Select-Object -First 1 ?
+#    a) a.txt   b) b.txt   c) c.txt
+q1: FILLMEIN
+
+# q2. Which one puts the file's name into a text?
+#    a) "File: $_.Name"   b) 'File: $($_.Name)'   c) "File: $($_.Name)"
+q2: FILLMEIN
+
+# q3. You want to know which file was changed last. Which property do you sort by?
+#    a) Length   b) LastWriteTime   c) Extension
+q3: FILLMEIN
+
+# q4. Four files of 10 bytes each go into   Measure-Object -Property Length -Sum   . What is .Sum ?
+q4: FILLMEIN

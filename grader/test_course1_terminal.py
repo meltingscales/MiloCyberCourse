@@ -27,6 +27,11 @@ def test_1d_answers(note):
     note(f"{check_answers(f'{P}/1d_build/answers.txt')} answers correct")
 
 
+@pytest.mark.item(C, "1d", "mkdir, cp, mv: quick quiz", files=[f"{P}/1d_build/quiz.txt"])
+def test_1d_quiz(note):
+    note(f"{check_answers(f'{P}/1d_build/quiz.txt')} answers correct")
+
+
 @pytest.mark.item(C, "1e", "running programs", files=[f"{P}/1e_run_programs/answers.txt"])
 def test_1e_answers(note):
     note(f"{check_answers(f'{P}/1e_run_programs/answers.txt')} answers correct")
