@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 215" width="760" height="215" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">Adding 6 and 3 in binary</title>
+  <desc id="d">0110 plus 0011, column by column from the right. The last column has two numbers. Each other column has three: A, B and the carry from the column on its right. The sum is 1001, which is 9.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="215" rx="8" fill="#ffffff"/>
+  <text x="20" y="45" text-anchor="start" fill="#b3400e" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">carry in</text>
+  <text x="190" y="45" text-anchor="middle" fill="#b3400e" font-size="22" font-weight="bold">1</text>
+  <text x="260" y="45" text-anchor="middle" fill="#b3400e" font-size="22" font-weight="bold">1</text>
+  <text x="330" y="45" text-anchor="middle" fill="#b3400e" font-size="22" font-weight="bold">0</text>
+  <text x="400" y="45" text-anchor="middle" fill="#b3400e" font-size="22" font-weight="bold">0</text>
+  <text x="20" y="85" text-anchor="start" fill="#16232f" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">A = 6</text>
+  <text x="190" y="85" text-anchor="middle" fill="#16232f" font-size="22" font-weight="bold">0</text>
+  <text x="260" y="85" text-anchor="middle" fill="#16232f" font-size="22" font-weight="bold">1</text>
+  <text x="330" y="85" text-anchor="middle" fill="#16232f" font-size="22" font-weight="bold">1</text>
+  <text x="400" y="85" text-anchor="middle" fill="#16232f" font-size="22" font-weight="bold">0</text>
+  <text x="20" y="125" text-anchor="start" fill="#16232f" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">B = 3</text>
+  <text x="190" y="125" text-anchor="middle" fill="#16232f" font-size="22" font-weight="bold">0</text>
+  <text x="260" y="125" text-anchor="middle" fill="#16232f" font-size="22" font-weight="bold">0</text>
+  <text x="330" y="125" text-anchor="middle" fill="#16232f" font-size="22" font-weight="bold">1</text>
+  <text x="400" y="125" text-anchor="middle" fill="#16232f" font-size="22" font-weight="bold">1</text>
+  <text x="20" y="180" text-anchor="start" fill="#1f6b3a" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">S = 9</text>
+  <text x="190" y="180" text-anchor="middle" fill="#1f6b3a" font-size="22" font-weight="bold">1</text>
+  <text x="260" y="180" text-anchor="middle" fill="#1f6b3a" font-size="22" font-weight="bold">0</text>
+  <text x="330" y="180" text-anchor="middle" fill="#1f6b3a" font-size="22" font-weight="bold">0</text>
+  <text x="400" y="180" text-anchor="middle" fill="#1f6b3a" font-size="22" font-weight="bold">1</text>
+  <path d="M150 142 L440 142" stroke="#33506b" stroke-width="2" fill="none"/>
+  <rect x="374" y="16" width="52" height="180" fill="none" stroke="#33506b" stroke-width="1.5"/>
+  <rect x="234" y="16" width="52" height="180" fill="none" stroke="#b3400e" stroke-width="2"/>
+  <text x="480" y="60" text-anchor="start" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif">last column: only two numbers.</text>
+  <text x="480" y="82" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">A half adder is enough (2c).</text>
+  <text x="480" y="130" text-anchor="start" fill="#b3400e" font-size="15" font-family="Segoe UI, Arial, sans-serif">the other columns: three numbers,</text>
+  <text x="480" y="152" text-anchor="start" fill="#b3400e" font-size="15" font-family="Segoe UI, Arial, sans-serif">because a carry can come in.</text>
+  <text x="480" y="174" text-anchor="start" fill="#b3400e" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">That&#x27;s a full adder (2d).</text>
+</svg>

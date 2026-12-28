@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 170" width="760" height="170" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">AND and then NOT is NAND</title>
+  <desc id="d">On the left, A and B go into an AND gate. The wire in the middle, called m, goes into a NOT gate. On the right, one NAND gate does the same.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="170" rx="8" fill="#ffffff"/>
+  <path d="M60 60 L120 60" stroke="#33506b" stroke-width="2" fill="none"/>
+  <path d="M60 90 L120 90" stroke="#33506b" stroke-width="2" fill="none"/>
+  <text x="42" y="65" text-anchor="start" fill="#16232f" font-size="16">A</text>
+  <text x="42" y="96" text-anchor="start" fill="#16232f" font-size="16">B</text>
+  <path d="M120 50 h30 a25 25 0 0 1 0 50 h-30 z" fill="#eef3f8" stroke="#16232f" stroke-width="2"/>
+  <path d="M175 75 L260 75" stroke="#33506b" stroke-width="2" fill="none"/>
+  <text x="217.5" y="65" text-anchor="middle" fill="#b3400e" font-size="16" font-weight="bold">m</text>
+  <path d="M260 55 L302 75 L260 95 z" fill="#eef3f8" stroke="#16232f" stroke-width="2"/>
+  <circle cx="307" cy="75" r="5" fill="#ffffff" stroke="#16232f" stroke-width="2"/>
+  <path d="M312 75 L370 75" stroke="#33506b" stroke-width="2" fill="none"/>
+  <text x="380" y="80" text-anchor="start" fill="#16232f" font-size="16">out</text>
+  <text x="450" y="80" text-anchor="middle" fill="#16232f" font-size="24" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">=</text>
+  <path d="M510 60 L560 60" stroke="#33506b" stroke-width="2" fill="none"/>
+  <path d="M510 90 L560 90" stroke="#33506b" stroke-width="2" fill="none"/>
+  <text x="492" y="65" text-anchor="start" fill="#16232f" font-size="16">A</text>
+  <text x="492" y="96" text-anchor="start" fill="#16232f" font-size="16">B</text>
+  <path d="M560 50 h30 a25 25 0 0 1 0 50 h-30 z" fill="#eef3f8" stroke="#16232f" stroke-width="2"/>
+  <circle cx="620" cy="75" r="5" fill="#ffffff" stroke="#16232f" stroke-width="2"/>
+  <path d="M625 75 L665 75" stroke="#33506b" stroke-width="2" fill="none"/>
+  <text x="675" y="80" text-anchor="start" fill="#16232f" font-size="16">out</text>
+  <text x="215" y="145" text-anchor="middle" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">two gates, with a wire m between them</text>
+  <text x="590" y="145" text-anchor="middle" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">one gate that does the same</text>
+</svg>

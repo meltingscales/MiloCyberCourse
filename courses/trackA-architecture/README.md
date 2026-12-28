@@ -44,7 +44,84 @@ The grader runs every combination of inputs and compares your outputs with the r
 | 2e | `2e_adder4/adder4.circ` | 4-bit ripple-carry adder: 4-bit A + 4-bit B + Cin → 4-bit S, Cout. Chain four full adders; use **Splitters** to break a 4-bit wire into bits. |
 
 The adders must be built from gates: the grader rejects Logisim's built-in Adder component.
-Truth tables first: write out the table on paper, *then* build the circuit.
+
+### The gates (2a)
+
+A gate gets bits on the left, and gives one bit on the right:
+
+![The symbols of the six gates: AND, OR and NOT in the first row, NAND, NOR and XOR in the second](gates.svg)
+
+In words: AND gives 1 when both inputs are 1. OR gives 1 when at least one is. XOR gives 1 when they're different. NOT has one input, and turns it around. The **small circle** at an output also means "turned around", so NAND is an AND with a NOT behind it, and NOR is an OR with a NOT behind it.
+
+A **truth table** has one row for every possible input, and shows what comes out. For all six gates:
+
+| A | B | AND | OR | NOT_A | NAND | NOR | XOR |
+|---|---|---|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 1 | 1 | 1 | 0 |
+| 0 | 1 | 0 | 1 | 1 | 1 | 0 | 1 |
+| 1 | 0 | 0 | 1 | 0 | 1 | 0 | 1 |
+| 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
+
+Read it row by row. The third one says: when A is 1 and B is 0, then AND gives 0, OR gives 1, NOT_A gives 0, and so on. Two inputs have 4 rows (2 × 2), and three inputs have 8. In Logisim, click the inputs with the poke tool, and compare your circuit with every row.
+
+### Gates behind gates (2b)
+
+When the output of one gate goes into the next one, give the wire between them a name, and its own column in the table:
+
+![A and B go into an AND gate. Its output, the wire m, goes into a NOT gate. One NAND gate does the same.](combine.svg)
+
+| A | B | m = A AND B | out = NOT m |
+|---|---|---|---|
+| 0 | 0 | 0 | 1 |
+| 0 | 1 | 0 | 1 |
+| 1 | 0 | 0 | 1 |
+| 1 | 1 | 1 | 0 |
+
+In words: the last column is the same as the column NAND above. **Two circuits with the same truth table do the same job**, whatever is inside. That's the whole idea of 2b: find circuits made only of NAND gates that have the same columns as NOT_A, AND, OR, NOR and XOR.
+
+Where to begin? With NOT_A. You have a gate with two inputs, and only one input A. What could you connect to the second one? Try it, and look at the table. You can use what you've built for the next one.
+
+### Adding (2c, 2d, 2e)
+
+You add binary numbers like on paper, column by column, from the right. In binary, 1 + 1 is `10`: write 0, carry 1.
+
+![0110 plus 0011 in columns, with the carries on top. The last column has two numbers, and the others have three because of the carry](columns.svg)
+
+In words: in the last column there are only two bits to add. In every other column there can be a third one: the carry from the right. So you need two kinds of adder. From outside, they look like this:
+
+![Two boxes. The half adder has the inputs A and B and the outputs S and C. The full adder has the inputs A, B and Cin and the outputs S and Cout](adders.svg)
+
+In words: S is the bit that you write down, and C (or Cout, "carry out") is the bit that you carry to the next column. Cin ("carry in") is the one that came from the right.
+
+**The truth table first, then the circuit.** Copy these two on paper, and fill in the rest. The half adder:
+
+| A | B | A + B | C | S |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 |
+| 0 | 1 | 1 | ? | ? |
+| 1 | 0 | 1 | ? | ? |
+| 1 | 1 | 2, in binary `10` | ? | ? |
+
+The full adder:
+
+| A | B | Cin | how many ones? | Cout | S |
+|---|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | ? | ? | ? |
+| 0 | 1 | 0 | ? | ? | ? |
+| 0 | 1 | 1 | ? | ? | ? |
+| 1 | 0 | 0 | ? | ? | ? |
+| 1 | 0 | 1 | ? | ? | ? |
+| 1 | 1 | 0 | ? | ? | ? |
+| 1 | 1 | 1 | 3, in binary `11` | 1 | 1 |
+
+Then look at one output column at a time, and compare it with the table of the six gates. For the half adder, you'll find both columns there.
+
+For 2e, one full adder for each column, and every carry goes to the next one:
+
+![Four full adders in a row. Each gets two bits from above and gives one sum bit below. The carry goes from right to left, from Cin to Cout](ripple.svg)
+
+In words: the adder on the right gets A0, B0 and Cin, the lowest bits. Its carry goes to its left neighbour, and so on, until the last one gives Cout. The carry "ripples" through, so this is called a ripple-carry adder. In the file, A and B are one thick wire of 4 bits each. A **Splitter** (in the folder *Wiring*) takes such a wire apart into bits 0 to 3, and another one puts S together again.
 
 Learning:
 * Logisim-evolution has a built-in tutorial: **Help → Tutorial**

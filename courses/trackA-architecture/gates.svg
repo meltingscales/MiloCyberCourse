@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" width="760" height="290" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">The six gates</title>
+  <desc id="d">Each gate has its inputs on the left and its output on the right. AND has a round right side, OR a pointed one, XOR has a second line on the left. A small circle at the output means: turned around.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="290" rx="8" fill="#ffffff"/>
+  <path d="M65 60 L105 60" stroke="#33506b" stroke-width="2" fill="none"/>
+  <path d="M65 90 L105 90" stroke="#33506b" stroke-width="2" fill="none"/>
+  <text x="48" y="65" text-anchor="start" fill="#16232f" font-size="16">A</text>
+  <text x="48" y="96" text-anchor="start" fill="#16232f" font-size="16">B</text>
+  <path d="M105 50 h30 a25 25 0 0 1 0 50 h-30 z" fill="#eef3f8" stroke="#16232f" stroke-width="2"/>
+  <path d="M160 75 L195 75" stroke="#33506b" stroke-width="2" fill="none"/>
+  <text x="135" y="38" text-anchor="middle" fill="#16232f" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">AND</text>
+  <text x="135" y="128" text-anchor="middle" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">1 when both are 1</text>
+  <path d="M310 60 L355 60" stroke="#33506b" stroke-width="2" fill="none"/>
+  <path d="M310 90 L355 90" stroke="#33506b" stroke-width="2" fill="none"/>
+  <text x="293" y="65" text-anchor="start" fill="#16232f" font-size="16">A</text>
+  <text x="293" y="96" text-anchor="start" fill="#16232f" font-size="16">B</text>
+  <path d="M350 50 h12 q32 2 48 25 q-16 23 -48 25 h-12 q14 -25 0 -50 z" fill="#eef3f8" stroke="#16232f" stroke-width="2"/>
+  <path d="M410 75 L445 75" stroke="#33506b" stroke-width="2" fill="none"/>
+  <text x="380" y="38" text-anchor="middle" fill="#16232f" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">OR</text>
+  <text x="380" y="128" text-anchor="middle" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">1 when at least one is 1</text>
+  <path d="M555 75 L595 75" stroke="#33506b" stroke-width="2" fill="none"/>
+  <text x="538" y="81" text-anchor="start" fill="#16232f" font-size="16">A</text>
+  <path d="M595 55 L637 75 L595 95 z" fill="#eef3f8" stroke="#16232f" stroke-width="2"/>
+  <circle cx="642" cy="75" r="5" fill="#ffffff" stroke="#16232f" stroke-width="2"/>
+  <path d="M647 75 L682 75" stroke="#33506b" stroke-width="2" fill="none"/>
+  <text x="625" y="38" text-anchor="middle" fill="#16232f" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">NOT</text>
+  <text x="625" y="128" text-anchor="middle" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">turns it around</text>
+  <path d="M65 210 L105 210" stroke="#33506b" stroke-width="2" fill="none"/>
+  <path d="M65 240 L105 240" stroke="#33506b" stroke-width="2" fill="none"/>
+  <text x="48" y="215" text-anchor="start" fill="#16232f" font-size="16">A</text>
+  <text x="48" y="246" text-anchor="start" fill="#16232f" font-size="16">B</text>
+  <path d="M105 200 h30 a25 25 0 0 1 0 50 h-30 z" fill="#eef3f8" stroke="#16232f" stroke-width="2"/>
+  <circle cx="165" cy="225" r="5" fill="#ffffff" stroke="#16232f" stroke-width="2"/>
+  <path d="M170 225 L205 225" stroke="#33506b" stroke-width="2" fill="none"/>
+  <text x="135" y="188" text-anchor="middle" fill="#16232f" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">NAND</text>
+  <text x="135" y="278" text-anchor="middle" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">AND, turned around</text>
+  <path d="M310 210 L355 210" stroke="#33506b" stroke-width="2" fill="none"/>
+  <path d="M310 240 L355 240" stroke="#33506b" stroke-width="2" fill="none"/>
+  <text x="293" y="215" text-anchor="start" fill="#16232f" font-size="16">A</text>
+  <text x="293" y="246" text-anchor="start" fill="#16232f" font-size="16">B</text>
+  <path d="M350 200 h12 q32 2 48 25 q-16 23 -48 25 h-12 q14 -25 0 -50 z" fill="#eef3f8" stroke="#16232f" stroke-width="2"/>
+  <circle cx="415" cy="225" r="5" fill="#ffffff" stroke="#16232f" stroke-width="2"/>
+  <path d="M420 225 L455 225" stroke="#33506b" stroke-width="2" fill="none"/>
+  <text x="380" y="188" text-anchor="middle" fill="#16232f" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">NOR</text>
+  <text x="380" y="278" text-anchor="middle" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">OR, turned around</text>
+  <path d="M555 210 L600 210" stroke="#33506b" stroke-width="2" fill="none"/>
+  <path d="M555 240 L600 240" stroke="#33506b" stroke-width="2" fill="none"/>
+  <text x="538" y="215" text-anchor="start" fill="#16232f" font-size="16">A</text>
+  <text x="538" y="246" text-anchor="start" fill="#16232f" font-size="16">B</text>
+  <path d="M595 200 h12 q32 2 48 25 q-16 23 -48 25 h-12 q14 -25 0 -50 z" fill="#eef3f8" stroke="#16232f" stroke-width="2"/>
+  <path d="M587 200 q14 25 0 50" fill="none" stroke="#16232f" stroke-width="2"/>
+  <path d="M655 225 L690 225" stroke="#33506b" stroke-width="2" fill="none"/>
+  <text x="625" y="188" text-anchor="middle" fill="#16232f" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">XOR</text>
+  <text x="625" y="278" text-anchor="middle" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">1 when they&#x27;re different</text>
+</svg>

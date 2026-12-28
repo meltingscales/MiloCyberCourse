@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 245" width="760" height="245" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">Four full adders in a row</title>
+  <desc id="d">The rightmost full adder adds the bits A0 and B0 and Cin. Its carry goes to the next one on the left, which adds A1 and B1, and so on. The carry of the leftmost one is Cout.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="245" rx="8" fill="#ffffff"/>
+  <rect x="95" y="95" width="100" height="70" fill="#fde8dc" stroke="#33506b" stroke-width="1.5"/>
+  <text x="145" y="127" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">full</text>
+  <text x="145" y="146" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">adder</text>
+  <path d="M125 60 L125 95" stroke="#33506b" stroke-width="2" fill="none"/>
+  <path d="M165 60 L165 95" stroke="#33506b" stroke-width="2" fill="none"/>
+  <text x="125" y="50" text-anchor="middle" fill="#16232f" font-size="15">A3</text>
+  <text x="165" y="50" text-anchor="middle" fill="#16232f" font-size="15">B3</text>
+  <path d="M145 165 L145 205" stroke="#33506b" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <text x="145" y="225" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold">S3</text>
+  <path d="M255 130 L199 130" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <text x="226" y="120" text-anchor="middle" fill="#b3400e" font-size="12" font-family="Segoe UI, Arial, sans-serif">carry</text>
+  <rect x="255" y="95" width="100" height="70" fill="#fde8dc" stroke="#33506b" stroke-width="1.5"/>
+  <text x="305" y="127" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">full</text>
+  <text x="305" y="146" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">adder</text>
+  <path d="M285 60 L285 95" stroke="#33506b" stroke-width="2" fill="none"/>
+  <path d="M325 60 L325 95" stroke="#33506b" stroke-width="2" fill="none"/>
+  <text x="285" y="50" text-anchor="middle" fill="#16232f" font-size="15">A2</text>
+  <text x="325" y="50" text-anchor="middle" fill="#16232f" font-size="15">B2</text>
+  <path d="M305 165 L305 205" stroke="#33506b" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <text x="305" y="225" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold">S2</text>
+  <path d="M415 130 L359 130" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <text x="386" y="120" text-anchor="middle" fill="#b3400e" font-size="12" font-family="Segoe UI, Arial, sans-serif">carry</text>
+  <rect x="415" y="95" width="100" height="70" fill="#fde8dc" stroke="#33506b" stroke-width="1.5"/>
+  <text x="465" y="127" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">full</text>
+  <text x="465" y="146" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">adder</text>
+  <path d="M445 60 L445 95" stroke="#33506b" stroke-width="2" fill="none"/>
+  <path d="M485 60 L485 95" stroke="#33506b" stroke-width="2" fill="none"/>
+  <text x="445" y="50" text-anchor="middle" fill="#16232f" font-size="15">A1</text>
+  <text x="485" y="50" text-anchor="middle" fill="#16232f" font-size="15">B1</text>
+  <path d="M465 165 L465 205" stroke="#33506b" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <text x="465" y="225" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold">S1</text>
+  <path d="M575 130 L519 130" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <text x="546" y="120" text-anchor="middle" fill="#b3400e" font-size="12" font-family="Segoe UI, Arial, sans-serif">carry</text>
+  <rect x="575" y="95" width="100" height="70" fill="#fde8dc" stroke="#33506b" stroke-width="1.5"/>
+  <text x="625" y="127" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">full</text>
+  <text x="625" y="146" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">adder</text>
+  <path d="M605 60 L605 95" stroke="#33506b" stroke-width="2" fill="none"/>
+  <path d="M645 60 L645 95" stroke="#33506b" stroke-width="2" fill="none"/>
+  <text x="605" y="50" text-anchor="middle" fill="#16232f" font-size="15">A0</text>
+  <text x="645" y="50" text-anchor="middle" fill="#16232f" font-size="15">B0</text>
+  <path d="M625 165 L625 205" stroke="#33506b" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <text x="625" y="225" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold">S0</text>
+  <path d="M95 130 L50 130" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <text x="45" y="135" text-anchor="end" fill="#b3400e" font-size="14">Cout</text>
+  <path d="M725 130 L679 130" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <text x="728" y="135" text-anchor="start" fill="#b3400e" font-size="14">Cin</text>
+</svg>
