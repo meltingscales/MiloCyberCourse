@@ -1,0 +1,41 @@
+# 8n: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 8n
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. From which address did the attacker get in?
+q1: FILLMEIN
+
+# q2. With which account?
+q2: FILLMEIN
+
+# q3. How many times did that address fail before?
+q3: FILLMEIN
+
+# q4. What time was it in the shop? (The log is in UTC, and the shop is one hour ahead. hh:mm)
+q4: FILLMEIN
+
+# q5. Which account did the attacker make?
+q5: FILLMEIN
+
+# q6. What makes that account so dangerous?
+#    a) its name   b) it has the user number 0, so for Linux it IS root   c) it has a home folder
+q6: FILLMEIN
+
+# q7. What's the name of the file with the attacker's scheduled task?
+q7: FILLMEIN
+
+# q8. From which address does that task get its commands?
+q8: FILLMEIN
+
+# q9. Every SSH key ends with a comment. What's the comment of the key that doesn't belong to the shop?
+q9: FILLMEIN
+
+# code. The code that you get when everything has an x.
+code: FILLMEIN
+
+# q10. Somebody only changes Mia's password. How many ways back in did the attacker still have? (count the ones that you removed)
+q10: FILLMEIN
+
+# q11. What's the safest thing to do with the real server?
+#    a) nothing, it's clean now   b) install it again, from a backup of before the break-in, and change every password and key   c) give it a new name
+q11: FILLMEIN

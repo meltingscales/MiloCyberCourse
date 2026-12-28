@@ -1,0 +1,33 @@
+# 8c: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 8c
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. How many lines does visits.log have?
+q1: FILLMEIN
+
+# q2. How many of them have the status 404?
+q2: FILLMEIN
+
+# q3. How many different addresses visited the website?
+q3: FILLMEIN
+
+# q4. One address tried pages that a visitor never asks for, like /admin.php. Which address?
+q4: FILLMEIN
+
+# q5. Did it find something? Write the page that it got with status 200, or no.
+q5: FILLMEIN
+
+# code. The code that you get when everything has an x.
+code: FILLMEIN
+
+# q6. What does the sign | do?
+#    a) it writes to a file   b) it gives the output of one command to the next one   c) it stops a command   d) it means "or"
+q6: FILLMEIN
+
+# q7. Why does   sort   come before   uniq ?
+#    a) it looks nicer   b) uniq only sees equal lines that stand next to each other   c) uniq can't read files
+q7: FILLMEIN
+
+# q8. What's the danger of   > list.txt   when list.txt exists already?
+#    a) none   b) the old text is gone   c) the new text is added at the end
+q8: FILLMEIN

@@ -102,6 +102,24 @@ text = "Finish Git and GitHub, assessment included (course6)"
 needs = ["course6"]
 
 [[achievement]]
+id = "nine-letters"
+title = "Nine letters"
+text = "Read and change permissions on Linux (8d)"
+needs = ["8d"]
+
+[[achievement]]
+id = "server-detective"
+title = "No way back"
+text = "Find and close every way back into a server (8n)"
+needs = ["8n"]
+
+[[achievement]]
+id = "administrator"
+title = "Administrator"
+text = "Finish Linux, assessment included (course8)"
+needs = ["course8"]
+
+[[achievement]]
 id = "link-inspector"
 title = "Link inspector"
 text = "See through five tricks in links and three mails (7a, 7b)"

@@ -1,0 +1,34 @@
+# 8k: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 8k
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. How many lines in auth.log say   Failed password ?
+q1: FILLMEIN
+
+# q2. Which address has the most of them?
+q2: FILLMEIN
+
+# q3. Did that address ever get in? (yes or no)
+q3: FILLMEIN
+
+# q4. One password was accepted. For which account?
+q4: FILLMEIN
+
+# q5. From which address?
+q5: FILLMEIN
+
+# q6. At what time, as written in the log? (hh:mm)
+q6: FILLMEIN
+
+# q7. The shop's clock is one hour ahead of UTC in winter. What time was it in the shop? (hh:mm)
+q7: FILLMEIN
+
+# q8. Which file did the attacker read with sudo? (the whole path)
+q8: FILLMEIN
+
+# q9. The other logins of this account say   Accepted publickey   . Why is   Accepted password   at night a reason to call?
+#    a) passwords are always wrong   b) it's different from what's normal for this person   c) a key is slower
+q9: FILLMEIN
+
+# q10. Which command shows only the messages of the service ssh, on a computer with systemd?
+q10: FILLMEIN

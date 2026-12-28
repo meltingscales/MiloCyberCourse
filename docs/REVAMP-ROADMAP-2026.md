@@ -6,14 +6,14 @@
 [Development Addendum 02](MiloCyberCourse_Development_Addendum_02.docx.md) ("the addendum" below). Read both first. This file turns them into work.
 **Status:** started 2026-12-17. Tick the checkboxes as phases land, and record decisions in the [decision log](#decision-log).
 
-**Where we are (2026-12-28):** course0 to course3, course6, course7, trackE's by-hand part, trackF and trackG are ready. Daily review, XP and badges, the website and the "My answers" page work.
+**Where we are (2026-12-28):** course0 to course3, course6 to course8, trackE's by-hand part, trackF and trackG are ready. Daily review, XP and badges, the website and the "My answers" page work.
 Phase 1b is built: assessments for course0 and course1, the new template sections, and hints in layers. Milo has been asked to pilot 0a–0c. Nothing has been piloted yet, and everything since course0 is waiting for that.
 
 **Next, in this order:**
 1. **Pilot** course0 and course1 with Milo (Phases 0 and 1), and fix what blocks. Content can go on meanwhile, but not far: see the rule at the top of [Phases](#phases).
 2. **After the 0a–0c pilot:** give 0a–0c the new template sections too (Ready?, Why it matters, Explain it back). They stay as they are until Milo has tried them.
 3. **course4 and course5** (Phase 2): the next step on the core path, and the biggest piece of work. Better after the first pilot results.
-4. **course8** (Linux), which is open now that course6 and course7 exist.
+4. **course9** (data and automation), which needs course5.
 
 ## The problem in one paragraph
 
@@ -372,7 +372,7 @@ Courses 0 and 1 are the pilot for the addendum. Finish and try this with Milo be
 - [x] **Mentor checkpoint:** after Git (at the end of course6; the learner brings the report from 6l).
 
 ### Phase 5: Linux and data automation
-- [ ] `course8-linux`: the feedback's Course 7 list. WSL setup becomes a lesson *here*, not part of bootstrap. trackB-C opens earlier (after course5), so its README has a one-time WSL setup as a stopgap; once this lesson exists, replace that section with a link to it.
+- [x] `course8-linux` (2026-12-28): 8a–8o, the feedback's whole Course 7 list, plus a break-in as the project (8n). The WSL setup is lesson 8a, and trackB-C's README links to it.
 - [ ] `course9-dataAutomation`: move `course904-pythonExcel` items in (they're already at the right level for after course5),
       add the lesson template to each, and fill the gaps the feedback lists (incident timelines, reports). Delete the parked folder.
 
@@ -440,7 +440,7 @@ Skill levels, used by the review, the skill tree and the coverage report:
       already is one (course2 and trackG have them everywhere); check that each covers every main idea, and add a `quiz.txt` to the mainly hands-on ones (1d, 1e) and to trackF.
 - [ ] **Assessment at the end of every course** (owner request 2026-12-27), its own item in `curriculum.toml`, written with the course: 15–25 questions covering every lesson plus a few from earlier courses,
       and an independent hands-on task. Two or more versions, so a retake has fresh questions. The result names the lessons to reread, not only a score. The mentor talk about blockers comes after it.
-      Done for course0 (0g), course1 (1h), course2 (2k), course3 (3n), course6 (6m), course7 (7l), trackE (E11) and trackG (G12), with shared helpers (`either`, `check_assessment`). Still to do: trackF, then each new course. This is also Phase 7's "boss battle".
+      Done for course0 (0g), course1 (1h), course2 (2k), course3 (3n), course6 (6m), course7 (7l), course8 (8o), trackE (E11) and trackG (G12), with shared helpers (`either`, `check_assessment`). Still to do: trackF, then each new course. This is also Phase 7's "boss battle".
 - [ ] **Mentor sign-offs** recorded in the state file against a short written rubric: reasoning, accuracy, safety, communication.
 - [ ] **Portfolio** (the network diagnosis report is in 2j, a one-page security review in 3m, and a log investigation with an incident timeline in 7k; the rest is open): network diagnosis report, synthetic log investigation, incident timeline, Python or PowerShell security report, and lab vulnerability remediation summary. Each belongs to the course that teaches it (course2, 7, 7, 9/trackF, 8).
 - [ ] **Capstone:** a fictional or authorized environment with incomplete information and a written scope. No testing of third-party systems.
@@ -505,6 +505,7 @@ It's Milo's **highest-priority learning feature**, so it is part of Phase 1b.
 
 | Date       | Decision | By |
 |------------|----------|----|
+| 2026-12-28 | `course8-linux` built (8a–8o). Exercises happen in the learner's own Ubuntu (WSL). `linux_lab.py` makes them, checks results and gives a code, like course6's `git_lab.py`. Lessons about users, packages, services, cron and SSH change that real Ubuntu; hardening, the break-in and the assessment use a copy of a server's disk. CI solves all of them, on a real Ubuntu. | Henry |
 | 2026-12-28 | `course6-git` built (6a–6m), before course4 and course5, on the owner's request. It needs no Python, so it opens after course3, like course7. Learners practise in small repositories that `git_lab.py` makes next to the course folder; it checks them and gives a code for `answers.txt`, because the grader on GitHub can't see those folders. The parked `course900-git` is deleted, and its content moved into the lessons. | Henry |
 | 2026-12-28 | Phase 1b built. Hints in layers are made from the existing `#hint` lines, lesson pages and reference answers, so no lesson needs extra text. An assessment stops after layer 2, because version B is its help. Hint use costs no XP. course0 and course1 now end with an assessment (0g, 1h). 0a–0c wait for the pilot. | Henry |
 | 2026-12-28 | `course7-practicalSecurity` built (7a–7l), before the rest of Phase 1b, on the owner's request. No code: the learner uses a browser, a spreadsheet, the terminal and a small offline tool (`desk.py`). course3 gave the ideas, and course7 gives larger, noisier data to use them on. | Henry |

@@ -1,0 +1,31 @@
+# 8h: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 8h
+# Multiple choice: write just the letter, like  q1: b
+
+# code. The code that you get when everything has an x.
+code: FILLMEIN
+
+# q1. Which command shows the folders in which Linux looks for programs?
+q1: FILLMEIN
+
+# q2. You typed   color=green   How do you show the value?
+q2: FILLMEIN
+
+# q3. What does   export   add?
+#    a) the variable is kept forever   b) programs that you start from here can see it too   c) it's sent to another PC
+q3: FILLMEIN
+
+# q4. You close the terminal and open a new one. Is the variable from export still there? (yes or no)
+q4: FILLMEIN
+
+# q5. What is the first line   #!/bin/bash   for?
+#    a) it's a comment for people   b) it says which program reads the script   c) it makes the script run as root
+q5: FILLMEIN
+
+# q6. folder="my notes"   Why does   rm -r $folder   without quotes do something dangerous?
+#    a) it doesn't   b) Linux sees two names, my and notes, and deletes those   c) rm can't delete folders
+q6: FILLMEIN
+
+# q7. A program needs a password. Where is the best place?
+#    a) in the script, so it's never lost   b) in an environment variable or in a file that only this account can read   c) in a comment
+q7: FILLMEIN

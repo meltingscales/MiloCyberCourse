@@ -47,5 +47,5 @@ In words: first networks and addresses, then names and ports, then the web and f
 * **[trackG (SQL)](../trackG-sql/README.md):** G10 finds attackers by their source address.
 * **[course3](../course3-securityFoundations/README.md)** builds on 2c, 2g and 2h: segmentation, encryption and defense in depth.
 * **[course7](../course7-practicalSecurity/README.md)** uses 2d for suspicious links, 2g for certificates and 2f for web server logs.
-* **course8** (🚧) runs real services on Linux: 2e's listening ports and 2h's rules come back.
+* **[course8](../course8-linux/README.md)** runs real services on Linux: 2e's listening ports and 2h's rules come back.
 * The [concept map](../../docs/CONCEPT-MAP.md) shows every link between courses.

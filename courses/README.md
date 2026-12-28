@@ -21,7 +21,7 @@ One exception: course7-practicalSecurity can be started any time after course3.
 - 🚧 **course5-pythonFromZero**: Python one concept at a time, with the old course1 projects as milestones
 - ✅ **[course6-git](course6-git/README.md)** (can start right after course3): history and commits, GitHub Desktop first and then the command line; undoing, branches, conflicts, forks, secrets, SSH keys, and an investigation in a webshop's history
 - ✅ **[course7-practicalSecurity](course7-practicalSecurity/README.md)** (can start right after course3): a security desk with tickets: links, email headers, passwords, certificates, changed files, permissions, login logs, DNS, updates, timelines, and a whole case
-- 🚧 **course8-linux**: users and permissions, processes and services, logs, SSH, hardening
+- ✅ **[course8-linux](course8-linux/README.md)** (after course6 and course7): Ubuntu on your own PC (WSL): files, pipes, permissions, users and sudo, packages, processes, a first script, services, scheduled tasks, logs, an SSH server, hardening, and a break-in to investigate
 - 🚧 **course9-dataAutomation**: logs, CSVs, Excel reports and charts with Python (the old course4)
 
 ## Parked: being reorganised

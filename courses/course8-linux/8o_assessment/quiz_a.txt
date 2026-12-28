@@ -1,0 +1,63 @@
+# 8o: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 8o
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. In which folder are the settings of the system?
+q1: FILLMEIN
+
+# q2. Which command shows ALL files in a folder, also the hidden ones? (without other details)
+q2: FILLMEIN
+
+# q3. Which command counts the lines of   shop.log ?
+q3: FILLMEIN
+
+# q4. Which command shows only the lines of   shop.log   with the word   failed ?
+q4: FILLMEIN
+
+# q5. Which number is   rw-r--r-- ?
+q5: FILLMEIN
+
+# q6. Which command makes   go.sh   runnable for its owner?
+q6: FILLMEIN
+
+# q7. Which command puts the user   kim   in the group   sales ? (as root)
+q7: FILLMEIN
+
+# q8. What goes wrong with   usermod -G sales kim   , without the a ?
+#    a) nothing   b) kim loses all the other groups   c) the group is deleted
+q8: FILLMEIN
+
+# q9. Which command installs the package   nginx ?
+q9: FILLMEIN
+
+# q10. Process 812 doesn't react to a normal kill. Which command ends it at once?
+q10: FILLMEIN
+
+# q11. What does   $HOME   stand for in a command?
+#    a) the word HOME   b) the value of the variable HOME: your home folder   c) the price of a home
+q11: FILLMEIN
+
+# q12. A service has to run after every restart. Which word do you use with systemctl? (start / enable / status / reload)
+q12: FILLMEIN
+
+# q13. At what time does   20 4 * * *   run? (hh:mm)
+q13: FILLMEIN
+
+# q14. Which command shows the messages of the service   nginx ?
+q14: FILLMEIN
+
+# q15. With which setting does an SSH server only accept keys?
+#    a) PermitRootLogin yes   b) PasswordAuthentication no   c) Port 22
+q15: FILLMEIN
+
+# q16. Which file is the biggest problem?
+#    a) a public web page with r-- for others   b) a script with rwx for others, that root runs every night   c) a private note with nothing for others
+q16: FILLMEIN
+
+# q17. After a break-in, you find a second account with the user number 0. What is it?
+#    a) a normal user   b) root, under another name   c) an empty account
+q17: FILLMEIN
+
+# q18. Somebody wants to delete the log, "to clean up". What do you say?
+#    a) good idea   b) no: it's the evidence   c) only the lines with errors
+q18: FILLMEIN

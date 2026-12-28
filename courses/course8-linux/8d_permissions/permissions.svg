@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" width="720" height="190" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">The nine letters of ls -l</title>
+  <desc id="d">A minus sign: a file. Then rwx: the owner may read, change and run. Then r-x: the group may read and run. Then three minus signs: all others may do nothing.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="720" height="190" rx="8" fill="#ffffff"/>
+  <rect x="20" y="50" width="110" height="54" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="75.0" y="84.33333333333333" text-anchor="middle" fill="#16232f" font-size="22" font-weight="bold">-</text>
+  <text x="75.0" y="132" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">type</text>
+  <text x="75.0" y="154" text-anchor="middle" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">- file, d folder</text>
+  <rect x="150" y="50" width="170" height="54" fill="#ddf0e2" stroke="#33506b" stroke-width="1.5"/>
+  <text x="235.0" y="84.33333333333333" text-anchor="middle" fill="#16232f" font-size="22" font-weight="bold">rwx</text>
+  <text x="235.0" y="132" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">owner</text>
+  <text x="235.0" y="154" text-anchor="middle" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">read, change, run</text>
+  <rect x="340" y="50" width="170" height="54" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="425.0" y="84.33333333333333" text-anchor="middle" fill="#16232f" font-size="22" font-weight="bold">r-x</text>
+  <text x="425.0" y="132" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">group</text>
+  <text x="425.0" y="154" text-anchor="middle" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">read, run</text>
+  <rect x="530" y="50" width="170" height="54" fill="#fde8dc" stroke="#33506b" stroke-width="1.5"/>
+  <text x="615.0" y="84.33333333333333" text-anchor="middle" fill="#16232f" font-size="22" font-weight="bold">---</text>
+  <text x="615.0" y="132" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">all others</text>
+  <text x="615.0" y="154" text-anchor="middle" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">nothing</text>
+</svg>

@@ -22,26 +22,20 @@ C programs are built with a **compiler** called `gcc`, and this track's grader n
 ### Setup on Windows (WSL)
 
 **[WSL](../course0-computerFoundations/GLOSSARY.md#wsl)** (Windows Subsystem for Linux) is a real Linux system, Ubuntu,
-running inside Windows. You'll type Linux commands into it. Course8 teaches Linux properly; for now, follow the steps exactly.
+running inside Windows. You'll type Linux commands into it. [course8](../course8-linux/README.md) teaches Linux properly; for now, follow the steps exactly.
 **Time:** 30–60 minutes, once. If anything here goes wrong, stop and ask your mentor: it's a setup problem, not a C problem.
 
-1. **Install WSL.** Open PowerShell **as Administrator** (Start → type PowerShell → right-click → Run as administrator), then:
-   ```powershell
-   wsl --install -d Ubuntu
-   ```
-   Restart the computer when it asks.
-2. **Open Ubuntu for the first time.** Start menu → **Ubuntu**. It asks you to make a Linux username and password.
-   They don't have to match your Windows ones. **The password doesn't show while you type it.** That's normal; type it and press Enter.
-3. **Go to your course folder.** Inside Ubuntu, your Windows `C:` drive is at `/mnt/c`. Type (with your Windows user name):
+1. **Install Ubuntu** with [lesson 8a](../course8-linux/8a_first_steps/README.md), all of its "Try it", including the link `~/course`. (You can do 8a without the rest of course8.)
+2. **Go to your course folder,** inside Ubuntu:
    ```bash
-   cd /mnt/c/Users/YOUR-WINDOWS-NAME/Documents/GitHub/MiloCyberCourse
+   cd ~/course
    ```
    This is the same folder GitHub Desktop and VS Code use, so you keep one copy of your work.
-4. **Install the Linux tools** (gcc, the debugger, and the grader). It asks for the Linux password from step 2:
+3. **Install the Linux tools** (gcc, the debugger, and the grader). It asks for the Linux password from 8a:
    ```bash
    bash scripts/bootstrap-linux.sh --track c
    ```
-5. **Check it worked:**
+4. **Check it worked:**
    ```bash
    source .venv/bin/activate
    gcc --version
@@ -51,7 +45,7 @@ running inside Windows. You'll type Linux commands into it. Course8 teaches Linu
 
 **Every time you work on this track:** open Ubuntu, then
 ```bash
-cd /mnt/c/Users/YOUR-WINDOWS-NAME/Documents/GitHub/MiloCyberCourse
+cd ~/course
 source .venv/bin/activate
 pytest -k trackB          # or one lesson: pytest -k B3a
 ```

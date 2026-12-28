@@ -107,7 +107,7 @@ def main() -> int:
         gcc = run("gcc", "--version")
         check("gcc (trackB only)", "compiles the C programs in trackB-C", gcc is not None,
               gcc.splitlines()[0] if gcc else "not found",
-              "on Windows, do the WSL setup in courses/trackB-C/README.md and run this check inside Ubuntu", optional=True)
+              "on Windows, do the WSL setup in lesson 8a (courses/course8-linux/8a_first_steps) and run this check inside Ubuntu", optional=True)
 
     if all(results):
         print("All set. Next: the lessons, starting with courses/course0-computerFoundations/README.md")

@@ -77,6 +77,9 @@ Tick its checkboxes and add to its decision log as work lands.
   commands from the lessons, on Linux and Windows. 6i's `whoami.txt` and 6k's `my_key.pub` are the learner's own; the solutions repo has the owner's.
 * course7-practicalSecurity: questions, logs, mails, certificates and the assessment come from the solutions repo's `tools/gen_course7.py`, which counts the answers in the logs it makes. `desk.py` (offline: it never opens a link) and
   the practice files are tested in `tests/test_desk.py`. The files in `7e_did_it_change/website/` are the exercise: their hashes must stay the same, so never edit them by hand. Lesson pictures use other examples than the exercise, so they don't give the answers away.
+* course8-linux: the exercises happen in the learner's Ubuntu (WSL). `linux_lab.py` makes them in `~/linux-practice` (`MILO_LINUX_PRACTICE` overrides it), checks them, and gives a code for `answers.txt`. It never uses sudo. Its logs come from a fixed seed:
+  after a change, rerun the solutions repo's `tools/gen_course8.py`, which counts the answers in them. `tests/test_linux_lab.py` solves every lab with the commands from the lessons. The labs that change the computer (8e, 8f, 8i, 8j, 8l) only run with
+  `MILO_LINUX_ROOT_LABS=1`, in CI or a throwaway container, never on somebody's PC. In `answers.txt`, `|` separates accepted answers, so an accepted command can't have a pipe in it.
 * trackE-crypto (by-hand part, E1–E11): questions, practice files and the assessment come from the solutions repo's `tools/gen_trackE.py`, which calculates every answer with the track's own workbench `by_hand.py`
   (tested in `tests/test_by_hand.py`, which also checks the numbers and pictures in the lessons). The Python part (cryptopals, TLS) will be later items that require course5.
 * Before the learner knows Python (course0, course1), lessons use plain-text `answers.txt` files (`key: value` lines, questions as

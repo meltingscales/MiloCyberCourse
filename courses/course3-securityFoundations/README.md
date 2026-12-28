@@ -51,6 +51,6 @@ In words: first what matters and what can go wrong, then how to protect it, then
 * **[course904](../course904-pythonExcel/README.md):** p4e counts leaked passwords (3g), and p4l sorts phishing mails with rules (3h).
 * **[course7](../course7-practicalSecurity/README.md)** turns all of this into practice: suspicious links, hashes, login logs, a timeline.
 * **[course6](../course6-git/README.md)** uses 3f's hashes as commit ids, and 3k's steps in an investigation (6l).
-* **course8** (🚧) uses 3c, 3d and 3i to make a Linux server safer.
+* **[course8](../course8-linux/README.md)** uses 3c, 3d and 3i to make a Linux server safer.
 * **[trackE (cryptography)](../trackE-crypto/README.md)** shows what's inside 3f's encryption, with a pencil. It opens right after this course.
 * The [concept map](../../docs/CONCEPT-MAP.md) shows every link between courses.

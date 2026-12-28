@@ -928,6 +928,83 @@ A pair of files that proves who you are, in place of a password. The one ending 
 
 *See also:* [SSH](#ssh), [public key and private key](#public-key-and-private-key).  *Lesson:* [6k](../course6-git/6k_ssh_keys/README.md).
 
+## Linux
+
+### distribution
+Linux together with programs and settings, ready to use.
+
+*Example:* Ubuntu, Debian, Fedora and Kali are distributions.  *See also:* [operating system](#operating-system), [WSL](#wsl).  *Lesson:* [8a](../course8-linux/8a_first_steps/README.md).
+
+### root
+The administrator account of Linux. It may do everything, and has the user number 0.
+
+*See also:* [sudo](#sudo), [administrator](#administrator).  *Lesson:* [8a](../course8-linux/8a_first_steps/README.md).
+
+### file system
+All the folders and files of a computer, and how they're ordered. On Linux it's one tree that starts at `/`.
+
+*See also:* [folder](#folder), [path](#path).  *Lesson:* [8b](../course8-linux/8b_file_system/README.md).
+
+### pipe
+The sign `|`: it gives the output of one command to the next one.
+
+*Example:* `sort names.txt | uniq -c`  *See also:* [pipeline](#pipeline), [command](#command).  *Lesson:* [8c](../course8-linux/8c_pipes/README.md).
+
+### chmod
+The Linux command that changes who may read, change and run a file.
+
+*Example:* `chmod 640 plan.txt`  *See also:* [permission](#permission), [group](#group).  *Lesson:* [8d](../course8-linux/8d_permissions/README.md).
+
+### sudo
+Runs one command as root, if you're allowed to, and writes it in the log.
+
+*Example:* `sudo apt update`  *See also:* [root](#root), [least privilege](#least-privilege).  *Lesson:* [8e](../course8-linux/8e_users_and_sudo/README.md).
+
+### service account
+An account for a program and not for a person. Nobody logs in with it.
+
+*Example:* `www-data` runs web servers.  *See also:* [least privilege](#least-privilege), [service](#service).  *Lesson:* [8e](../course8-linux/8e_users_and_sudo/README.md).
+
+### repository (packages)
+The place that a Linux distribution gets its programs from, with signed lists. (Not the same as a Git repository.)
+
+*See also:* [package](#package), [patch](#patch).  *Lesson:* [8f](../course8-linux/8f_packages/README.md).
+
+### signal
+A short message from Linux to a process, like: please stop.
+
+*Example:* `kill 4711` sends one.  *See also:* [process](#process), [PID](#pid).  *Lesson:* [8g](../course8-linux/8g_processes/README.md).
+
+### environment variable
+A named value that programs can read. They get a copy from the program that starts them.
+
+*Example:* `PATH` and `HOME`  *See also:* [variable](#variable), [PATH (environment variable)](#path-environment-variable).  *Lesson:* [8h](../course8-linux/8h_variables_and_scripts/README.md).
+
+### service
+A program that runs in the background, without a person, often from the moment the computer starts. Also called a daemon.
+
+*Example:* a web server  *See also:* [process](#process), [systemd](#systemd).  *Lesson:* [8i](../course8-linux/8i_services/README.md).
+
+### systemd
+The part of most Linux systems that starts the services and looks after them. You talk to it with `systemctl`.
+
+*See also:* [service](#service), [journal](#journal).  *Lesson:* [8i](../course8-linux/8i_services/README.md).
+
+### cron
+The Linux service that starts commands at fixed times. A list of such commands is a crontab.
+
+*Example:* `0 6 * * *` is every day at 06:00.  *See also:* [service](#service), [script](#script).  *Lesson:* [8j](../course8-linux/8j_scheduled_tasks/README.md).
+
+### journal
+The log of systemd, that all services write to. You read it with `journalctl`.
+
+*See also:* [log file](#log-file), [systemd](#systemd).  *Lesson:* [8k](../course8-linux/8k_logs/README.md).
+
+### hardening
+Making a system safer by closing what nobody needs: ports, accounts, rights.
+
+*See also:* [attack surface](#attack-surface), [defense in depth](#defense-in-depth).  *Lesson:* [8m](../course8-linux/8m_hardening/README.md).
+
 ## How this course works
 
 ### lesson

@@ -24,6 +24,8 @@ jobs:
       # tests/test_hints.py checks the hints of every question, and needs the reference answers for it.
       - run: git clone -q --depth 1 https://github.com/meltingscales/MiloCyberCourse-solutions ../MiloCyberCourse-solutions
       - run: python -m pytest tests
+        env:
+          MILO_LINUX_ROOT_LABS: ${{ runner.os == 'Linux' && '1' || '' }}   # course8's labs that make users and services: fine on a throwaway machine
       - run: python scripts/check_curriculum.py
       - run: python scripts/check_links.py
 

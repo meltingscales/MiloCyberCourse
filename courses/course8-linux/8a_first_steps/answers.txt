@@ -1,0 +1,28 @@
+# 8a: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 8a
+# Multiple choice: write just the letter, like  q1: b
+
+# code. The code that you get when everything has an x.
+code: FILLMEIN
+
+# q1. What is Ubuntu?
+#    a) a program for Windows   b) a distribution: Linux, with programs and settings chosen for you   c) another name for the terminal   d) a virus scanner
+q1: FILLMEIN
+
+# q2. Which command shows the name of the account that you're using?
+q2: FILLMEIN
+
+# q3. The prompt is   kim@laptop:~$   Which folder is Kim in?
+#    a) the main folder of the disk   b) Kim's home folder   c) a folder called laptop
+q3: FILLMEIN
+
+# q4. You type your password after sudo, and nothing appears on the screen. What's wrong?
+#    a) the keyboard   b) nothing: Linux doesn't show it   c) the password is too short
+q4: FILLMEIN
+
+# q5. What is C:\Users\Kim called when you're in WSL?
+q5: FILLMEIN
+
+# q6. You break your Ubuntu in WSL completely. What happens to your files in Windows, under C:\ ?
+#    a) they're gone too   b) nothing, unless you changed them under /mnt/c   c) they become Linux files
+q6: FILLMEIN

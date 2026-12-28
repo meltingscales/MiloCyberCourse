@@ -1,0 +1,30 @@
+# 8i: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 8i
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. The service doesn't start. Which code does   systemctl status   show, next to status= ? (like 203/EXEC)
+q1: FILLMEIN
+
+# q2. Which setting in bikeshop.service has the mistake? (the word before the =)
+q2: FILLMEIN
+
+# code. The code that you get when everything has an x.
+code: FILLMEIN
+
+# q3. Which command shows if the service   ssh   is running?
+q3: FILLMEIN
+
+# q4. What's the difference between start and enable?
+#    a) none   b) start is now, enable is at every start of the computer   c) enable is for root only
+q4: FILLMEIN
+
+# q5. ss -tln shows   127.0.0.1:8090   Who can reach this service?
+#    a) everybody on the internet   b) everybody in the same network   c) only programs on this computer
+q5: FILLMEIN
+
+# q6. And with   0.0.0.0:8090 ?
+#    a) nobody   b) everybody who can reach this computer, if no firewall stops them   c) only root
+q6: FILLMEIN
+
+# q7. Where are the messages of the service bikeshop? Write the command that shows them.
+q7: FILLMEIN

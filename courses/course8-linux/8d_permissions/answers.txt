@@ -1,0 +1,28 @@
+# 8d: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 8d
+# Multiple choice: write just the letter, like  q1: b
+
+# code. The code that you get when everything has an x.
+code: FILLMEIN
+
+# q1. -rw-r-----   What may the group do?
+#    a) read and change   b) only read   c) nothing
+q1: FILLMEIN
+
+# q2. -rw-r-----   Which number is that?
+q2: FILLMEIN
+
+# q3. What does 755 look like in letters? (nine signs, like rw-r--r--)
+q3: FILLMEIN
+
+# q4. A script says   Permission denied   when you type ./report.sh   and you're the owner. What's missing?
+#    a) the r   b) the w   c) the x
+q4: FILLMEIN
+
+# q5. Somebody on the internet writes: "just type chmod 777". Why is that a bad idea?
+#    a) it's too slow   b) then everybody can change the file, also an attacker with any small account   c) 777 doesn't exist
+q5: FILLMEIN
+
+# q6. On a folder, what does x allow?
+#    a) running the folder   b) going into it   c) deleting it
+q6: FILLMEIN

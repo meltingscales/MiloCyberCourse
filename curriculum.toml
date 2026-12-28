@@ -578,8 +578,112 @@ id = "course8"
 folder = "course8-linux"
 title = "Linux, systems and administration"
 group = "core"
-status = "planned"
+status = "ready"
 requires = ["course6", "course7"]
+
+  [[course.item]]
+  id = "8a"
+  title = "Linux on your own PC"
+  minutes = [45, 90]
+  recalls = ["1g", "0a", "6k"]
+
+  [[course.item]]
+  id = "8b"
+  title = "Where everything is"
+  requires = ["8a"]
+  minutes = [30, 45]
+  recalls = ["8a", "1c", "0b"]
+
+  [[course.item]]
+  id = "8c"
+  title = "Small commands, put together"
+  requires = ["8b"]
+  minutes = [40, 60]
+  recalls = ["8b", "7g", "2f"]
+
+  [[course.item]]
+  id = "8d"
+  title = "Who may do what with a file"
+  requires = ["8c"]
+  minutes = [40, 60]
+  recalls = ["8c", "7f", "0e"]
+
+  [[course.item]]
+  id = "8e"
+  title = "Users, groups and sudo"
+  requires = ["8d"]
+  minutes = [35, 50]
+  recalls = ["8d", "3e", "8b"]
+
+  [[course.item]]
+  id = "8f"
+  title = "Installing programs"
+  requires = ["8e"]
+  minutes = [25, 40]
+  recalls = ["8e", "3f", "7i"]
+
+  [[course.item]]
+  id = "8g"
+  title = "Processes, and how to stop them"
+  requires = ["8f"]
+  minutes = [30, 45]
+  recalls = ["8f", "0d", "8d"]
+
+  [[course.item]]
+  id = "8h"
+  title = "Variables and a first script"
+  requires = ["8g"]
+  minutes = [40, 60]
+  recalls = ["8g", "1f", "6j"]
+
+  [[course.item]]
+  id = "8i"
+  title = "Services and ports"
+  requires = ["8h"]
+  minutes = [45, 70]
+  recalls = ["8h", "2e", "8e"]
+
+  [[course.item]]
+  id = "8j"
+  title = "Scheduled tasks"
+  requires = ["8i"]
+  minutes = [30, 45]
+  recalls = ["8i", "3i", "8c"]
+
+  [[course.item]]
+  id = "8k"
+  title = "Reading a server's logs"
+  requires = ["8j"]
+  minutes = [40, 60]
+  recalls = ["8j", "7j", "3j"]
+
+  [[course.item]]
+  id = "8l"
+  title = "Your own SSH server"
+  requires = ["8k"]
+  minutes = [45, 70]
+  recalls = ["8k", "8d", "2h"]
+
+  [[course.item]]
+  id = "8m"
+  title = "Making a server safer"
+  requires = ["8l"]
+  minutes = [45, 70]
+  recalls = ["8l", "3d", "8i"]
+
+  [[course.item]]
+  id = "8n"
+  title = "Project: somebody was on the server"
+  requires = ["8m"]
+  minutes = [75, 120]
+  recalls = ["8m", "3k", "8j"]
+
+  [[course.item]]
+  id = "8o"
+  title = "The assessment"
+  requires = ["8n"]
+  minutes = [60, 100]
+  recalls = ["8n", "8h", "6j"]
 
 [[course]]
 id = "course9"

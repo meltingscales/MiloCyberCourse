@@ -1,0 +1,28 @@
+# 8l: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 8l
+# Multiple choice: write just the letter, like  q1: b
+
+# code. The code that you get when everything has an x.
+code: FILLMEIN
+
+# q1. Which file on the SERVER has the list of public keys that may log in? (the path, starting with ~)
+q1: FILLMEIN
+
+# q2. Which command copies your public key to the account   omar   on the server   harbor-web ?
+q2: FILLMEIN
+
+# q3. You change the settings of the SSH server on a computer far away. What do you do before you close your window?
+#    a) nothing   b) log in from a second window, to see that it still works   c) restart the computer
+q3: FILLMEIN
+
+# q4. Why switch off passwords, if everybody has a good one?
+#    a) keys are shorter   b) then there's nothing to guess, and nothing to steal with a false login page   c) passwords cost money
+q4: FILLMEIN
+
+# q5. Why may root not log in directly?
+#    a) root has no home folder   b) everybody knows that name, and you couldn't see WHICH person it was   c) root is too slow
+q5: FILLMEIN
+
+# q6. Which command copies   report.txt   to Omar's home folder on harbor-web?
+#    a) cp report.txt omar   b) scp report.txt omar@harbor-web:   c) ssh report.txt
+q6: FILLMEIN

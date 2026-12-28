@@ -1,0 +1,27 @@
+# 8m: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 8m
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. listening.txt: which port is for a very old way to log in, that sends everything readable?
+q1: FILLMEIN
+
+# q2. Which program should somebody have switched off long ago? (its name)
+q2: FILLMEIN
+
+# q3. The database listens on 127.0.0.1. Is that all right? (yes or no)
+q3: FILLMEIN
+
+# code. The code that you get when everything has an x.
+code: FILLMEIN
+
+# q4. Everybody could change opt/backup.sh. Why is that worse than a file that everybody can read?
+#    a) it isn't   b) root runs it every night, so anybody could make root run anything   c) scripts are bigger
+q4: FILLMEIN
+
+# q5. In which order?
+#    a) change everything at once, then test   b) make a backup, change one thing, test, go on   c) change it on Friday evening, and go home
+q5: FILLMEIN
+
+# q6. What does hardening NOT do?
+#    a) close doors that nobody needs   b) make a break-in impossible   c) make a stolen account less useful
+q6: FILLMEIN

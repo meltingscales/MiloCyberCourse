@@ -44,7 +44,7 @@ In words: first what a history is, with buttons. Then the same by typing, and ho
 * Check a lesson from the main course folder with `py check.py 6a` (change `6a` to the lesson).
 * Finished with the course? You can delete the folder `git-practice`.
 
-**Next course:** [course7: practical security](../course7-practicalSecurity/README.md), if you haven't done it yet. After both comes course8: Linux (🚧).
+**Next course:** [course7: practical security](../course7-practicalSecurity/README.md), if you haven't done it yet. After both comes [course8: Linux](../course8-linux/README.md).
 
 ## Connects to
 
@@ -52,5 +52,5 @@ In words: first what a history is, with buttons. Then the same by typing, and ho
 * **[course3](../course3-securityFoundations/README.md):** commit ids are hashes (3f), a pull request is a second layer (3d), and 6l follows the steps of 3k.
 * **[course7](../course7-practicalSecurity/README.md):** 7e finds *that* a file changed, and 6d shows *what*. 7k is 6l's crime, without a history.
 * **[trackE (cryptography)](../trackE-crypto/README.md):** E5 makes a public and a private key with a pencil, like the pair in 6k.
-* **course8** (🚧) logs in to a Linux machine with 6k's key.
+* **[course8](../course8-linux/README.md)** logs in to a Linux machine with 6k's key.
 * The [concept map](../../docs/CONCEPT-MAP.md) shows every link between courses.

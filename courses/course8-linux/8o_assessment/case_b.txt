@@ -1,0 +1,18 @@
+# 8o: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 8o
+# Multiple choice: write just the letter, like  q1: b
+
+# c1. From which address did somebody get in with a password?
+c1: FILLMEIN
+
+# c2. With which account?
+c2: FILLMEIN
+
+# c3. How many times did that address fail?
+c3: FILLMEIN
+
+# c4. Which file in the folder server can everybody change? (the path from server, like etc/hostname)
+c4: FILLMEIN
+
+# code. The code that you get when the server is repaired.
+code: FILLMEIN

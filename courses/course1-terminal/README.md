@@ -31,5 +31,5 @@ make a mess, GitHub Desktop's **Discard changes** puts the folder back. Check a 
 
 * **[trackF](../trackF-powershell/README.md)** (open now): turn the commands you type into PowerShell scripts that do real IT jobs.
 * **course4** (🚧) runs programs from VS Code's terminal, where 1e's "the current folder matters" comes back.
-* **course8** (🚧) does the same things on Linux; 1g's comparison is the bridge.
+* **[course8](../course8-linux/README.md)** does the same things on Linux; 1g's comparison is the bridge.
 * The [concept map](../../docs/CONCEPT-MAP.md) shows every link between courses.

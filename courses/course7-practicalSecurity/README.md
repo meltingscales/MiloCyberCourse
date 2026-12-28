@@ -37,7 +37,7 @@ In words: first the things that come in from outside, then passwords and certifi
 * Each lesson has a **Try it** part on your *own* computer and accounts. Stay there: looking around on somebody else's needs permission (3l).
 * Check a lesson from the main course folder with `py check.py 7a` (change `7a` to the lesson).
 
-**Next course:** [course6: Git](../course6-git/README.md), if you haven't done it yet. After both comes course8: Linux, systems and administration (🚧). Or an optional track: [trackE](../trackE-crypto/README.md) shows how encryption works, with a pencil. See the [course list](../README.md).
+**Next course:** [course6: Git](../course6-git/README.md), if you haven't done it yet. After both comes [course8: Linux](../course8-linux/README.md). Or an optional track: [trackE](../trackE-crypto/README.md) shows how encryption works, with a pencil. See the [course list](../README.md).
 
 ## Connects to
 
@@ -47,5 +47,5 @@ In words: first the things that come in from outside, then passwords and certifi
 * **[course904](../course904-pythonExcel/README.md):** p4d reads a login log, p4e compares passwords, and p4l sorts phishing mails, all in Python.
 * **[trackE (cryptography)](../trackE-crypto/README.md):** 7c's counting is back in E9.
 * **[course6](../course6-git/README.md):** 6l is the crime of 7k again, but with a history that remembers everything.
-* **course8** (🚧) does 7f and 7g on a Linux server, and **course9** (🚧) lets a program write 7k's report.
+* **[course8](../course8-linux/README.md)** does 7f and 7g on a Linux server, and **course9** (🚧) lets a program write 7k's report.
 * The [concept map](../../docs/CONCEPT-MAP.md) shows every link between courses.

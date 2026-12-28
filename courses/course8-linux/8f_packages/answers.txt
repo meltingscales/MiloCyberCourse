@@ -1,0 +1,26 @@
+# 8f: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 8f
+# Multiple choice: write just the letter, like  q1: b
+
+# code. The code that you get when everything has an x.
+code: FILLMEIN
+
+# q1. Which command gets the newest LIST of packages, and installs nothing?
+q1: FILLMEIN
+
+# q2. And which one installs the newer versions?
+q2: FILLMEIN
+
+# q3. In upgradable.txt: how many of the packages are security updates?
+q3: FILLMEIN
+
+# q4. One of those is a program to log in from outside. Which package?
+q4: FILLMEIN
+
+# q5. How does apt know that nobody changed a package on the way?
+#    a) it asks you   b) the list of packages is signed, and has the hash of every package   c) packages can't be changed
+q5: FILLMEIN
+
+# q6. A website says:   curl http://example.com/install.sh | sudo bash   What does that do?
+#    a) it only downloads a file   b) it runs whatever that website sends, as root, without you having seen it   c) it installs a signed package
+q6: FILLMEIN
