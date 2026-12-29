@@ -78,6 +78,66 @@ gcc -Wall -std=c11 -g -fsanitize=address demo.c -o demo
 
 **You should see** `0 1 4 9 16` both times. The second time, AddressSanitizer complains at the end: `Direct leak of 20 byte(s)`, and below it a line with `demo.c:9`. That's where the lost memory came from. (`-g` makes line numbers possible.)
 
+## More examples
+
+More about counting bytes, and about getting `free` right. Skip what you don't need.
+
+**1. How many bytes is that?** `sizeof` knows it, so you don't have to:
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+    int *ages = malloc(10 * sizeof *ages);
+    double *prices = malloc(3 * sizeof *prices);
+    if (ages == NULL || prices == NULL) return 1;
+    printf("%zu bytes for 10 ints\n", 10 * sizeof *ages);
+    printf("%zu bytes for 3 doubles\n", 3 * sizeof *prices);
+    free(ages);
+    free(prices);
+    return 0;
+}
+```
+
+```text
+40 bytes for 10 ints
+24 bytes for 3 doubles
+```
+
+(`%zu` is the placeholder for sizes.) Two calls of `malloc`, so two calls of `free`: count them.
+
+**2. The early way out.** This function is a leak, although there's a `free` in it:
+
+```c
+int check(int n) {
+    int *list = malloc(n * sizeof *list);
+    if (list == NULL) return 0;
+    if (n > 100) return 0;      /* too many: stop here */
+    /* ... work with the list ... */
+    free(list);
+    return 1;
+}
+```
+
+With 200, the function leaves at the second `return 0`, and never gets to the `free`. There are two repairs: call `free(list)` before that `return`, or, better here, look at `n` *before* you ask for memory. When you read C, look at every `return` and ask what's still borrowed.
+
+**3. Is a small leak bad?** A web server forgets 200 bytes for each visitor. That's nothing, or is it? With 50,000 visitors a day, it's 10,000,000 bytes, about 10 MB every day. If 1 GB is free, that's enough for about 100 days. Then the server stops in the middle of the night, and nobody has changed anything for months. An attacker can make 50,000 visits in minutes.
+
+**4. Now you.** There's one `free` here, and it's at the end. Is everything given back?
+
+```c
+int *data = malloc(40);
+data = malloc(80);
+free(data);
+```
+
+<details><summary>Answer</summary>
+
+No, 40 bytes are lost. The second line writes a new address into <code>data</code>, and the old one was stored nowhere else. So nobody can give the first block back. <code>free(data)</code> only returns the 80 bytes. One more <code>free(data);</code> between the two lines repairs it.
+
+</details>
+
 ## Your turn
 
 Finish [`alloc.c`](alloc.c): 16 bytes from `malloc`, 16 bytes from `calloc`, print both with the function that's already there, and give both back.

@@ -94,6 +94,63 @@ keys in one node   levels   room for this many keys
 Look at the last row: with 199 keys in a node, more than a billion keys fit into 4 levels. So a search reads 4 blocks. A simple search tree with one key per node would need about 30.
 `bisect_left` is Python's finished binary search: it gives the number of keys that are smaller. You may use it in the exercise, or a small loop.
 
+## More examples
+
+Doors, splits and disks once more. All of it is optional.
+
+**1. Three keys, four doors.** What does `bisect_left` say when the key itself is in the node?
+
+```python
+from bisect import bisect_left
+
+keys = [15, 35, 70]
+for wanted in (8, 35, 36, 99):
+    print(wanted, bisect_left(keys, wanted))
+```
+
+```text
+8 0
+35 1
+36 2
+99 3
+```
+
+For 35 the answer is 1, and `keys[1]` *is* 35: found. For 36 the answer is 2, but `keys[2]` is 70, so go through door 2. For 99 it's 3, and there's no `keys[3]` at all. So before you look at `keys[i]`, check that `i` is smaller than `len(keys)`.
+
+**2. Shortened too early.** The full node is split, but in the wrong order:
+
+```python
+keys = ["b", "d", "f", "h", "k"]
+keys = keys[:2]
+try:
+    print("up goes", keys[2])
+except IndexError:
+    print("the middle key is gone")
+```
+
+```text
+the middle key is gone
+```
+
+After the second line, `f`, `h` and `k` don't exist any more. First save what you still need, and then cut. You know the rule from the arrows in C6c.
+
+**3. What an index saves.** A table has 10,000,000 rows, and 100 of them fit into one block on the disk. Let's say that reading a block takes 0.1 milliseconds.
+
+| | blocks to read | time |
+|---|---|---|
+| look at every row | 100,000 | 10 seconds |
+| a B-tree with 199 keys in each node | 4 | 0.4 milliseconds |
+
+Three levels have room for 7,999,999 keys, and that's just too few. So it's four. When a search in a big log takes seconds, a missing index is the first suspect.
+
+**4. Now you.** The minimum degree `t` is 4. A node is full, and gets split. How many keys did it have? Where are they afterwards?
+
+<details><summary>Answer</summary>
+
+It had 7 (2t - 1). One goes up, the one in the middle, at index 3. That leaves 3 keys on the left and 3 on the right. And t - 1 is 3, so both halves have exactly the smallest number that's allowed. That's why the biggest size is 2t - 1, and not some other number.
+
+</details>
+
 ## Your turn
 
 Finish the class `BTree` in [`btree.py`](btree.py), in this order: `contains`, `keys`, `height`, `_split_child`, `insert`. The first three are short, and like C6e.

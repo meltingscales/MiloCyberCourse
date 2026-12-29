@@ -70,6 +70,36 @@ Read it row by row. The third one says: when A is 1 and B is 0, then AND gives 0
 
 A wire that starts in the middle of another one is fine: Logisim draws a dot where they're connected. Two wires that only cross, without a dot, aren't connected.
 
+## More examples
+
+Three more small cases, if you'd like them. Otherwise go on with the exercise.
+
+**1. "Or" in everyday language is often XOR.** The menu says "soup or salad". You may have one of them, but not both. That's XOR. "Members or students get in" is different: a member who is also a student gets in too. That's OR.
+Whenever you turn a sentence into a circuit, ask about the last row of the table: what should happen when *both* are 1?
+
+**2. Two gates, one after the other.** A payment goes out when two people have signed, or when the boss has. So first A AND B, and then that result OR C:
+
+| A | B | C | A AND B | out |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 0 | 1 |
+| 0 | 1 | 0 | 0 | 0 |
+| 0 | 1 | 1 | 0 | 1 |
+| 1 | 0 | 0 | 0 | 0 |
+| 1 | 0 | 1 | 0 | 1 |
+| 1 | 1 | 0 | 1 | 1 |
+| 1 | 1 | 1 | 1 | 1 |
+
+Look at the order of the rows. The column on the right changes in every row, the next one in every second row, and the left one only once. If you always write them like this, you can't forget one.
+
+**3. Now you.** Somebody gives you a box with two inputs. You try all four rows, and get 1, 0, 0, 1 from top to bottom. No single gate from this lesson does that. Which two gates, one behind the other, could be in the box?
+
+<details><summary>Answer</summary>
+
+XOR, and a NOT behind it. The column of XOR is 0, 1, 1, 0, and turned around that's 1, 0, 0, 1. The box says "both are the same".
+
+</details>
+
 ## Your turn
 
 Finish [`gates.circ`](gates.circ): one gate for each output, `AND`, `OR`, `NOT_A`, `XOR`, `NOR` and `NAND`. Use the built-in gates.

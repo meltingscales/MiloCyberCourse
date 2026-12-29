@@ -62,6 +62,47 @@ Take a NAND gate, and connect A to *both* inputs. A has two possible values, so 
 
 **You should see** a table that you know. That's your first output.
 
+## More examples
+
+You can skip this. It's more practice with tables that have a column in the middle.
+
+**1. "A, but not B".** The backup runs when it's night (A), but not when somebody is working (B). First turn B around, then use AND:
+
+| A | B | m = NOT B | out = A AND m |
+|---|---|---|---|
+| 0 | 0 | 1 | 0 |
+| 0 | 1 | 0 | 0 |
+| 1 | 0 | 1 | 1 |
+| 1 | 1 | 0 | 0 |
+
+Fill in m completely, before you begin with out. If you do both in your head at the same time, mistakes creep in.
+
+**2. Three right rows aren't enough.** You built an OR, and you test it with 0 0, then 0 1, then 1 0. All three are right. Is it an OR? Compare it with XOR:
+
+| A | B | OR | XOR |
+|---|---|---|---|
+| 0 | 0 | 0 | 0 |
+| 0 | 1 | 1 | 1 |
+| 1 | 0 | 1 | 1 |
+| 1 | 1 | 1 | **0** |
+
+Only the last row tells them apart. Two circuits do the same job when *all* rows are the same, so always try all of them. It's the same with software: the case that nobody tested is the one that breaks.
+
+**3. Now you.** A and B go into an OR gate, and its output is the wire m. Then A and m go into an AND gate. Make the table with the columns A, B, m and out. What does this circuit really do?
+
+<details><summary>Answer</summary>
+
+| A | B | m = A OR B | out = A AND m |
+|---|---|---|---|
+| 0 | 0 | 0 | 0 |
+| 0 | 1 | 1 | 0 |
+| 1 | 0 | 1 | 1 |
+| 1 | 1 | 1 | 1 |
+
+The column out is the same as the column A. So the two gates do nothing: one wire from A would be enough. Programs that design chips look for such places, and throw the gates away.
+
+</details>
+
 ## Your turn
 
 Finish [`nand_only.circ`](nand_only.circ): `NOT_A`, `AND`, `OR`, `NOR` and `XOR`, with **NAND gates only**. The grader refuses any other gate.

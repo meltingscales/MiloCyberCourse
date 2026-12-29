@@ -80,6 +80,84 @@ gcc -Wall -std=c11 demo.c -o demo
 
 **You should see** four lines with odd and even, `total: 10`, and `100 can be halved 6 times`. Now take one `;` away, save, and compile again. Look at the message, then put it back.
 
+## More examples
+
+Each of these is a whole program. Copy it into a file `try.c`, compile it with `gcc -Wall -std=c11 try.c -o try`, and start it with `./try`. Or just read.
+
+**1. Divide, and keep what's left over.** `/` and `%` are a team:
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int minutes = 135;
+    printf("%d hours\n", minutes / 60);
+    printf("%d minutes\n", minutes % 60);
+    return 0;
+}
+```
+
+```text
+2 hours
+15 minutes
+```
+
+**2. A percentage that's always 0.** 3 of 8 tickets are done. How many percent is that?
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int done = 3;
+    int all = 8;
+    printf("%d\n", done / all * 100);
+    printf("%d\n", done * 100 / all);
+    return 0;
+}
+```
+
+```text
+0
+37
+```
+
+C calculates from left to right. In the first line, `3 / 8` is 0, because there's no room for the .375. And 0 times 100 stays 0. Multiply first, and then divide. (37.5 loses its .5 too, but that doesn't hurt as much.)
+
+**3. One `=` instead of two.** In Python, that's a syntax error. In C, it compiles:
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int failed = 5;
+    if (failed = 0) {
+        printf("no failed logins\n");
+    }
+    printf("failed: %d\n", failed);
+    return 0;
+}
+```
+
+```text
+failed: 0
+```
+
+`failed = 0` *writes* 0 into the variable, and then the `if` sees a 0, so "no". The 5 is lost. With `-Wall`, `gcc` warns you: `suggest parentheses around assignment used as truth value`. So read warnings, too, and not only errors. The repair is `failed == 0`.
+
+**4. Now you.** What does this loop print?
+
+```c
+for (int i = 10; i > 0; i = i - 3) {
+    printf("%d ", i);
+}
+```
+
+<details><summary>Answer</summary>
+
+<code>10 7 4 1</code>. After the 1, <code>i</code> becomes -2. That isn't bigger than 0 any more, so the loop ends. The third part of a <code>for</code> doesn't have to be <code>i++</code>.
+
+</details>
+
 ## Your turn
 
 Finish [`pins.c`](pins.c). It says which PINs are strong. The task is at the top of the file, and there are three places with `FILLMEIN`:

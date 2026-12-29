@@ -72,6 +72,104 @@ gcc -Wall -std=c11 demo.c -o demo && ./demo
 
 **You should see** `first: 160 bytes, copy: 60 bytes`, then a size of 16, and at the end `kind: broadca`. The word was too long for 8 bytes, so `snprintf` cut it off, and kept a place for the `\0`.
 
+## More examples
+
+More forms with fields. If you're in a hurry, look at the second one: it's the most common mistake.
+
+**1. Fill in all fields at once.** With `{ }`, the values go into the fields in their order:
+
+```c
+#include <stdio.h>
+
+struct Door {
+    int number;
+    char open;
+};
+
+int main(void) {
+    struct Door front = {12, 'n'};
+    front.open = 'y';
+    printf("door %d, open: %c\n", front.number, front.open);
+    return 0;
+}
+```
+
+```text
+door 12, open: y
+```
+
+**2. The function changed only its copy.** Two functions that should open a door:
+
+```c
+#include <stdio.h>
+
+struct Door {
+    int number;
+    char open;
+};
+
+void open_copy(struct Door d) {
+    d.open = 'y';
+}
+
+void open_door(struct Door *d) {
+    d->open = 'y';
+}
+
+int main(void) {
+    struct Door cellar = {3, 'n'};
+    open_copy(cellar);
+    printf("%c\n", cellar.open);
+    open_door(&cellar);
+    printf("%c\n", cellar.open);
+    return 0;
+}
+```
+
+```text
+n
+y
+```
+
+The first one gets a copy of the whole struct, opens that, and throws it away. This is B1b again. The compiler doesn't complain.
+
+**3. A gap between the fields.** One char and one int, so 5 bytes?
+
+```c
+#include <stdio.h>
+
+struct Reading {
+    char sensor;
+    int value;
+};
+
+int main(void) {
+    printf("%zu bytes\n", sizeof(struct Reading));
+    return 0;
+}
+```
+
+```text
+8 bytes
+```
+
+PCs like it when an int starts at an address that you can divide by 4. So the compiler leaves 3 bytes free behind `sensor`. Nobody cleans them, so old data can be in there. If a program sends the whole struct over the network, these bytes go along. Real programs have leaked secrets like this.
+
+**4. Now you.** What's in the three doors after this?
+
+```c
+struct Door hall[3] = {{1, 'n'}, {2, 'n'}, {3, 'n'}};
+struct Door *d = &hall[2];
+d->open = 'y';
+hall[0] = hall[2];
+```
+
+<details><summary>Answer</summary>
+
+The third door is <code>{3, 'y'}</code>, because <code>d</code> is its address. Then the first one becomes a copy of it, with all its fields: also <code>{3, 'y'}</code>, so there's no door number 1 any more. The second one is still <code>{2, 'n'}</code>.
+
+</details>
+
 ## Your turn
 
 Finish [`student.c`](student.c). `main` is done, but it doesn't compile, because the pieces that it uses are missing: the struct, and three functions. Write them one by one, in the order of the comments. Leave the line with `FILLMEIN` until a piece is done, then delete it.

@@ -68,6 +68,83 @@ py grader/lc3.py asm courses/trackA-architecture/2j_hello/demo.asm
 
 **You should see** `M` between the two lines of the console output. The second command shows the machine code: on the last line there's x004D, and that's 77.
 
+## More examples
+
+These use only `LD` and `OUT`, like the demo. The exercise needs the other pair from the tables above.
+
+**1. Two characters, one after the other.** `OUT` always prints what's in R0, so R0 has to change in between:
+
+```asm
+        .ORIG x3000
+        LD R0, FIRST
+        OUT
+        LD R0, SECOND
+        OUT
+        HALT
+FIRST   .FILL #111          ; o
+SECOND  .FILL #107          ; k
+        .END
+```
+
+```text
+ok
+```
+
+**2. The number 5 isn't the character 5.** Somebody wants to print a 5, writes `.FILL #5`, and sees nothing, or a strange sign. In the table of characters, number 5 isn't something that you can see. The *character* 5 has the number 53:
+
+```asm
+        .ORIG x3000
+        LD R0, FIVE
+        OUT
+        HALT
+FIVE    .FILL #53           ; the character 5
+        .END
+```
+
+```text
+5
+```
+
+It's the same difference as `5` and `"5"` in Python.
+
+**3. When the PC runs into data.** Here, the data stands *before* `HALT`:
+
+```asm
+        .ORIG x3000
+        LD R0, STAR
+        OUT
+STAR    .FILL #42           ; not an instruction!
+        HALT
+        .END
+```
+
+```text
+*
+```
+
+It works, but only by luck. After `OUT`, the CPU takes the 42 for an instruction. The first 4 bits of x002A are 0000, that's `BR`, and this one happens to be a jump that never jumps. Put -1 there, and the simulator stops with an error: xFFFF is a trap that doesn't exist. So data belongs behind `HALT`, also when it seems to work.
+
+**4. Now you.** What does this print?
+
+```asm
+        .ORIG x3000
+        LD R0, ONE
+        OUT
+        LD R0, TWO
+        OUT
+        OUT
+        HALT
+ONE     .FILL #90           ; Z
+TWO     .FILL #79           ; O
+        .END
+```
+
+<details><summary>Answer</summary>
+
+<code>ZOO</code>. The second <code>LD</code> puts 79 into R0, and <code>OUT</code> doesn't change it. So the last <code>OUT</code> prints the same letter once more.
+
+</details>
+
 ## Your turn
 
 Finish [`hello.asm`](hello.asm): it prints exactly `Hello, LC-3!` and then goes to a new line (`\n` at the end of the string).
@@ -83,7 +160,7 @@ Then check: `py check.py A2j`.
 |---|---|---|
 | only one strange character, or nothing | `LD` instead of `LEA`: PUTS got a value and not an address | PUTS wants the address |
 | the output is right, but the grader says it's different | a comma, a capital or the new line is missing | compare sign by sign; the string ends with `!\n` |
-| the program does strange things before it prints | the string is before `HALT` | put it behind `HALT` |
+| it works, although the string stands before `HALT` | luck: the CPU runs the letters, and as instructions they happen to do nothing. Other data can stop the program | put it behind `HALT` |
 | `error: ...` at the line with the text | a quote is missing | the text stands between two `"` |
 
 If you've been at this for more than 80 minutes, stop and ask your mentor; that's information, not failure.

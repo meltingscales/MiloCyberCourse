@@ -7,7 +7,7 @@
 
 Every program you've written runs on billions of transistors arranged into **logic gates**.
 In this track you build the gates yourself, combine them into circuits that add numbers,
-then program **LC-3**: a small, complete computer used in universities to teach how CPUs actually work.
+then program the **LC-3**: a small, complete computer that universities use to teach how CPUs work ([what is the LC-3?](#what-is-the-lc-3)).
 Once you know what the machine does, reverse engineering, exploits, and C pointers stop being magic.
 
 **Before you start:** [course3](../course3-securityFoundations/README.md) for the "Remember?" questions, and course5 (Python) for loops and `if`, which come back here one level down.
@@ -75,6 +75,74 @@ Learning:
 * Nand2Tetris, project 1 & 2 (free): <https://www.nand2tetris.org/>
 * Example circuits from the course author's LC-3 tutoring days: <https://github.com/meltingscales/cs-350/tree/master/Logisim>
 
+## What is the LC-3?
+
+The **LC-3** ("Little Computer 3") is a small computer that was designed for teaching. Two professors, Yale Patt and Sanjay Patel, made it for their textbook *Introduction to Computing Systems*, and many universities use it.
+You can't buy a PC with an LC-3 in it. You use a **simulator**: a program that behaves exactly like this computer would. LC3Tools is one, and the grader has its own. For your program, it makes no difference.
+
+**An everyday picture.** Imagine an office worker who does everything by a list of instructions:
+
+| In the office | In the LC-3 | |
+|---|---|---|
+| a wall with numbered pigeonholes, one note in each | **memory** | 65,536 places, each with room for 16 bits. The number on the pigeonhole is its [address](../course0-computerFoundations/GLOSSARY.md#memory-address) |
+| eight small slips of paper on the desk | the **[registers](../course0-computerFoundations/GLOSSARY.md#register)** R0 to R7 | the numbers you're working with right now |
+| a pocket calculator | the **calculating unit** | it can only add, and do AND and NOT |
+| a finger on the list: "here I go on" | the **program counter** (PC) | the address of the next instruction |
+| a note: "the last result was negative" | the **[condition codes](../course0-computerFoundations/GLOSSARY.md#condition-codes)** N, Z, P | so that the next step can depend on it |
+| a phone to the front desk | a **[trap](../course0-computerFoundations/GLOSSARY.md#trap)** | the operating system reads the keyboard for you, and writes on the screen |
+
+The list of instructions isn't somewhere else. It's in the pigeonholes too, next to the data.
+
+![The parts of the LC-3: the CPU with the program counter, eight registers, the calculating unit and the condition codes. The program counter points at x3001 in memory. Below them the operating system, with the keyboard and the screen](lc3.svg)
+
+In words: on the left is the CPU. The program counter holds x3001, so the instruction at this place in memory is the next one. Numbers go from memory into a register and back, and calculating happens only in the CPU. For the keyboard and the screen, the program asks the operating system. (`x` in front of a number means [hex](../course0-computerFoundations/GLOSSARY.md#hexadecimal-hex). That's lesson A2f.)
+
+**What it does, over and over:**
+
+1. **Fetch:** get the number that the program counter points at, and move the program counter one place on.
+2. **Decode:** find out what this number means. Its first 4 bits say which instruction it is.
+3. **Execute:** do it. Then start again with 1.
+
+There are only **15 instructions**. Three calculate (`ADD`, `AND`, `NOT`), seven move numbers between memory and registers (like `LD`, *load*, and `ST`, *store*), three jump to another place in the program, one is the trap, and one is only for the operating system. That's enough for every program there is, it just takes more steps.
+
+**Assembly and the assembler.** The CPU only knows numbers. Nobody likes to write `x1B64`, so people write `ADD R5, R5, #4`. That's [assembly language](../course0-computerFoundations/GLOSSARY.md#assembly-language): one line for each instruction. The **assembler** is a program that turns your `.asm` file into the numbers, line by line. It also counts addresses for you: you call a place `STOCK`, and the assembler knows that it's x3004.
+
+**A tiny program, step by step.** There are 20 mice in stock, and 4 more arrive:
+
+```asm
+        .ORIG x3000         ; put the program at x3000
+        LD R5, STOCK        ; R5 = what's in memory at STOCK
+        ADD R5, R5, #4      ; R5 = R5 + 4
+        ST R5, STOCK        ; write R5 back to memory
+        HALT                ; stop
+STOCK   .FILL #20           ; a place in memory with a 20 in it
+        .END
+```
+
+| Step | PC before | The number there | It means | R5 after | x3004 (`STOCK`) after | PC after |
+|---|---|---|---|---|---|---|
+| start | | | | 0 | 20 | x3000 |
+| 1 | x3000 | x2A03 | `LD R5, STOCK` | **20** | 20 | x3001 |
+| 2 | x3001 | x1B64 | `ADD R5, R5, #4` | **24** | 20 | x3002 |
+| 3 | x3002 | x3A01 | `ST R5, STOCK` | 24 | **24** | x3003 |
+| 4 | x3003 | xF025 | `HALT` | 24 | 24 | it stops |
+
+In words: each step changes one small thing, and moves the program counter on. The picture above shows the moment after step 1. Notice that the memory still says 20 after step 2: a change in a register isn't saved until you store it. You don't have to remember the instructions now. A2g begins with just `ADD` and `HALT`.
+
+**Why not learn on your own PC's processor?** An Intel or AMD processor has about a thousand different instructions, with thousands of variants. The LC-3 has the same basic parts, and you can know all of it:
+
+| | LC-3 | a usual PC (Intel or AMD, 64 bits) |
+|---|---|---|
+| instructions | 15 | about 1,000 names |
+| length of an instruction | always 16 bits | 8 to 120 bits |
+| registers for calculating | 8, with 16 bits each | 16, with 64 bits each, and many special ones |
+| memory | 65,536 places of 16 bits | with 16 GB, about 17 billion places of 8 bits |
+| program counter, and codes for the last result | yes | yes (`RIP` and "flags") |
+| fetch, decode, execute | one after the other | the same idea, billions of times per second, and many at the same time |
+| keyboard, screen | ask the operating system | ask the operating system |
+
+**What you take with you** to a real processor: programs and data are both numbers in memory, registers are few and fast, a jump only changes the program counter, and the operating system does what a program can't do alone. When you look into malware, or read about an attack on a program, you meet these four things again and again. The names of the instructions are different, and you can look them up.
+
 ## Part 2: numbers (2f)
 
 | # | Lesson | You'll learn | Time |
@@ -83,7 +151,7 @@ Learning:
 
 ## Part 3: LC-3 assembly (2g–2l)
 
-LC-3 has 8 registers (R0–R7), 65,536 words of memory, and just 15 instructions.
+New to the LC-3? Read [what it is](#what-is-the-lc-3) first: 8 registers (R0–R7), 65,536 places in memory, and just 15 instructions.
 The grader sets up registers (and memory or keyboard input), runs your program until `HALT`, then checks the result.
 
 | # | Lesson | Your program | Time |

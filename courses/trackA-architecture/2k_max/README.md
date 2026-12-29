@@ -71,6 +71,57 @@ py grader/lc3.py run courses/trackA-architecture/2k_max/demo.asm --set R1=4 --se
 
 **You should see** R0 = 1, then 0, then 0 again. Which letters behind `BR` take care of the last case?
 
+## More examples
+
+More practice with addresses and comparisons, if you'd like some. In all of them, the memory looks like this:
+
+| address | x5010 | x5011 | x5012 | x5013 |
+|---|---|---|---|---|
+| value | 15 | 8 | 23 | 4 |
+
+**1. One pointer reaches several places.** R1 is x5011.
+
+| Instruction | It reads the address | R4 is then |
+|---|---|---|
+| `LDR R4, R1, #0` | x5011 | 8 |
+| `LDR R4, R1, #1` | x5012 | 23 |
+| `LDR R4, R1, #-1` | x5010 | 15 |
+
+R1 itself stays x5011 all the time.
+
+**2. Plus 1, but to what?** Both programs start with R1 = x5010:
+
+| | A | B |
+|---|---|---|
+| first line | `LDR R4, R1, #0` | `ADD R1, R1, #1` |
+| second line | `ADD R4, R4, #1` | `LDR R4, R1, #0` |
+| R4 at the end | 16 | 8 |
+
+A reads the first number, and adds 1 to the *number*. B adds 1 to the *address*, so it reads the next number. If your program finds numbers that aren't in the array at all, look for A.
+
+**3. "More than 5", or "5 or more"?** An account should be locked at the 5th wrong password. So the program calculates R0 = tries - 5, and then jumps to LOCK, or doesn't:
+
+| tries | tries - 5 | `BRp LOCK` | `BRzp LOCK` |
+|---|---|---|---|
+| 4 | -1 | goes on | goes on |
+| 5 | 0 | **goes on** | locks |
+| 6 | 1 | locks | locks |
+
+One letter gives an attacker one more try. The two only differ when both numbers are the same, so that's the case you have to test.
+
+**4. Now you.** R1 is x5010, the address of the first number. R2 is 4, the number of values. What's in R0 afterwards?
+
+```asm
+ADD R3, R1, R2
+LDR R0, R3, #-1
+```
+
+<details><summary>Answer</summary>
+
+4, the **last** number. x5010 + 4 is x5014, and that's already one place behind the array. One back is x5013. The first one is at "+0", so the last of 4 is at "+3".
+
+</details>
+
 ## Your turn
 
 Finish [`max.asm`](max.asm). R1 is the address of the first number, and R2 says how many there are. When you stop, R0 is the largest one.

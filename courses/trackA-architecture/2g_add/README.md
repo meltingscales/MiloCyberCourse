@@ -31,7 +31,10 @@ Every program that you've ever started ends up as steps like the ones on this pa
 
 ## The idea
 
-**1. The machine.** The **LC-3** is a small computer that was made for teaching. It has a CPU and a memory:
+**First: what is the [LC-3](../../course0-computerFoundations/GLOSSARY.md#lc-3)?** It's a small computer that two professors designed for teaching. You can't buy one, so you use a simulator: a program that behaves like it. It works like the processor in your PC, but it has only 15 instructions, and a PC has about a thousand. So you can really understand all of it, and most of the ideas are the same in a real one.
+The course page has a longer explanation, with a picture and a program step by step: [What is the LC-3?](../README.md#what-is-the-lc-3) Read it now if the LC-3 is new to you.
+
+**1. The machine.** The LC-3 has a CPU and a memory:
 
 ![The CPU with the registers R0 to R7 and the PC. The PC holds x3001, and an arrow goes from there to the place x3001 in memory, where an ADD instruction is](machine.svg)
 
@@ -76,6 +79,54 @@ py grader/lc3.py run courses/trackA-architecture/2g_add/demo.asm --set R4=2 --tr
 **You should see** `R3 = x000E = 14`: (2 + 5) × 2. With `--trace` there's one line for each instruction, with its address, its number in hex, and all the registers after it. Compare it with the picture above.
 
 You can do the same in **LC3Tools**, with windows and buttons: open the file, click *Assemble*, go to the simulator, double-click R4 to set it, and step through it.
+
+## More examples
+
+Three short programs without `HALT` and `.END`, and what's in the registers after them. Skip them if you like.
+
+**1. Copying a register.** The LC-3 has no "copy". But adding 0 does the job:
+
+```asm
+ADD R5, R2, #0      ; R5 = R2 + 0
+```
+
+When R2 is 9, then R5 is 9 afterwards, and R2 is still 9. You'll see this line often.
+
+**2. The registers in the wrong order.** Somebody wants R6 = R2 + 1, and writes:
+
+```asm
+ADD R2, R6, #1
+```
+
+| | R2 | R6 |
+|---|---|---|
+| before | 8 | 0 |
+| after this line | 1 | 0 |
+| after the right one, `ADD R6, R2, #1` | 8 | 9 |
+
+The program runs without an error, and that makes it hard to find. Even worse: the 8 is gone. Read each line as a sentence that starts with the target: "R6 becomes R2 plus 1".
+
+**3. A number that's too big for `#`.** You want to add 20, but 15 is the limit. Do it in two steps:
+
+```asm
+ADD R4, R4, #15
+ADD R4, R4, #5
+```
+
+If R4 was 100, it's 115 after the first line, and 120 after the second one.
+
+**4. Now you.** R2 is 7. What's in R3 at the end, and what's in R2?
+
+```asm
+ADD R3, R2, R2
+ADD R3, R3, R2
+```
+
+<details><summary>Answer</summary>
+
+R3 is 21, and R2 is still 7. After the first line R3 is 14, and the second one adds 7 once more. So the two lines calculate "three times R2". You can try it: put them into a copy of <code>demo.asm</code>, and start it with <code>--set R2=7</code>.
+
+</details>
 
 ## Your turn
 

@@ -75,6 +75,72 @@ the neighbours are Harbour and Market
 
 What would happen if Harbour closed, the first station? Try it: `connect(harbour.prev, harbour.next)`. Read the error, and find the case in the table of part 3.
 
+## More examples
+
+More stations. Read what you like, and draw both arrows each time.
+
+**1. A forgotten arrow back.** Here, only the `next` of Zoo is set, and somebody forgot the `prev` of Beach:
+
+```python
+class Station:
+    def __init__(self, name):
+        self.name = name
+        self.prev = None
+        self.next = None
+
+zoo, beach = Station("Zoo"), Station("Beach")
+zoo.next = beach
+print(zoo.next.name)
+print(beach.prev)
+```
+
+```text
+Beach
+None
+```
+
+Forwards, everything looks fine. Beach thinks that it's the first station, because nobody told it about Zoo. So always test a list like this in both directions.
+
+**2. Leaving the queue in the middle.** On a help line, people wait in a row. Ben hangs up. Nobody walks through the queue to find him, because a dictionary leads directly to his node:
+
+```python
+class Caller:
+    def __init__(self, name):
+        self.name = name
+        self.prev = None
+        self.next = None
+
+def connect(left, right):
+    left.next = right
+    right.prev = left
+
+place = {}
+for name in ["ada", "ben", "cleo"]:
+    place[name] = Caller(name)
+connect(place["ada"], place["ben"])
+connect(place["ben"], place["cleo"])
+
+ben = place["ben"]
+connect(ben.prev, ben.next)
+print(place["ada"].next.name)
+print(place["cleo"].prev.name)
+```
+
+```text
+cleo
+ada
+```
+
+Two structures work together: the dictionary finds the node in one step, and the links take it out in one step. That's fast with 3 callers and with 3 million. (Ben is in the middle here. For somebody at an end, you need the questions from part 3.)
+
+**3. Now you.** After the lines of example 2, Ben is out of the queue. What does `print(ben.next.name)` give?
+
+<details><summary>Answer</summary>
+
+<code>cleo</code>. We changed the links of his neighbours, and not his own. Nobody in the queue leads to Ben any more, but Ben still leads into the queue. If a program keeps such an old node, and uses it later, strange things happen. So it's cleaner to set both of his links to <code>None</code>, too.
+
+</details>
+
 ## Your turn
 
 Finish the class `Deque` in [`deque.py`](deque.py). Start with `push_back`, then `push_front`, then `__reversed__`. Now you can see both directions: `print(list(d), list(reversed(d)))`. If the two don't fit together, an arrow is missing.

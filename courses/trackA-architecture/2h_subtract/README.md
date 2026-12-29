@@ -45,6 +45,32 @@ py grader/lc3.py run courses/trackA-architecture/2h_subtract/demo.asm --set R5=5
 
 **You should see** `R6 = xFFFA = -6`. Not -5: one step is missing.
 
+## More examples
+
+Some surprises around minus. You don't need them for the exercise.
+
+**1. It works in the other direction, too.** Take -4 in 4 bits, 1100. Turn it around: 0011. Add 1: 0100, and that's 4. So minus -4 is 4, with exactly the same two steps. You never have to ask first if a number is negative.
+
+**2. What's minus 0?** Turn 0000 around: 1111. Add 1: 1 0000. The fifth bit doesn't fit, and 0000 is left. Good: there's only one zero. In older ways to write negative numbers there was a "plus 0" and a "minus 0", and each program had to look for both.
+
+**3. One number has no partner.** With 16 bits, the smallest number is -32768, and the biggest is 32767. What's minus -32768?
+
+| step | the 16 bits | as a number |
+|---|---|---|
+| start | 1000 0000 0000 0000 | -32768 |
+| turned around | 0111 1111 1111 1111 | 32767 |
+| plus 1 | 1000 0000 0000 0000 | -32768 |
+
+You get the same number back, still negative! 32768 would be right, but it doesn't fit. Imagine a program that says "if the length is negative, make it positive", and then trusts the result. With this one number, the length is still negative. Real programs have had this hole.
+
+**4. Now you.** You want to take 6 away from R3, always the same 6. Do you need `NOT` for that? Write it with one instruction.
+
+<details><summary>Answer</summary>
+
+No: <code>ADD R3, R3, #-6</code>. You know the number when you write the program, so the assembler can make it negative for you. You need <code>NOT</code> when the number is in a register, because then you don't know it.
+
+</details>
+
 ## Your turn
 
 Finish [`subtract.asm`](subtract.asm): R0 = R1 - R2. You need only `NOT` and `ADD`. Write a comment behind each line that says what's in the register then.

@@ -86,6 +86,74 @@ seed 7 and seed 8, the same? False
 
 Now put a `#` in front of the line `names.discard(left)`. Which answer is wrong now? That's the most common mistake in this lesson. (To start over: Discard changes.)
 
+## More examples
+
+Small pieces that you'll need for the game, or that can go wrong. Skip them if you want to start.
+
+**1. A deque from both sides.** Follow it step by step:
+
+```python
+from collections import deque
+
+line = deque(["b", "c"])
+line.appendleft("a")
+print(list(line), line[0], line[-1])
+gone = line.pop()
+print(list(line), "gone:", gone)
+```
+
+```text
+['a', 'b', 'c'] a c
+['a', 'b'] gone: c
+```
+
+`appendleft` changes the front, `pop` changes the back. The middle never moves.
+
+**2. A set can't count.** In the shop of the demo, ada comes in twice, for example with two bags. Then one of the two leaves:
+
+```python
+inside = ["ada", "ben", "ada"]
+names = set(inside)
+print(len(inside), len(names))
+inside.pop()
+names.discard("ada")
+print("ada" in inside, "ada" in names)
+```
+
+```text
+3 2
+True False
+```
+
+The list still has an ada, and the set hasn't. A set only knows "there" or "not there", so it can only stand in for a list in which nothing comes twice. In Snake, that's true: no cell is in the body twice. But it has to be true *at every moment*, so think about which of the two you change first.
+
+**3. The same dice, but another list.** Two programs use the same seed. One of them has its list in another order:
+
+```python
+import random
+
+first = random.Random(5).choice(["ada", "ben", "cleo", "dan"])
+second = random.Random(5).choice(["dan", "cleo", "ben", "ada"])
+print(first == second)
+third = random.Random(5).choice(sorted(["dan", "cleo", "ben", "ada"]))
+print(first == third)
+```
+
+```text
+False
+True
+```
+
+The dice choose a *place*, not a name. The same place in another order is somebody else. So when you want to repeat something, the seed isn't enough: everything else has to be the same, too.
+
+**4. Now you.** A robot stands at `(0, 2)` on a board that's 4 wide and 3 high. It goes up, up, and left. Is it still on the board?
+
+<details><summary>Answer</summary>
+
+No. Up makes y smaller: <code>(0, 1)</code>, then <code>(0, 0)</code>. Both are fine. Left makes x smaller: <code>(-1, 0)</code>, and that's off the board. In a Python list, index -1 wouldn't even give an error, it would be the last one. So you have to check it yourself, before the step.
+
+</details>
+
 ## Your turn
 
 Write the three methods in [`snake.py`](snake.py): `place_food`, `turn` and `step`. The rules are at the top of the file, exactly as the grader plays them. The rest is given.

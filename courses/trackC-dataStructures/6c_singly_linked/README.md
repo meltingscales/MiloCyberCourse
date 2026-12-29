@@ -106,6 +106,77 @@ yield gives 1
 
 Now swap the two lines that hook up `cars`, and run it again. The program doesn't end any more: press Ctrl+C. Why? Draw where the arrows lead. (To start over: Discard changes.)
 
+## More examples
+
+More chains to draw. A pencil helps more than reading fast. You don't need them for the exercise.
+
+**1. Stop at the last one, or behind it?** Two loops that look nearly the same:
+
+```python
+class Wagon:
+    def __init__(self, load, next=None):
+        self.load = load
+        self.next = next
+
+train = Wagon("mail", Wagon("milk", Wagon("coal")))
+
+wagon = train
+while wagon is not None:
+    wagon = wagon.next
+print(wagon)
+
+wagon = train
+while wagon.next is not None:
+    wagon = wagon.next
+print(wagon.load)
+```
+
+```text
+None
+coal
+```
+
+The first loop runs until it has left the train. That's right for visiting every wagon. The second one stops while it still stands on the last wagon. That's right when you need the wagon itself. But the second one has a weak spot: if there's no train at all, `train` is `None`, and `None.next` is an error.
+
+**2. Two trains, one end.** Two lists can lead to the same node:
+
+```python
+class Wagon:
+    def __init__(self, load, next=None):
+        self.load = load
+        self.next = next
+
+shared = Wagon("coal")
+north = Wagon("mail", shared)
+south = Wagon("fish", shared)
+north.next.load = "sand"
+print(south.next.load)
+```
+
+```text
+sand
+```
+
+We only changed something through `north`, but `south` leads to the same wagon. In a drawing you see it at once: two arrows end at one box. If a value changes "by itself", look for a second arrow.
+
+**3. Now you.** A generator can have a loop, and more than one `yield` in it. What does this print?
+
+```python
+def alarm(times):
+    for number in range(times):
+        yield "beep"
+        yield number
+    yield "off"
+
+print(list(alarm(2)))
+```
+
+<details><summary>Answer</summary>
+
+<code>['beep', 0, 'beep', 1, 'off']</code>. After each <code>yield</code>, the function waits, and then goes on in the next line. So the values come out in exactly the order in which the lines are reached. <code>range(2)</code> gives 0 and 1.
+
+</details>
+
 ## Your turn
 
 Finish the class `LinkedList` in [`linked_list.py`](linked_list.py). `Node`, `__len__` and `__iter__` are given.

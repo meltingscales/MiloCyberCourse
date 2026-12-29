@@ -66,6 +66,92 @@ gcc -Wall -std=c11 demo.c -o demo && ./demo
 
 **You should see** that `door` stays 7 after the first function, and is 8 after the second. Then three addresses in hex, each 4 more than the one before. Run it again: the addresses are probably different. Your system moves programs around in memory, so that attackers can't guess addresses.
 
+## More examples
+
+Pointers need a few rounds before they feel normal. Here are some more.
+
+**1. A pointer can move on.** Follow it with your finger:
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int a = 4;
+    int b = 9;
+    int *p = &a;
+    *p = 5;
+    p = &b;
+    *p = 1;
+    printf("a is %d, b is %d\n", a, b);
+    return 0;
+}
+```
+
+```text
+a is 5, b is 1
+```
+
+With the star, you change the thing it points at. Without the star (`p = &b`), you change where it points. After that line, `a` can't be reached through `p` any more.
+
+**2. Where does the + 1 go?** Two expressions that look nearly the same:
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int size[3] = {20, 50, 90};
+    printf("%d\n", *size + 1);
+    printf("%d\n", *(size + 1));
+    return 0;
+}
+```
+
+```text
+21
+50
+```
+
+`*size` is the first number, and then 1 is added to it. With the parentheses, first the *address* goes one place further, and then the star reads what's there. In doubt, write `size[1]`.
+
+**3. A function with two results.** `return` gives back only one value. With addresses, a function can fill in as many variables as you like:
+
+```c
+#include <stdio.h>
+
+void split(int minutes, int *hours, int *rest) {
+    *hours = minutes / 60;
+    *rest = minutes % 60;
+}
+
+int main(void) {
+    int h, m;
+    split(200, &h, &m);
+    printf("%d h %d min\n", h, m);
+    return 0;
+}
+```
+
+```text
+3 h 20 min
+```
+
+Many functions of C work like this. When you see an `&` in a call, expect that this variable will be changed.
+
+**4. Now you.** `int week[7];` is an array for seven days. Which of these leave the array?
+
+```c
+week[0]
+week[7]
+*(week + 6)
+week[-1]
+```
+
+<details><summary>Answer</summary>
+
+<code>week[7]</code> and <code>week[-1]</code>. The first is one place behind the end, the other one is one place in front of the start. <code>*(week + 6)</code> is <code>week[6]</code>, the last day. All four compile, because nobody checks.
+
+</details>
+
 ## Your turn
 
 Finish the three functions in [`arrays.c`](arrays.c): `sum`, `swap` and `reverse`. `main` is done, and calls them.

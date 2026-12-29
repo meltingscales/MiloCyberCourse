@@ -95,6 +95,86 @@ after same.print_pages(5), hall has 65
 
 The last line is part 4: we only printed on `same`, but that *is* the hall printer. Change something and run it again: give the office 40 pages. (To start over: Discard changes.)
 
+## More examples
+
+Some more small classes. Put them into a file `try.py` if you want to play with them, or skip them.
+
+**1. Parentheses, or nothing happens.** A help desk ticket that can be closed:
+
+```python
+class Ticket:
+    def __init__(self, title):
+        self.title = title
+        self.closed = False
+
+    def close(self):
+        self.closed = True
+
+mouse = Ticket("mouse is broken")
+mouse.close
+print(mouse.closed)
+mouse.close()
+print(mouse.closed)
+```
+
+```text
+False
+True
+```
+
+`mouse.close` without parentheses only names the method, and doesn't run it. Python doesn't complain. So if "nothing happens", look for missing parentheses first.
+
+**2. Two objects of the same class work together.** A method can get another object as a parameter:
+
+```python
+class Box:
+    def __init__(self, label, pens):
+        self.label = label
+        self.pens = pens
+
+    def fill_up_from(self, other):
+        self.pens += other.pens
+        other.pens = 0
+
+desk = Box("desk", 3)
+store = Box("store", 20)
+desk.fill_up_from(store)
+print(desk.label, desk.pens)
+print(store.label, store.pens)
+```
+
+```text
+desk 23
+store 0
+```
+
+In the call, `self` is `desk`, because it stands in front of the dot. `other` is `store`. If you turn it around, `store.fill_up_from(desk)`, all pens end up in the store.
+
+**3. Now you.** What does this print? It uses the class `Ticket` from above.
+
+```python
+class Ticket:
+    def __init__(self, title):
+        self.title = title
+        self.closed = False
+
+    def close(self):
+        self.closed = True
+
+tickets = [Ticket("printer"), Ticket("wifi")]
+first = tickets[0]
+tickets.append(first)
+first.close()
+for ticket in tickets:
+    print(ticket.title, ticket.closed)
+```
+
+<details><summary>Answer</summary>
+
+Three lines: <code>printer True</code>, <code>wifi False</code>, <code>printer True</code>. The list has three places, but the class was called only twice. So there are two tickets, and the first one is in the list two times. It was closed once, and you see that in both places.
+
+</details>
+
 ## Your turn
 
 Open [`accounts.py`](accounts.py). It has two classes to finish: an `Account` that locks itself after too many wrong passwords in a row (that's what stops people from guessing for hours), and an `AccountList` that holds many of them. Each method says what it has to do.

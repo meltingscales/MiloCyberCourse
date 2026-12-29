@@ -86,6 +86,67 @@ the last three days as a key: ('salad', 'salad', 'soup')
 
 Now think: how would you change `followers`, so that it uses the last *two* days as a key? Would its guesses be better? And what gets rarer, the longer the key is?
 
+## More examples
+
+These are about counting and guessing, and not about a finished bot. Read them if you'd like more ideas.
+
+**1. Two with the same count.** What does `max` do then?
+
+```python
+counts = {"tea": 2, "coffee": 3, "water": 3}
+print(max(counts, key=counts.get))
+```
+
+```text
+coffee
+```
+
+It takes the first one that it finds with the highest number. So the order in which things came into the dictionary decides, and nothing better. With few counts, a guess like this isn't worth much: 3 against 3 says nothing, 30 against 3 does.
+
+**2. A question about something new.** Asking for a key that isn't there stops your program. So ask in a way that has an answer for this case:
+
+```python
+after = {"login": {"mail": 8, "files": 2}}
+for event in ("login", "print"):
+    counts = after.get(event, {})
+    if counts:
+        print(event, "->", max(counts, key=counts.get))
+    else:
+        print(event, "-> I've never seen that")
+```
+
+```text
+login -> mail
+print -> I've never seen that
+```
+
+An empty dictionary counts as "no" in an `if`. Without it, `max` would stop with an error.
+
+**3. The same table as an alarm.** You can also use the counts the other way round. Don't ask "what's likely?", ask "how unusual is what just happened?":
+
+```python
+after = {"login": {"mail": 480, "files": 115, "new admin": 1}}
+counts = after["login"]
+total = sum(counts.values())
+for event in ("mail", "new admin"):
+    print(event, round(100 * counts[event] / total, 1), "%")
+```
+
+```text
+mail 80.5 %
+new admin 0.2 %
+```
+
+After a login, a new administrator nearly never follows. It may be right, but somebody should have a look. Programs that watch networks work with this idea.
+
+**4. Now you.** Two friends predict the weather. Ann always says "sun". Bob always says "the same as yesterday". The days were: sun, sun, rain, rain, rain, sun. Count from the second day on: who was right more often? Whom do you ask about the next day?
+
+<details><summary>Answer</summary>
+
+Ann was right on day 2 and day 6: two times. Bob was right on day 2, day 4 and day 5: three times. So ask Bob, and he says "sun". But five days are very few, so keep counting. If the weather changes its habits, Ann may get ahead again.
+
+</details>
+
 ## Your turn
 
 Write `move` of the class `Bot` in [`rps_bot.py`](rps_bot.py). Right now it plays at random. In `__init__`, you can set up what it should remember. A new `Bot` is made for each match.

@@ -63,6 +63,81 @@ gcc -Wall -std=c11 demo.c -o demo && ./demo
 
 **You should see** five lines. In the second one, the same number stands three times, with different widths. In the fourth one, the drive letter `C` also has a number: letters are numbers, and the placeholder decides how you see them.
 
+## More examples
+
+A few more placeholders at work. Optional, as always.
+
+**1. A list with columns.** Numbers line up on the right when they all have the same width:
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    printf("%6d  %s\n", 80, "notes.txt");
+    printf("%6d  %s\n", 15300, "photo.jpg");
+    printf("%6d  %s\n", 7, "todo.txt");
+    return 0;
+}
+```
+
+```text
+    80  notes.txt
+ 15300  photo.jpg
+     7  todo.txt
+```
+
+**2. What if the width is too small?** Nothing is cut off:
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    printf("[%3d]\n", 5);
+    printf("[%3d]\n", 12345);
+    return 0;
+}
+```
+
+```text
+[  5]
+[12345]
+```
+
+The number takes the room it needs, and the columns behind it move. So a width can spoil how your table looks, but never the number in it.
+
+**3. A network address, two digits each.** Every network card has a number of 6 bytes, and it's written in hex. `%02x` means: hex, at least 2 places, filled up with a zero. Here are three of them:
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    printf("%x:%x:%x\n", 10, 200, 5);
+    printf("%02x:%02x:%02x\n", 10, 200, 5);
+    return 0;
+}
+```
+
+```text
+a:c8:5
+0a:c8:05
+```
+
+In the first line, the pieces have different lengths. If you search a log for `0a:c8:05`, you won't find it.
+
+**4. Now you.** This compiles, and `gcc` complains with a warning. What's the mistake? (What it prints is different on each computer, so don't guess that.)
+
+```c
+const char *user = "ada";
+int tries = 3;
+printf("%s has %d tries left\n", tries, user);
+```
+
+<details><summary>Answer</summary>
+
+The two values are in the wrong order. The first gap is <code>%s</code>, so it needs a string, but it gets the number 3. <code>printf</code> then takes the 3 for an address, and tries to read a text there. Most likely the program crashes. The placeholders are filled from left to right: <code>user, tries</code>.
+
+</details>
+
 ## Your turn
 
 Finish [`hello.c`](hello.c). It has to print nine lines, exactly as they stand at the top of the file, and the first one is done. Use the variables, and don't type `42` into a text: the grader looks for that.

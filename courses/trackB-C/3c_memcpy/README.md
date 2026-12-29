@@ -59,6 +59,67 @@ gcc -Wall -std=c11 memcpy_demo.c -o memcpy_demo && ./memcpy_demo
 
 **You should see** every buffer twice, as letters and in hex. `\0` is `00`. The X are `58`: the program fills the buffer with them first, so that you can see what was *not* overwritten.
 
+## More examples
+
+Some more texts and their invisible end. You can also come back to this after the quiz.
+
+**1. The room and the text are two numbers.** The buffer may be much bigger than what's in it:
+
+```c
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char city[20] = "Rome";
+    char empty[] = "";
+    printf("%zu places, %zu letters\n", sizeof city, strlen(city));
+    printf("%zu place, %zu letters\n", sizeof empty, strlen(empty));
+    return 0;
+}
+```
+
+```text
+20 places, 4 letters
+1 place, 0 letters
+```
+
+Even an empty text needs one byte, for its `\0`.
+
+**2. A 0 in the middle.** What happens when the end comes too early?
+
+```c
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char file[] = "tool.exe\0.pdf";
+    printf("%s\n", file);
+    printf("%zu letters, but %zu bytes\n", strlen(file), sizeof file);
+    return 0;
+}
+```
+
+```text
+tool.exe
+8 letters, but 14 bytes
+```
+
+All 14 bytes are there, but `printf` and `strlen` stop at the first `\0`. Attackers have used this for uploads. The check, written in another language, looks at the whole name, and sees that it ends in `.pdf`: harmless. Then a part written in C saves the file, and sees only `tool.exe`. When two programs read the same bytes in different ways, there's often a hole between them.
+
+**3. Now you.** What does this print? Count the places first.
+
+```c
+char code[6];
+snprintf(code, sizeof code, "%s", "backup-07");
+printf("%s\n", code);
+```
+
+<details><summary>Answer</summary>
+
+<code>backu</code>. There are 6 places, and <code>snprintf</code> keeps the last one for the <code>\0</code>, so 5 letters fit. Nothing is overwritten. But the text isn't complete any more, and nobody told you. That can be a bug, too: <code>backup-07</code> and <code>backup-08</code> look the same now.
+
+</details>
+
 ## Your turn
 
 Nothing to write here: compare the output with your notes. If a line surprised you, find it in the code, and read the comment next to it.

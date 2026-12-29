@@ -58,6 +58,45 @@ Real computers have 32 or 64 bits, but the problem is the same. Attackers love i
 
 **You should see** the four thin ends change color, one for each digit. Find out which end belongs to the rightmost digit: that's bit 0.
 
+## More examples
+
+Four small cases about bit numbers and overflow. They're optional.
+
+**1. Which bit is which?** The number 0110 (6) on the thick wire, taken apart by a splitter:
+
+| bit 3 | bit 2 | bit 1 | bit 0 |
+|---|---|---|---|
+| 0 | 1 | 1 | 0 |
+
+6 is a bad test number: read backwards, it's also 0110. If your wires are in the wrong order, you won't notice. Test with 0011 (3). When the order is wrong, that becomes 1100, so 12 instead of 3.
+
+**2. Nothing is lost, if you look at Cout.** 1001 + 1010 is 9 + 10 = 19. That's too big for four bits. S shows 0011, so 3, and Cout is 1. This fifth place is worth 16, and 16 + 3 is 19. The result is only wrong for somebody who looks at S alone.
+
+**3. How attackers use it.** A program gets two pieces of data, one with 200 bytes and one with 100. It keeps the length of both together in 8 bits, so there's only room for 0 to 255. Python has no such limit, but `% 256` shows what's left in 8 bits:
+
+```python
+first = 200
+second = 100
+room = (first + second) % 256
+print("needed:", first + second)
+print("reserved:", room)
+```
+
+```text
+needed: 300
+reserved: 44
+```
+
+The program reserves 44 bytes, and then copies 300 into them. The other 256 land on something else.
+
+**4. Now you.** Your adder has no light for Cout. You add 1011 and 0110, and S shows 0001. Can you see from S alone that something went wrong?
+
+<details><summary>Answer</summary>
+
+Yes. If you add something to 11, the result can't be smaller than 11. S is 1, so there was an overflow (11 + 6 is 17, and 17 - 16 is 1). Careful programs check in exactly this way: is the sum smaller than one of the numbers?
+
+</details>
+
 ## Your turn
 
 Finish [`adder4.circ`](adder4.circ).

@@ -112,6 +112,100 @@ count_words(box) is 5
 `len(box)` only sees the four things right in the box. The recursive function opens the boxes inside, too.
 Now change `if n == 0` to `if n == 10`, run it again, and look at the last line of the long error message. (To start over: Discard changes.)
 
+## More examples
+
+More functions that call themselves. Read the first one even if you skip the others.
+
+**1. Before the call, or after it?** Two lines print, and the call stands in between:
+
+```python
+def dive(meters):
+    if meters == 0:
+        print("on the ground")
+        return
+    print("down", meters)
+    dive(meters - 1)
+    print("up", meters)
+
+dive(3)
+```
+
+```text
+down 3
+down 2
+down 1
+on the ground
+up 1
+up 2
+up 3
+```
+
+What stands *before* the call happens on the way down. What stands *behind* it has to wait until everything below is finished, so it comes out in the opposite order.
+
+**2. A base case that you jump over.** This function counts down in steps of 2:
+
+```python
+def hops(n):
+    if n == 0:
+        return 0
+    return 1 + hops(n - 2)
+
+print(hops(8))
+try:
+    print(hops(7))
+except RecursionError:
+    print("7 never gets to 0")
+```
+
+```text
+4
+7 never gets to 0
+```
+
+There is a base case, and the rest does get smaller. But from 7 it goes 5, 3, 1, -1, -3 and on. With `if n <= 0:`, nothing can jump past it.
+
+**3. Who gets the message?** In a phone chain, everybody calls the people on their own list:
+
+```python
+calls = {"ada": ["ben", "cleo"], "ben": ["dan"], "cleo": ["eve", "finn"]}
+
+def reached(person):
+    count = 1
+    for other in calls.get(person, []):
+        count += reached(other)
+    return count
+
+print(reached("ada"))
+print(reached("cleo"))
+print(reached("dan"))
+```
+
+```text
+6
+3
+1
+```
+
+`dan` calls nobody, so `get` gives an empty list, and the loop doesn't run. That's the base case, without an `if`. After an attack, people ask the same question: this account was taken over. What could be reached from there, and from there?
+(If `dan` called `ada`, it would never end. This works only when nobody comes twice.)
+
+**4. Now you.** What does this give for 4070? And what does the function find out about a number?
+
+```python
+def f(n):
+    if n < 10:
+        return 1
+    return 1 + f(n // 10)
+
+print(f(4070))
+```
+
+<details><summary>Answer</summary>
+
+4. <code>n // 10</code> takes the last digit away: 4070, 407, 40, 4. The last one is smaller than 10, so it gives 1, and each call above adds 1. The function counts the digits.
+
+</details>
+
 ## Your turn
 
 Write the three functions in [`folders.py`](folders.py). A folder is a dictionary there, and a file is a number. `folder.items()` gives you each name together with what it leads to.
