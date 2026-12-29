@@ -63,6 +63,7 @@ def duration(seconds: float) -> str:
     for size, name in ((365.25 * 86400, "years"), (86400, "days"), (3600, "hours"), (60, "minutes"), (1, "seconds")):
         if seconds >= size:
             number = seconds / size
+            name = name.removesuffix("s") if f"{number:,.0f}" == "1" else name
             return f"{number:,.0f} {name}" if number < 1e6 else f"{number / 1e6:,.0f} million {name}" if number < 1e12 else f"far more than a million million {name}"
     return "less than a second"
 

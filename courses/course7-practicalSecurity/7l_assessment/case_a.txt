@@ -23,7 +23,7 @@ c6: FILLMEIN
 # c7. At what time? (Like 19:05:30.)
 c7: FILLMEIN
 
-# c8. Read hashes-{letter}.txt. Which file was changed?
+# c8. Read hashes-a.txt. Which file was changed?
 c8: FILLMEIN
 
 # c9. Which file is new?
