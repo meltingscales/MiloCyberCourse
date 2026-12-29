@@ -81,6 +81,74 @@ Open <http://localhost:8080>, and sign with this message:
 
 **You should see** a big heading in the first list, and in the second list exactly what you typed. Now press `Ctrl+U`: the browser shows the text of the page. **You should see** `&lt;h1&gt;I&#x27;m BIG&lt;/h1&gt;` near the end.
 
+## More examples
+
+Optional. Nothing here needs a browser, only Python and your eyes.
+
+**1. An ordinary sentence.** Escaping isn't only for attacks:
+
+```python
+import html
+
+print(html.escape("Is 5 > 3 & 2 < 4?"))
+```
+
+```text
+Is 5 &gt; 3 &amp; 2 &lt; 4?
+```
+
+On the page, the visitor sees the sentence exactly as it was written.
+
+**2. A name that gets longer and longer.** One programmer escapes when the name is *stored*. Another one escapes when it's *shown*:
+
+```python
+import html
+
+name = "Marks & Moor"
+stored = html.escape(name)
+shown = html.escape(stored)
+print(stored)
+print(shown)
+```
+
+```text
+Marks &amp; Moor
+Marks &amp;amp; Moor
+```
+
+The page now shows `Marks &amp; Moor` to everybody, and a letter that's printed from the database says the same. The rule from part 3 avoids it: store the name as it is, and escape once, at the page.
+
+**3. Escaping without quotes doesn't help.** A page puts the word back into a field, but the programmer forgot the quotes around the value:
+
+```python
+import html
+
+word = "x onfocus=alert(1)"
+print(f"<input value={html.escape(word)}>")
+print(f'<input value="{html.escape(word)}">')
+```
+
+```text
+<input value=x onfocus=alert(1)>
+<input value="x onfocus=alert(1)">
+```
+
+`html.escape()` found nothing to change: there's no `<` and no quote in the word. In the first line, the value ends at the space, and `onfocus=` becomes a new part of the field: a script that runs when somebody clicks into it. In the second line, it's all one harmless value.
+
+**4. Now you.** No attacker, only a colleague. Ada writes this into a chat that doesn't escape:
+
+```
+if a<b then stop the machine
+```
+
+What do the others see on the page? And why could that be dangerous in a factory?
+
+<details><summary>Answer</summary>
+
+They see only <code>if a</code>. For the browser, <code>&lt;b</code> begins the mark for bold text, and it reads everything up to the next <code>&gt;</code> as a part of that mark. The warning is gone, and nobody gets an error. With <code>html.escape()</code>, the whole sentence is there. So a missing escape isn't only a hole: it also loses honest people's words.
+
+</details>
+
 ## Your turn
 
 [`vulnerable.py`](vulnerable.py) is the lost and found of a school.

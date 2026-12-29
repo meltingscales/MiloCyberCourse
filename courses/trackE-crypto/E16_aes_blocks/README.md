@@ -72,6 +72,71 @@ back: b'gate 4 is open..'
 
 The two texts were `gate 4 is open..` and `gate 5 is open..`: one letter differs, and nothing in the result looks alike. After that comes a tree. Each letter that you see stands for one *encrypted* block. Change the key, and run it again: is the tree gone?
 
+## More examples
+
+Optional reading about blocks. The programs need nothing from the track's folder.
+
+**1. When the message doesn't fit.** 40 bytes, cut into blocks:
+
+```python
+data = b"x" * 40
+for start in range(0, len(data), 16):
+    print("from", start, "->", len(data[start:start + 16]), "bytes")
+```
+
+```text
+from 0 -> 16 bytes
+from 16 -> 16 bytes
+from 32 -> 8 bytes
+```
+
+A slice that goes past the end gives you what's there, without an error. But AES wants 16. `encrypt_block` would refuse the last piece with `a block has 16 bytes, but this one has 8`. E17 shows how to fill it up.
+
+**2. Equal lines, and no equal blocks.** Three times the same line, with 17 characters each:
+
+```python
+data = b"pay 100 to Milo!\n" * 3
+for start in range(0, len(data), 16):
+    print(data[start:start + 16])
+```
+
+```text
+b'pay 100 to Milo!'
+b'\npay 100 to Milo'
+b'!\npay 100 to Mil'
+b'o!\n'
+```
+
+The text repeats every 17 bytes, and the blocks begin every 16 bytes. So each block starts at another place of the line, and no two are equal. ECB would show nothing here, although the message is full of repetition. One character less in the line, and all three blocks would be the same.
+
+**3. Swapping blocks.** A payment consists of three blocks: who pays, who gets the money, how much. It's encrypted with ECB:
+
+| | Block 1 | Block 2 | Block 3 |
+|---|---|---|---|
+| the message | `Ada` | `Ben` | `100 euros` |
+| on the line | `81f3...` | `c02e...` | `5b77...` |
+| changed on the way | `c02e...` | `81f3...` | `5b77...` |
+| what the bank reads | `Ben` | `Ada` | `100 euros` |
+
+(Made-up blocks.) Somebody swapped two blocks, without the key and without reading a word. Now Ben pays Ada. Every block is correct by itself, so the bank sees no error. ECB doesn't only show too much. It also doesn't notice when somebody plays with the pieces.
+
+**4. Now you.** Your colleague uses a German sentence as a key, counts 16 letters, and gets `ValueError: this key has 17 bytes, but it needs 16`. Why? And is a sentence a good key at all?
+
+```python
+key = "Zürich in winter"
+print(len(key), len(key.encode("utf-8")))
+```
+
+<details><summary>Answer</summary>
+
+```text
+16 17
+```
+
+The ü needs two bytes (E12). AES counts bytes, not letters. And no: a sentence is easier to guess than 16 random bytes. For a real key, <code>secrets.token_bytes(16)</code> is the right tool, and then nobody has to count letters either.
+
+</details>
+
 ## Your turn
 Fill in the three functions in [`exercise.py`](exercise.py):
 

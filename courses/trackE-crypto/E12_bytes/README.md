@@ -89,6 +89,77 @@ Tür
 
 The last three lines come from hex, from Base64 and from a list of numbers. It's the same word each time. Change `word` to your own name, and guess the numbers first.
 
+## More examples
+
+Optional: four small programs to copy into a new file and play with.
+
+**1. One place, or a piece of length one.** They look the same to you, but not to Python:
+
+```python
+data = b"Zip"
+
+print(data[2])
+print(data[2:3])
+print(bytes([data[2]]))
+```
+
+```text
+112
+b'p'
+b'p'
+```
+
+`data[2]` is a number, and `data[2:3]` is bytes. The third line shows how to make bytes out of the number again. You'll need that often in this track.
+
+**2. Brackets that matter.** You want one byte with the value 5:
+
+```python
+print(bytes(5))
+print(bytes([5]))
+```
+
+```text
+b'\x00\x00\x00\x00\x00'
+b'\x05'
+```
+
+`bytes(5)` means "five bytes, please", and they're all zero. Python gives no error, so this mistake is hard to see. For the *value* 5, the number stands in a list.
+
+**3. What is this file really?** Somebody mails you `holiday.jpg`, and it doesn't open. You look at its first bytes in hex:
+
+```python
+start = bytes.fromhex("25 50 44 46 2d 31 2e 37")
+print(start)
+```
+
+```text
+b'%PDF-1.7'
+```
+
+It's a PDF with a wrong name (0b: the ending is only a part of the name). A real JPG starts with `ff d8 ff`. Analysts look at the first bytes all the time.
+
+**4. Now you.** Two names of a holiday file, and a Base64 text from the cookie of a small web shop. What do the three lines print? And what would you tell the owner of the shop?
+
+```python
+import base64
+
+print(len("Zoe"), len("Zoe".encode("utf-8")))
+print(len("Zoë"), len("Zoë".encode("utf-8")))
+print(base64.b64decode("cm9sZT1ndWVzdA=="))
+```
+
+<details><summary>Answer</summary>
+
+```text
+3 3
+3 4
+b'role=guest'
+```
+
+The ë is one letter and two bytes. The cookie says <code>role=guest</code>, and Base64 isn't a lock. Any visitor can read it, write another role in Base64, and put that into the cookie. The shop has to keep the role on its own side.
+
+</details>
+
 ## Your turn
 Fill in the three functions in [`exercise.py`](exercise.py):
 

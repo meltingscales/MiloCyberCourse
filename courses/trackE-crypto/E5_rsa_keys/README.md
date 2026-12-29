@@ -71,6 +71,43 @@ py by_hand.py rsa 7 11 7
 py by_hand.py practice rsa
 ```
 
+## More examples
+
+Two more key pairs, a mail, and a surprise. Skip what you don't need.
+
+**1. The first number in the list doesn't work.** p = 5, q = 17 and e = 3.
+
+* n = 5 × 17 = 85, and phi = 4 × 16 = 64.
+* phi + 1 = 65. Can 3 divide it? 3 × 21 = 63, so no.
+* 2 × phi + 1 = 129 = 3 × 43. Yes: d = **43**.
+
+"No" at the first try is normal. Go on to the next number.
+
+**2. An e that looks fine, and isn't.** p = 7 and q = 17, so phi = 6 × 16 = 96. Somebody picks e = 9. "9 doesn't divide 96, so it's allowed." Then they look for d:
+
+> 97, 193, 289, 385, 481, 577, 673, 769, 865 ...
+
+9 divides none of them, and never will. The rule is stricter: *no* number may divide *both*. 3 divides 9 and 96. The repair is another e, for example 5: 5 divides 385, so d = 77.
+
+```powershell
+py by_hand.py rsa 5 17 3
+py by_hand.py rsa 7 17 5
+```
+
+**3. A mail at work.** Read it with the open padlock in mind:
+
+> "Hello, we want to send you the contract encrypted. Please mail us your private key, so that we can lock it for you."
+
+To lock something, they need the *public* key. Nobody ever needs your private key to send you something. So this is either a mistake or an attack. In both cases, the answer is: "Here's my public key." The other one stays at home.
+
+**4. Now you.** Ben makes a key pair with p = 2, q = 13 and e = 5. Calculate n, phi and d. Then look at his public key and his private key. What's wrong with them?
+
+<details><summary>Answer</summary>
+
+n = 26 and phi = 1 × 12 = 12. The list is 13, 25: and 25 = 5 × 5, so d = <strong>5</strong>. His private key is the same number as his public key! Everybody who has the public key can read his messages. The recipe was followed correctly, but the numbers are far too small, and then such accidents happen. Real programs take huge random primes.
+
+</details>
+
 ## Your turn
 
 Open [`answers.txt`](answers.txt) and answer every question. Use paper first, and the workbench to find a mistake. Save, then check from the main course folder: `py check.py E5`.

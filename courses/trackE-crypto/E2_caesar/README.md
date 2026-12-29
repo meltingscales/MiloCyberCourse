@@ -61,6 +61,43 @@ py by_hand.py count E2_caesar\message.txt
 
 The third command shows all 25 ways to go back. The fourth one counts the letters in a file, and puts the most common one first.
 
+## More examples
+
+For anybody who wants to see a few more secret words. You can skip this part.
+
+**1. Past the end of the alphabet.** Move `pizza` 4 places forward:
+
+| p | i | z | z | a |
+|---|---|---|---|---|
+| t | m | d | d | e |
+
+The z goes z → a → b → c → **d**. The a is the first hour of the clock, not a stop.
+
+**2. The wrong direction.** Somebody moved `door` 5 places forward and sent `ittw`. The reader also moves it 5 forward, and gets `nyyb`. That's 10 places away from `door`, not 0. To go back, they need −5.
+
+There's a second way: 21 places *forward*. 5 + 21 = 26, one whole round. So "5 back" and "21 forward" are the same place on this clock.
+
+```powershell
+py by_hand.py shift "ittw" -5
+py by_hand.py shift "ittw" 21
+```
+
+**3. A small word gives it away.** You find this note, and it still has its spaces:
+
+> p svza h rlf
+
+In English, only two words have one letter: `a` and `I`. So `p` and `h` are probably those two. If `h` is `a`, the shift is 7. Then `p` is 7 places back from p, and that's `i`. It fits! Move the rest back by 7: `i lost a key`.
+
+You needed no list of 25 lines and no counting. Every bit of structure that stays in the text helps the attacker, also the spaces.
+
+**4. Now you.** A note has only one word: `crrp`. Your colleague counts: "The r is in there most often, so r is e." Move everything back by that shift. What do you get, and what went wrong? Then find the real word.
+
+<details><summary>Answer</summary>
+
+From e to r is 13 places, and 13 back gives <code>peec</code>: not a word. Counting only works with a long text. In four letters, any letter can be the most common one by accident. Try all 25 shifts instead: 3 places back gives <code>zoom</code>.
+
+</details>
+
 ## Your turn
 
 1. [`note.txt`](note.txt) has a short message. Copy it and try all shifts.

@@ -71,6 +71,41 @@ py by_hand.py practice dh
 
 The first command makes your public number, and the second one makes the shared secret from Kim's. Do the third with a friend, if you can: choose your own secrets, and say only the public numbers out loud.
 
+## More examples
+
+Optional: a whole exchange on a smaller clock, and three things that can go wrong. Everybody knows the clock, 11 hours, and the start number, 2.
+
+**1. Both sides.** Your secret is 9, and Kim's is 8.
+
+| | You | Kim |
+|---|---|---|
+| send | 2^9 mod 11 = **6** | 2^8 mod 11 = **3** |
+| get | 3 | 6 |
+| calculate | 3^9 mod 11 = **4** | 6^8 mod 11 = **4** |
+
+The shared secret is 4.
+
+**2. Can the listener multiply the two numbers?** They saw 6 and 3. 6 × 3 = 18, and 18 mod 11 = 7. That's not the secret. Multiplying *adds* the powers: it gives 2^(9 + 8), and the secret is 2^(9 × 8). To get that one, you need one of the two secrets.
+
+**3. A bad start number.** Take the same clock, but the start number 10. These are its powers:
+
+> 10, 1, 10, 1, 10, 1 ...
+
+There are only two results, so the shared secret is 10 or 1, whatever you choose. The listener tries both. That's why nobody picks these numbers at random: real programs use clocks and start numbers that experts have checked and published.
+
+```powershell
+py by_hand.py power 10 6 11
+py by_hand.py power 2 10 11
+```
+
+**4. Now you.** Back to the start number 2. Mallory sits in the middle. She keeps the 6 and the 3, and sends her own number, 8, to both of you. Her secret is 3 (2^3 = 8). Your secret is still 9, and Kim's is 8. Which secret do you calculate now, and which one does Kim? Who knows them?
+
+<details><summary>Answer</summary>
+
+You calculate 8^9 mod 11 = 7, and Kim 8^8 mod 11 = 5. So you don't share a secret with Kim at all. Mallory calculates both: 6^3 mod 11 = 7, and 3^3 mod 11 = 5. She opens each message, reads it, locks it again with the other secret, and sends it on. Neither of you notices, because the arithmetic is all correct. That's part 4 of the idea, in numbers.
+
+</details>
+
 ## Your turn
 
 Open [`answers.txt`](answers.txt) and answer every question. Use paper first, and the workbench to find a mistake. Save, then check from the main course folder: `py check.py E4`.

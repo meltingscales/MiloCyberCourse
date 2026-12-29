@@ -69,6 +69,75 @@ Open <http://localhost:8080> and log in. Click on the first link, "the forgetful
 
 Go back, and do the same with the second link. **You should see** `403` and `This isn't your loan`. Compare `loan()` and `loan2()` in the code: two lines.
 
+## More examples
+
+Two small programs, a log, and a table to fill in. Take what helps you.
+
+**1. The wrong order crashes.** Somebody asks "is it yours?" before "does it exist?":
+
+```python
+PHOTOS = {"5": {"owner": "ada", "title": "The lake"}}
+
+found = PHOTOS.get("6")
+try:
+    print(found["owner"] == "kim")
+except TypeError as error:
+    print("crash:", error)
+
+if found is None:
+    print("404")
+elif found["owner"] != "kim":
+    print("403")
+```
+
+```text
+crash: 'NoneType' object is not subscriptable
+404
+```
+
+There's no photo 6, so `found` is `None`, and `None` has no owner. In the right order, each question can rely on the one before it.
+
+**2. A sentence that sounds right.** "Refuse everybody whose role isn't nurse or doctor." In code, that easily becomes this:
+
+```python
+for role in ("nurse", "doctor", "visitor"):
+    refused = role != "nurse" or role != "doctor"
+    better = role not in ("nurse", "doctor")
+    print(role, refused, better)
+```
+
+```text
+nurse True False
+doctor True False
+visitor True True
+```
+
+Everybody is refused! A nurse isn't a doctor, so the second half of the question is true for a nurse, and `or` needs only one half. `not in` says what you mean. Try such a check with every role, also with those that *should* get in.
+
+**3. Counting in a log.** Tickets of a repair service (made up). Ben is a customer, and he owns number 640:
+
+```
+14:02  ben  GET /ticket?id=640  200
+14:03  ben  GET /ticket?id=641  200
+14:03  ben  GET /ticket?id=642  200
+14:03  ben  GET /ticket?id=643  200
+```
+
+Every request looks normal. The pattern doesn't: the numbers go up by one, three in the same minute, and none of them is his. The status 200 is the bad news: the app gave him the page each time. With `403` in the last three lines, you'd know that somebody tried, and that the lock works.
+
+**4. Now you.** A team calendar has these rules: everybody in the team may *read* every event, only its owner may *change* it. Ben is the owner of event 5. Which status code fits?
+
+| | nobody is logged in | ada (in the team) | ben |
+|---|---|---|---|
+| `GET /event?id=5` | ? | ? | ? |
+| `POST /event/change` with `id=5` | ? | ? | ? |
+
+<details><summary>Answer</summary>
+
+Reading: 401, 200, 200. Changing: 401, <strong>403</strong>, 200. "Is it yours?" isn't the question for every page. The rule comes from the people who use the app, and it can be another one for reading than for changing. That's why you write the table first.
+
+</details>
+
 ## Your turn
 
 [`vulnerable.py`](vulnerable.py) shows the payslips of a small company. Your account is `kim`, with the password `tulip-7`.

@@ -78,6 +78,50 @@ py web_lab.py D7 demo --show
 
 Open `demo_trap.html` in VS Code. It's a form with a hidden field, and one line of script that sends it.
 
+## More examples
+
+A few more situations from real life. If the lamp made it clear, go straight to your turn.
+
+**1. Too strict for a shop.** A shop sets its cookie to `SameSite=Strict`. Ada is logged in. She clicks on the link "See your order" in a mail, and the shop says: "Please log in." She's confused. What happened?
+
+The click came from another website (her webmail), so the browser left the cookie at home. When she then clicks on a link *inside* the shop, the cookie goes along, and she's logged in after all. Nothing was broken. For most shops, `Lax` is the better choice: the link works, and a foreign form still doesn't. `Strict` fits pages that nobody reaches from a mail, such as an admin page.
+
+**2. A right token, from the wrong person.** The app checks whether the token is *one that it knows*:
+
+```python
+TOKENS = {"ada": "a81f", "mallory": "77c0"}     # short, so that you can read them
+
+sent = "77c0"                                   # the trap sends this, with Ada's cookie
+print("is it one of ours?", sent in TOKENS.values())
+print("is it Ada's?      ", sent == TOKENS["ada"])
+```
+
+```text
+is it one of ours? True
+is it Ada's?       False
+```
+
+Mallory has an account too, so she has a real token: her own. The first question lets her trap through. The right question is always: is this the token of *this* session?
+
+**3. No attacker at all.** A company sends a newsletter. The mail has a link `/unsubscribe?mail=ben@example.com`, and a visit to it unsubscribes Ben at once. On Monday, 300 people of the same company are gone from the list. Nobody clicked.
+
+The reason is their mail filter: it opens every link in a mail to look for viruses. That's a GET request, and GET is supposed to be harmless. The repair: the link only *shows* a page, "Do you want to unsubscribe?", with a button. The button sends a POST.
+
+**4. Now you.** A photo app has these pages. Which of them need a token?
+
+```
+GET  /photos?year=2026
+POST /photo/title       (changes the title)
+GET  /photo?id=7
+POST /photo/share       (makes a photo public)
+```
+
+<details><summary>Answer</summary>
+
+The two with POST, because they change something. A stranger's page can't do harm with the other two: the browser may load them, but the stranger doesn't get to read the answer. Sharing is the worst one here. Imagine that a visit to a page with cats makes your photos public.
+
+</details>
+
 ## Your turn
 
 [`vulnerable.py`](vulnerable.py) is a very small bank. Your account is `kim`, with the password `tulip-7`.

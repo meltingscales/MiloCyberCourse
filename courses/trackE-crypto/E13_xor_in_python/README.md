@@ -91,6 +91,78 @@ a letter of the key: n
 
 Open [`demo.py`](demo.py) and find the two places with `^`. `ord` and `chr` are helpers: `ord("H")` is 72, and `chr(72)` is `"H"`.
 
+## More examples
+
+More to try out, if you like. The last one is a real surprise for many people.
+
+**1. The sign `^` isn't "to the power of".** In a spreadsheet, and in E1, `5^2` means 5 × 5. Not in Python:
+
+```python
+print(5 ^ 2)
+print(5 ** 2)
+```
+
+```text
+7
+25
+```
+
+5 is 101 and 2 is 010. They differ in all three places, so XOR gives 111, which is 7. You get no error, only a strange number.
+
+**2. Which letters share a key letter?** The key is `ink`, and the message is long:
+
+```python
+key = "ink"
+for place in (0, 1, 2, 3, 30, 31, 299):
+    print(place, "->", key[place % len(key)])
+```
+
+```text
+0 -> i
+1 -> n
+2 -> k
+3 -> i
+30 -> i
+31 -> n
+299 -> k
+```
+
+Places 0, 3 and 30 all use the `i`. If the message has an `e` at each of them, all three encrypted bytes are equal. You'll use that in E15.
+
+**3. A file full of zeros.** Many files have long rows of bytes with the value 0: empty space at the end, for example. A cheap piece of malware hides its files with XOR and the key `otter`:
+
+```python
+result = []
+for letter in b"otterotterotter":       # the key, again and again
+    result.append(0 ^ letter)           # the file has only zeros here
+print(bytes(result))
+```
+
+```text
+b'otterotterotter'
+```
+
+XOR with 0 changes nothing, so the key itself stands in the encrypted file, for everybody to read. Analysts look for such repeated words first.
+
+**4. Now you.** "One lock is good, two are better." Somebody encrypts each byte with the key 20, and then the result again with the key 9. Is that harder to break? Guess, and then compare the two numbers:
+
+```python
+letter = 65
+twice = (letter ^ 20) ^ 9
+once = letter ^ 29
+print(twice, once)
+```
+
+<details><summary>Answer</summary>
+
+```text
+92 92
+```
+
+It's the same. 20 XOR 9 is 29, so the two keys work like <em>one</em> key: 29. An attacker who tries all keys of one byte finds it just as fast as before. Two locks only help when they don't melt together into one.
+
+</details>
+
 ## Your turn
 Fill in the three functions in [`exercise.py`](exercise.py):
 

@@ -83,6 +83,71 @@ First the three blocks of the original, and then those of the changed message. T
 
 Change the `"9"` in [`demo.py`](demo.py), and then the place 16. Which place makes `room 4` into `room 7`?
 
+## More examples
+
+Three small programs about changing and sealing, and one question for a pencil. Only if you want them.
+
+**1. Why the old letter cancels out.** Inside CBC, a byte of the text is "what comes out of AES" XOR "the encrypted byte before". Let's take one letter, and pretend that we can see everything:
+
+```python
+before = 200                          # the encrypted byte: the attacker sees it, and can change it
+from_aes = before ^ ord("n")          # the attacker never sees this one
+print("the text was:", chr(from_aes ^ before))
+
+changed = before ^ ord("n") ^ ord("y")
+print("and now it's:", chr(from_aes ^ changed))
+```
+
+```text
+the text was: n
+and now it's: y
+```
+
+The attacker used only `before`, the old letter and the new one. They never needed `from_aes`, and never the key.
+
+**2. The attacker has to know the old letter.** They believe that there's a `5`, and want a `9`. But there's a `6`:
+
+```python
+real, believed, wanted = "6", "5", "9"
+print(chr(ord(real) ^ ord(believed) ^ ord(wanted)))
+```
+
+```text
+:
+```
+
+Not a 9, but a sign that makes no sense there. So the attack lives from known text: forms, headers, and cards that always start in the same way. But don't rely on it. A seal stops both, the good guess and the bad one.
+
+**3. A hash isn't a seal.** The attacker changes a payment, and puts the right hash behind it:
+
+```python
+import hashlib
+import hmac
+
+changed = b"pay 90 to Mallory"
+hash_from_attacker = hashlib.sha256(changed).digest()
+print("hash fits:", hash_from_attacker == hashlib.sha256(changed).digest())
+
+seal_from_attacker = hmac.new(b"a guess", changed, hashlib.sha256).digest()
+right = hmac.new(b"the real seal key", changed, hashlib.sha256).digest()
+print("seal fits:", hmac.compare_digest(seal_from_attacker, right))
+```
+
+```text
+hash fits: True
+seal fits: False
+```
+
+Anybody can calculate a hash. For the seal, you need the key.
+
+**4. Now you.** An encrypted order has the start value in front, and its text has 64 letters. The number of the room starts at place 52 of the *text*. Which byte of the message does an attacker change? And which letters of the order become garbage?
+
+<details><summary>Answer</summary>
+
+Byte <strong>52</strong> of the message: the start value moves everything by one block, and the change works one block later. The two cancel out. Bytes 48 to 63 of the message are the third encrypted block, and that one holds the text from place 32 to 47. So these 16 letters turn into garbage. If a person reads the order, they'd notice. A program that only looks for the room number wouldn't.
+
+</details>
+
 ## Your turn
 [`door.py`](door.py) makes cards for guests, and reads them. Every card has the text `level=guest;name=...;`, encrypted with CBC. Fill in the four functions in [`exercise.py`](exercise.py):
 

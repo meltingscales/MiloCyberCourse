@@ -79,6 +79,36 @@ py by_hand.py practice clock
 
 The last one asks you a new question every time. Go back with `cd ..\..` before you check your answers.
 
+## More examples
+
+Optional: read them if the clock still feels strange, or do only the last one.
+
+**1. Days of the week are a clock, too.** It has 7 hours, and they're called days. Today is Wednesday, and a backup is deleted after 45 days. Which day is that?
+
+> 45 = 6 × 7 + 3. The six whole weeks change nothing. Wednesday plus 3 days is **Saturday**.
+
+**2. A number smaller than the clock.** What is 4 mod 9? No whole round of 9 fits in 4, so you take nothing away. All of it is left: **4**. (Not 0, and not "impossible".)
+
+**3. The remainder of the power itself: a typical mistake.** You want 2^10 mod 7. It looks clever to put the 10 on the clock first: 10 mod 7 = 3, and 2^3 = 8, so the answer would be 1. Let's check that with small steps:
+
+| Step | 2^1 | 2^2 | 2^3 | 2^4 | 2^5 | 2^6 | 2^7 | 2^8 | 2^9 | 2^10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Remainder | 2 | 4 | 1 | 2 | 4 | 1 | 2 | 4 | 1 | **2** |
+
+It's 2, and not 1. The 10 isn't a number on the clock. It counts *how often* you multiply, so you can't shorten it this way. Take the remainder of the results, and leave the power alone.
+
+```powershell
+py by_hand.py power 2 10 7
+```
+
+**4. Now you.** A server writes a log file every hour, and it only has room for 8 of them: `log0` to `log7`. After `log7` it starts again, and writes over `log0`. The first file ever was number 0. Into which file does number 250 go? And is number 243 still there at that moment?
+
+<details><summary>Answer</summary>
+
+250 = 31 × 8 + 2, so it goes into <code>log2</code>. Number 243 is 30 × 8 + 3, so it's in <code>log3</code>. That one is the next to be overwritten, by number 251. So yes, it's still there, for one more hour.
+
+</details>
+
 ## Your turn
 
 Open [`answers.txt`](answers.txt) and answer every question. Use paper first, and the workbench to find a mistake. Save, then check from the main course folder: `py check.py E1`.

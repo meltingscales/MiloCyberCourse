@@ -79,6 +79,61 @@ block: a143d459d284ebbd14f7f3067b5bc406
 
 Read `cbc_encrypt` in [`demo.py`](demo.py) line by line. Your exercise is the way back.
 
+## More examples
+
+For a second look at padding, and at the direction of the arrows in CBC. Not needed if both are clear.
+
+**1. How many bytes are missing?**
+
+```python
+for size in (1, 13, 15, 20):
+    print(size, "bytes, add", 16 - size % 16)
+```
+
+```text
+1 bytes, add 15
+13 bytes, add 3
+15 bytes, add 1
+20 bytes, add 12
+```
+
+20 is one full block and 4 bytes of the next, so 12 are missing. The remainder looks only at the last block.
+
+**2. Why not simply fill up with zeros?** A program pads with the digit `0`, and later takes away all zeros at the end. `rstrip` does that:
+
+```python
+text = b"Total: 500"
+padded = text + b"0" * 6
+print(padded)
+print(padded.rstrip(b"0"))
+```
+
+```text
+b'Total: 500000000'
+b'Total: 5'
+```
+
+500 became 5. The reader can't know which zeros were yours. With real padding, the last byte says exactly how many to take away, and nothing is guessed.
+
+**3. CBC with small numbers.** To see the way back, we take blocks of one number, and a toy cipher: "encrypt" adds 5, "decrypt" takes 5 away. The start value is 9, and the message is 12, 12, 7:
+
+| | Block 1 | Block 2 | Block 3 |
+|---|---|---|---|
+| XOR with the one before | 12 XOR 9 = 5 | 12 XOR 10 = 6 | 7 XOR 11 = 12 |
+| encrypt (+5) | **10** | **11** | **17** |
+| *back:* decrypt (−5) | 5 | 6 | 12 |
+| XOR with the *encrypted* one before | 5 XOR 9 = 12 | 6 XOR 10 = 12 | 12 XOR 11 = 7 |
+
+12 comes twice, and the results differ. On the way back, you use 9, 10 and 11 again: the start value and the *encrypted* blocks. A typical mistake is to use the decrypted ones.
+
+**4. Now you.** The same encrypted message arrives: 10, 11, 17. But the reader has a wrong start value: 8 in place of 9. Which numbers do they read? Is the whole message lost?
+
+<details><summary>Answer</summary>
+
+5 XOR 8 = 13, so the first number is wrong. The others don't use the start value at all: 6 XOR 10 = 12 and 12 XOR 11 = 7 are still right. So they read <strong>13, 12, 7</strong>. When only the beginning of a message is garbage, look at the start value first.
+
+</details>
+
 ## Your turn
 Fill in the three functions in [`exercise.py`](exercise.py):
 

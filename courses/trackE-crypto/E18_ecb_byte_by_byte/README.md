@@ -83,6 +83,78 @@ AAAAAAAAAAAAAAAK   first block: f004be699411...
 the same block! So the secret starts with K
 ```
 
+## More examples
+
+The attack once more in small, with blocks of 4 letters that you can follow by eye. Skip it if the demo was enough.
+
+**1. A codebook in place of AES.** What does the attack know about AES? Only this: the same block gives the same result. So we can play it with a book that gives every new block the next number:
+
+```python
+book = {}
+
+
+def encrypt(text):
+    numbers = []
+    for start in range(0, len(text), 4):
+        block = text[start:start + 4]
+        if block not in book:
+            book[block] = len(book) + 1
+        numbers.append(book[block])
+    return numbers
+
+
+secret = "owl"
+print("xxx + secret: ", encrypt("xxx" + secret))
+print("xxxn + secret:", encrypt("xxxn" + secret))
+print("xxxo + secret:", encrypt("xxxo" + secret))
+print("xx + secret:  ", encrypt("xx" + secret))
+print("xxou + secret:", encrypt("xxou" + secret))
+print("xxow + secret:", encrypt("xxow" + secret))
+```
+
+```text
+xxx + secret:  [1, 2]
+xxxn + secret: [3, 4]
+xxxo + secret: [1, 4]
+xx + secret:   [5, 6]
+xxou + secret: [7, 4]
+xxow + secret: [5, 4]
+```
+
+Look only at the first number of each line. The first line gives 1, and so does the guess `xxxo`: the secret starts with `o`. Then `xx` gives 5, and so does `xxow`: the second letter is `w`. Nobody opened the book.
+
+**2. When you know more than a block.** The secret of the demo is short. If it had 30 letters and you know 18 of them, `15 - 18 % 16` is 13:
+
+```python
+known = "KIWI-77-blue-door-"
+row = "A" * 13 + known + "?"
+print(row[0:16])
+print(row[16:32])
+```
+
+```text
+AAAAAAAAAAAAAKIW
+I-77-blue-door-?
+```
+
+The free place is now at the end of the *second* block. So you compare 32 bytes, and not only the first 16. That's a typical mistake: everything works for 16 letters, and then it stops.
+
+**3. Is this one in danger?** The attack needs three things: your text and the secret in one message, a comparison that shows equal blocks, and as many questions as you like.
+
+| A program | In danger? |
+|---|---|
+| encrypts *your comment + a password*, with ECB | yes |
+| encrypts *only* the password, with ECB | no: you have nothing to push it with |
+| encrypts *your comment + a password*, with ECB, but blocks you after 5 tries | hardly: you need up to 95 questions for each letter |
+
+**4. Now you.** Another printer puts the code *first*, and your name behind it: *secret code + name*. Does the attack still work the way you learned it?
+
+<details><summary>Answer</summary>
+
+No. The first block always begins with the secret, whatever your name is, so you can't push its letters over the edge of a block one by one. (It's still a bad idea to use ECB. Equal names give equal blocks, for example.) The order of two pieces of text can decide about safe or broken. That's why you shouldn't invent such formats yourself.
+
+</details>
+
 ## Your turn
 The printer is [`badge.py`](badge.py). You may read it: it makes a new key each time, and nobody sees it. Fill in the three functions in [`exercise.py`](exercise.py):
 

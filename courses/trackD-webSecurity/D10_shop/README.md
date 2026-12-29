@@ -60,6 +60,60 @@ py web_lab.py D10 shop --show
 
 Open <http://localhost:8080>. Log in as `kim`, with the password `tulip-7`. Search for something, buy a bell, write a review, and look at your order. **You should see** a shop that works: that's what makes its holes hard to find. Watch in the terminal which names and values travel.
 
+## More examples
+
+Optional, for warming up: the parking app from [D2's demo](../D2_forms/README.md#demo), and not the shop. Read them before step 1 if you don't know how to begin.
+
+**1. Follow one input.** This is `book()`, a bit shorter:
+
+```python
+place = request["form"].get("place", "")
+if place not in PLACES:
+    return error(400, "We don't have that place")
+days = int(request["form"].get("days", ""))
+return f"<p>{place}, {days} days: {days * PLACES[place]} euros</p>"
+```
+
+| Input | Where does it go? | Is it safe there? |
+|---|---|---|
+| `place` | into the page, and it picks the price | yes: after the `if`, it can only be a word from `PLACES` |
+| `days` | into a calculation | **no**: any whole number gets there, also 90 or -30 |
+
+One row for each input, and the hole shows itself. Note that `place` was glued into the page without escaping, and it's *not* a hole: only the programmer's own words come through.
+
+**2. A false alarm.** You read the program of a boat rental, and find this:
+
+```python
+order = "name"
+if request["query"].get("sort", "") == "year":
+    order = "year"
+rows = query(DB, f"SELECT name, year FROM boats ORDER BY {order}")
+```
+
+It's glued SQL, so is it an injection? Follow `order`: it's either `year` or `name`, and both words stand in the program. The visitor only chooses between the two (D5, part 4). Nothing to report. A tester who reports this one loses the trust of the programmer.
+
+**3. The same finding, twice.** First a weak version:
+
+> Validation of `days` is missing. Fix it.
+
+And now one that the owner can use:
+
+> - **Severity:** medium
+> - **Where:** `POST /book`, function `book()`
+> - **What can happen:** somebody books the roof for 90 days, although 7 is the limit, or for -30 days. Then the page shows a negative price.
+> - **Proof:** I sent the form with `days=-30`, and got `roof, -30 days: -120 euros`.
+> - **Repair:** the server refuses everything that isn't a whole number from 1 to 7.
+
+The second one can be checked, understood and repaired without asking you anything.
+
+**4. Now you.** Two more findings in the parking app. (A) If something crashes, the page shows the folders of the server. (B) Bookings with minus days are paid out to the customer's card every night, automatically. Which one do you put first, and why? Does (B) change your opinion of the finding above?
+
+<details><summary>Answer</summary>
+
+(B) first. It costs money every night, and everybody can do it with one changed number. (A) helps an attacker to prepare something, but it does no harm by itself. And yes: "medium" was right as long as the page only <em>showed</em> a negative price. With real money behind it, it's high or critical. The same line of code can be a small thing or a disaster. So always ask what happens with the result.
+
+</details>
+
 ## Your turn
 
 **Step 1: find.** Read [`shop.py`](shop.py), one function after the other. In [`triage.txt`](triage.txt), write one letter for each function:
