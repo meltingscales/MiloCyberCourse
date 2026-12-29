@@ -1,0 +1,24 @@
+# C6c: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py C6c
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. You want the 500th value of a linked list. How many links do you follow?
+#    a) 1   b) about 500   c) none
+q1: FILLMEIN
+
+# q2. You put a new node in front. What do you do first?
+#    a) let head point to the new node   b) let the new node's next point to the old head
+q2: FILLMEIN
+
+# q3. The list is A -> B -> C, and you remove B. Whose next do you change? (A / B / C)
+q3: FILLMEIN
+
+# q4. A list has one node, and you take it out. head is None now. What else has to be None?
+q4: FILLMEIN
+
+# q5. Here is a function:
+#    def two():
+#        yield 5
+#        yield 8
+#  What does   list(two())   give?
+q5: FILLMEIN

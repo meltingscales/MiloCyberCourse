@@ -1,0 +1,70 @@
+# C6i: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py C6i
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Inside a method you write   count = 0   and not   self.count = 0   . What happens?
+#    a) the object forgets it when the method ends   b) all objects share it   c) it's an error
+q1: FILLMEIN
+
+# q2. The class Team has   def __len__(self):   . What do you write to call it for the object team?
+q2: FILLMEIN
+
+# q3. Reading the first line of a file takes the same time for 10 lines and for 10 million. Which Big-O is that?
+q3: FILLMEIN
+
+# q4. A job is O(n^2). With 100 names it needs about 10,000 steps. How many with 200 names?
+q4: FILLMEIN
+
+# q5. low is 4 and high is 8. Which index do you look at next?
+q5: FILLMEIN
+
+# q6. Here is a function:
+#    def f(n):
+#        if n == 0:
+#            return 0
+#        return 3 + f(n - 1)
+#  What is f(5)?
+q6: FILLMEIN
+
+# q7. A recursive function always calls itself with the same value. Which error do you get?
+q7: FILLMEIN
+
+# q8. Appending to a dynamic array is O(1) on average, although one append sometimes copies everything. Why?
+#    a) copying is free   b) that happens so rarely that it's few copies per append   c) the array is sorted
+q8: FILLMEIN
+
+# q9. An array has 10 values and capacity 16. What should a[12] do?
+#    a) return None   b) make the array longer   c) raise an IndexError
+q9: FILLMEIN
+
+# q10. row, col = (3, 8)   row, col = col, row   What is row now?
+q10: FILLMEIN
+
+# q11. The list is A -> B -> C. You write   head = head.next   . What is the first node now? (A / B / C)
+q11: FILLMEIN
+
+# q12. In a doubly linked list, node.next is None. What is this node?
+#    a) the head   b) the tail   c) it isn't in the list
+q12: FILLMEIN
+
+# q13. How do you find the smallest key of a search tree?
+#    a) always go left   b) look at every node   c) it's the root
+q13: FILLMEIN
+
+# q14. A balanced search tree has 15 keys. How many levels does it have?
+q14: FILLMEIN
+
+# q15. A B-tree node has the keys [100, 200]. Behind which index of children is 150?
+q15: FILLMEIN
+
+# q16. What do you do with a deque's pop() in Snake, when the snake doesn't eat?
+#    a) add the new head   b) take away the tail   c) place new food
+q16: FILLMEIN
+
+# q17. Why does a bot that plays at random never win a long match clearly?
+#    a) it doesn't predict anything   b) it plays too slowly   c) it always plays rock
+q17: FILLMEIN
+
+# q18. Somebody has a list of leaked password hashes, and tries billions of guesses. Why are password hashes made slow on purpose?
+#    a) so that logging in is safer over Wi-Fi   b) so that each guess costs the attacker time   c) so that the hash is shorter
+q18: FILLMEIN

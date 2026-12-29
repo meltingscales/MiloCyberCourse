@@ -104,18 +104,22 @@ Everyday Windows automation, one useful script per lesson. No Python needed.
 - **B3f.** Structs, the precursor to objects (`student.id`, `student.grade`, `student.class_name`)
 - **B3g.** The assessment: a program to write, one to repair, and 18 questions, in two versions
 
-### ✅ [trackC-dataStructures](trackC-dataStructures/) (Python) (was course6)
+### ✅ [trackC-dataStructures](trackC-dataStructures/README.md) (opens after course5; Python; was course6)
 
-Everything is built from scratch, and the grader counts operations to check Big-O, not just results.
+Everything is built from scratch, and the grader counts operations to check Big-O, not just results. In the order of the track:
 
+- **C1a.** Your own kind of object: classes, `self`, methods
+- **C1b.** Counting steps: Big-O, and searching by halving
 - **C6a.** Dynamic array (how Python's `list` works): capacity doubling, amortized O(1) append
 - **C6b.** Tuples: immutability, hashing, unpacking; tuples as dict keys and grid coordinates
 - **C6c.** Singly linked list: O(1) push/pop at the ends, find, remove, reverse in place
 - **C6d.** Doubly linked list as a deque: O(1) at both ends, O(1) removal of a node you hold
+- **C6g.** Project: Snake in tkinter: a deque for the body and a set for O(1) collision checks
+- **C1c.** A function that calls itself: recursion, with folders in folders
 - **C6e.** Binary search tree: insert, search, remove (in-order successor), min/max, height, O(log n) search
 - **C6f.** B-tree (search + insert with node splitting): how databases index data on disk
-- **C6g.** Project: Snake in tkinter: a deque for the body and a set for O(1) collision checks
 - **C6h.** The Iocaine Powder challenge (inspired by Saelee's IIT assignment): a rock-paper-scissors bot that reads its opponent, graded in a tournament against house bots
+- **C6i.** The assessment: a class to write, one to repair, and 18 questions, in two versions
 
 ### 🚧 trackD-webSecurity
 

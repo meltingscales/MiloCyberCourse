@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">One class, two objects</title>
+  <desc id="d">The class Printer has the fields place, pages and jobs. The object hall has hall, 70 and 1. The object office has office, 20 and 0.</desc>
+  <defs><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#33506b"/></marker><marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker><marker id="grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5a6975"/></marker></defs>
+  <rect width="720" height="300" rx="8" fill="#ffffff"/>
+  <text x="130" y="30" text-anchor="middle" fill="#5a6975" font-size="15" font-family="Segoe UI, Arial, sans-serif">the class: an empty form</text>
+  <rect x="30" y="45" width="200" height="190" rx="6" fill="#eef3f8" stroke="#33506b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="130" y="72" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold">class Printer</text>
+  <text x="48" y="107" text-anchor="start" fill="#16232f" font-size="15">place:</text>
+  <path d="M115 110 L212 110" stroke="#5a6975" stroke-width="1.2" fill="none"/>
+  <text x="48" y="139" text-anchor="start" fill="#16232f" font-size="15">pages:</text>
+  <path d="M115 142 L212 142" stroke="#5a6975" stroke-width="1.2" fill="none"/>
+  <text x="48" y="171" text-anchor="start" fill="#16232f" font-size="15">jobs:</text>
+  <path d="M115 174 L212 174" stroke="#5a6975" stroke-width="1.2" fill="none"/>
+  <text x="130" y="220" text-anchor="middle" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">methods: print_pages</text>
+  <rect x="290" y="45" width="180" height="190" rx="6" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="380" y="72" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold">hall</text>
+  <text x="306" y="107" text-anchor="start" fill="#16232f" font-size="15">place:</text>
+  <text x="374" y="107" text-anchor="start" fill="#16232f" font-size="15">&quot;hall&quot;</text>
+  <text x="306" y="139" text-anchor="start" fill="#16232f" font-size="15">pages:</text>
+  <text x="374" y="139" text-anchor="start" fill="#16232f" font-size="15">70</text>
+  <text x="306" y="171" text-anchor="start" fill="#16232f" font-size="15">jobs:</text>
+  <text x="374" y="171" text-anchor="start" fill="#16232f" font-size="15">1</text>
+  <rect x="510" y="45" width="180" height="190" rx="6" fill="#ddf0e2" stroke="#33506b" stroke-width="1.5"/>
+  <text x="600" y="72" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold">office</text>
+  <text x="526" y="107" text-anchor="start" fill="#16232f" font-size="15">place:</text>
+  <text x="594" y="107" text-anchor="start" fill="#16232f" font-size="15">&quot;office&quot;</text>
+  <text x="526" y="139" text-anchor="start" fill="#16232f" font-size="15">pages:</text>
+  <text x="594" y="139" text-anchor="start" fill="#16232f" font-size="15">20</text>
+  <text x="526" y="171" text-anchor="start" fill="#16232f" font-size="15">jobs:</text>
+  <text x="594" y="171" text-anchor="start" fill="#16232f" font-size="15">0</text>
+  <path d="M232 140 L286 140" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#red)"/>
+  <text x="490" y="30" text-anchor="middle" fill="#5a6975" font-size="15" font-family="Segoe UI, Arial, sans-serif">two objects: forms that are filled in</text>
+  <text x="360" y="272" text-anchor="middle" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif">hall.print_pages(30) changes the numbers in hall. Nothing happens in office.</text>
+</svg>

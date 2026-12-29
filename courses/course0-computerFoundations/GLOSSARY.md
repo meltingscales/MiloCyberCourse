@@ -232,10 +232,10 @@ A name that holds a value so you can use it later. In PowerShell it starts with 
 *See also:* [object](#object), [string](#string).  *Lesson:* [F1](../trackF-powershell/F1_first_script/README.md).
 
 ### object
-A bundle of facts about one thing. PowerShell commands pass objects, not plain text: a file object knows its `Name`, its
+One thing in a program, together with the facts it knows about itself (and often things it can do). PowerShell commands pass objects, not plain text: a file object knows its `Name`, its
 `Length` (size), its `Extension` and more.
 
-*See also:* [property](#property), [pipeline](#pipeline).  *Lesson:* [F2](../trackF-powershell/F2_pipeline/README.md).
+*See also:* [property](#property), [pipeline](#pipeline), [class](#class).  *Lesson:* [F2](../trackF-powershell/F2_pipeline/README.md), and in Python [C1a](../trackC-dataStructures/1a_classes/README.md).
 
 ### property
 One fact stored in an [object](#object), read with a dot: `$file.Name`, `$file.Length`. In a spreadsheet, a property is a column.
@@ -1153,6 +1153,98 @@ A list of what's allowed. Everything that isn't on it is refused, so you can't f
 Several values under one name, next to each other in memory. The ancestor of the classes in Python.
 
 *Example:* a packet with an id, a size and a kind.  *See also:* [object](#object), [memory address](#memory-address).  *Lesson:* [B3f](../trackB-C/3f_structs/README.md).
+
+## Data structures
+
+### class
+The description of a kind of thing in a program: what it remembers and what it can do. From one class you can make many [objects](#object).
+
+*Example:* `class Printer:`, and then `hall = Printer("hall")`.  *See also:* [object](#object), [method](#method), [struct](#struct).  *Lesson:* [C1a](../trackC-dataStructures/1a_classes/README.md).
+
+### method
+A [function](#function) that belongs to a [class](#class). You call it with a dot after the object.
+
+*Example:* `names.append("ada")`: `append` is a method of lists.  *See also:* [class](#class), [object](#object).  *Lesson:* [C1a](../trackC-dataStructures/1a_classes/README.md).
+
+### Big-O
+A short way to write how the number of steps grows when there's more data. O(n) doubles when the data doubles, O(1) stays the same.
+
+*Example:* reading every line of a log is O(n), comparing each line with each other one is O(n²).  *See also:* [binary search](#binary-search).  *Lesson:* [C1b](../trackC-dataStructures/1b_counting_steps/README.md).
+
+### binary search
+Finding something in a sorted list by looking in the middle, and throwing away the half where it can't be.
+
+*Example:* a million names need about 20 looks.  *See also:* [Big-O](#big-o), [binary search tree](#binary-search-tree).  *Lesson:* [C1b](../trackC-dataStructures/1b_counting_steps/README.md).
+
+### recursion
+A function that solves a problem by calling itself for a smaller part of it.
+
+*Example:* the size of a folder is the size of its files, plus the sizes of the folders in it.  *See also:* [base case](#base-case), [function](#function).  *Lesson:* [C1c](../trackC-dataStructures/1c_recursion/README.md).
+
+### base case
+The smallest case of a [recursion](#recursion), solved without another call. Without it, the calls never end.
+
+*Example:* an empty folder has the size 0.  *See also:* [recursion](#recursion).  *Lesson:* [C1c](../trackC-dataStructures/1c_recursion/README.md).
+
+### dynamic array
+A list that moves into a bigger block of memory when its block is full.
+
+*Example:* a list in Python works like this.  *See also:* [array](#array), [amortized](#amortized).  *Lesson:* [C6a](../trackC-dataStructures/6a_dynamic_array/README.md).
+
+### amortized
+On average over many calls. A few expensive ones are shared out over the many cheap ones.
+
+*Example:* `append` sometimes copies everything, but that's about one copy per call.  *See also:* [dynamic array](#dynamic-array), [Big-O](#big-o).  *Lesson:* [C6a](../trackC-dataStructures/6a_dynamic_array/README.md).
+
+### tuple
+A few values that belong together, in a fixed order. It can't be changed, so it can be a key in a dictionary.
+
+*Example:* `("web-01", 443)`.  *See also:* [hash](#hash).  *Lesson:* [C6b](../trackC-dataStructures/6b_tuples/README.md).
+
+### node
+One piece of a [linked list](#linked-list) or a [tree](#tree): it holds a value, and knows where the next ones are.
+
+*Example:* `node.value` and `node.next`.  *See also:* [linked list](#linked-list), [tree](#tree).  *Lesson:* [C6c](../trackC-dataStructures/6c_singly_linked/README.md).
+
+### linked list
+Values in a chain of [nodes](#node). Each one only knows the next one (and sometimes the one before).
+
+*Example:* the pages behind the Back button of a browser.  *See also:* [node](#node), [deque](#deque), [array](#array).  *Lesson:* [C6c](../trackC-dataStructures/6c_singly_linked/README.md).
+
+### generator
+A function with `yield`: it hands out one value, waits, and goes on when the next one is wanted.
+
+*Example:* `for x in count_down(3)` gets 3, 2 and 1, one after the other.  *See also:* [function](#function), [loop](#loop).  *Lesson:* [C6c](../trackC-dataStructures/6c_singly_linked/README.md).
+
+### deque
+A list with two open ends: you can add and remove quickly at the front and at the back. Say "deck".
+
+*Example:* `from collections import deque` in Python.  *See also:* [linked list](#linked-list).  *Lesson:* [C6d](../trackC-dataStructures/6d_doubly_linked/README.md).
+
+### seed
+The start value of a random generator. The same seed gives the same "random" numbers, so a test can be repeated.
+
+*Example:* `random.Random(7)`.  Never use one for passwords or keys.  *See also:* [salt](#salt), [cipher](#cipher).  *Lesson:* [C6g](../trackC-dataStructures/6g_snake/README.md).
+
+### tree
+[Nodes](#node) that branch: each has children, and there's one root at the top.
+
+*Example:* folders in folders.  *See also:* [node](#node), [binary search tree](#binary-search-tree).  *Lesson:* [C6e](../trackC-dataStructures/6e_bst/README.md).
+
+### binary search tree
+A [tree](#tree) where everything smaller is on the left of a node, and everything bigger on the right. A search goes down only one path.
+
+*Example:* looking for 45: right of 40, left of 60.  *See also:* [balanced](#balanced), [B-tree](#b-tree), [binary search](#binary-search).  *Lesson:* [C6e](../trackC-dataStructures/6e_bst/README.md).
+
+### balanced
+A [tree](#tree) is balanced when no side is much deeper than the other. Only then is searching it fast.
+
+*Example:* sorted keys turn a simple search tree into one long chain.  *See also:* [binary search tree](#binary-search-tree), [B-tree](#b-tree).  *Lesson:* [C6e](../trackC-dataStructures/6e_bst/README.md).
+
+### B-tree
+A search [tree](#tree) with many keys in each node, so it stays very flat. Databases use it, because each level can mean a slow read from the disk.
+
+*Example:* with 199 keys in each node, more than a billion keys fit into 4 levels.  *See also:* [binary search tree](#binary-search-tree), [balanced](#balanced).  *Lesson:* [C6f](../trackC-dataStructures/6f_btree/README.md).
 
 ## How this course works
 

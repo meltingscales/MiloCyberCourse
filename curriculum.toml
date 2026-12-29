@@ -975,38 +975,87 @@ status = "ready"
 requires = ["course5"]
 
   [[course.item]]
+  id = "C1a"
+  title = "Your own kind of object"
+  minutes = [45, 75]
+  recalls = ["0d", "3e"]
+
+  [[course.item]]
+  id = "C1b"
+  title = "Counting steps (Big-O)"
+  requires = ["C1a"]
+  minutes = [45, 75]
+  recalls = ["C1a", "3g"]
+
+  [[course.item]]
   id = "C6a"
   title = "Dynamic array"
+  requires = ["C1b"]
+  minutes = [60, 100]
+  recalls = ["C1b", "C1a", "1d"]
 
   [[course.item]]
   id = "C6b"
   title = "Tuples"
+  requires = ["C6a"]
+  minutes = [35, 55]
+  recalls = ["C6a", "C1b", "3f"]
 
   [[course.item]]
   id = "C6c"
   title = "Singly linked list"
+  requires = ["C6b"]
+  minutes = [75, 120]
+  recalls = ["C6a", "C1a", "2c"]
 
   [[course.item]]
   id = "C6d"
   title = "Doubly linked list as a deque"
   requires = ["C6c"]
+  minutes = [60, 100]
+  recalls = ["C6c", "C6a", "2h"]
+
+  [[course.item]]
+  id = "C6g"
+  title = "Project: Snake (tkinter)"
+  requires = ["C6d"]
+  minutes = [75, 120]
+  recalls = ["C6d", "C6b", "1e"]
+
+  [[course.item]]
+  id = "C1c"
+  title = "A function that calls itself (recursion)"
+  requires = ["C1b"]
+  minutes = [45, 75]
+  recalls = ["C1b", "C1a", "1c"]
 
   [[course.item]]
   id = "C6e"
   title = "Binary search tree"
+  requires = ["C1c", "C6c"]
+  minutes = [90, 150]
+  recalls = ["C1c", "C6c", "2d"]
 
   [[course.item]]
   id = "C6f"
   title = "B-tree"
   requires = ["C6e"]
-
-  [[course.item]]
-  id = "C6g"
-  title = "Project: Snake (tkinter)"
+  minutes = [120, 180]
+  recalls = ["C6e", "C1b", "3i"]
 
   [[course.item]]
   id = "C6h"
   title = "Rock-paper-scissors bot tournament"
+  requires = ["C6b"]
+  minutes = [60, 150]
+  recalls = ["C6b", "C1b", "3j"]
+
+  [[course.item]]
+  id = "C6i"
+  title = "The assessment"
+  requires = ["C6f", "C6g", "C6h"]
+  minutes = [90, 150]
+  recalls = ["C6f", "C6d", "C1b"]
 
 [[course]]
 id = "trackD"

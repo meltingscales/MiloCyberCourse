@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">Splitting a full node</title>
+  <desc id="d">The full node 45, 50, 55, 60, 65 is a child of the node 40, 80. Its middle key 55 moves up between 40 and 80. Left of it stays 45, 50, right of it is a new node with 60, 65.</desc>
+  <defs><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#33506b"/></marker><marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker><marker id="grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5a6975"/></marker></defs>
+  <rect width="720" height="330" rx="8" fill="#ffffff"/>
+  <text x="175" y="28" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">before: the child is full (5 keys)</text>
+  <text x="550" y="28" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">after</text>
+  <rect x="130" y="60" width="46" height="40" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="153.0" y="86" text-anchor="middle" fill="#16232f" font-size="16">40</text>
+  <rect x="176" y="60" width="46" height="40" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="199.0" y="86" text-anchor="middle" fill="#16232f" font-size="16">80</text>
+  <rect x="60" y="190" width="46" height="40" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="83.0" y="216" text-anchor="middle" fill="#16232f" font-size="16">45</text>
+  <rect x="106" y="190" width="46" height="40" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="129.0" y="216" text-anchor="middle" fill="#16232f" font-size="16">50</text>
+  <rect x="152" y="190" width="46" height="40" rx="0" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="175.0" y="216" text-anchor="middle" fill="#16232f" font-size="16">55</text>
+  <rect x="198" y="190" width="46" height="40" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="221.0" y="216" text-anchor="middle" fill="#16232f" font-size="16">60</text>
+  <rect x="244" y="190" width="46" height="40" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="267.0" y="216" text-anchor="middle" fill="#16232f" font-size="16">65</text>
+  <path d="M176 102 L176 186" stroke="#5a6975" stroke-width="2" fill="none" marker-end="url(#grey)"/>
+  <path d="M190 188 C215 150 215 130 188 106" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#red)"/>
+  <text x="218" y="150" text-anchor="start" fill="#b3400e" font-size="14" font-family="Segoe UI, Arial, sans-serif">the middle one</text>
+  <text x="218" y="168" text-anchor="start" fill="#b3400e" font-size="14" font-family="Segoe UI, Arial, sans-serif">goes up</text>
+  <path d="M345 145 L400 145" stroke="#33506b" stroke-width="3" fill="none" marker-end="url(#blue)"/>
+  <rect x="480" y="60" width="46" height="40" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="503.0" y="86" text-anchor="middle" fill="#16232f" font-size="16">40</text>
+  <rect x="526" y="60" width="46" height="40" rx="0" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="549.0" y="86" text-anchor="middle" fill="#16232f" font-size="16">55</text>
+  <rect x="572" y="60" width="46" height="40" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="595.0" y="86" text-anchor="middle" fill="#16232f" font-size="16">80</text>
+  <rect x="435" y="190" width="46" height="40" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="458.0" y="216" text-anchor="middle" fill="#16232f" font-size="16">45</text>
+  <rect x="481" y="190" width="46" height="40" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="504.0" y="216" text-anchor="middle" fill="#16232f" font-size="16">50</text>
+  <rect x="580" y="190" width="46" height="40" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="603.0" y="216" text-anchor="middle" fill="#16232f" font-size="16">60</text>
+  <rect x="626" y="190" width="46" height="40" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="649.0" y="216" text-anchor="middle" fill="#16232f" font-size="16">65</text>
+  <path d="M526 102 L482 186" stroke="#5a6975" stroke-width="2" fill="none" marker-end="url(#grey)"/>
+  <path d="M572 102 L625 186" stroke="#5a6975" stroke-width="2" fill="none" marker-end="url(#grey)"/>
+  <text x="481" y="252" text-anchor="middle" fill="#5a6975" font-size="14">keys[:2]</text>
+  <text x="626" y="252" text-anchor="middle" fill="#5a6975" font-size="14">keys[3:]</text>
+  <text x="175" y="252" text-anchor="middle" fill="#b3400e" font-size="14">keys[2]</text>
+  <text x="360" y="300" text-anchor="middle" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">Both halves have t - 1 = 2 keys, and the parent has one more key and one more child.</text>
+</svg>

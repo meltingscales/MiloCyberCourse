@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" width="720" height="290" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">A B-tree with t = 3</title>
+  <desc id="d">The root holds 40 and 80, so it has three children: 10, 20, 30; then 50, 60; then 90, 95, 97. Looking for 60 goes through the middle door and reads two nodes.</desc>
+  <defs><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#33506b"/></marker><marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker><marker id="grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5a6975"/></marker></defs>
+  <rect width="720" height="290" rx="8" fill="#ffffff"/>
+  <text x="30" y="62" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">t = 3: from 2 to 5 keys in</text>
+  <text x="30" y="82" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">a node. The root may have fewer.</text>
+  <rect x="300" y="45" width="46" height="40" rx="0" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="323.0" y="71" text-anchor="middle" fill="#16232f" font-size="16">40</text>
+  <rect x="346" y="45" width="46" height="40" rx="0" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="369.0" y="71" text-anchor="middle" fill="#16232f" font-size="16">80</text>
+  <rect x="60" y="185" width="46" height="40" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="83.0" y="211" text-anchor="middle" fill="#16232f" font-size="16">10</text>
+  <rect x="106" y="185" width="46" height="40" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="129.0" y="211" text-anchor="middle" fill="#16232f" font-size="16">20</text>
+  <rect x="152" y="185" width="46" height="40" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="175.0" y="211" text-anchor="middle" fill="#16232f" font-size="16">30</text>
+  <rect x="300" y="185" width="46" height="40" rx="0" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="323.0" y="211" text-anchor="middle" fill="#16232f" font-size="16">50</text>
+  <rect x="346" y="185" width="46" height="40" rx="0" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="369.0" y="211" text-anchor="middle" fill="#16232f" font-size="16">60</text>
+  <rect x="500" y="185" width="46" height="40" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="523.0" y="211" text-anchor="middle" fill="#16232f" font-size="16">90</text>
+  <rect x="546" y="185" width="46" height="40" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="569.0" y="211" text-anchor="middle" fill="#16232f" font-size="16">95</text>
+  <rect x="592" y="185" width="46" height="40" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="615.0" y="211" text-anchor="middle" fill="#16232f" font-size="16">97</text>
+  <path d="M300 87 L135 181" stroke="#5a6975" stroke-width="2" fill="none" marker-end="url(#grey)"/>
+  <path d="M346 87 L346 181" stroke="#b3400e" stroke-width="3" fill="none" marker-end="url(#red)"/>
+  <path d="M392 87 L565 181" stroke="#5a6975" stroke-width="2" fill="none" marker-end="url(#grey)"/>
+  <text x="110" y="130" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">smaller than 40</text>
+  <text x="356" y="140" text-anchor="start" fill="#b3400e" font-size="14" font-family="Segoe UI, Arial, sans-serif">between</text>
+  <text x="500" y="130" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">bigger than 80</text>
+  <text x="130" y="250" text-anchor="middle" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">children[0]</text>
+  <text x="346" y="250" text-anchor="middle" fill="#b3400e" font-size="14" font-family="Segoe UI, Arial, sans-serif">children[1]</text>
+  <text x="570" y="250" text-anchor="middle" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">children[2]</text>
+  <text x="360" y="278" text-anchor="middle" fill="#16232f" font-size="14" font-family="Segoe UI, Arial, sans-serif">Looking for 60: two nodes are read, and that&#x27;s all.</text>
+</svg>

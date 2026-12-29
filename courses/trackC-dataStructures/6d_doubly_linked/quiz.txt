@@ -1,0 +1,20 @@
+# C6d: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py C6d
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. You remove a node from the middle. In how many OTHER nodes does a link change?
+q1: FILLMEIN
+
+# q2. node.prev is None. What is this node?
+#    a) the head   b) the tail   c) one in the middle
+q2: FILLMEIN
+
+# q3. A deque has one value, and you call pop_back(). What is head after that?
+q3: FILLMEIN
+
+# q4. Removing a node you hold is O(1) here, but O(n) in a singly linked list. Why?
+#    a) the list is shorter   b) the node knows the one before it   c) the values are sorted
+q4: FILLMEIN
+
+# q5. push_front(1), push_front(2), push_back(3). What's in the deque, from the front? Write the three numbers.
+q5: FILLMEIN

@@ -1,0 +1,23 @@
+# C6g: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py C6g
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. The body is (5, 5), (4, 5), (3, 5), with the head first. The snake goes one step to the right and doesn't eat. Which cell becomes free? Write it like (5, 5).
+q1: FILLMEIN
+
+# q2. The same snake goes up instead. Where is its new head?
+q2: FILLMEIN
+
+# q3. The snake eats. Which step do you leave out?
+#    a) adding the new head   b) removing the tail   c) checking for the wall
+q3: FILLMEIN
+
+# q4. Why is there a set next to the deque?
+#    a) to answer 'is this cell taken?' in one step   b) to keep the order   c) to save memory
+q4: FILLMEIN
+
+# q5. The head moves into the cell that the tail leaves in the same step, and the snake doesn't eat. Is that a crash? (yes or no)
+q5: FILLMEIN
+
+# q6. Two games start with the same seed, and get the same moves. Is the food in the same places? (yes or no)
+q6: FILLMEIN

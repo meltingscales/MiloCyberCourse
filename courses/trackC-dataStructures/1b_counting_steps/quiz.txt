@@ -1,0 +1,23 @@
+# C1b: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py C1b
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. A program goes through all n lines of a file, and then through all of them once more. What is that?
+#    a) O(1)   b) O(n)   c) O(n^2)
+q1: FILLMEIN
+
+# q2. A job is O(n^2). With 1,000 names it takes 1 second. About how many seconds does it take with 3,000 names?
+q2: FILLMEIN
+
+# q3. A sorted list has 1,000,000 names. You halve it again and again. About how many looks into the middle do you need?
+#    a) 20   b) 1,000   c) 500,000
+q3: FILLMEIN
+
+# q4. Can you search by halving in a list that isn't sorted? (yes or no)
+q4: FILLMEIN
+
+# q5. low is 0 and high is 10. The name in the middle comes before the one you want. What is low now?
+q5: FILLMEIN
+
+# q6. You ask   if name in blocked:   for thousands of names. What should blocked be? (list / set / string)
+q6: FILLMEIN
