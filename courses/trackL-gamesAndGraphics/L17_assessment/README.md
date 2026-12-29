@@ -101,4 +101,4 @@ Make the game harder, or yours. In Bubbles, let the columns move together when o
 
 ---
 
-← [L15: What DOOM did differently](../L15_doom/README.md) · Back to **[the track's page](../README.md)**
+← [L16: MiloCraft](../L16_milocraft/README.md) · Back to **[the track's page](../README.md)**

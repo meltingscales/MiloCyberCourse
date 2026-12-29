@@ -312,6 +312,18 @@ title = "World builder"
 text = "Write the tree that knows from any place which wall is in front (L15)"
 needs = ["L15"]
 
+[[achievement]]
+id = "block-builder"
+title = "Block by block"
+text = "Write a world of blocks, and move in: MiloCraft (L16)"
+needs = ["L16"]
+
+[[achievement]]
+id = "game-over"
+title = "Ready for the next level"
+text = "Pass the assessment of the games and graphics track (L17)"
+needs = ["L17"]
+
 [[quest]]
 id = "tell-us"
 title = "Tell us"

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 315" width="660" height="315" font-family="Segoe UI, Arial, sans-serif" font-size="15">
+<title>A step to the right is refused by a block, the step up is allowed, and later the step to the right works above the block</title>
+<rect width="660" height="315" fill="#ffffff"/>
+<g transform="translate(0,60)"><text x="105" y="-32" fill="#1c2430" text-anchor="middle" font-size="15" font-weight="bold">1. only x</text>
+<rect x="20" y="180" width="170" height="30" fill="#b98b5e" stroke="#8a6642"/>
+<rect x="120" y="110" width="70" height="70" fill="#9aa3b0" stroke="#5f6875"/>
+<rect x="66" y="70" width="42" height="110" fill="none" stroke="#1c4f9c" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="90" y="70" width="42" height="110" fill="#f9d9d3" fill-opacity="0.75" stroke="#b3261e" stroke-width="3"/>
+<text x="105" y="236" fill="#b3261e" text-anchor="middle" font-size="15" font-weight="bold">a block: left out</text>
+<text x="325" y="-32" fill="#1c2430" text-anchor="middle" font-size="15" font-weight="bold">2. only y</text>
+<rect x="240" y="180" width="170" height="30" fill="#b98b5e" stroke="#8a6642"/>
+<rect x="340" y="110" width="70" height="70" fill="#9aa3b0" stroke="#5f6875"/>
+<rect x="286" y="70" width="42" height="110" fill="none" stroke="#1c4f9c" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="286" y="44" width="42" height="110" fill="#d8efd9" fill-opacity="0.75" stroke="#2e7d32" stroke-width="3"/>
+<text x="325" y="236" fill="#2e7d32" text-anchor="middle" font-size="15" font-weight="bold">free: up you go</text>
+<text x="545" y="-32" fill="#1c2430" text-anchor="middle" font-size="15" font-weight="bold">3. next picture: x</text>
+<rect x="460" y="180" width="170" height="30" fill="#b98b5e" stroke="#8a6642"/>
+<rect x="560" y="110" width="70" height="70" fill="#9aa3b0" stroke="#5f6875"/>
+<rect x="506" y="70" width="42" height="110" fill="none" stroke="#1c4f9c" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="530" y="-8" width="42" height="110" fill="#d8efd9" fill-opacity="0.75" stroke="#2e7d32" stroke-width="3"/>
+<text x="545" y="236" fill="#2e7d32" text-anchor="middle" font-size="15" font-weight="bold">above the block: free</text></g>
+</svg>

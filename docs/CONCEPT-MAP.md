@@ -61,15 +61,15 @@ they ask about has passed (`grader/recall.py`).
 | **Ask who needs it: fewer doors, fewer rights** | 0e, 2e | 3c (attack surface), 3d, 3m, 7f (a folder open to everybody), 8d, 8e, 8m, 4e (do I need this extension?), 2m (least privilege for devices), 3o (insiders) | – |
 | **Hashes and keys** | 3f | 3g (stored passwords), 2g (certificates), 6k (SSH keys), 9e, E4–E6 (sharing a key, public and private keys), 7e (`Get-FileHash`, a baseline), 6a (commit ids), 8f (signed packages), 8l, C6b (the hash behind a dictionary), E19 (HMAC: a hash with a key), E20 (all of them in TLS), 10b (a manifest for evidence), D9 (slow hashes) | – |
 | **Incidents: contain first, write a timeline** | 3k | 3m, 9d (timeline of a break-in), 7j, 7k, 6j (a leaked password), 6l (an investigation), 8n, 10d (contain, keep evidence), 10e, 9m (three logs, three clocks) | – |
-| **Counting on a clock (remainders)** | E1 | E2 (letters), E4, E5, E6 (powers), E7 (turning bits), 5d (`//` and `%`), E13, E18, L1 (row and column), L7 (a board without an edge), L9 (`% 1` repeats a picture) | – |
+| **Counting on a clock (remainders)** | E1 | E2 (letters), E4, E5, E6 (powers), E7 (turning bits), 5d (`//` and `%`), E13, E18, L1 (row and column), L7 (a board without an edge), L9 (`% 1` repeats a picture), L16 (round the bag) | – |
 | **Easy one way, hard the other way** | 3f (a hash has no way back), E1 | E4 (which power?), E6 (factoring), E16 (AES needs the key) | – |
 | **Patterns that shine through** | E2 (counting letters) | E6 (why padding), E10 (ECB, collisions), E14 (points for good English), E15 (the length of the key), E16 (ECB, spotted by a program), E18 | – |
 | **Few possibilities = quickly guessed** | F6, 3g | E2 (25 shifts), E6 (small primes), E9 (56 bits), 7c, 2l (a short Wi-Fi password), 5q (a guessed seed), E14 (256 keys), 9e (a dictionary attack), D3 (ids that count up), D9 | – |
 | **Bits and XOR** | E3, A2a (gates) | E7, E8, A2b, A2c (adding), A2f, B3, E13 (in Python), E15, E17 (CBC), E19 (flipping one letter) | – |
-| **Address or value?** | A2j (`LEA` and `LD`), A2k (a pointer), B1b (`&` and `*`) | B3b, B3d (a function's address), B3f (`->`), C1a (a second name isn't a second object), C6c, L3 (undo needs copies), L5 (`[row] * 3`), L7 (new from old) | – |
+| **Address or value?** | A2j (`LEA` and `LD`), A2k (a pointer), B1b (`&` and `*`) | B3b, B3d (a function's address), B3f (`->`), C1a (a second name isn't a second object), C6c, L3 (undo needs copies), L5 (`[row] * 3`), L7 (new from old), L16 (a bag of lists) | – |
 | **When it doesn't fit: overflow, a missing end** | A2e (carry out), A2j (the 0 at the end) | B1b (past the end of an array), B3c (the null byte), B3e (a buffer overflow), C6a (a full block moves) | – |
-| **Test the edges: 0, one, the biggest** | A2i (a loop with 0 rounds) | B1b (one number, five numbers), B3g, A2k, A2l (the borders of a range), C1b (the last name), C6c, C6d (empty, one node), C6i, 5g (`>` or `>=`), 5k (a limit of 1), 5m (an empty list), 5s, 5t, D2 (0, 1, 5, 6, -7), L1 (square 9 and -1), L4 (corner, edge, middle), L5 (one row above the well), L7 (rules at each border), L8 (outside of the picture) | – |
-| **Build it from parts that work** | A2b, A2d (a circuit as a box) | A2e, B1a (functions in C), F8 (functions), C6d (`pop` uses `remove_node`), C6e, 5l, 5s | – |
+| **Test the edges: 0, one, the biggest** | A2i (a loop with 0 rounds) | B1b (one number, five numbers), B3g, A2k, A2l (the borders of a range), C1b (the last name), C6c, C6d (empty, one node), C6i, 5g (`>` or `>=`), 5k (a limit of 1), 5m (an empty list), 5s, 5t, D2 (0, 1, 5, 6, -7), L1 (square 9 and -1), L4 (corner, edge, middle), L5 (one row above the well), L7 (rules at each border), L8 (outside of the picture), L17 | – |
+| **Build it from parts that work** | A2b, A2d (a circuit as a box) | A2e, B1a (functions in C), F8 (functions), C6d (`pop` uses `remove_node`), C6e, 5l, 5s, L16 | – |
 | **A record of when all is well** | 3j (know what's normal) | 7e (a baseline of hashes), 7g, 8m, 10b, 9a (what's normal?), 9f (expected against counted) | – |
 | **Clocks and time zones** | 7j | 7k, 8k, 8n, 10b (how wrong is this clock?), 10c (three systems), 9m, 9o | – |
 | **A history that remembers: who, when, why** | 6a | 6e (undo without hiding), 6j (deleted isn't gone), 6l, 8m (settings in Git), 9k, 9n (what belongs in a commit, and what doesn't), D9 (a secret in Git's old versions) | – |
@@ -81,7 +81,7 @@ they ask about has passed (`grader/recall.py`).
 | **Halve what's left** | C1b (binary search) | C6e (built into the links), C6f (which door?) | – |
 | **A thing made of smaller ones (trees, recursion)** | 1c (folders) | 2d (names in DNS), C1c, C6e, C6f, 8g (parent processes), L2 (a function that looks ahead), L15 (a tree of walls) | – |
 | **Which version, and whose copy?** | 4e (which Python runs it) | 4f (a package belongs to one Python), 5q (modules), 8f (packages), 10b (4.10 and 4.9) | – |
-| **Trust what comes in? Check it first** | 5p (bad input) | 5u (`parse_bet`), 7b, B3e (unchecked input), 9n (CSV injection), L1 (is this move allowed?) | – |
+| **Trust what comes in? Check it first** | 5p (bad input) | 5u (`parse_bet`), 7b, B3e (unchecked input), 9n (CSV injection), L1 (is this move allowed?), L16 (a saved file) | – |
 | **Who would do this, and how sure are we?** | 3o | G10 (a suspicion isn't a proof), 6l, 7k (what we don't know yet), 10c | – |
 | **Cut a big problem into small ones: tries are added, not multiplied** | E15 | E18 | – |
 | **Encrypted isn't unchanged: seal it, and check that first** | E19 | E20, E21 | – |
@@ -92,10 +92,11 @@ they ask about has passed (`grader/recall.py`).
 | **The visitor's side can't be trusted** | 2f (hidden isn't protected) | D2 (forms), D3 (cookies), D4 (roles), D7 (who sent the form?), D10, L14 (hidden players in online games) | – |
 | **Say what's allowed, not what's forbidden** | 2h (default deny) | B3e (allowlist), D2, D5 (columns), D6, D8 (why removing bad words fails) | – |
 | **Expect the best answer of the other side** | 3a (who would attack this?) | L2 (minimax) | – |
-| **Speed times time, and angles (sine, cosine)** | L6 | L10 (turning), L13 (the fisheye), L14 (walking) | – |
-| **Weights that make 1 (mixing)** | L11 | L12 (light) | – |
-| **Which side, and how much do two directions agree?** | L11 (`edge`) | L12 (light), L14 (`ahead`), L15 (`side`) | – |
+| **Speed times time, and angles (sine, cosine)** | L6 | L10 (turning), L13 (the fisheye), L14 (walking), L16 (falling), L17 | – |
+| **Weights that make 1 (mixing)** | L11 | L12 (light), L16 (hills), L17 | – |
+| **Which side, and how much do two directions agree?** | L11 (`edge`) | L12 (light), L14 (`ahead`), L15 (`side`), L16 (the free place in front), L17 | – |
 | **Do the work once, in advance** | L12 (rays) | L15 (the tree) | – |
+| **All or nothing: a failure in the middle does no damage** | L16 (the workshop) | – | – |
 
 ## When you add or change a lesson
 

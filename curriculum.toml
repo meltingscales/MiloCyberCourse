@@ -2171,6 +2171,14 @@ requires = ["course5"]
   certs = []
 
   [[course.item]]
+  id = "L16"
+  title = "MiloCraft: a small world of blocks (project)"
+  requires = ["L6", "L15"]
+  minutes = [240, 480]
+  recalls = ["L15", "L13", "L6", "5n"]
+  certs = []
+
+  [[course.item]]
   id = "L17"
   title = "The assessment"
   requires = ["L1", "L3", "L4", "L5", "L6", "L7", "L8", "L9", "L10", "L11", "L12", "L13", "L14", "L15"]

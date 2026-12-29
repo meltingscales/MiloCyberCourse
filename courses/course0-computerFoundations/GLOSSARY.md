@@ -1973,6 +1973,16 @@ A tree of walls. Each wall divides the others into those in front of it and thos
 
 *Example:* *DOOM* (1993) stores one for each level.  *See also:* [tree](#tree), [recursion](#recursion), [painter's algorithm](#painters-algorithm).  *Lesson:* [L15](../trackL-gamesAndGraphics/L15_doom/README.md).
 
+### voxel
+One small cube of a world that's made of cubes, as a [pixel](#pixel) is one small square of a picture. A place is three whole numbers: x, y and z.
+
+*Example:* a world of 48 x 24 x 48 voxels has room for about 55,000 blocks.  *See also:* [pixel](#pixel), [ray](#ray).  *Lesson:* [L16](../trackL-gamesAndGraphics/L16_milocraft/README.md).
+
+### stub
+A dull stand-in for a part of a program that isn't finished yet. It gives back something simple, so that everything around it can already run and be tried out.
+
+*Example:* a function `ground_height` that always answers 8, until somebody writes the real hills.  *See also:* [function](#function), [skeleton](#skeleton).  *Lesson:* [L16](../trackL-gamesAndGraphics/L16_milocraft/README.md).
+
 ## How this course works
 
 ### lesson

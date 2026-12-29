@@ -99,7 +99,7 @@ them after `course0`–`course9`.
 | `trackB-C`                    | `course3-C`                | ✅ B1a–B3g, rewritten to the lesson template (2026-12-28) |
 | `trackC-dataStructures`       | `course6-dataStructures`   | ✅ C1a–C6i, rewritten to the lesson template (2026-12-28) |
 | `trackD-webSecurity`          | README ideas: DjangoGirls, bWAPP | ✅ 11 lessons (D1–D11), opens after course5 |
-| `trackL-gamesAndGraphics`     | README idea: texture mapping, a basic DOOM engine | L1–L15 ✅ (2026-12-29), opens after course5. 🚧 L16 (project "MiloCraft") and L17 (assessment) |
+| `trackL-gamesAndGraphics`     | README idea: texture mapping, a basic DOOM engine | ✅ 17 lessons (L1–L17), opens after course5. L16 is a project, "MiloCraft" (2026-12-29) |
 | `trackE-crypto`               | Owner idea 2026-12-28 (by hand); README ideas: cryptopals, TLS/SSL basics | ✅ by-hand part (E1–E11), opens after course3. 🚧 Python part, after course5 |
 | `trackF-powershell`           | new (owner request 2026-12-19)  | ✅ F1–F9. Opens after course1, not course5: it needs no Python |
 | `trackG-sql`                  | new (owner request 2026-12-27)  | ✅ ready (G1–G12): see [Phase 6b](#phase-6b-trackg-sql). Opens after course1: it needs no Python |
@@ -446,7 +446,7 @@ Skill levels, used by the review, the skill tree and the coverage report:
       already is one (course2 and trackG have them everywhere); 1e's covers every main idea, and 1d and F1–F8 have a `quiz.txt`.
 - [x] (2026-12-28) **Assessment at the end of every course** (owner request 2026-12-27), its own item in `curriculum.toml`, written with the course: 15–25 questions covering every lesson plus a few from earlier courses,
       and an independent hands-on task. Two or more versions, so a retake has fresh questions. The result names the lessons to reread, not only a score. The mentor talk about blockers comes after it.
-      Done for course0 (0g), course1 (1h), course2 (2k), course3 (3n), course6 (6m), course7 (7l), course8 (8o), trackE (E11), trackA (A2m), trackB (B3g), trackC (C6i), trackF (F9) and trackG (G12), with shared helpers (`either`, `check_assessment`). Still to do: each new course. This is also Phase 7's "boss battle".
+      Done for course0 (0g), course1 (1h), course2 (2k), course3 (3n), course6 (6m), course7 (7l), course8 (8o), trackE (E11), trackA (A2m), trackB (B3g), trackC (C6i), trackF (F9), trackL (L17) and trackG (G12), with shared helpers (`either`, `check_assessment`). Still to do: each new course. This is also Phase 7's "boss battle".
 - [x] (2026-12-28) **Mentor sign-offs** recorded in the state file against a short written rubric: reasoning, accuracy, safety, communication.
 - [x] (2026-12-28, `guide/PORTFOLIO.md`) **Portfolio** (the network diagnosis report is in 2j, a one-page security review in 3m, and a log investigation with an incident timeline in 7k; the rest is open): network diagnosis report, synthetic log investigation, incident timeline, Python or PowerShell security report, and lab vulnerability remediation summary. Each belongs to the course that teaches it (course2, 7, 7, 9/trackF, 8).
 - [x] (2026-12-28) **Capstone:** a fictional or authorized environment with incomplete information and a written scope. No testing of third-party systems.
@@ -511,6 +511,8 @@ It's Milo's **highest-priority learning feature**, so it is part of Phase 1b.
 
 | Date       | Decision | By |
 |------------|----------|----|
+| 2026-12-29 | L16 "MiloCraft": 28 small functions in seven graded milestones, and ungraded extras. The game starts from the first minute: a dull stand-in plays for each function that's missing or broken. One ray per pixel at 96 x 60, in pure Python. Own pictures, nothing from Minecraft. Needs only L6 and L15 (and so course5); other tracks are links. | Henry (the idea), Claude |
+| 2026-12-29 | L17, the assessment: two games that no lesson shows, Bubbles (A) and Trails (B), and 18 questions. It needs neither L2 nor L16. | Claude |
 | 2026-12-29 | trackL gets a project at the end, L16 "MiloCraft": a small world of blocks in first person, in the learner's own functions. The assessment is L17. | Henry |
 | 2026-12-29 | trackL-gamesAndGraphics (optional) opens after course5 only. The learner writes 3–6 small functions per lesson; window, keys and drawing are given, and everything runs with `py play.py`. L1–L7 are games (L2, minimax, is the hardest, and nothing requires it). L8–L15 are graphics in pure Python: 160 x 100 pixels, no packages; the two halves don't need each other. | Henry (the idea), Claude |
 | 2026-12-29 | trackA serves its own unchanged copy of the LC-3 Assembly Lab Manual (Georgiou and Strader, CSU San Bernardino), with the authors' names and a link to the original, in case that goes offline. The PDF names no license: take the copy down if the authors ask. | Henry |

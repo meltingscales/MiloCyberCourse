@@ -26,6 +26,7 @@ In words: first choose a few pieces, then clean them, then put them in one publi
 | Reports from logs with PowerShell | [F5](../courses/trackF-powershell/F5_report/README.md), [F6](../courses/trackF-powershell/F6_logs/README.md) (optional track) | automate boring work on Windows |
 | A monthly security report made by a Python program | [9n](../courses/course9-dataAutomation/9n_monthly_report/README.md) (course9) | write a program that others can use |
 | A website with holes, repaired | [D10](../courses/trackD-webSecurity/D10_shop/README.md) (trackD, an optional track) | read and repair somebody else's code |
+| A 3D world of blocks, without a game engine | [L16](../courses/trackL-gamesAndGraphics/L16_milocraft/README.md) (trackL, an optional track) | put many small, tested parts together into one program |
 | **The capstone**: a whole case, with a report and an appendix | [course10](../courses/course10-capstone/README.md) | do all of it, from the scope to the talk |
 
 A good first choice: the capstone, one with a program in it, and one that you enjoyed.
