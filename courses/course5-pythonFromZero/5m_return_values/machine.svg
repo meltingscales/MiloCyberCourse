@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" width="720" height="220" font-family="Segoe UI, Arial, sans-serif" font-size="15" role="img" aria-labelledby="t d">
+  <title id="t">Values go in, one value comes out</title>
+  <desc id="d">The numbers 95 and 60 go into the function with the names minutes and size. The function calculates, and return gives back 35.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="720" height="220" rx="8" fill="#ffffff"/>
+  <text x="20" y="40" text-anchor="start" fill="#16232f" font-size="17" font-weight="bold" font-family="Consolas, Menlo, monospace" xml:space="preserve">rest_today = left_over(95, 60)</text>
+  <rect x="230" y="75" width="255" height="110" rx="8" fill="#ddf0e2" stroke="#33506b" stroke-width="1.5"/>
+  <text x="243" y="103" text-anchor="start" fill="#16232f" font-size="13" font-family="Consolas, Menlo, monospace" xml:space="preserve">def left_over(minutes, size):</text>
+  <text x="243" y="132" text-anchor="start" fill="#16232f" font-size="13" font-family="Consolas, Menlo, monospace" xml:space="preserve">    rest = minutes % size</text>
+  <text x="243" y="161" text-anchor="start" fill="#16232f" font-size="13" font-weight="bold" font-family="Consolas, Menlo, monospace" xml:space="preserve">    return rest</text>
+  <text x="60" y="92" text-anchor="start" fill="#5a6975" font-size="14">parameters</text>
+  <text x="60" y="118" text-anchor="start" fill="#16232f" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">minutes = 95</text>
+  <text x="60" y="152" text-anchor="start" fill="#16232f" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">size    = 60</text>
+  <path d="M175 113 L222 113" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <path d="M175 147 L222 147" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <path d="M490 130 L562 130" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <text x="500" y="115" text-anchor="start" fill="#b3400e" font-size="14">return</text>
+  <rect x="570" y="105" width="60" height="50" rx="0" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="600" y="137" text-anchor="middle" fill="#16232f" font-size="20" font-weight="bold" font-family="Consolas, Menlo, monospace" xml:space="preserve">35</text>
+  <text x="600" y="180" text-anchor="middle" fill="#5a6975" font-size="14">takes the place</text>
+  <text x="600" y="198" text-anchor="middle" fill="#5a6975" font-size="14">of the call</text>
+</svg>

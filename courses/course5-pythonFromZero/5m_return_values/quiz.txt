@@ -1,0 +1,35 @@
+# 5m: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 5m
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What does this program print?
+#      def with_shipping(price):
+#          return price + 5
+#      print(with_shipping(20))
+q1: FILLMEIN
+
+# q2. What does this program print?
+#      def size(files):
+#          if files > 10:
+#              return "big"
+#          return "small"
+#      print(size(10))
+q2: FILLMEIN
+
+# q3. What is the LAST line that this program prints?
+#      def double(n):
+#          print(n * 2)
+#      x = double(4)
+#      print(x)
+q3: FILLMEIN
+
+# q4. How many parameters does this function have?   def lock(door, minutes):
+q4: FILLMEIN
+
+# q5. The program runs   total = add(2, 3)   . What is in total afterwards?
+#    a) the function   b) what add prints   c) what add gives back
+q5: FILLMEIN
+
+# q6. In a function, the line   print("ready")   stands directly under   return total   . When does it run?
+#    a) never   b) after the function has given back total   c) the next time the function is called
+q6: FILLMEIN

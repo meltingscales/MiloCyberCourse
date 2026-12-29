@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 215" width="700" height="215" font-family="Segoe UI, Arial, sans-serif" font-size="15" role="img" aria-labelledby="t d">
+  <title id="t">A file is one long row of characters</title>
+  <desc id="d">The two lines ada and ben are stored as a, d, a, line break, b, e, n, line break. The loop cuts the row behind each line break.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="700" height="215" rx="8" fill="#ffffff"/>
+  <text x="20" y="32" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold">What you see in the editor</text>
+  <text x="20" y="60" text-anchor="start" fill="#16232f" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">ada</text>
+  <text x="20" y="82" text-anchor="start" fill="#16232f" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">ben</text>
+  <text x="270" y="32" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold">What&#x27;s really in the file</text>
+  <rect x="270" y="50" width="38" height="40" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="289" y="76" text-anchor="middle" fill="#16232f" font-size="16" font-family="Consolas, Menlo, monospace" xml:space="preserve">a</text>
+  <rect x="308" y="50" width="38" height="40" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="327" y="76" text-anchor="middle" fill="#16232f" font-size="16" font-family="Consolas, Menlo, monospace" xml:space="preserve">d</text>
+  <rect x="346" y="50" width="38" height="40" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="365" y="76" text-anchor="middle" fill="#16232f" font-size="16" font-family="Consolas, Menlo, monospace" xml:space="preserve">a</text>
+  <rect x="384" y="50" width="38" height="40" rx="0" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="403" y="76" text-anchor="middle" fill="#b3400e" font-size="16" font-weight="bold" font-family="Consolas, Menlo, monospace" xml:space="preserve">\n</text>
+  <rect x="422" y="50" width="38" height="40" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="441" y="76" text-anchor="middle" fill="#16232f" font-size="16" font-family="Consolas, Menlo, monospace" xml:space="preserve">b</text>
+  <rect x="460" y="50" width="38" height="40" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="479" y="76" text-anchor="middle" fill="#16232f" font-size="16" font-family="Consolas, Menlo, monospace" xml:space="preserve">e</text>
+  <rect x="498" y="50" width="38" height="40" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="517" y="76" text-anchor="middle" fill="#16232f" font-size="16" font-family="Consolas, Menlo, monospace" xml:space="preserve">n</text>
+  <rect x="536" y="50" width="38" height="40" rx="0" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="555" y="76" text-anchor="middle" fill="#b3400e" font-size="16" font-weight="bold" font-family="Consolas, Menlo, monospace" xml:space="preserve">\n</text>
+  <path d="M272 105 L418 105" stroke="#33506b" stroke-width="2.5" fill="none"/>
+  <text x="345" y="128" text-anchor="middle" fill="#5a6975" font-size="14">1st round of the loop</text>
+  <path d="M426 105 L572 105" stroke="#33506b" stroke-width="2.5" fill="none"/>
+  <text x="500" y="128" text-anchor="middle" fill="#5a6975" font-size="14">2nd round</text>
+  <text x="20" y="170" text-anchor="start" fill="#16232f" font-size="15">line.strip() cuts off the line break, so that line is just ada.</text>
+  <text x="20" y="194" text-anchor="start" fill="#b3400e" font-size="15">When you write, nobody adds a line break for you.</text>
+</svg>

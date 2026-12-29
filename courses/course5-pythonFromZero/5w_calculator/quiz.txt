@@ -1,0 +1,28 @@
+# 5w: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 5w
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What does this program print?
+#      current = ""
+#      for key in ["4", "2", "0"]:
+#          current += key
+#      print(current)
+q1: FILLMEIN
+
+# q2. What does this program print?
+#      double = lambda n: n * 2
+#      print(double(6))
+q2: FILLMEIN
+
+# q3. You press   8 - 3 +   . What does the display show?
+q3: FILLMEIN
+
+# q4. You press   1 + 2 * 3 =   . What does this calculator show?
+q4: FILLMEIN
+
+# q5. You press   5 / 0 =   . What does the display show?
+q5: FILLMEIN
+
+# q6. Why does the calculator keep the operator in self.op, and not in a variable of press?
+#    a) it's shorter   b) a variable of press is gone when press ends, and the next click needs it   c) press can't have variables
+q6: FILLMEIN

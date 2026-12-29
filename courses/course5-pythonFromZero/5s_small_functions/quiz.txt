@@ -1,0 +1,35 @@
+# 5s: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 5s
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What does this program print?
+#      def clean(name):
+#          return name.strip().lower()
+#      def may_enter(name, guests):
+#          return clean(name) in guests
+#      print(may_enter(" Kim ", ["kim", "ada"]))
+q1: FILLMEIN
+
+# q2. What does this program print?
+#      def how_many(items):
+#          return len(items)
+#      def headline(items):
+#          return f"{how_many(items)} tickets"
+#      print(headline(["T-1", "T-2", "T-3"]))
+q2: FILLMEIN
+
+# q3. You have to write a bigger program. What do you do first?
+#    a) write the first line of code   b) write the steps in plain words   c) write everything in one go, and then test it
+q3: FILLMEIN
+
+# q4. Which function is easiest to test?
+#    a) one that reads a file, counts, and prints   b) one that takes a list, and gives back a number   c) one that asks the user, and writes a file
+q4: FILLMEIN
+
+# q5. The report shows a wrong total. You tried the function count with a small list, and it's right. Where do you look next?
+#    a) in count again   b) in the steps before and after it   c) in all the lines, from the top
+q5: FILLMEIN
+
+# q6. What is main() for?
+#    a) it calls the steps in the right order   b) Python starts it by itself, without a call   c) it makes the program faster
+q6: FILLMEIN

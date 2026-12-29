@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 235" width="720" height="235" font-family="Segoe UI, Arial, sans-serif" font-size="15" role="img" aria-labelledby="t d">
+  <title id="t">Three questions to two sets</title>
+  <desc id="d">The set staff has ada, ben and kim. The set visitors has ben, kim and zoe. staff &amp; visitors gives ben and kim, staff minus visitors gives ada, staff | visitors gives all four.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="720" height="235" rx="8" fill="#ffffff"/>
+  <clipPath id="c5"><circle cx="80" cy="120" r="55"/></clipPath>
+  <circle cx="80" cy="120" r="55" fill="#ffffff"/>
+  <circle cx="145" cy="120" r="55" fill="#ffffff"/>
+  <circle cx="145" cy="120" r="55" fill="#fde8dc" clip-path="url(#c5)"/>
+  <circle cx="80" cy="120" r="55" fill="none" stroke="#33506b" stroke-width="2"/>
+  <circle cx="145" cy="120" r="55" fill="none" stroke="#33506b" stroke-width="2"/>
+  <text x="112" y="40" text-anchor="middle" fill="#b3400e" font-size="18" font-weight="bold" font-family="Consolas, Menlo, monospace" xml:space="preserve">staff &amp; here</text>
+  <text x="53" y="125" text-anchor="middle" fill="#16232f" font-size="14" font-family="Consolas, Menlo, monospace" xml:space="preserve">ada</text>
+  <text x="112" y="115" text-anchor="middle" fill="#16232f" font-size="14" font-family="Consolas, Menlo, monospace" xml:space="preserve">ben</text>
+  <text x="112" y="135" text-anchor="middle" fill="#16232f" font-size="14" font-family="Consolas, Menlo, monospace" xml:space="preserve">kim</text>
+  <text x="172" y="125" text-anchor="middle" fill="#16232f" font-size="14" font-family="Consolas, Menlo, monospace" xml:space="preserve">zoe</text>
+  <clipPath id="c245"><circle cx="320" cy="120" r="55"/></clipPath>
+  <circle cx="320" cy="120" r="55" fill="#fde8dc"/>
+  <circle cx="385" cy="120" r="55" fill="#ffffff"/>
+  <circle cx="385" cy="120" r="55" fill="#ffffff" clip-path="url(#c245)"/>
+  <circle cx="320" cy="120" r="55" fill="none" stroke="#33506b" stroke-width="2"/>
+  <circle cx="385" cy="120" r="55" fill="none" stroke="#33506b" stroke-width="2"/>
+  <text x="352" y="40" text-anchor="middle" fill="#b3400e" font-size="18" font-weight="bold" font-family="Consolas, Menlo, monospace" xml:space="preserve">staff - here</text>
+  <text x="293" y="125" text-anchor="middle" fill="#16232f" font-size="14" font-family="Consolas, Menlo, monospace" xml:space="preserve">ada</text>
+  <text x="352" y="115" text-anchor="middle" fill="#16232f" font-size="14" font-family="Consolas, Menlo, monospace" xml:space="preserve">ben</text>
+  <text x="352" y="135" text-anchor="middle" fill="#16232f" font-size="14" font-family="Consolas, Menlo, monospace" xml:space="preserve">kim</text>
+  <text x="412" y="125" text-anchor="middle" fill="#16232f" font-size="14" font-family="Consolas, Menlo, monospace" xml:space="preserve">zoe</text>
+  <clipPath id="c485"><circle cx="560" cy="120" r="55"/></clipPath>
+  <circle cx="560" cy="120" r="55" fill="#fde8dc"/>
+  <circle cx="625" cy="120" r="55" fill="#fde8dc"/>
+  <circle cx="625" cy="120" r="55" fill="#fde8dc" clip-path="url(#c485)"/>
+  <circle cx="560" cy="120" r="55" fill="none" stroke="#33506b" stroke-width="2"/>
+  <circle cx="625" cy="120" r="55" fill="none" stroke="#33506b" stroke-width="2"/>
+  <text x="592" y="40" text-anchor="middle" fill="#b3400e" font-size="18" font-weight="bold" font-family="Consolas, Menlo, monospace" xml:space="preserve">staff | here</text>
+  <text x="533" y="125" text-anchor="middle" fill="#16232f" font-size="14" font-family="Consolas, Menlo, monospace" xml:space="preserve">ada</text>
+  <text x="592" y="115" text-anchor="middle" fill="#16232f" font-size="14" font-family="Consolas, Menlo, monospace" xml:space="preserve">ben</text>
+  <text x="592" y="135" text-anchor="middle" fill="#16232f" font-size="14" font-family="Consolas, Menlo, monospace" xml:space="preserve">kim</text>
+  <text x="652" y="125" text-anchor="middle" fill="#16232f" font-size="14" font-family="Consolas, Menlo, monospace" xml:space="preserve">zoe</text>
+  <text x="112" y="205" text-anchor="middle" fill="#5a6975" font-size="15">in both</text>
+  <text x="352" y="205" text-anchor="middle" fill="#5a6975" font-size="15">only in the first</text>
+  <text x="592" y="205" text-anchor="middle" fill="#5a6975" font-size="15">in one of them, or in both</text>
+</svg>

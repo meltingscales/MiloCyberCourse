@@ -5,7 +5,7 @@
 # `py scripts/check_curriculum.py` checks it against the grader's item markers and the course folders; the solutions CI runs it.
 #
 # Fields
-#   [[course]]   id        short id used in `requires` (course0, course901, trackA, ...)
+#   [[course]]   id        short id used in `requires` (course0, course904, trackA, ...)
 #                folder    folder under courses/
 #                group     "core" (the beginner path, in file order) | "parked" (course9NN, being split up) | "track" (optional, later)
 #                status    "planned" (not written yet) | "ready" (graded)
@@ -537,6 +537,7 @@ checkpoint_after = "first-programming"
   title = "print"
   minutes = [25, 40]
   recalls = ["4g", "4a", "1e"]
+  certs = []
 
   [[course.item]]
   id = "5b"
@@ -545,6 +546,7 @@ checkpoint_after = "first-programming"
   was = ["p1a"]
   minutes = [35, 60]
   recalls = ["5a", "1a"]
+  certs = []
 
   [[course.item]]
   id = "5c"
@@ -552,6 +554,7 @@ checkpoint_after = "first-programming"
   requires = ["5b"]
   minutes = [30, 45]
   recalls = ["5b", "5a", "3j"]
+  certs = []
 
   [[course.item]]
   id = "5d"
@@ -559,6 +562,7 @@ checkpoint_after = "first-programming"
   requires = ["5c"]
   minutes = [30, 50]
   recalls = ["5c", "5b", "2e"]
+  certs = []
 
   [[course.item]]
   id = "5e"
@@ -566,6 +570,7 @@ checkpoint_after = "first-programming"
   requires = ["5d"]
   minutes = [30, 45]
   recalls = ["5d", "5b", "0f"]
+  certs = []
 
   [[course.item]]
   id = "5f"
@@ -574,6 +579,7 @@ checkpoint_after = "first-programming"
   was = ["p1c"]
   minutes = [35, 55]
   recalls = ["5e", "5c", "3f"]
+  certs = []
 
   [[course.item]]
   id = "5g"
@@ -581,6 +587,7 @@ checkpoint_after = "first-programming"
   requires = ["5f"]
   minutes = [30, 45]
   recalls = ["5f", "5d", "3g"]
+  certs = []
 
   [[course.item]]
   id = "5h"
@@ -588,6 +595,7 @@ checkpoint_after = "first-programming"
   requires = ["5g"]
   minutes = [35, 60]
   recalls = ["5g", "5e", "2h"]
+  certs = []
 
   [[course.item]]
   id = "5i"
@@ -595,6 +603,7 @@ checkpoint_after = "first-programming"
   requires = ["5h"]
   minutes = [35, 60]
   recalls = ["5h", "5e", "2e"]
+  certs = []
 
   [[course.item]]
   id = "5j"
@@ -602,6 +611,7 @@ checkpoint_after = "first-programming"
   requires = ["5i"]
   minutes = [40, 65]
   recalls = ["5i", "5g", "3j"]
+  certs = []
 
   [[course.item]]
   id = "5k"
@@ -609,78 +619,118 @@ checkpoint_after = "first-programming"
   requires = ["5j"]
   minutes = [35, 60]
   recalls = ["5j", "5h", "1a"]
+  certs = []
 
   [[course.item]]
   id = "5l"
   title = "Functions"
+  minutes = [35, 55]
+  recalls = ["5k", "5j", "1a"]
   requires = ["5k"]
+  certs = []
 
   [[course.item]]
   id = "5m"
   title = "Parameters and return values"
+  minutes = [45, 70]
+  recalls = ["5l", "5h", "1a"]
   requires = ["5l"]
+  certs = []
 
   [[course.item]]
   id = "5n"
   title = "Dictionaries"
+  minutes = [45, 70]
+  recalls = ["5m", "5i", "2d"]
   requires = ["5m"]
+  certs = []
 
   [[course.item]]
   id = "5o"
   title = "Tuples and sets"
+  minutes = [40, 60]
+  recalls = ["5n", "5j", "2h"]
   requires = ["5n"]
+  certs = []
 
   [[course.item]]
   id = "5p"
   title = "Errors and exceptions (milestones: data types, addition)"
+  minutes = [90, 150]
+  recalls = ["5o", "5f", "0f"]
   requires = ["5o"]
   was = ["p1b", "p1e"]
+  certs = []
 
   [[course.item]]
   id = "5q"
   title = "Imports and modules"
+  minutes = [45, 70]
+  recalls = ["5p", "5l", "0c"]
   requires = ["5p"]
+  certs = []
 
   [[course.item]]
   id = "5r"
   title = "Reading and writing files"
+  minutes = [45, 70]
+  recalls = ["5q", "5j", "1c"]
   requires = ["5q"]
+  certs = []
 
   [[course.item]]
   id = "5s"
   title = "A big problem in small functions"
+  minutes = [60, 100]
+  recalls = ["5r", "5n", "3j"]
   requires = ["5r"]
+  certs = []
 
   [[course.item]]
   id = "5t"
   title = "Debugging a small program"
+  minutes = [60, 100]
+  recalls = ["5s", "5k", "4h"]
   requires = ["5s"]
   was = ["p1d"]
+  certs = []
 
   [[course.item]]
   id = "5u"
   title = "Milestone: the slot machine"
+  minutes = [60, 100]
+  recalls = ["5q", "5o", "1f"]
   requires = ["5t"]
   was = ["p1f"]
+  certs = []
 
   [[course.item]]
   id = "5v"
   title = "Milestone: a window with two buttons (tkinter)"
+  minutes = [30, 50]
+  recalls = ["5u", "5m", "0d"]
   requires = ["5u"]
   optional = true
   was = ["p1g"]
+  certs = []
 
   [[course.item]]
   id = "5w"
   title = "Milestone: a calculator with a window (tkinter)"
+  minutes = [60, 100]
+  recalls = ["5v", "5p", "0f"]
   requires = ["5v"]
   optional = true
   was = ["p1h"]
+  certs = []
 
   [[course.item]]
   id = "5x"
   title = "The assessment"
+  minutes = [90, 150]
+  recalls = ["5t", "5n", "3f"]
   requires = ["5u"]
+  certs = []
 
 [[course]]
 id = "course6"
@@ -1121,40 +1171,6 @@ requires = ["course5", "course8"]
   requires = ["9n"]
 
 # ---------------------------------------------------------------- parked (being split into the path)
-
-[[course]]
-id = "course901"
-folder = "course901-programmingBasics"
-title = "Programming basics in Python (old course1; becomes course5 milestones)"
-group = "parked"
-status = "ready"
-requires = []
-
-  [[course.item]]
-  id = "p1b"
-  title = "Basic data types"
-
-  [[course.item]]
-  id = "p1d"
-  title = "Using a debugger"
-
-  [[course.item]]
-  id = "p1e"
-  title = "Addition program (stdin/stdout)"
-
-  [[course.item]]
-  id = "p1f"
-  title = "Slot machine game"
-
-  [[course.item]]
-  id = "p1g"
-  title = "GUI: yes/no buttons (tkinter)"
-  optional = true
-
-  [[course.item]]
-  id = "p1h"
-  title = "GUI calculator (tkinter)"
-  optional = true
 
 [[course]]
 id = "course904"

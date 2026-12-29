@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 250" width="700" height="250" font-family="Segoe UI, Arial, sans-serif" font-size="15" role="img" aria-labelledby="t d">
+  <title id="t">The window and its widgets</title>
+  <desc id="d">A window with the title Yes or No?, a label with the question, and two buttons, Yes and No. The names in the program are root, self.label, self.yes_button and self.no_button.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="700" height="250" rx="8" fill="#ffffff"/>
+  <rect x="20" y="25" width="330" height="195" rx="8" fill="#f7f9fb" stroke="#33506b" stroke-width="2"/>
+  <rect x="20" y="25" width="330" height="34" rx="8" fill="#d5e1ec" stroke="#33506b" stroke-width="2"/>
+  <text x="35" y="48" text-anchor="start" fill="#16232f" font-size="14">Yes or No?</text>
+  <text x="330" y="48" text-anchor="middle" fill="#16232f" font-size="15">x</text>
+  <text x="185" y="110" text-anchor="middle" fill="#16232f" font-size="17">Do you like cyber security?</text>
+  <rect x="70" y="150" width="90" height="36" rx="4" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="115" y="174" text-anchor="middle" fill="#16232f" font-size="15">Yes</text>
+  <rect x="210" y="150" width="90" height="36" rx="4" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="255" y="174" text-anchor="middle" fill="#16232f" font-size="15">No</text>
+  <text x="470" y="48" text-anchor="start" fill="#16232f" font-size="14" font-weight="bold" font-family="Consolas, Menlo, monospace" xml:space="preserve">root</text>
+  <text x="515" y="48" text-anchor="start" fill="#5a6975" font-size="14">the window</text>
+  <path d="M460 43 L355 43" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <text x="470" y="110" text-anchor="start" fill="#16232f" font-size="14" font-weight="bold" font-family="Consolas, Menlo, monospace" xml:space="preserve">self.label</text>
+  <text x="568" y="110" text-anchor="start" fill="#5a6975" font-size="14">shows a text</text>
+  <path d="M460 105 L305 105" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <text x="470" y="172" text-anchor="start" fill="#16232f" font-size="14" font-weight="bold" font-family="Consolas, Menlo, monospace" xml:space="preserve">self.no_button</text>
+  <path d="M460 168 L306 168" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <text x="470" y="205" text-anchor="start" fill="#16232f" font-size="14" font-weight="bold" font-family="Consolas, Menlo, monospace" xml:space="preserve">self.yes_button</text>
+  <path d="M460 201 L115 201 L115 191" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+</svg>

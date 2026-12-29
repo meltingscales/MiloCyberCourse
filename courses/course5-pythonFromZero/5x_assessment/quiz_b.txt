@@ -1,0 +1,103 @@
+# 5x: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 5x
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What does this program print?
+#      print("ab" * 3)
+q1: FILLMEIN
+
+# q2. What does this program print?
+#      count = 5
+#      count = count + 2
+#      print(count)
+q2: FILLMEIN
+
+# q3. What does this program print?
+#      print(2 + 3 * 4)
+q3: FILLMEIN
+
+# q4. A program says   age = input("Age: ")   , and then   age + 1   stops with an error. Why?
+#    a) age is a text   b) age is empty   c) + needs brackets
+q4: FILLMEIN
+
+# q5. What does this program print?
+#      print(int("8") + float("0.5"))
+q5: FILLMEIN
+
+# q6. What does this program print?
+#      print("Admin" == "admin")
+q6: FILLMEIN
+
+# q7. What does this program print?
+#      hour = 18
+#      weekend = False
+#      if hour >= 18 or weekend:
+#          print("closed")
+#      else:
+#          print("open")
+q7: FILLMEIN
+
+# q8. What does this program print?
+#      ports = [22, 80, 443]
+#      print(len(ports), 80 in ports)
+q8: FILLMEIN
+
+# q9. What does this program print?
+#      word = "a;bb;ccc"
+#      longest = 0
+#      for part in word.split(";"):
+#          if len(part) > longest:
+#              longest = len(part)
+#      print(longest)
+q9: FILLMEIN
+
+# q10. What does this program print?
+#      tries = 0
+#      while True:
+#          tries += 1
+#          if tries == 3:
+#              break
+#      print(tries)
+q10: FILLMEIN
+
+# q11. How many lines does this program print?
+#      def note():
+#          print("saved")
+#      note()
+#      print("bye")
+#      note()
+q11: FILLMEIN
+
+# q12. A function prints its result, but has no return. The program runs   x = that_function()   . What is in x?
+q12: FILLMEIN
+
+# q13. ages = {"kim": 31}   . Which one gives 0 for a name that isn't in there, and no error?
+#    a) ages["ada"]   b) ages.get("ada", 0)   c) ages.ada
+q13: FILLMEIN
+
+# q14. What does this program print?
+#      def limits(values):
+#          return min(values), max(values)
+#      low, high = limits([8, 3, 9])
+#      print(low)
+q14: FILLMEIN
+
+# q15. What does this program print?
+#      rooms = {"lab": 3}
+#      try:
+#          print(rooms["hall"])
+#      except KeyError:
+#          print("unknown")
+q15: FILLMEIN
+
+# q16. Below   if __name__ == "__main__":   there are some lines. When do they run?
+#    a) always   b) only when the file is imported   c) only when you start this file itself
+q16: FILLMEIN
+
+# q17. A program has one function of 80 lines that does everything. What makes it easier to test?
+#    a) more comments   b) several functions with one job each   c) shorter names
+q17: FILLMEIN
+
+# q18. A log shows 40 failed logins for the account kim in one minute, and then one that works. What is most likely?
+#    a) somebody guessed kim's password   b) kim logged out 40 times   c) the server made a backup
+q18: FILLMEIN

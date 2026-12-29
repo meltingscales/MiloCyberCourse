@@ -35,7 +35,7 @@ All courses, with every lesson listed: **[courses/README.md](courses/README.md)*
 | Group | Courses | Status |
 |-------|---------|--------|
 | **The beginner path**: do in order | [course0 computer foundations](courses/course0-computerFoundations/README.md) · [course1 terminal](courses/course1-terminal/README.md) · [course2 networks](courses/course2-networks/README.md) · [course3 security foundations](courses/course3-securityFoundations/README.md) · course4 your dev environment · course5 Python from zero · [course6 Git](courses/course6-git/README.md) (open after course3) · [course7 practical security](courses/course7-practicalSecurity/README.md) (open after course3) · [course8 Linux](courses/course8-linux/README.md) · course9 data and automation | ✅ course0–3 and 6–8 ready, 🚧 course4, 5 and 9 being written |
-| **Parked**: older material being reorganised | [course901-programmingBasics](courses/course901-programmingBasics/README.md) · [course904-pythonExcel](courses/course904-pythonExcel/README.md) | ✅ works, graded |
+| **Parked**: older material being reorganised | [course904-pythonExcel](courses/course904-pythonExcel/README.md) | ✅ works, graded |
 | **Later tracks**: optional advanced topics | [trackF-powershell](courses/trackF-powershell/README.md) (open after course1) · [trackA-architecture](courses/trackA-architecture/README.md) · [trackB-C](courses/trackB-C/README.md) · [trackC-dataStructures](courses/trackC-dataStructures/) · [trackG-sql](courses/trackG-sql/README.md) (open after course1) · [trackE-crypto](courses/trackE-crypto/README.md) (open after course3) · trackD web security | ✅ A–C and E–G ready, 🚧 D |
 
 ### Reference
