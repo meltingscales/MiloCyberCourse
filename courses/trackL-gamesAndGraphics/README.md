@@ -6,7 +6,7 @@
 
 How does a game know that you've won? How does a ball bounce? How does a computer draw a world that you can walk through, on a flat screen? In this track, you write exactly those parts. The window, the keys and the colors are there already. What's missing are a few small functions in each lesson, between 3 and 15 lines long. When they're right, the game runs, and you play it.
 
-<img src="L1_tic_tac_toe/finished.svg" height="200" alt="The board of tic-tac-toe, with three green squares"> <img src="L5_falling_blocks/finished.svg" height="200" alt="Falling blocks"> <img src="L6_bricks/finished.svg" height="200" alt="Bricks, ball and paddle">
+<img src="L1_tic_tac_toe/finished.svg" width="28%" alt="The board of tic-tac-toe, with three green squares"> <img src="L5_falling_blocks/finished.svg" width="23%" alt="Falling blocks"> <img src="L6_bricks/finished.svg" width="34%" alt="Bricks, ball and paddle">
 
 In words: three of the seven games from the first half. All pictures in these lessons come from the finished games.
 
