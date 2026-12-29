@@ -2,7 +2,7 @@
 
 [README](../../README.md) › [Courses](../README.md) › **trackB-C**
 
-> **Later track** (see the [course list](../README.md)). It's optional, and you can start it once you've finished course5-pythonFromZero.
+> **Later track** (see the [course list](../README.md)). It's optional, and you can start it once you've finished [course5](../course5-pythonFromZero/README.md).
 > Lesson ids start with `B`: the folder `3a_hello` is lesson **B3a**. (The numbers jump from 1 to 3, because the lessons with a 3 are older.)
 > **On Windows, do the [one-time WSL setup](#setup-on-windows-wsl) below first.**
 

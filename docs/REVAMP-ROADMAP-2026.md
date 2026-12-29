@@ -6,14 +6,14 @@
 [Development Addendum 02](MiloCyberCourse_Development_Addendum_02.docx.md) ("the addendum" below). Read both first. This file turns them into work.
 **Status:** started 2026-12-17. Tick the checkboxes as phases land, and record decisions in the [decision log](#decision-log).
 
-**Where we are (2026-12-28):** course0 to course3, course6 to course8, trackE's by-hand part, trackF and trackG are ready. Daily review, XP and badges, the website and the "My answers" page work.
-Phase 1b is built: assessments for course0 and course1, the new template sections, and hints in layers. Milo has been asked to pilot 0a–0c. Nothing has been piloted yet, and everything since course0 is waiting for that.
+**Where we are (2026-12-28):** the whole core path is written: course0 to course9, and the capstone (course10). Tracks A, B, C, E, F and G are ready, and trackD is being built.
+The certification map, mentor sign-offs, mixed labs, side quests and the portfolio page exist too. **Nothing has been piloted yet**: Milo has been asked to try 0a–0c.
 
 **Next, in this order:**
-1. **Pilot** course0 and course1 with Milo (Phases 0 and 1), and fix what blocks. Content can go on meanwhile, but not far: see the rule at the top of [Phases](#phases).
+1. **Pilot** with Milo, from 0a on, and fix what blocks. Everything below depends on it. Expect changes in all later courses, too.
 2. **After the 0a–0c pilot:** give 0a–0c the new template sections too (Ready?, Why it matters, Explain it back). They stay as they are until Milo has tried them.
-3. **course4 and course5** (Phase 2): the next step on the core path, and the biggest piece of work. Better after the first pilot results.
-4. **course9** (data and automation), which needs course5.
+3. **On a real Windows PC**, by hand: VS Code in course4, the debugger in 5t, Ubuntu (WSL) in course8 and trackB, Logisim in trackA. The tests can't see those.
+4. **Planned tracks** H to L (containers, Android, code weaknesses, local AI, graphics), when somebody wants one.
 
 ## The problem in one paragraph
 
@@ -251,7 +251,7 @@ Git moves to course6, but grading and syncing currently need a fork and a push. 
 - [x] Diagrams for all of trackF (2026-12-28).
 - [x] Diagrams for all of trackB (2026-12-28).
 - [x] Diagrams for all of trackC (2026-12-28).
-- [ ] Diagrams for the parked courses as they are rewritten. The goal is one per main idea, not only one per lesson.
+- [x] Diagrams for the parked courses as they moved into course5 and course9 (2026-12-28). The goal is one per main idea, not only one per lesson.
 
 ## Certification mapping *(addendum patch 01)*
 
@@ -267,7 +267,7 @@ Objectives are a layer of metadata on top of the lessons. Lessons don't turn int
 
 - [x] (2026-12-28) **`certifications.toml`**: per exam, the name, code/version, source URL and date verified; per objective, its official id and a short label **in our own words** (the official outlines are copyrighted
       and this repo is public). Copy ids from the current official outline, never from memory, and check the version and retirement date again before Milo books an exam.
-- [ ] **Markers** in `curriculum.toml`: an item lists objective ids with the kind of evidence (`introduction`, `practice`, `recall`, `assessment`), or is marked not mapped.
+- [x] (2026-12-28; `scripts/cert_report.py` lists courses that still lack them in `PENDING`) **Markers** in `curriculum.toml`: an item lists objective ids with the kind of evidence (`introduction`, `practice`, `recall`, `assessment`), or is marked not mapped.
 - [x] (2026-12-28) **`check_curriculum.py`** rejects unknown objective ids and items with neither markers nor "not mapped".
 - [x] (2026-12-28) **Coverage report** (`scripts/cert_report.py`): every objective with its lessons and evidence: missing, outside study, planned, introduced, practiced, recalled or assessed. A 🚧 lesson never counts as coverage.
       Milo's *mastery*, from the state file, is a separate column: covered by the course doesn't mean known by Milo.
@@ -377,7 +377,7 @@ Courses 0 and 1 are the pilot for the addendum. Finish and try this with Milo be
 
 ### Phase 5: Linux and data automation
 - [x] `course8-linux` (2026-12-28): 8a–8o, the feedback's whole Course 7 list, plus a break-in as the project (8n). The WSL setup is lesson 8a, and trackB-C's README links to it.
-- [ ] `course9-dataAutomation`: move `course904-pythonExcel` items in (they're already at the right level for after course5),
+- [x] (2026-12-28) `course9-dataAutomation`: move `course904-pythonExcel` items in (they're already at the right level for after course5),
       add the lesson template to each, and fill the gaps the feedback lists (incident timelines, reports). Delete the parked folder.
 
 ### Phase 6: later tracks *(priority 7, finished)*
@@ -443,11 +443,11 @@ Skill levels, used by the review, the skill tree and the coverage report:
 
 - [x] **Quiz at the end of every lesson** (owner request 2026-12-27, done 2026-12-28 for every lesson so far; new lessons bring their own): 3–5 questions on that lesson's ideas, `quiz.txt`, graded with `check_answers`. In course0 and course1 most lessons' `answers.txt`
       already is one (course2 and trackG have them everywhere); 1e's covers every main idea, and 1d and F1–F8 have a `quiz.txt`.
-- [ ] **Assessment at the end of every course** (owner request 2026-12-27), its own item in `curriculum.toml`, written with the course: 15–25 questions covering every lesson plus a few from earlier courses,
+- [x] (2026-12-28, trackD's comes with the track) **Assessment at the end of every course** (owner request 2026-12-27), its own item in `curriculum.toml`, written with the course: 15–25 questions covering every lesson plus a few from earlier courses,
       and an independent hands-on task. Two or more versions, so a retake has fresh questions. The result names the lessons to reread, not only a score. The mentor talk about blockers comes after it.
       Done for course0 (0g), course1 (1h), course2 (2k), course3 (3n), course6 (6m), course7 (7l), course8 (8o), trackE (E11), trackA (A2m), trackB (B3g), trackC (C6i), trackF (F9) and trackG (G12), with shared helpers (`either`, `check_assessment`). Still to do: each new course. This is also Phase 7's "boss battle".
 - [x] (2026-12-28) **Mentor sign-offs** recorded in the state file against a short written rubric: reasoning, accuracy, safety, communication.
-- [ ] **Portfolio** (the network diagnosis report is in 2j, a one-page security review in 3m, and a log investigation with an incident timeline in 7k; the rest is open): network diagnosis report, synthetic log investigation, incident timeline, Python or PowerShell security report, and lab vulnerability remediation summary. Each belongs to the course that teaches it (course2, 7, 7, 9/trackF, 8).
+- [x] (2026-12-28, `guide/PORTFOLIO.md`) **Portfolio** (the network diagnosis report is in 2j, a one-page security review in 3m, and a log investigation with an incident timeline in 7k; the rest is open): network diagnosis report, synthetic log investigation, incident timeline, Python or PowerShell security report, and lab vulnerability remediation summary. Each belongs to the course that teaches it (course2, 7, 7, 9/trackF, 8).
 - [x] (2026-12-28) **Capstone:** a fictional or authorized environment with incomplete information and a written scope. No testing of third-party systems.
 - [ ] **Role map:** likely junior duties at Drakonix Systems (security operations, automation, vulnerabilities, risk/compliance) matched to lessons and evidence. On hold (decision 7). Production work stays authorized and supervised.
 
@@ -466,7 +466,7 @@ It's Milo's **highest-priority learning feature**, so it is part of Phase 1b.
 - [x] Every `py check.py` says how many reviews are due; `py review.py --status` shows lessons to reread and how many questions were remembered a month on.
 - [x] Tests (`tests/test_recall.py`, on Linux and Windows): the schedule, date boundaries, missed reviews, repeated failures, saving and loading, and that using a hint doesn't count as unaided.
 - [x] (2026-12-28) A short graded review at each mentor checkpoint, mixing every earlier course: the same thing as Phase 8's "after each course" review.
-- [ ] "Remember?" for the parked courses (trackA, trackB and trackC have it), as each is rewritten to the lesson template (Phases 2, 5, 6).
+- [x] (2026-12-28) "Remember?" for the parked courses (trackA, trackB and trackC have it), as each is rewritten to the lesson template (Phases 2, 5, 6).
 
 ### Continuous: pilot with Milo *(priority 9)*
 - [ ] After each phase, Henry watches Milo do the new lessons **without filling in missing steps silently**.
@@ -510,6 +510,7 @@ It's Milo's **highest-priority learning feature**, so it is part of Phase 1b.
 
 | Date       | Decision | By |
 |------------|----------|----|
+| 2026-12-28 | `course9` built (9a–9o). The old exercises and data are unchanged, and course904 is gone. Long pages are split into sittings, and an ungraded `guided.py` warms up for ideas that course5 doesn't teach. Regex patterns are always given. 9n is a portfolio project: the grader checks the report's headings and numbers, and the words are the learner's own. | Agent |
 | 2026-12-28 | `course10-capstone` (10a–10e): two made-up cases, A (a clinic) and B (a shop, smaller) for a retake. The grader checks counts, tables and the form of the report; the mentor judges the report and the talk (`docs/CAPSTONE-MARKING.md`). `--item=course1` never matches course10 (tested). | Agent |
 | 2026-12-28 | The remaining ideas are planned tracks: H containers and VMs, I Android, J weaknesses in code, K local AI, L graphics. A planned track without lessons isn't in the skill tree or the website's sidebar. | Agent |
 | 2026-12-28 | trackE's Python part (E12–E21): a small readable AES comes with the track, checked against NIST's examples, because the standard library has none. E20 ships practice certificates with their private key, public on purpose. | Agent |

@@ -58,5 +58,5 @@ In words: first tables and logs with plain Python, then the tools that everybody
 * **[course6](../course6-git/README.md):** 9n is a piece for your portfolio, so it belongs in a commit. Your real data from 9k doesn't (6j).
 * **[trackF (PowerShell)](../trackF-powershell/README.md):** the same jobs with cmdlets. F5's `Group-Object` is 9b, and F6 is 9d on Windows.
 * **[trackG (SQL)](../trackG-sql/README.md):** `GROUP BY` is 9b and 9g again, and a `LEFT JOIN` finds what's missing.
-* **[trackC (data structures)](../trackC-dataStructures/):** what's inside the lists, sets and dictionaries that you use here, and why a set is so fast (9e).
+* **[trackC (data structures)](../trackC-dataStructures/README.md):** what's inside the lists, sets and dictionaries that you use here, and why a set is so fast (9e).
 * The [concept map](../../docs/CONCEPT-MAP.md) shows every link between courses.

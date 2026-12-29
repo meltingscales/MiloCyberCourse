@@ -44,7 +44,7 @@ In words: first what matters, what can go wrong and who's behind it, then how to
 
 > **This is a taste of Security+, not a preparation for it.** You'll know many of its ideas after this course. The exam asks for much more.
 
-**Next course:** two are open now, and you can choose: [course6: Git](../course6-git/README.md) or [course7: practical security](../course7-practicalSecurity/README.md). course4: your development environment is being written (🚧). See the [course list](../README.md).
+**Next course:** two are open now, and you can choose: [course6: Git](../course6-git/README.md) or [course7: practical security](../course7-practicalSecurity/README.md). [course4: your development environment](../course4-devEnvironment/README.md) opens after course3 too, and leads to Python. See the [course list](../README.md).
 
 ## Connects to
 

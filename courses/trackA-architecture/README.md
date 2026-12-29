@@ -2,7 +2,7 @@
 
 [README](../../README.md) › [Courses](../README.md) › **trackA-architecture**
 
-> **Later track** (see the [course list](../README.md)). It's optional, and you can start it once you have finished course5-pythonFromZero.
+> **Later track** (see the [course list](../README.md)). It's optional, and you can start it once you have finished [course5](../course5-pythonFromZero/README.md).
 > Lesson ids start with `A`: the folder `2a_gates` is lesson **A2a**, and you check it with `py check.py A2a`.
 
 Every program you've written runs on billions of transistors arranged into **logic gates**.

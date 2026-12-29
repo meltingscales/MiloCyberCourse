@@ -46,7 +46,7 @@ In words: first find your way and read what's there. Then who may do what. Then 
 * In 8e, 8f, 8i, 8j and 8l you change your *real* Ubuntu: a user, a program, a service. That's fine: it's your own system for practising. The lessons say how to clean up. **Don't do them on a computer that somebody needs.**
 * Did you break it completely? Your work is safe in the course folder, on the Windows side. In PowerShell, `wsl --unregister Ubuntu` deletes this Ubuntu **with everything in it**, and then 8a starts again.
 
-**Next course:** [course9: data and security automation](../course9-dataAutomation/README.md), once you've also done course5. Or an optional track: [trackB (C)](../trackB-C/README.md) uses the same Ubuntu, after course5.
+**Next course:** [course9: data and security automation](../course9-dataAutomation/README.md), once you've also done [course5](../course5-pythonFromZero/README.md). Or an optional track: [trackB (C)](../trackB-C/README.md) uses the same Ubuntu, after course5.
 
 ## Connects to
 

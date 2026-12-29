@@ -3,7 +3,7 @@
 [README](../README.md) › [Start here](START-HERE.md) › **Setup**
 
 **Do this page together with your mentor.** This is mentor checkpoint 0. You'll click buttons and type commands
-that won't fully make sense yet. That's fine: course1 (the terminal), course4 (your editor) and [course6 (Git)](../courses/course6-git/README.md) explain all of them.
+that won't fully make sense yet. That's fine: course1 (the terminal), [course4 (your editor)](../courses/course4-devEnvironment/README.md) and [course6 (Git)](../courses/course6-git/README.md) explain all of them.
 For now the goal is a working setup, not understanding every step.
 
 **Time:** 1–2 hours, once. **Needs:** a Windows 10/11 PC where you can approve "make changes to this device" prompts ([administrator](../courses/course0-computerFoundations/GLOSSARY.md#administrator) rights).

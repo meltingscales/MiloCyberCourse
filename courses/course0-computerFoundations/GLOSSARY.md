@@ -1782,11 +1782,6 @@ A planned stop where you go over what you've learned with your mentor before mov
 
 *See also:* [lesson](#lesson).
 
-### parked course
-An older course that still works and is graded, but is being reorganised into the new beginner path. Folder names start with `course90`.
-
-*See also:* [track](#track).
-
 ### track
 Optional advanced material for after the beginner path, like computer architecture or C. Folder names start with `track`.
 

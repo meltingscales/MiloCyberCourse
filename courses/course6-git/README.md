@@ -4,7 +4,7 @@
 
 Since setup day you've clicked **Commit** and **Push** without knowing exactly what they do. Now you find out: first with buttons, then by typing. At the end you investigate a webshop with nothing but its history.
 
-**Before you start:** [course3](../course3-securityFoundations/README.md). You don't need to know how to program, so you can do this course before, after or next to course4, course5 and [course7](../course7-practicalSecurity/README.md).
+**Before you start:** [course3](../course3-securityFoundations/README.md). You don't need to know how to program, so you can do this course before, after or next to course4, [course5](../course5-pythonFromZero/README.md) and [course7](../course7-practicalSecurity/README.md).
 **Total time:** about 9–14 hours, spread over several sessions.
 **Mentor checkpoint:** at the end. For 6k (your own key), it's nice to have your mentor next to you.
 
