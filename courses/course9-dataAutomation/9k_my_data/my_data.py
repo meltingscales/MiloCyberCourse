@@ -62,7 +62,7 @@ HERE = Path(__file__).parent
 SKIP_MS = 30_000  # played less than 30 seconds = skipped
 
 
-def load_history(path) -> list:
+def load_history(path: Path) -> list[dict]:
     """Load the plays from a .json file, or from every Streaming_History_Audio_*.json in a folder (sorted by name).
 
     Return them as one list, dropping entries whose "master_metadata_track_name" is None (podcasts).
@@ -72,20 +72,20 @@ def load_history(path) -> list:
     raise NotImplementedError("FILLMEIN")
 
 
-def top_artists(plays: list, n: int = 5) -> list:
+def top_artists(plays: list[dict], n: int = 5) -> list[tuple[str, float]]:
     """[(artist, minutes), ...] by total listening time (ms_played summed, / 60000, rounded to 1 decimal),
     most first, ties alphabetical. Rank by the rounded minutes."""
     # FILLMEIN
     raise NotImplementedError("FILLMEIN")
 
 
-def most_skipped(plays: list, n: int = 3) -> list:
+def most_skipped(plays: list[dict], n: int = 3) -> list[tuple[str, int]]:
     """[(track, times skipped), ...]: plays shorter than SKIP_MS, counted by track name, most first, ties alphabetical."""
     # FILLMEIN
     raise NotImplementedError("FILLMEIN")
 
 
-def minutes_by_hour(plays: list) -> list:
+def minutes_by_hour(plays: list[dict]) -> list[float]:
     """24 numbers: element h = minutes listened during hour h of the day (UTC), rounded to 1 decimal.
 
     The hour of a play: datetime.strptime(play["ts"], "%Y-%m-%dT%H:%M:%SZ").hour
@@ -94,7 +94,7 @@ def minutes_by_hour(plays: list) -> list:
     raise NotImplementedError("FILLMEIN")
 
 
-def main():
+def main() -> None:
     path = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "sample_streaming_history.json"
     plays = load_history(path)
     total = sum(p["ms_played"] for p in plays) / 3_600_000

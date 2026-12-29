@@ -201,6 +201,8 @@ The values from a CSV are text, and `+=` glues text together. Start with `total 
 
 Open [`guided.py`](guided.py). There are three small functions to fill in, about printers. Run `py guided.py` after each one: a line says `ok` when it's right, and `todo` or `not yet` when it isn't. Use a normal loop or a list comprehension, whichever you like.
 
+The type hints (5m) tell you what goes in: `list[dict[str, str]]` is a list of dictionaries, and all their values are texts. Further down, in the finished part, `Callable` stands for a function.
+
 ## Your turn
 
 This time there's a finished program to read. Reading other people's code is half of the job.

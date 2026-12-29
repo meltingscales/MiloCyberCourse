@@ -2,30 +2,31 @@
 
 An event is a pair: did the alarm ring, and was it real? For example (True, False) is a false alarm.
 """
+from collections.abc import Callable
 
 
-def boxes(events):
+def boxes(events: list[tuple[bool, bool]]) -> dict[str, int]:
     """Count the four kinds: {"tp": rang and real, "fp": rang, not real, "fn": silent but real, "tn": silent, not real}"""
     raise NotImplementedError("FILLMEIN")
 
 
-def precision(tp, fp):
+def precision(tp: int, fp: int) -> float:
     """The share of the alarms that were real, rounded to 2 decimals. 0.0 if there was no alarm at all."""
     raise NotImplementedError("FILLMEIN")
 
 
-def recall(tp, fn):
+def recall(tp: int, fn: int) -> float:
     """The share of the real ones that raised an alarm, rounded to 2 decimals. 0.0 if there were no real ones."""
     raise NotImplementedError("FILLMEIN")
 
 
-def is_ours(host):
+def is_ours(host: str) -> bool:
     """True for "harborbikes.example" and everything that ends with ".harborbikes.example"."""
     raise NotImplementedError("FILLMEIN")
 
 
 # ---------------- the checks: nothing to change below this line ----------------
-def check(name, call, expected):
+def check(name: str, call: Callable, expected: object) -> None:
     try:
         got = call()
     except NotImplementedError:

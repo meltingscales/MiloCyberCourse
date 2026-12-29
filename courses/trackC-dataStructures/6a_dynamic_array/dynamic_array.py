@@ -14,31 +14,32 @@ Rules:
 
 Try it:  python dynamic_array.py
 """
+from collections.abc import Iterator
 
 
 class FixedArray:
     """GIVEN, don't edit (the grader swaps in a copy that counts reads and writes).
     A block of `capacity` slots, all None at first. It can't grow or shrink."""
 
-    def __init__(self, capacity: int):
-        self._slots = [None] * capacity
+    def __init__(self, capacity: int) -> None:
+        self._slots: list[object] = [None] * capacity
 
-    def __len__(self):
+    def __len__(self) -> int:
         return len(self._slots)
 
-    def __getitem__(self, index: int):
+    def __getitem__(self, index: int) -> object:
         if not 0 <= index < len(self._slots):
             raise IndexError(index)
         return self._slots[index]
 
-    def __setitem__(self, index: int, value):
+    def __setitem__(self, index: int, value: object) -> None:
         if not 0 <= index < len(self._slots):
             raise IndexError(index)
         self._slots[index] = value
 
 
 class DynamicArray:
-    def __init__(self):
+    def __init__(self) -> None:
         self._data = FixedArray(1)
         self._size = 0
 
@@ -50,37 +51,37 @@ class DynamicArray:
         # FILLMEIN
         raise NotImplementedError("FILLMEIN")
 
-    def _resize(self, new_capacity: int):
+    def _resize(self, new_capacity: int) -> None:
         """Allocate a new FixedArray(new_capacity) and copy the items over."""
         # FILLMEIN
         raise NotImplementedError("FILLMEIN")
 
-    def append(self, value):
+    def append(self, value: object) -> None:
         """Add to the end. If full, double the capacity first."""
         # FILLMEIN
         raise NotImplementedError("FILLMEIN")
 
-    def __getitem__(self, index: int):
+    def __getitem__(self, index: int) -> object:
         """a[i]. Support negative indexes like Python (-1 = last). Raise IndexError if out of range."""
         # FILLMEIN
         raise NotImplementedError("FILLMEIN")
 
-    def __setitem__(self, index: int, value):
+    def __setitem__(self, index: int, value: object) -> None:
         """a[i] = value. Same index rules as __getitem__."""
         # FILLMEIN
         raise NotImplementedError("FILLMEIN")
 
-    def pop(self):
+    def pop(self) -> object:
         """Remove and return the LAST item. IndexError if empty. (No need to shrink.)"""
         # FILLMEIN
         raise NotImplementedError("FILLMEIN")
 
-    def insert(self, index: int, value):
+    def insert(self, index: int, value: object) -> None:
         """Insert before position index (0 <= index <= len), shifting later items right. O(n), that's fine."""
         # FILLMEIN
         raise NotImplementedError("FILLMEIN")
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[object]:
         for i in range(self._size):
             yield self._data[i]
 

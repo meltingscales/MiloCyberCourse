@@ -119,7 +119,7 @@ Searching in the whole link gives three wrong answers. The first link is really 
 **2. Points for something else.** The same idea works for logins. Each sign alone is harmless:
 
 ```python
-def signs(login):
+def signs(login: dict) -> list[tuple[str, int]]:
     found = []
     if login["country"] not in login["usual"]:
         found.append(("new country", 2))

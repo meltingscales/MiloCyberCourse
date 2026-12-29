@@ -34,7 +34,7 @@ You've built grouping, counting and sorting yourself, so you know what happens i
 
 Parts 1 and 2 are for the first sitting, and parts 3 and 4 for the second one.
 
-**1. A table with named columns.** `pd.read_csv(path)` gives you a [DataFrame](../../course0-computerFoundations/GLOSSARY.md#dataframe). It guesses the types: a column with only numbers in it becomes numbers, so you need no `int(...)`. (Look at it anyway: a badge number like `0412` becomes 412.)
+**1. A table with named columns.** `pd.read_csv(path)` gives you a [DataFrame](../../course0-computerFoundations/GLOSSARY.md#dataframe). It guesses the types: a column with only numbers in it becomes numbers, so you need no `int(...)`. (Look at it anyway: a badge number like `0412` becomes 412.) In a type hint, such a table is a `pd.DataFrame`.
 
 `df["price"]` is a whole column. You calculate with all of it at once, and pandas does it for every row:
 

@@ -50,19 +50,19 @@ def parse_auth_line(line: str) -> dict | None:
     raise NotImplementedError("FILLMEIN")
 
 
-def load_events(path) -> list:
+def load_events(path: Path) -> list[dict]:
     """parse_auth_line() every line, keep the events (not None), in file order."""
     # FILLMEIN
     raise NotImplementedError("FILLMEIN")
 
 
-def failures_by(events: list, field: str) -> list:
+def failures_by(events: list[dict], field: str) -> list[tuple[str, int]]:
     """Count FAILED events by "ip" or "user": [(value, count), ...], most first, ties alphabetical."""
     # FILLMEIN
     raise NotImplementedError("FILLMEIN")
 
 
-def compromised(events: list, min_failures: int = 10) -> list:
+def compromised(events: list[dict], min_failures: int = 10) -> list[tuple[str, str, datetime]]:
     """Successful logins that look like a brute force paid off: [(ip, user, time), ...] in time order.
 
     An "accepted" event counts if its IP had at least `min_failures` failed events BEFORE it (any user).
@@ -73,7 +73,7 @@ def compromised(events: list, min_failures: int = 10) -> list:
     raise NotImplementedError("FILLMEIN")
 
 
-def incident_report(events: list, ip: str) -> dict:
+def incident_report(events: list[dict], ip: str) -> dict:
     """Everything about one IP, for the report:
 
     {"ip": ip,
@@ -86,7 +86,7 @@ def incident_report(events: list, ip: str) -> dict:
     raise NotImplementedError("FILLMEIN")
 
 
-def main():
+def main() -> None:
     events = load_events(HERE / "auth.log")
     print(f"{len(events)} login events")
     print("most failures by IP:")

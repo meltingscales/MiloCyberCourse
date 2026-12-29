@@ -29,7 +29,7 @@ print("pairs:", pairs)
 print("sorted:", sorted(pairs))
 
 
-def by_pages(pair):
+def by_pages(pair: tuple[str, int]) -> int:
     return pair[1]
 
 

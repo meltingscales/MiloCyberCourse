@@ -50,7 +50,7 @@ def is_brand_domain(domain: str, brand: str) -> bool:
     raise NotImplementedError("FILLMEIN")
 
 
-def reasons(email: dict) -> list:
+def reasons(email: dict[str, str]) -> list[tuple[str, int]]:
     """Which rules fire for this email, as a list of (rule, points), in THIS order (each rule at most once):
 
     ("brand_spoof", 3)  from_name mentions a brand (case-insensitive) but the sender domain isn't that brand's domain
@@ -65,13 +65,13 @@ def reasons(email: dict) -> list:
     raise NotImplementedError("FILLMEIN")
 
 
-def score(email: dict) -> int:
+def score(email: dict[str, str]) -> int:
     """Sum of the points of reasons(email)."""
     # FILLMEIN
     raise NotImplementedError("FILLMEIN")
 
 
-def evaluate(emails: list, threshold: int) -> dict:
+def evaluate(emails: list[dict[str, str]], threshold: int) -> dict[str, float]:
     """Flag an email as phish when score >= threshold, compare with its label:
 
     {"tp": flagged + really phish, "fp": flagged but ham, "fn": missed phish, "tn": correctly passed ham,
@@ -82,7 +82,7 @@ def evaluate(emails: list, threshold: int) -> dict:
     raise NotImplementedError("FILLMEIN")
 
 
-def main():
+def main() -> None:
     with open(HERE / "emails.csv", newline="", encoding="utf-8") as f:
         emails = list(csv.DictReader(f))
     print("threshold  precision  recall  accuracy")

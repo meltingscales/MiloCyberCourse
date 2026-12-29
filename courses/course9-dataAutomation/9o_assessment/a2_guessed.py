@@ -27,17 +27,17 @@ PATTERN = re.compile(r"\[(?P<time>[^\]]+)\] login user=(?P<user>\w+) ip=(?P<ip>\
 TIME_FORMAT = "%d/%b/%Y %H:%M:%S %z"
 
 
-def parse(line):
+def parse(line: str) -> dict | None:
     """{"time": a datetime in UTC, "user": str, "ip": str, "result": str}, or None for a line that doesn't fit PATTERN."""
     raise NotImplementedError("FILLMEIN")
 
 
-def load(path):
+def load(path: Path) -> list[dict]:
     """parse() every line of the file, and keep only what isn't None."""
     raise NotImplementedError("FILLMEIN")
 
 
-def guessed(events, limit):
+def guessed(events: list[dict], limit: int) -> list[tuple[str, int, float]]:
     """[(user, failures in a row, minutes), ...] for each success after at least `limit` failures in a row for the same user.
 
     minutes: from the FIRST of these failures to the success, rounded to 1 decimal. In the order of the successes.
@@ -46,7 +46,7 @@ def guessed(events, limit):
     raise NotImplementedError("FILLMEIN")
 
 
-def main():
+def main() -> None:
     events = load(HERE / "a2_logins.log")
     print(len(events), "events, the first one at", f"{events[0]['time']:%Y-%m-%d %H:%M:%S} UTC")
     for limit in (3, 5):

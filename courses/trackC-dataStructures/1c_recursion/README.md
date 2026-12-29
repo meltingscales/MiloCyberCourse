@@ -50,7 +50,7 @@ In words: `photos` holds a file and two folders. `holiday` holds a file and anot
 * The **step**: do a small part yourself, and let a call of the same function do the rest. The rest has to be *smaller*.
 
 ```python
-def add_up(n):              # n + (n - 1) + ... + 1
+def add_up(n: int) -> int:  # n + (n - 1) + ... + 1
     if n == 0:              # the base case
         return 0
     return n + add_up(n - 1)    # the step
@@ -68,7 +68,7 @@ When you write such a function, you don't have to think through all of the level
 **4. Things in things.** When a list can hold lists, you do two things: a loop over the parts, and a call for each part.
 
 ```python
-def count_words(thing):
+def count_words(thing: str | list) -> int:
     if not isinstance(thing, list):     # a word, not a list
         return 1
     count = 0
@@ -79,8 +79,9 @@ def count_words(thing):
 
 In words: `isinstance(thing, list)` asks "is this a list?", and answers True or False. The result of each call has to go *somewhere*, here into `count`. A call whose result nobody uses does its work for nothing.
 You need no special case for an empty list: the loop doesn't run, and 0 comes back.
+The hint `str | list` means: a text or a list. It doesn't say what's in the list, because that can be both again.
 
-**5. Handing something down.** Sometimes a call has to know where it is, for example the path up to here. Then give the function one more parameter, with a default value for the start: `def show(folder, path="")`. One level down, you call it with a longer path. (`path + name + "/"`: this is 1c again, the course's lesson about paths.)
+**5. Handing something down.** Sometimes a call has to know where it is, for example the path up to here. Then give the function one more parameter, with a default value for the start: `def show(folder: dict, path: str = "") -> None`. One level down, you call it with a longer path. (`path + name + "/"`: this is 1c again, the course's lesson about paths.)
 Two tools for the exercise: `name.endswith(".log")` asks how a text ends. `found.extend(others)` puts each value of the list `others` at the end of `found`. `append` would put the whole list in as *one* value.
 
 ## Demo
@@ -119,7 +120,7 @@ More functions that call themselves. Read the first one even if you skip the oth
 **1. Before the call, or after it?** Two lines print, and the call stands in between:
 
 ```python
-def dive(meters):
+def dive(meters: int) -> None:
     if meters == 0:
         print("on the ground")
         return
@@ -145,7 +146,7 @@ What stands *before* the call happens on the way down. What stands *behind* it h
 **2. A base case that you jump over.** This function counts down in steps of 2:
 
 ```python
-def hops(n):
+def hops(n: int) -> int:
     if n == 0:
         return 0
     return 1 + hops(n - 2)
@@ -169,7 +170,7 @@ There is a base case, and the rest does get smaller. But from 7 it goes 5, 3, 1,
 ```python
 calls = {"ada": ["ben", "cleo"], "ben": ["dan"], "cleo": ["eve", "finn"]}
 
-def reached(person):
+def reached(person: str) -> int:
     count = 1
     for other in calls.get(person, []):
         count += reached(other)
@@ -192,7 +193,7 @@ print(reached("dan"))
 **4. Now you.** What does this give for 4070? And what does the function find out about a number?
 
 ```python
-def f(n):
+def f(n: int) -> int:
     if n < 10:
         return 1
     return 1 + f(n // 10)
@@ -208,7 +209,7 @@ print(f(4070))
 
 ## Your turn
 
-Write the three functions in [`folders.py`](folders.py). A folder is a dictionary there, and a file is a number. `folder.items()` gives you each name together with what it leads to.
+Write the three functions in [`folders.py`](folders.py). A folder is a dictionary there, and a file is a number. The hint `dict[str, int | dict]` says so: the keys are texts, and behind each one is a number or another dictionary. `folder.items()` gives you each name together with what it leads to.
 
 Start with `total_size`: it's built like `count_words`. For `depth`, ask: what's the deepest one of the folders inside, and what if there are none? `find_files` needs part 5.
 

@@ -1,29 +1,30 @@
 """9e guided practice: codes on stickers. Fill in the four functions, then run it:  py guided.py"""
 import math
+from collections.abc import Callable
 
 
-def has_digit(text):
+def has_digit(text: str) -> bool:
     """True if at least one character is a digit."""
     raise NotImplementedError("FILLMEIN")
 
 
-def letters_only(text):
+def letters_only(text: str) -> str:
     """Lowercase, and only a to z: "Bike-Shop 7" becomes "bikeshop". Use "".join(...), it glues pieces together."""
     raise NotImplementedError("FILLMEIN")
 
 
-def pin_bits(digits):
+def pin_bits(digits: int) -> float:
     """The bits of a PIN with this many digits (a pool of 10), rounded to 1 decimal."""
     raise NotImplementedError("FILLMEIN")
 
 
-def variants(word):
+def variants(word: str) -> set[str]:
     """A set: the word itself, and the word with each of the endings 0, 00 and ? behind it."""
     raise NotImplementedError("FILLMEIN")
 
 
 # ---------------- the checks: nothing to change below this line ----------------
-def check(name, call, expected):
+def check(name: str, call: Callable, expected: object) -> None:
     try:
         got = call()
     except NotImplementedError:

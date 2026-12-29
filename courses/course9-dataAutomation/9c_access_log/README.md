@@ -209,7 +209,7 @@ print(per_hour["04.05. 11 h"])
 
 [`access.log`](access.log) is one day of a small website: 3,033 lines. Open it and scroll for a minute. Would you find the attackers by eye?
 
-Fill in [`attackers.py`](attackers.py). The pattern is ready, and each function has its rules in the text under its name:
+Fill in [`attackers.py`](attackers.py). The pattern is ready, and each function has its rules in the text under its name. (Two new type hints: `Counter[str]` counts texts. `str | int` is a text or a whole number, because the status is a number, and the address isn't.)
 
 * **First sitting:** `parse_line` and `load_log`.
 * **Second sitting:** `top`, `scanners`, `per_minute` and `brute_forcers`.

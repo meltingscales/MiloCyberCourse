@@ -23,38 +23,38 @@ Recursion makes trees much easier: a tree is a node plus two smaller trees.
 class Node:
     """GIVEN, don't edit (the grader swaps in a version that counts .left/.right reads)."""
 
-    def __init__(self, key):
+    def __init__(self, key: int) -> None:
         self.key = key
-        self.left = None
-        self.right = None
+        self.left: "Node | None" = None
+        self.right: "Node | None" = None
 
 
 class BST:
-    def __init__(self):
-        self.root = None
+    def __init__(self) -> None:
+        self.root: Node | None = None
         self._size = 0
 
     def __len__(self) -> int:
         return self._size
 
-    def insert(self, key) -> bool:
+    def insert(self, key: int) -> bool:
         # FILLMEIN
         raise NotImplementedError("FILLMEIN")
 
-    def contains(self, key) -> bool:
+    def contains(self, key: int) -> bool:
         # FILLMEIN
         raise NotImplementedError("FILLMEIN")
 
-    def min(self):
+    def min(self) -> int:
         """Smallest key. ValueError if empty."""
         # FILLMEIN
         raise NotImplementedError("FILLMEIN")
 
-    def max(self):
+    def max(self) -> int:
         # FILLMEIN
         raise NotImplementedError("FILLMEIN")
 
-    def inorder(self) -> list:
+    def inorder(self) -> list[int]:
         """All keys in sorted order (left subtree, node, right subtree)."""
         # FILLMEIN
         raise NotImplementedError("FILLMEIN")
@@ -63,7 +63,7 @@ class BST:
         # FILLMEIN
         raise NotImplementedError("FILLMEIN")
 
-    def remove(self, key) -> bool:
+    def remove(self, key: int) -> bool:
         """Remove key if present; return True if it was removed. Cases: leaf, one child, two children."""
         # FILLMEIN
         raise NotImplementedError("FILLMEIN")

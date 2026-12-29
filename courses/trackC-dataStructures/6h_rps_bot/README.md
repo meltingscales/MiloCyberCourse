@@ -149,7 +149,7 @@ Ann was right on day 2 and day 6: two times. Bob was right on day 2, day 4 and d
 
 ## Your turn
 
-Write `move` of the class `Bot` in [`rps_bot.py`](rps_bot.py). Right now it plays at random. In `__init__`, you can set up what it should remember. A new `Bot` is made for each match.
+Write `move` of the class `Bot` in [`rps_bot.py`](rps_bot.py). Right now it plays at random. In `__init__`, you can set up what it should remember. A new `Bot` is made for each match. `Player` isn't a bot. It's only there for the type hints of `play`, and says: everything that has such a `move` can play.
 
 You have two ways to test it:
 

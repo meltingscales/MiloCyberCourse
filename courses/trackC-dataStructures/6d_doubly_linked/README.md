@@ -83,10 +83,10 @@ More stations. Read what you like, and draw both arrows each time.
 
 ```python
 class Station:
-    def __init__(self, name):
+    def __init__(self, name: str) -> None:
         self.name = name
-        self.prev = None
-        self.next = None
+        self.prev: "Caller | None" = None
+        self.next: "Caller | None" = None
 
 zoo, beach = Station("Zoo"), Station("Beach")
 zoo.next = beach
@@ -105,12 +105,12 @@ Forwards, everything looks fine. Beach thinks that it's the first station, becau
 
 ```python
 class Caller:
-    def __init__(self, name):
+    def __init__(self, name: str) -> None:
         self.name = name
-        self.prev = None
-        self.next = None
+        self.prev: "Caller | None" = None
+        self.next: "Caller | None" = None
 
-def connect(left, right):
+def connect(left: Caller, right: Caller) -> None:
     left.next = right
     right.prev = left
 

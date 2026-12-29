@@ -16,13 +16,13 @@ MESSY = [
 
 
 # One small function per column. Each gives back a clean value, or None.
-def clean_device(text):
+def clean_device(text: str) -> str:
     words = text.split()
     print("   split:", words)
     return " ".join(word.capitalize() for word in words)
 
 
-def clean_bought(text):
+def clean_bought(text: str) -> str | None:
     for fmt in ("%Y-%m-%d", "%d.%m.%Y", "%d %b %Y"):
         try:
             return datetime.strptime(text, fmt).strftime("%Y-%m-%d")
@@ -31,7 +31,7 @@ def clean_bought(text):
     return None                 # none of them fits
 
 
-def clean_ram(text):
+def clean_ram(text: str) -> int | None:
     try:
         size = int(text)
     except ValueError:

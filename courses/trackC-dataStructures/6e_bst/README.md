@@ -45,7 +45,7 @@ You **insert** in the same way: walk down as if you were searching. Where the wa
 **4. The whole tree: recursion.** A tree is a node with two smaller trees below it, and each of them may be empty. So a function on a tree nearly always looks like this:
 
 ```python
-def count(node):
+def count(node: Node | None) -> int:
     if node is None:            # the empty tree: the base case
         return 0
     return 1 + count(node.left) + count(node.right)
@@ -53,7 +53,7 @@ def count(node):
 
 In words: "me, and what my left side says, and what my right side says". For the *height* you don't add the two sides, you take the bigger one (`max(a, b)`): the way down only goes through one of them.
 For all keys **in order**: first everything on the left, then the node itself, then everything on the right. The rule from part 2 makes sure that this comes out sorted.
-The methods in the exercise have no parameter `node`. So write a helper: `def _height(self, node):`, and let `height` call it with `self.root`.
+The methods in the exercise have no parameter `node`. So write a helper: `def _height(self, node: Node | None) -> int:`, and let `height` call it with `self.root`.
 
 **5. Removing a node** has three cases:
 
@@ -143,7 +143,7 @@ First 4, the one in the middle. Then 2 and 6, and then 1, 3, 5 and 7. It's the h
 
 ## Your turn
 
-Finish the class `BST` in [`bst.py`](bst.py). Go in this order: `insert`, `contains`, `min`, `max` (loops are enough), then `inorder` and `height` (recursion), and `remove` at the very end.
+Finish the class `BST` in [`bst.py`](bst.py). Go in this order: `insert`, `contains`, `min`, `max` (loops are enough), then `inorder` and `height` (recursion), and `remove` at the very end. The hints say `key: int`, because we use numbers here. Python doesn't check them, so a tree with texts works too.
 
 `min` and `max` of an empty tree have to `raise ValueError(...)`. `py bst.py` calls everything, so it only works at the end. Before that, try your methods with a few lines of your own.
 

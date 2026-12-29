@@ -185,7 +185,7 @@ It says what happened, what we don't know, who does what, and what it means for 
 
 ## Your turn
 
-Everything is in [`report.py`](report.py). It's long, but the functions are small, and each one says exactly what it gives back. Look into the data first: [`logins.csv`](logins.csv), [`checked.csv`](checked.csv), [`computers.csv`](computers.csv), [`mails.csv`](mails.csv).
+Everything is in [`report.py`](report.py). It's long, but the functions are small, and each one says exactly what it gives back. `Table`, in the type hints, is only a short name for `list[dict[str, str]]`: it's written down once at the top, and then used like any other hint. Look into the data first: [`logins.csv`](logins.csv), [`checked.csv`](checked.csv), [`computers.csv`](computers.csv), [`mails.csv`](mails.csv).
 
 | Sitting | What you write | What passes then |
 |---|---|---|

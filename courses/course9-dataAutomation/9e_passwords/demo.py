@@ -15,7 +15,7 @@ print("True + True + False =", True + True + False)
 
 
 # Part 2: how many possibilities, written as bits
-def pool(text):
+def pool(text: str) -> int:
     size = 0
     if any(c.islower() for c in text):
         size += 26

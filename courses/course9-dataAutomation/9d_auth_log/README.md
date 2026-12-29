@@ -95,7 +95,7 @@ These are extra, and all about order and time. Read the first one in any case if
 ```python
 from collections import Counter
 
-def story(events):
+def story(events: list[tuple[str, str]]) -> None:
     wrong = Counter()
     for user, result in events:
         if result == "x":

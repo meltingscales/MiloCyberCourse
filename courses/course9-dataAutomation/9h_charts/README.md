@@ -159,7 +159,7 @@ Nobody wrote a wrong number, and still the picture tells a wrong story. With bar
 In [`charts.py`](charts.py) you draw two pictures of data that you know: the grades from 9b, and the attacks from 9c. The program reads the files in *those* folders, so leave them where they are.
 
 1. The two functions for the data: `grades_over_time` (groups again, each one sorted by date) and `failed_logins_per_hour` (24 places; the pattern is ready, and it's a `search`).
-2. The two functions that draw. Return `fig` at the end, because the grader looks at the data inside it.
+2. The two functions that draw. Return `fig` at the end, because the grader looks at the data inside it. (That's the `plt.Figure` in the type hint.)
 
 Run `py charts.py`, and **look at both pictures**. Can you read all the labels? At what time was the attack? Then check: `py check.py 9h`.
 
