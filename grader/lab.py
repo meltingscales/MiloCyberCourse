@@ -64,6 +64,7 @@ _NEEDS_ITS_LESSON = re.compile("|".join([
 # Questions about a lesson's own story that the rule above can't see. {lesson: question names, or * for all}
 # `python3 grader/lab.py` lists the questions in use: read the new ones there after writing a quiz, and add a line here when one needs its lesson.
 _STORY = {
+    "2m": {"q7", "q9"}, "4b": {"q5"}, "4e": {"q5"}, "4f": {"q2", "q3"}, "4h": {"q5"}, "5w": {"q6"}, "9m": {"fact", "next_step"}, "C6g": {"q3", "q4"}, "E18": {"q4"},
     "2j": {"*"}, "3j": {"q7"}, "3l": {"q3", "q4", "q5"}, "3m": {"*"}, "6l": {"*"}, "7e": {"q8"}, "7f": {"*"}, "7g": {"*"}, "7i": {"*"}, "7j": {"q7"},
     "7k": {"*"}, "8j": {"q3"}, "8n": {"*"}, "A2h": {"q4"}, "B3e": {"q2", "q5", "q6"}, "E4": {"q6"}, "E10": {"q3", "q7"}, "F5": {"q3"},
 }
