@@ -952,95 +952,140 @@ id = "course9"
 folder = "course9-dataAutomation"
 title = "Data and security automation"
 group = "core"
-status = "planned"
+status = "ready"
 requires = ["course5", "course8"]
 
   [[course.item]]
   id = "9a"
-  title = "Apples: a CSV and some statistics"
+  title = "Reading a CSV, and some statistics"
+  minutes = [45, 75]
   was = ["p4a"]
+  recalls = ["5n", "5f", "8c"]
+  certs = []
 
   [[course.item]]
   id = "9b"
   title = "Grades: average and rank"
   requires = ["9a"]
+  minutes = [40, 70]
   was = ["p4b"]
+  recalls = ["9a", "5n", "7g"]
+  certs = ["sec 4.8 R", "cc 5.2 R"]
 
   [[course.item]]
   id = "9c"
   title = "Who's attacking my server? (web access log)"
   requires = ["9b"]
+  minutes = [90, 150]
   was = ["p4c"]
+  recalls = ["9b", "9a", "2f"]
+  certs = ["net 1.4 R", "sec 2.5 P", "sec 4.4 IP", "sec 4.8 IP", "cc 5.2 IP"]
 
   [[course.item]]
   id = "9d"
   title = "The SSH break-in detector (auth.log)"
   requires = ["9c"]
+  minutes = [60, 100]
   was = ["p4d"]
+  recalls = ["9c", "8k", "5o"]
+  certs = ["sec 2.5 P", "sec 4.7 P", "sec 4.8 PR", "cc 5.2 PR"]
 
   [[course.item]]
   id = "9e"
   title = "Leaked passwords"
   requires = ["9d"]
+  minutes = [75, 120]
   was = ["p4e"]
+  recalls = ["9d", "7c", "3g"]
+  certs = ["sec 2.5 I", "sec 4.5 IPR", "cc 2.3 IPR"]
 
   [[course.item]]
   id = "9f"
   title = "Spot the fraud with Benford's law"
   requires = ["9e"]
+  minutes = [50, 80]
   was = ["p4f"]
+  recalls = ["9e", "9c", "3j"]
+  certs = ["sec 4.4 IPR"]
 
   [[course.item]]
   id = "9g"
   title = "pandas"
   requires = ["9f"]
+  minutes = [75, 120]
   was = ["p4g"]
+  recalls = ["9b", "9f", "5q"]
+  certs = []
 
   [[course.item]]
   id = "9h"
   title = "Charts"
   requires = ["9g"]
+  minutes = [50, 90]
   was = ["p4h"]
+  recalls = ["9g", "9c", "8j"]
+  certs = []
 
   [[course.item]]
   id = "9i"
   title = "Real Excel files"
   requires = ["9h"]
+  minutes = [60, 100]
   was = ["p4i"]
+  recalls = ["9h", "9a", "7b"]
+  certs = ["sec 2.3 R", "cc 2.3 R"]
 
   [[course.item]]
   id = "9j"
   title = "Cleaning up messy data"
   requires = ["9i"]
+  minutes = [60, 95]
   was = ["p4j"]
+  recalls = ["9i", "9d", "5p"]
+  certs = []
 
   [[course.item]]
   id = "9k"
   title = "Your own data"
   requires = ["9j"]
+  minutes = [45, 75]
   optional = true
   was = ["p4k"]
+  recalls = ["9j", "9h", "6j"]
+  certs = ["sec 2.4 R"]
 
   [[course.item]]
   id = "9l"
   title = "Phishing triage"
   requires = ["9j"]
+  minutes = [75, 120]
   was = ["p4l"]
+  recalls = ["9j", "7a", "9f"]
+  certs = ["sec 2.3 PR", "sec 4.4 IPR", "cc 2.3 PR"]
 
   [[course.item]]
   id = "9m"
   title = "An incident timeline from three logs"
   requires = ["9l"]
+  minutes = [90, 150]
+  recalls = ["9l", "9d", "7j", "8n"]
+  certs = ["sec 4.4 R", "sec 4.7 PR", "sec 4.8 IPR", "cc 5.2 P", "cc 5.3 PR"]
 
   [[course.item]]
   id = "9n"
   title = "Project: the monthly security report"
   requires = ["9m"]
+  minutes = [120, 240]
+  recalls = ["9m", "9d", "9i", "7i"]
+  certs = ["sec 2.1 R", "sec 4.3 PR", "sec 4.4 IP", "sec 4.8 PR", "cc 5.2 IPR", "cc 5.4 R"]
 
   [[course.item]]
   id = "9o"
   title = "The assessment"
   requires = ["9n"]
+  minutes = [90, 150]
+  recalls = ["9n", "9m", "9j", "5x"]
+  certs = ["sec 2.5 A", "sec 4.4 RA", "sec 4.5 A", "sec 4.7 A", "sec 4.8 RA", "cc 2.3 A", "cc 5.2 RA", "cc 5.3 A"]
 
 # ---------------------------------------------------------------- parked (being split into the path)
 

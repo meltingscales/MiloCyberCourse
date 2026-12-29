@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 784 254" width="784" height="254" font-family="Consolas, Menlo, monospace" font-size="15" role="img" aria-labelledby="t d">
+  <title id="t">Each source gets its own loader, and all of them give the same shape</title>
+  <desc id="d">A camera with a slow clock in UTC and a scanner with local time. Each has a loader that corrects its time. Both loaders give events with a time in UTC and a source.</desc>
+  <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker></defs>
+  <rect width="784" height="254" rx="8" fill="#ffffff"/>
+  <text x="24" y="30" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">as written</text>
+  <text x="262" y="30" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">the loader corrects</text>
+  <text x="500" y="30" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">one shape</text>
+  <rect x="24" y="46" width="180" height="68" rx="6" fill="#eef4fa" stroke="#c3d0dc"/>
+  <text x="36" y="68" text-anchor="start" fill="#16232f" font-size="14" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">camera</text>
+  <text x="36" y="88" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">15:21:05</text>
+  <text x="36" y="106" text-anchor="start" fill="#5a6975" font-size="13" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">UTC, 2 min slow</text>
+  <path d="M208 80 L256 80" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#head)"/>
+  <rect x="262" y="46" width="180" height="68" rx="6" fill="#fdf3ec" stroke="#e6b89c"/>
+  <text x="352" y="76" text-anchor="middle" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">+ 2 minutes</text>
+  <text x="352" y="98" text-anchor="middle" fill="#b3400e" font-size="14" xml:space="preserve">load_camera</text>
+  <path d="M446 80 L494 80" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#head)"/>
+  <rect x="500" y="46" width="260" height="68" rx="6" fill="#eaf5ee" stroke="#a9d3b9"/>
+  <text x="512" y="74" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">{&quot;time&quot;: 15:23:05 UTC,</text>
+  <text x="512" y="98" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve"> &quot;source&quot;: &quot;camera&quot;, ...}</text>
+  <rect x="24" y="130" width="180" height="68" rx="6" fill="#eef4fa" stroke="#c3d0dc"/>
+  <text x="36" y="152" text-anchor="start" fill="#16232f" font-size="14" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">scanner</text>
+  <text x="36" y="172" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">16:19</text>
+  <text x="36" y="190" text-anchor="start" fill="#5a6975" font-size="13" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">UTC + 1 hour</text>
+  <path d="M208 164 L256 164" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#head)"/>
+  <rect x="262" y="130" width="180" height="68" rx="6" fill="#fdf3ec" stroke="#e6b89c"/>
+  <text x="352" y="160" text-anchor="middle" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">- 1 hour</text>
+  <text x="352" y="182" text-anchor="middle" fill="#b3400e" font-size="14" xml:space="preserve">load_scanner</text>
+  <path d="M446 164 L494 164" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#head)"/>
+  <rect x="500" y="130" width="260" height="68" rx="6" fill="#eaf5ee" stroke="#a9d3b9"/>
+  <text x="512" y="158" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">{&quot;time&quot;: 15:19:00 UTC,</text>
+  <text x="512" y="182" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve"> &quot;source&quot;: &quot;scanner&quot;, ...}</text>
+  <text x="24" y="236" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">After that, one sort is enough: the parcel arrives, and four minutes later there&#x27;s a person with a box.</text>
+</svg>

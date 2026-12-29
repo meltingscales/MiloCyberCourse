@@ -1,9 +1,11 @@
 import csv
 import random
+import shutil
+from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from helpers import both, last_line, learner, reference, run_py
+from helpers import both, check_answers, check_assessment, either, has_fillmein, last_line, learner, read_text_any, reference, run_py
 
 C = "course9-dataAutomation"
 P = "courses/course9-dataAutomation"
@@ -13,7 +15,7 @@ GRADES_CSV = f"{P}/9b_grades/grades.csv"
 APPLES_CSV = f"{P}/9a_apples/apples.csv"
 
 
-@pytest.mark.item(C, "9a", "apple stats (freebie)", files=[STATS, APPLES_CSV])
+@pytest.mark.item(C, "9a", "apple stats (a finished example)", files=[STATS, APPLES_CSV])
 def test_9a_stats():
     expected = run_py(reference(STATS)).stdout
     proc = run_py(learner(STATS))
@@ -611,3 +613,281 @@ def test_9l_evaluate(seed):
 @pytest.mark.item(C, "9l", "phishing.py output", files=[PHISHING])
 def test_9l_main():
     check_main(PHISHING)
+
+
+# ---------- the quick quizzes ----------
+LESSONS = ["9a_apples", "9b_grades", "9c_access_log", "9d_auth_log", "9e_passwords", "9f_benford", "9g_pandas", "9h_charts", "9i_excel",
+           "9j_cleanup", "9k_my_data", "9l_phishing", "9m_timeline", "9n_monthly_report"]
+
+
+@pytest.mark.parametrize("rel", [
+    pytest.param(f"{P}/{lesson}/quiz.txt", id=lesson[:2], marks=pytest.mark.item(C, f"{lesson[:2]}", "quick quiz", files=[f"{P}/{lesson}/quiz.txt"]))
+    for lesson in LESSONS])
+def test_9_quiz(note, rel):
+    note(f"{check_answers(rel)} answers correct")
+
+
+# ---------- 9m: the incident timeline ----------
+TIMELINE = f"{P}/9m_timeline/timeline.py"
+LOGS_9M = [f"{P}/9m_timeline/{name}" for name in ("vpn.log", "fileserver.log", "door.csv")]
+
+
+def show(value):
+    """A value for a message, with short times: 2026-12-03 05:14:31+00:00 instead of datetime.datetime(2026, 12, ...)."""
+    if isinstance(value, dict):
+        return "{" + ", ".join(f"{k}: {show(v)}" for k, v in value.items()) + "}"
+    return str(value) if isinstance(value, datetime) else repr(value)
+
+
+def same(got, expected, what):
+    """Compare lists entry by entry, so that the message names the first difference."""
+    assert isinstance(got, list), f"{what} should give back a list, got {type(got).__name__}"
+    for i, (g, e) in enumerate(zip(got, expected)):
+        assert g == e, f"{what}: number {i + 1} should be {show(e)}, got {show(g)}"
+    assert len(got) == len(expected), f"{what} should have {len(expected)} entries, got {len(got)}"
+
+
+@pytest.mark.item(C, "9m", "to_utc", files=[TIMELINE])
+def test_9m_to_utc():
+    mine, ref = both(TIMELINE)
+    for args, kwargs in [(("2026-12-03T05:09:12Z", "%Y-%m-%dT%H:%M:%S%z"), {}), (("2026-07-01T00:30:00+0200", "%Y-%m-%dT%H:%M:%S%z"), {}),
+                         (("03/Dec/2026:06:20:31 +0100", "%d/%b/%Y:%H:%M:%S %z"), {"minutes_fast": 6}), (("03.12.2026 07:42:10", "%d.%m.%Y %H:%M:%S"), {"offset_hours": 1}),
+                         (("03.12.2026 07:42:10", "%d.%m.%Y %H:%M:%S"), {}), (("31.12.2026 21:00:00", "%d.%m.%Y %H:%M:%S"), {"offset_hours": -5, "minutes_fast": -3})]:
+        got, expected = mine.to_utc(*args, **kwargs), ref.to_utc(*args, **kwargs)
+        call = f"to_utc({args[0]!r}, ..." + "".join(f", {k}={v}" for k, v in kwargs.items()) + ")"
+        assert isinstance(got, datetime), f"{call} should give back a datetime, got {got!r}"
+        assert got.tzinfo is not None, f"{call} gave a time without a time zone"
+        assert got == expected, f"{call} should be {expected}, got {got}"
+        assert got.utcoffset() == timedelta(0), f"{call} is the right moment, but not written in UTC: use .astimezone(timezone.utc)"
+
+
+@pytest.mark.item(C, "9m", "the three loaders", files=[TIMELINE, *LOGS_9M])
+def test_9m_loaders(tmp_path):
+    mine, ref = both(TIMELINE)
+    (tmp_path / "vpn.log").write_text("nothing here\n2026-12-04T22:59:59Z LOGOUT ok account=lea from=192.0.2.9\n2026-12-04T23:0\n", encoding="utf-8")
+    (tmp_path / "fileserver.log").write_text("[04/Dec/2026:00:03:00 +0100] lea DELETE a.txt\n[04/Dec/2026 oh no\n", encoding="utf-8")
+    (tmp_path / "door.csv").write_text("time,person,door,direction\n04.12.2026 00:30:00,Lea,side door,out\n4 Dec,Lea,side door,in\n", encoding="utf-8")
+    for name, rel in zip(("load_vpn", "load_files", "load_door"), LOGS_9M):
+        for path in (reference(rel), tmp_path / rel.rsplit("/", 1)[1]):
+            same(getattr(mine, name)(path), getattr(ref, name)(path), f"{name}({path.name})")
+
+
+@pytest.mark.item(C, "9m", "merge and around", files=[TIMELINE])
+def test_9m_merge():
+    mine, ref = both(TIMELINE)
+    at = lambda minute, source: {"time": datetime(2026, 12, 3, 5, minute, tzinfo=timezone.utc), "source": source, "who": "x", "what": "y"}
+    lists = [[at(9, "vpn"), at(3, "vpn")], [], [at(9, "door"), at(1, "door"), at(20, "door")], [at(9, "files")]]
+    events = ref.merge(lists)
+    same(mine.merge(lists), events, "merge()")
+    for minute, minutes in ((9, 0), (9, 6), (9, 8), (9, 11), (40, 5)):
+        when = datetime(2026, 12, 3, 5, minute, tzinfo=timezone.utc)
+        same(mine.around(events, when, minutes), ref.around(events, when, minutes), f"around(..., {when:%H:%M}, {minutes})")
+
+
+@pytest.mark.item(C, "9m", "timeline.py output", files=[TIMELINE, *LOGS_9M])
+def test_9m_output():
+    compare_output(TIMELINE)
+
+
+@pytest.mark.item(C, "9m", "the case", files=[f"{P}/9m_timeline/case.txt"])
+def test_9m_case(note):
+    note(f"{check_answers(f'{P}/9m_timeline/case.txt')} answers correct")
+
+
+def compare_output(rel):
+    expected, proc = run_py(reference(rel)).stdout, run_py(learner(rel))
+    name = rel.rsplit("/", 1)[1]
+    assert proc.returncode == 0, f"{name} crashed: {last_line(proc.stderr)}"
+    for got, want in zip(proc.stdout.splitlines(), expected.splitlines()):
+        assert got.rstrip() == want.rstrip(), f"{name} should print {want!r}, but printed {got!r}"
+    assert proc.stdout.split() == expected.split(), f"{name} printed {len(proc.stdout.splitlines())} lines instead of {len(expected.splitlines())}"
+
+
+# ---------- 9n: the monthly report ----------
+REPORT = f"{P}/9n_monthly_report/report.py"
+WORDS_9N = f"{P}/9n_monthly_report/words.txt"
+DATA_9N = [f"{P}/9n_monthly_report/{name}" for name in ("logins.csv", "checked.csv", "computers.csv", "mails.csv")]
+HEADINGS = ["Summary", "Alarms", "False alarms", "Choosing the limit", "Updates", "Reported mails", "What to do", "What we don't know"]
+
+
+def read(rel):
+    with open(reference(rel), newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def small_logins():
+    """Handmade: a success before, during and after the failures, midnight in the middle, two addresses, a strange name."""
+    rows, clock = [], datetime(2026, 11, 3, 23, 30)
+
+    def add(account, address, result, count=1):
+        nonlocal clock
+        for _ in range(count):
+            clock += timedelta(minutes=1)
+            rows.append({"time": f"{clock:%Y-%m-%d %H:%M:%S}", "account": account, "address": address, "result": result})
+    add("ada", "192.0.2.5", "ok"); add("ada", "192.0.2.5", "fail", 4); add("ada", "192.0.2.5", "ok"); add("ben", "203.0.113.5", "fail", 3)
+    add("cleo", "203.0.113.5", "fail", 2); add("ben", "203.0.113.5", "ok"); add("ben", "203.0.113.5", "fail", 30); add("+dan", "203.0.113.5", "fail", 2)
+    add("cleo", "203.0.113.5", "ok", 2); add("ada", "192.0.2.5", "ok"); add("eve", "198.51.100.5", "fail", 5)
+    return rows
+
+
+SMALL_CHECKED = [{"day": "2026-11-04", "address": "192.0.2.5", "result": "harmless", "reason": "wrong day"},
+                 {"day": "2026-11-03", "address": "203.0.113.5", "result": "harmless", "reason": "-a test"},
+                 {"day": "2026-11-04", "address": "198.51.100.5", "result": "attack", "reason": "=unknown"}]
+
+
+@pytest.mark.item(C, "9n", "the rule", files=[REPORT, *DATA_9N])
+def test_9n_rule():
+    mine, ref = both(REPORT)
+    for logins, limits, where in ((small_logins(), (1, 3, 5, 6, 99), "a small test list"), (read(DATA_9N[0]), (5, 10, 60), "logins.csv")):
+        for limit in limits:
+            same(mine.login_alarms(logins, limit), ref.login_alarms(logins, limit), f"login_alarms({where}, {limit})")
+    alarm = lambda day, address, got_in: {"day": day, "address": address, "failed": 9, "accounts": ["ada"], "got_in": got_in}
+    for a in [alarm("2026-11-03", "203.0.113.5", ["ada"]), alarm("2026-11-04", "203.0.113.5", ["ada"]), alarm("2026-11-04", "203.0.113.5", []),
+              alarm("2026-11-04", "198.51.100.5", []), alarm("2026-11-04", "198.51.100.5", ["ada"]), alarm("2026-11-03", "192.0.2.5", [])]:
+        got, expected = mine.judge(a, SMALL_CHECKED), ref.judge(a, SMALL_CHECKED)
+        assert got == expected, f"judge() for {a['day']} {a['address']} with got_in={a['got_in']} should be {expected}, got {got!r}"
+
+
+@pytest.mark.item(C, "9n", "the numbers", files=[REPORT, *DATA_9N])
+def test_9n_numbers():
+    mine, ref = both(REPORT)
+    checked = read(DATA_9N[1])
+    same(mine.compare_limits(read(DATA_9N[0]), checked, [5, 10, 20, 50]), ref.compare_limits(read(DATA_9N[0]), checked, [5, 10, 20, 50]), "compare_limits()")
+    same(mine.compare_limits(small_logins(), SMALL_CHECKED, [1, 5]), ref.compare_limits(small_logins(), SMALL_CHECKED, [1, 5]), "compare_limits(a small test list)")
+    computers = [{"computer": c, "owner": o, "last_update": d} for c, o, d in (("B", "x", "2026-01-10"), ("A", "y", "2026-01-10"), ("C", "z", "2026-02-01"), ("D", "z", "2026-01-31"), ("E", "x", "2025-12-31"))]
+    for rows, today, days in ((read(DATA_9N[2]), datetime(2026, 12, 1), 30), (computers, datetime(2026, 3, 3), 30), (computers, datetime(2026, 3, 3), 400)):
+        same(mine.old_computers(rows, today, days), ref.old_computers(rows, today, days), f"old_computers(..., {days})")
+    for mails in (read(DATA_9N[3]), [{"result": "harmless", "clicked": "yes"}]):
+        assert mine.mail_numbers(mails) == ref.mail_numbers(mails), f"mail_numbers() should be {ref.mail_numbers(mails)}, got {mine.mail_numbers(mails)}"
+
+
+@pytest.mark.item(C, "9n", "alarms.csv", files=[REPORT])
+def test_9n_table(tmp_path):
+    mine, ref = both(REPORT)
+    for text in ("ada", "=1+1", "+49", "-x", "@home", "a=b", ""):
+        assert mine.safe_cell(text) == ref.safe_cell(text), f"safe_cell({text!r}) should be {ref.safe_cell(text)!r}, got {mine.safe_cell(text)!r}"
+    alarms = ref.login_alarms(small_logins(), 2)
+    for module, name in ((mine, "mine.csv"), (ref, "ref.csv")):
+        module.write_alarms(alarms, SMALL_CHECKED, tmp_path / name)
+    got, expected = (list(csv.reader((tmp_path / name).open(newline="", encoding="utf-8"))) for name in ("mine.csv", "ref.csv"))
+    same(got, expected, "the rows of alarms.csv")
+
+
+@pytest.mark.item(C, "9n", "report.md", files=[REPORT, WORDS_9N, *DATA_9N])
+def test_9n_report(tmp_path):
+    mine, ref = both(REPORT)
+    words = ref.read_words(learner(WORDS_9N))
+    for name, least in (("summary", 10), ("to_do", 8), ("unknown", 6)):
+        assert len(words.get(name, "").split()) >= least, f"words.txt: write at least {least} words after {name!r}, all in one line"
+    # the program runs in a copy of the folder, so that the learner's own report.md stays as it is
+    folder = tmp_path / "9n"
+    folder.mkdir()
+    shutil.copy(learner(REPORT), folder)
+    shutil.copy(learner(WORDS_9N), folder)
+    for rel in DATA_9N:
+        shutil.copy(reference(rel), folder)
+    proc = run_py(folder / "report.py")
+    assert proc.returncode == 0, f"report.py crashed: {last_line(proc.stderr)}"
+    for name in ("report.md", "alarms.csv"):
+        assert (folder / name).exists(), f"report.py didn't write {name}"
+    text = read_text_any(folder / "report.md")
+    lines = [line.strip() for line in text.splitlines()]
+    assert lines and lines[0] == "# Security report: November 2026", "the first line of report.md should be: # Security report: November 2026"
+    found = [line[3:].strip() for line in lines if line.startswith("## ")]
+    assert found == HEADINGS, f"the headings of report.md should be {HEADINGS}, got {found}"
+    parts = dict(zip(HEADINGS, ("\n".join(lines).split("\n## ")[1:])))
+
+    def needs(heading, *things):
+        for thing in things:
+            assert str(thing) in parts[heading], f"report.md: {thing!r} should be under '## {heading}'"
+    logins, checked = read(DATA_9N[0]), read(DATA_9N[1])
+    judged = [(a, *ref.judge(a, checked)) for a in ref.login_alarms(logins, mine.LIMIT)]
+    false = [j for j in judged if j[1] == "false alarm"]
+    needs("Summary", words["summary"], len(judged), len(false))
+    for alarm, level, reason in judged:
+        row = lambda heading: [line for line in parts[heading].splitlines() if alarm["day"] in line and alarm["address"] in line]
+        here, there = ("False alarms", "Alarms") if level == "false alarm" else ("Alarms", "False alarms")
+        assert row(here), f"report.md: the alarm of {alarm['day']} from {alarm['address']} should be under '## {here}', in one line"
+        assert not row(there), f"report.md: the alarm of {alarm['day']} from {alarm['address']} belongs under '## {here}', not under '## {there}'"
+        wanted = [reason] if level == "false alarm" else [level, str(alarm["failed"]), *alarm["got_in"]]
+        missing = [w for w in wanted if w not in row(here)[0]]
+        assert not missing, f"report.md, '## {here}': the line of {alarm['day']} should also have {missing[0]!r} in it"
+    firsts = [(min(i for i, line in enumerate(parts["Alarms"].splitlines()) if a["day"] in line and a["address"] in line), level) for a, level, _ in judged if level != "false alarm"]
+    assert [level for _, level in sorted(firsts)] == sorted(level for _, level in firsts), "report.md, '## Alarms': the alarms with the level high come first"
+    for limit, count, wrong in ref.compare_limits(logins, checked, [5, 10, 20, 50]):
+        numbers = [[word for word in line.replace("|", " ").split() if word.isdigit()] for line in parts["Choosing the limit"].splitlines()]
+        assert [str(limit), str(count), str(wrong)] in numbers, f"report.md, '## Choosing the limit': there should be a line with {limit}, {count} and {wrong}"
+    old = ref.old_computers(read(DATA_9N[2]), datetime(2026, 12, 1), 30)
+    for days, computer, owner in old:
+        needs("Updates", computer, owner, days)
+    for row in read(DATA_9N[2]):
+        assert row["computer"] in [o[1] for o in old] or row["computer"] not in parts["Updates"], f"report.md, '## Updates': {row['computer']} isn't old enough for this list"
+    needs("Reported mails", *ref.mail_numbers(read(DATA_9N[3])).values())
+    needs("What to do", words["to_do"])
+    needs("What we don't know", words["unknown"])
+
+
+# ---------- 9o: the assessment ----------
+EXAM = f"{P}/9o_assessment"
+
+
+def reread(lessons, check):
+    """check(rel), with the lessons to reread in front of its message once the learner has written something."""
+    def grade(rel):
+        try:
+            check(rel)
+        except NotImplementedError:
+            pytest.fail(f"{rel.rsplit('/', 1)[1]} isn't finished yet", pytrace=False)
+        except (AssertionError, pytest.fail.Exception) as err:
+            pytest.fail(("" if has_fillmein(rel) else f"Worth rereading: {lessons}. ") + str(err), pytrace=False)
+    return grade
+
+
+def count_and_rank(rel):
+    mine, ref = both(rel)
+    who, rank, many = ("source", "blocked_by_source", "scanners") if "a1_" in rel else ("person", "pages_by_person", "wanderers")
+    same(mine.load(reference(rel).with_suffix(".csv")), ref.load(reference(rel).with_suffix(".csv")), "load()")
+    rng = random.Random(9)
+    rows = [{"source": f"192.0.2.{rng.randint(1, 9)}", "port": rng.randint(1, 9), "action": rng.choice(["allowed", "blocked"])} if who == "source" else
+            {"person": rng.choice("ABCDEFG"), "printer": rng.choice(["P1", "P2", "P3", "P4"]), "pages": rng.randint(1, 4), "state": rng.choice(["done", "done", "failed"])} for _ in range(40)]
+    for data in (ref.load(reference(rel).with_suffix(".csv")), rows, rows[:9], []):
+        same(getattr(mine, rank)(data), getattr(ref, rank)(data), f"{rank}()")
+        for limit in (1, 2, 3, 4):
+            same(getattr(mine, many)(data, limit), getattr(ref, many)(data, limit), f"{many}(..., {limit})")
+    compare_output(rel)
+
+
+def read_a_log(rel):
+    mine, ref = both(rel)
+    a = "a2_" in rel
+    name, who, log = ("guessed", "user", "a2_logins.log") if a else ("persistent", "badge", "b2_door.log")
+    path = reference(rel).parent / log
+    for line in path.read_text(encoding="utf-8").splitlines():
+        got, expected = mine.parse(line), ref.parse(line)
+        assert got == expected, f"parse({line!r}) should be {show(expected)}, got {show(got)}"
+        assert got is None or got["time"].utcoffset() == timedelta(0), f"parse({line!r}): the time should be in UTC"
+    same(mine.load(path), ref.load(path), f"load({log})")
+    good, bad = ("ok", "FAIL") if a else ("open", "denied")
+    start = datetime(2026, 12, 31, 23, 50, tzinfo=timezone.utc)
+    for plan in ("xxxo", "xxoxo", "oxxxoxxxxo", "xXxXxoXO", "xxxoooxxx", "XXXxxO", "", "xxxxoxO"):  # small letters: one person, capital ones: another
+        events = [{"time": start + timedelta(seconds=47 * i), who: "ada" if c.islower() else "ben", "ip" if a else "door": f"d{i % 2}", "result": bad if c in "xX" else good}
+                  for i, c in enumerate(plan)]
+        for limit in (1, 3):
+            same(getattr(mine, name)(events, limit), getattr(ref, name)(events, limit),
+                 f"{name}(..., {limit}) for these events in a row: {' '.join(e[who] + ':' + e['result'] for e in events) or 'none'}")
+    compare_output(rel)
+
+
+@pytest.mark.item(C, "9o", "assessment: count and rank", files=[f"{EXAM}/a1_firewall.py"], retake=[f"{EXAM}/b1_printer.py"])
+def test_9o_count(note):
+    either(note, reread("9a, 9b, 9c", count_and_rank), f"{EXAM}/a1_firewall.py", f"{EXAM}/b1_printer.py")
+
+
+@pytest.mark.item(C, "9o", "assessment: read a log", files=[f"{EXAM}/a2_guessed.py"], retake=[f"{EXAM}/b2_door.py"])
+def test_9o_log(note):
+    either(note, reread("9c, 9d, 9m", read_a_log), f"{EXAM}/a2_guessed.py", f"{EXAM}/b2_door.py")
+
+
+@pytest.mark.item(C, "9o", "assessment: the questions", files=[f"{EXAM}/quiz_a.txt"], retake=[f"{EXAM}/quiz_b.txt"])
+def test_9o_questions(note):
+    either(note, check_assessment, f"{EXAM}/quiz_a.txt", f"{EXAM}/quiz_b.txt")

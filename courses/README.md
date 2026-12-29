@@ -22,7 +22,7 @@ One exception: course7-practicalSecurity can be started any time after course3.
 - ✅ **[course6-git](course6-git/README.md)** (can start right after course3): history and commits, GitHub Desktop first and then the command line; undoing, branches, conflicts, forks, secrets, SSH keys, and an investigation in a webshop's history
 - ✅ **[course7-practicalSecurity](course7-practicalSecurity/README.md)** (can start right after course3): a security desk with tickets: links, email headers, passwords, certificates, changed files, permissions, login logs, DNS, updates, timelines, and a whole case
 - ✅ **[course8-linux](course8-linux/README.md)** (after course6 and course7): Ubuntu on your own PC (WSL): files, pipes, permissions, users and sudo, packages, processes, a first script, services, scheduled tasks, logs, an SSH server, hardening, and a break-in to investigate
-- 🚧 **course9-dataAutomation**: logs, CSVs, Excel reports and charts with Python (the old course4)
+- ✅ **[course9-dataAutomation](course9-dataAutomation/README.md)** (after course5 and course8): tables, logs, leaked passwords, fraud, pandas, charts and Excel with Python; then phishing rules that you measure, an incident timeline from three logs, and a monthly security report for your portfolio
 
 ## Parked: being reorganised
 
@@ -38,21 +38,6 @@ These are the old courses whose items are moving into the beginner path. They st
 - **p1f.** Basic slot machine game (stdin/stdout)
 - **p1g.** Basic GUI: yes/no buttons, close the window (tkinter)
 - **p1h.** Basic GUI calculator (tkinter)
-
-### ✅ [course904-pythonExcel](course904-pythonExcel/README.md) (was course4; becomes most of course9-dataAutomation)
-
-- **p4a.** ✅ A CSV of apple harvest yields and rainfall: a free, no-work example of reading a CSV and calculating basic statistics (stdlib, no pandas yet)
-- **p4b.** ✅ A CSV of student grades over time: average grades per student, then sort by top average
-- **p4c.** ✅ "Who's attacking my server?": parse a web server access log for top IPs, top URLs, 404 storms and requests per minute, then flag brute-force login attempts
-- **p4d.** ✅ SSH brute-force detector: failed logins per IP/username in a Linux `auth.log`, find the attacker who got in, and build an incident timeline
-- **p4e.** ✅ Leaked password analysis: most common passwords, lengths, username reuse, how many pass a 12-character rule (synthetic breach data)
-- **p4f.** ✅ Spot the fraud with Benford's law: find the employee whose expense amounts are made up
-- **p4g.** ✅ Pandas: redo 4b in a few lines (`groupby`, `sort_values`), then explore a video-game stats dataset
-- **p4h.** ✅ Charts with matplotlib: grades over time, attacks per hour from 4c
-- **p4i.** ✅ Real Excel with openpyxl: read a multi-sheet `.xlsx`, write a formatted report with formulas and colours
-- **p4j.** ✅ Messy data cleanup: mixed date formats, blanks, duplicates, inconsistent names, "N/A"
-- **p4k.** ✅ Your own data: analyze a Spotify / YouTube / Discord data export (graded on a sample file; your real export is the bonus)
-- **p4l.** ✅ Phishing triage: score emails with simple rules from their metadata, then measure your accuracy against labels
 
 ## Later tracks
 

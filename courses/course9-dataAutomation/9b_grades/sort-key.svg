@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 268" width="700" height="268" font-family="Consolas, Menlo, monospace" font-size="15" role="img" aria-labelledby="t d">
+  <title id="t">sorted() compares keys</title>
+  <desc id="d">Three pairs, each with an arrow to its key: minus the number, then the name. The keys decide the order.</desc>
+  <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker></defs>
+  <rect width="700" height="268" rx="8" fill="#ffffff"/>
+  <text x="30" y="34" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">the pair</text>
+  <text x="290" y="34" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">its key</text>
+  <text x="600" y="34" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">place</text>
+  <rect x="24" y="50" width="210" height="38" rx="6" fill="#eef4fa" stroke="#c3d0dc"/>
+  <text x="38" y="75" text-anchor="start" fill="#16232f" font-size="15" xml:space="preserve">(&quot;office&quot;, 430)</text>
+  <path d="M240 69 L280 69" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#head)"/>
+  <rect x="286" y="50" width="240" height="38" rx="6" fill="#fdf3ec" stroke="#e6b89c"/>
+  <text x="300" y="75" text-anchor="start" fill="#16232f" font-size="15" xml:space="preserve">(-430, &quot;office&quot;)</text>
+  <path d="M532 69 L586 69" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#head)"/>
+  <text x="600" y="75" text-anchor="start" fill="#16232f" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">1st</text>
+  <rect x="24" y="102" width="210" height="38" rx="6" fill="#eef4fa" stroke="#c3d0dc"/>
+  <text x="38" y="127" text-anchor="start" fill="#16232f" font-size="15" xml:space="preserve">(&quot;shop&quot;, 95)</text>
+  <path d="M240 121 L280 121" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#head)"/>
+  <rect x="286" y="102" width="240" height="38" rx="6" fill="#fdf3ec" stroke="#e6b89c"/>
+  <text x="300" y="127" text-anchor="start" fill="#16232f" font-size="15" xml:space="preserve">(-95, &quot;shop&quot;)</text>
+  <path d="M532 121 L586 121" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#head)"/>
+  <text x="600" y="127" text-anchor="start" fill="#16232f" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">2nd</text>
+  <rect x="24" y="154" width="210" height="38" rx="6" fill="#eef4fa" stroke="#c3d0dc"/>
+  <text x="38" y="179" text-anchor="start" fill="#16232f" font-size="15" xml:space="preserve">(&quot;warehouse&quot;, 95)</text>
+  <path d="M240 173 L280 173" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#head)"/>
+  <rect x="286" y="154" width="240" height="38" rx="6" fill="#fdf3ec" stroke="#e6b89c"/>
+  <text x="300" y="179" text-anchor="start" fill="#16232f" font-size="15" xml:space="preserve">(-95, &quot;warehouse&quot;)</text>
+  <path d="M532 173 L586 173" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#head)"/>
+  <text x="600" y="179" text-anchor="start" fill="#16232f" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">3rd</text>
+  <text x="30" y="228" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">sorted() compares only the keys, smallest first. -430 is the smallest number.</text>
+  <text x="30" y="250" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">-95 and -95 are equal, so the second thing in the key decides: s comes before w.</text>
+</svg>

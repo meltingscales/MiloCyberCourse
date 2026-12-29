@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 244" width="830" height="244" font-family="Consolas, Menlo, monospace" font-size="15" role="img" aria-labelledby="t d">
+  <title id="t">How a few words become many guesses</title>
+  <desc id="d">The word coffee becomes coffee and Coffee, and each of them gets four endings, which makes eight guesses.</desc>
+  <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker></defs>
+  <rect width="830" height="244" rx="8" fill="#ffffff"/>
+  <text x="24" y="30" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">one word from the list</text>
+  <text x="300" y="30" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">what people do with it</text>
+  <text x="560" y="30" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">the guesses</text>
+  <rect x="24" y="104" width="130" height="40" rx="6" fill="#eef4fa" stroke="#c3d0dc"/>
+  <text x="89" y="130" text-anchor="middle" fill="#16232f" font-size="16" xml:space="preserve">coffee</text>
+  <path d="M158 124 L292 90" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#head)"/>
+  <rect x="300" y="70" width="130" height="40" rx="6" fill="#fdf3ec" stroke="#e6b89c"/>
+  <text x="365" y="96" text-anchor="middle" fill="#16232f" font-size="16" xml:space="preserve">coffee</text>
+  <path d="M158 124 L292 170" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#head)"/>
+  <rect x="300" y="150" width="130" height="40" rx="6" fill="#fdf3ec" stroke="#e6b89c"/>
+  <text x="365" y="176" text-anchor="middle" fill="#16232f" font-size="16" xml:space="preserve">Coffee</text>
+  <path d="M434 90 L492 90" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#head)"/>
+  <text x="500" y="95" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">coffee  coffee1  coffee!  coffee2024</text>
+  <path d="M434 170 L492 170" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#head)"/>
+  <text x="500" y="175" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">Coffee  Coffee1  Coffee!  Coffee2024</text>
+  <text x="24" y="224" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">1 word x 2 beginnings x 4 endings = 8 guesses. 25 words with 10 endings: 500 guesses.</text>
+</svg>

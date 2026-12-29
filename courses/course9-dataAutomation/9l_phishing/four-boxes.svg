@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 298" width="720" height="298" font-family="Consolas, Menlo, monospace" font-size="15" role="img" aria-labelledby="t d">
+  <title id="t">Four boxes: caught, false alarm, missed, left alone</title>
+  <desc id="d">A table with two rows, flagged and not flagged, and two columns, really phishing and really harmless. Precision looks along the flagged row, recall down the phishing column.</desc>
+  <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker></defs>
+  <rect width="720" height="298" rx="8" fill="#ffffff"/>
+  <text x="330" y="24" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">really phishing</text>
+  <text x="570" y="24" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">really harmless</text>
+  <text x="196" y="92" text-anchor="end" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">flagged</text>
+  <text x="196" y="182" text-anchor="end" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">not flagged</text>
+  <rect x="214" y="46" width="232" height="82" rx="6" fill="#eaf5ee" stroke="#c3d0dc"/>
+  <text x="330" y="84" text-anchor="middle" fill="#2c7a4b" font-size="18" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">caught</text>
+  <text x="330" y="108" text-anchor="middle" fill="#5a6975" font-size="13" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">true positive, tp</text>
+  <rect x="454" y="46" width="232" height="82" rx="6" fill="#fdf3ec" stroke="#c3d0dc"/>
+  <text x="570" y="84" text-anchor="middle" fill="#b3400e" font-size="18" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">false alarm</text>
+  <text x="570" y="108" text-anchor="middle" fill="#5a6975" font-size="13" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">false positive, fp</text>
+  <rect x="214" y="136" width="232" height="82" rx="6" fill="#fdf3ec" stroke="#c3d0dc"/>
+  <text x="330" y="174" text-anchor="middle" fill="#b3400e" font-size="18" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">missed</text>
+  <text x="330" y="198" text-anchor="middle" fill="#5a6975" font-size="13" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">false negative, fn</text>
+  <rect x="454" y="136" width="232" height="82" rx="6" fill="#eaf5ee" stroke="#c3d0dc"/>
+  <text x="570" y="174" text-anchor="middle" fill="#2c7a4b" font-size="18" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">left alone</text>
+  <text x="570" y="198" text-anchor="middle" fill="#5a6975" font-size="13" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">true negative, tn</text>
+  <rect x="208" y="40" width="484" height="94" rx="10" fill="none" stroke="#2f6ea8" stroke-width="3"/>
+  <rect x="203" y="35" width="248" height="190" rx="10" fill="none" stroke="#b3400e" stroke-width="3" stroke-dasharray="8 5"/>
+  <text x="24" y="256" text-anchor="start" fill="#2f6ea8" font-size="14" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">precision: look along the blue row. How many of the flagged ones were right?</text>
+  <text x="24" y="280" text-anchor="start" fill="#b3400e" font-size="14" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">recall: look down the dashed red column. How many of the real ones did we catch?</text>
+</svg>

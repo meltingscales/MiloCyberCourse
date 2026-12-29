@@ -1154,6 +1154,178 @@ Several values under one name, next to each other in memory. The ancestor of the
 
 *Example:* a packet with an id, a size and a kind.  *See also:* [object](#object), [memory address](#memory-address).  *Lesson:* [B3f](../trackB-C/3f_structs/README.md).
 
+## Data and reports
+
+### mean
+The average: add everything up, and divide by how many there are. One very large value pulls it away from the others.
+
+*Example:* the mean of 1, 2 and 9 is 4.  *See also:* [median](#median).  *Lesson:* [9a](../course9-dataAutomation/9a_apples/README.md).
+
+### median
+The value in the middle, once all of them are sorted. One strange value hardly changes it.
+
+*Example:* the median of 1, 2 and 9 is 2.  *See also:* [mean](#mean).  *Lesson:* [9a](../course9-dataAutomation/9a_apples/README.md).
+
+### standard deviation
+One number for how far the values usually are from their mean. Small: they're all alike. Large: look at them before you trust the mean.
+
+*Example:* `statistics.stdev([4, 6, 5, 7, 48])` gives 19.0.  *See also:* [mean](#mean).  *Lesson:* [9a](../course9-dataAutomation/9a_apples/README.md).
+
+### correlation
+A number between -1 and +1 that says if two lists go up and down together. It doesn't say why.
+
+*Example:* ice cream and sunburn go together, because of the summer.  *See also:* [mean](#mean).  *Lesson:* [9a](../course9-dataAutomation/9a_apples/README.md).
+
+### list comprehension
+A Python loop that builds a list, written in one line inside square brackets.
+
+*Example:* `[n * 2 for n in [1, 2, 3]]` gives `[2, 4, 6]`.  *See also:* [loop](#loop).  *Lesson:* [9a](../course9-dataAutomation/9a_apples/README.md).
+
+### sort key
+The value that a sort compares, instead of the thing itself. In Python it comes from the function that you give to `key=`.
+
+*Example:* `sorted(words, key=len)` sorts words by their length.  *See also:* [lambda](#lambda).  *Lesson:* [9b](../course9-dataAutomation/9b_grades/README.md).
+
+### lambda
+A small Python function without a name, written in the place where it's needed.
+
+*Example:* `lambda n: n + 1` adds one.  *See also:* [function](#function), [sort key](#sort-key).  *Lesson:* [9b](../course9-dataAutomation/9b_grades/README.md).
+
+### regular expression
+A pattern that describes what a piece of text looks like. Also called a regex. Programs use it to find and take apart text.
+
+*Example:* `\d+` fits one or more digits.  *See also:* [log file](#log-file).  *Lesson:* [9c](../course9-dataAutomation/9c_access_log/README.md).
+
+### datetime
+Python's type for a moment: a date and a time that you can sort, compare and calculate with.
+
+*Example:* `datetime(2026, 12, 3, 8, 30)`.  *See also:* [timedelta](#timedelta), [time zone](#time-zone).  *Lesson:* [9c](../course9-dataAutomation/9c_access_log/README.md).
+
+### Counter
+A Python dictionary that counts how often each thing comes up. For something that it never saw, it says 0.
+
+*Example:* `Counter(["a", "b", "a"])` has 2 for a.  *See also:* [GROUP BY](#group-by).  *Lesson:* [9c](../course9-dataAutomation/9c_access_log/README.md).
+
+### threshold
+The number from which on a rule raises an alarm. Too low, and it rings all the time. Too high, and it misses attacks.
+
+*Example:* 20 failed logins in one minute.  *See also:* [false alarm](#false-alarm), [false negative](#false-negative).  *Lesson:* [9c](../course9-dataAutomation/9c_access_log/README.md).
+
+### running count
+A number that you keep up to date while you go through events in their order. So you know how many there were up to this moment.
+
+*Example:* how many failed logins came before this one that worked?  *See also:* [Counter](#counter).  *Lesson:* [9d](../course9-dataAutomation/9d_auth_log/README.md).
+
+### timedelta
+Python's type for a length of time. You get one when you subtract two datetimes.
+
+*Example:* `timedelta(minutes=6)`.  *See also:* [datetime](#datetime).  *Lesson:* [9d](../course9-dataAutomation/9d_auth_log/README.md).
+
+### entropy
+How hard something is to guess, counted in bits: each bit doubles the possibilities. It's only true for things that were picked at random.
+
+*Example:* a random PIN with 4 digits has about 13 bits.  *See also:* [bit](#bit), [brute-force attack](#brute-force-attack).  *Lesson:* [9e](../course9-dataAutomation/9e_passwords/README.md).
+
+### dictionary attack
+Guessing passwords from a list of likely words with small changes, instead of trying every possibility.
+
+*Example:* `coffee`, `Coffee1`, `Coffee2024!`.  *See also:* [brute-force attack](#brute-force-attack), [passphrase](#passphrase).  *Lesson:* [9e](../course9-dataAutomation/9e_passwords/README.md).
+
+### Benford's law
+In many real lists of amounts, about 30 percent of the numbers start with a 1, and only about 5 percent with a 9. Invented numbers usually don't.
+
+*Example:* the sizes of all files on a computer.  *See also:* [baseline](#baseline).  *Lesson:* [9f](../course9-dataAutomation/9f_benford/README.md).
+
+### mean absolute deviation
+The average distance between what you expected and what you counted, without a plus or minus sign.
+
+*Example:* distances of 0.3, 0 and 0.3 make 0.2.  *See also:* [mean](#mean).  *Lesson:* [9f](../course9-dataAutomation/9f_benford/README.md).
+
+### DataFrame
+A table in the Python library pandas, with names for its columns. You calculate with whole columns instead of single values.
+
+*Example:* `df["price"].mean()`.  *See also:* [table](#table-row-and-column).  *Lesson:* [9g](../course9-dataAutomation/9g_pandas/README.md).
+
+### groupby
+Splitting a table into groups, calculating something for each group, and putting the answers together. In pandas it's a method, and in SQL it's GROUP BY.
+
+*Example:* the mean price of each kind of bike.  *See also:* [GROUP BY](#group-by), [DataFrame](#dataframe).  *Lesson:* [9g](../course9-dataAutomation/9g_pandas/README.md).
+
+### figure and axes
+In the Python library matplotlib: the whole picture (the figure), and the area in it where the data is drawn (the axes).
+
+*Example:* `fig, ax = plt.subplots()`.  *See also:* [legend](#legend).  *Lesson:* [9h](../course9-dataAutomation/9h_charts/README.md).
+
+### legend
+The small list in a chart that says which color or line belongs to what.
+
+*Example:* blue: shop, red: office.  *See also:* [figure and axes](#figure-and-axes).  *Lesson:* [9h](../course9-dataAutomation/9h_charts/README.md).
+
+### workbook
+An Excel file. It has one or more sheets, and each sheet has cells with an address like B2.
+
+*Example:* `sales.xlsx` with a sheet for each quarter.  *See also:* [formula](#formula), [CSV](#csv).  *Lesson:* [9i](../course9-dataAutomation/9i_excel/README.md).
+
+### formula
+A cell in a spreadsheet that calculates its value from other cells. It starts with an equals sign.
+
+*Example:* `=SUM(B2:B8)`.  *See also:* [workbook](#workbook), [CSV injection](#csv-injection).  *Lesson:* [9i](../course9-dataAutomation/9i_excel/README.md).
+
+### normalize
+To bring different ways of writing the same thing into one form, so that you can compare them.
+
+*Example:* "U.S.A.", "usa" and "Usa" all become `usa`.  *See also:* [ISO 8601](#iso-8601).  *Lesson:* [9j](../course9-dataAutomation/9j_cleanup/README.md).
+
+### ISO 8601
+The international way to write dates and times: year, month, day. Written like this, sorting the text also sorts the time.
+
+*Example:* `2026-04-16` or `2026-04-16T08:30:00Z`.  *See also:* [UTC](#utc), [datetime](#datetime).  *Lesson:* [9j](../course9-dataAutomation/9j_cleanup/README.md).
+
+### JSON
+A way to write lists and dictionaries into a text file. Most programs on the web use it to talk to each other.
+
+*Example:* `{"name": "Fjord", "price": 740}`.  *See also:* [CSV](#csv), [XML](#xml).  *Lesson:* [9k](../course9-dataAutomation/9k_my_data/README.md).
+
+### personal data
+Everything that says something about a person, or that leads to one. Laws say what companies may do with it.
+
+*Example:* a name, an IP address, or a list of the songs somebody heard.  *See also:* [CIA](#cia).  *Lesson:* [9k](../course9-dataAutomation/9k_my_data/README.md).
+
+### precision
+Of all the alarms, how many were right? If it's low, there are many false alarms.
+
+*Example:* 20 alarms, 15 of them real: 0.75.  *See also:* [recall](#recall), [false alarm](#false-alarm).  *Lesson:* [9l](../course9-dataAutomation/9l_phishing/README.md).
+
+### recall
+Of all the real attacks, how many were caught? If it's low, attacks get through.
+
+*Example:* 50 attacks, 15 of them caught: 0.3.  *See also:* [precision](#precision), [false negative](#false-negative).  *Lesson:* [9l](../course9-dataAutomation/9l_phishing/README.md).
+
+### false negative
+A real attack that raised no alarm. Nobody notices it, so it's the opposite of a false alarm.
+
+*Example:* a phishing mail that lands in the inbox.  *See also:* [false alarm](#false-alarm), [recall](#recall).  *Lesson:* [9l](../course9-dataAutomation/9l_phishing/README.md).
+
+### time zone
+How many hours the clocks of a place are ahead of UTC, or behind it.
+
+*Example:* Berlin in winter: one hour ahead.  *See also:* [UTC](#utc), [offset](#offset).  *Lesson:* [9m](../course9-dataAutomation/9m_timeline/README.md).
+
+### offset
+The difference between a written time and UTC, at the end of the time itself.
+
+*Example:* `08:30:00+0100` is 07:30:00 in UTC.  *See also:* [time zone](#time-zone), [UTC](#utc).  *Lesson:* [9m](../course9-dataAutomation/9m_timeline/README.md).
+
+### alert fatigue
+When there are so many false alarms that nobody looks any more. Then the real one is missed too.
+
+*Example:* the car alarm that rings every night.  *See also:* [false alarm](#false-alarm), [threshold](#threshold).  *Lesson:* [9n](../course9-dataAutomation/9n_monthly_report/README.md).
+
+### CSV injection
+A text from a stranger that starts with an equals sign, and becomes a formula when somebody opens the table in a spreadsheet program.
+
+*Example:* an account called `=cmd()` in a list of logins.  *See also:* [formula](#formula), [command injection](#command-injection).  *Lesson:* [9n](../course9-dataAutomation/9n_monthly_report/README.md).
+
 ## How this course works
 
 ### lesson
@@ -1204,7 +1376,7 @@ A planned stop where you go over what you've learned with your mentor before mov
 *See also:* [lesson](#lesson).
 
 ### parked course
-An older course that still works and is graded, but is being reorganised into the new beginner path. Folder names start with `course9`.
+An older course that still works and is graded, but is being reorganised into the new beginner path. Folder names start with `course90`.
 
 *See also:* [track](#track).
 

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794 250" width="794" height="250" font-family="Consolas, Menlo, monospace" font-size="15" role="img" aria-labelledby="t d">
+  <title id="t">JSON and what Python makes of it</title>
+  <desc id="d">On the left a JSON file with a list of entries. On the right a table: square brackets become a list, curly brackets a dictionary, null becomes None.</desc>
+  <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker></defs>
+  <rect width="794" height="250" rx="8" fill="#ffffff"/>
+  <text x="24" y="30" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">the file</text>
+  <rect x="24" y="42" width="330" height="190" rx="6" fill="#eef4fa" stroke="#c3d0dc"/>
+  <text x="38" y="70" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">[</text>
+  <text x="38" y="98" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">  {&quot;ts&quot;: &quot;2026-06-01T06:30:00Z&quot;,</text>
+  <text x="38" y="126" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">   &quot;metres&quot;: 4200,</text>
+  <text x="38" y="154" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">   &quot;notes&quot;: null},</text>
+  <text x="38" y="182" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">  { ... }</text>
+  <text x="38" y="210" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">]</text>
+  <path d="M360 137 L430 137" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#head)"/>
+  <text x="395" y="122" text-anchor="middle" fill="#b3400e" font-size="13" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">json.load</text>
+  <text x="440" y="30" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">in Python</text>
+  <rect x="440" y="42" width="330" height="190" rx="6" fill="#eaf5ee" stroke="#a9d3b9"/>
+  <text x="458" y="70" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">[ ... ]</text>
+  <text x="570" y="70" text-anchor="start" fill="#16232f" font-size="14" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">a list</text>
+  <text x="458" y="98" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">{ ... }</text>
+  <text x="570" y="98" text-anchor="start" fill="#16232f" font-size="14" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">a dictionary</text>
+  <text x="458" y="126" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">&quot;text&quot;</text>
+  <text x="570" y="126" text-anchor="start" fill="#16232f" font-size="14" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">a string</text>
+  <text x="458" y="154" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">4200</text>
+  <text x="570" y="154" text-anchor="start" fill="#16232f" font-size="14" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">an int</text>
+  <text x="458" y="182" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">null</text>
+  <text x="570" y="182" text-anchor="start" fill="#16232f" font-size="14" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">None</text>
+  <text x="458" y="210" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">true</text>
+  <text x="570" y="210" text-anchor="start" fill="#16232f" font-size="14" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">True</text>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 240" width="760" height="240" font-family="Consolas, Menlo, monospace" font-size="15" role="img" aria-labelledby="t d">
+  <title id="t">groupby: split, calculate, put together</title>
+  <desc id="d">A table with four bikes is split into a city group and a road group. The mean of each group is calculated, and the two results make a new, smaller table.</desc>
+  <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker></defs>
+  <rect width="760" height="240" rx="8" fill="#ffffff"/>
+  <text x="24" y="28" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">1. split by kind</text>
+  <text x="290" y="28" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">2. calculate per group</text>
+  <text x="570" y="28" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">3. put together</text>
+  <rect x="24" y="44" width="80" height="28" rx="0" fill="#dfe9f3" stroke="#c3d0dc"/>
+  <text x="32" y="63" text-anchor="start" fill="#16232f" font-size="14" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">kind</text>
+  <rect x="104" y="44" width="80" height="28" rx="0" fill="#dfe9f3" stroke="#c3d0dc"/>
+  <text x="112" y="63" text-anchor="start" fill="#16232f" font-size="14" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">price</text>
+  <rect x="24" y="72" width="80" height="28" rx="0" fill="#fdf3ec" stroke="#c3d0dc"/>
+  <text x="32" y="91" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">city</text>
+  <rect x="104" y="72" width="80" height="28" rx="0" fill="#fdf3ec" stroke="#c3d0dc"/>
+  <text x="112" y="91" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">700</text>
+  <rect x="24" y="100" width="80" height="28" rx="0" fill="#eaf5ee" stroke="#c3d0dc"/>
+  <text x="32" y="119" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">road</text>
+  <rect x="104" y="100" width="80" height="28" rx="0" fill="#eaf5ee" stroke="#c3d0dc"/>
+  <text x="112" y="119" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">1500</text>
+  <rect x="24" y="128" width="80" height="28" rx="0" fill="#fdf3ec" stroke="#c3d0dc"/>
+  <text x="32" y="147" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">city</text>
+  <rect x="104" y="128" width="80" height="28" rx="0" fill="#fdf3ec" stroke="#c3d0dc"/>
+  <text x="112" y="147" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">900</text>
+  <rect x="24" y="156" width="80" height="28" rx="0" fill="#eaf5ee" stroke="#c3d0dc"/>
+  <text x="32" y="175" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">road</text>
+  <rect x="104" y="156" width="80" height="28" rx="0" fill="#eaf5ee" stroke="#c3d0dc"/>
+  <text x="112" y="175" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">1700</text>
+  <path d="M190 100 L282 78" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#head)"/>
+  <path d="M190 130 L282 162" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#head)"/>
+  <rect x="290" y="50" width="70" height="28" rx="0" fill="#fdf3ec" stroke="#c3d0dc"/>
+  <text x="298" y="69" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">city</text>
+  <rect x="360" y="50" width="70" height="28" rx="0" fill="#fdf3ec" stroke="#c3d0dc"/>
+  <text x="368" y="69" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">700</text>
+  <rect x="290" y="78" width="70" height="28" rx="0" fill="#fdf3ec" stroke="#c3d0dc"/>
+  <text x="298" y="97" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">city</text>
+  <rect x="360" y="78" width="70" height="28" rx="0" fill="#fdf3ec" stroke="#c3d0dc"/>
+  <text x="368" y="97" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">900</text>
+  <rect x="290" y="134" width="70" height="28" rx="0" fill="#eaf5ee" stroke="#c3d0dc"/>
+  <text x="298" y="153" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">road</text>
+  <rect x="360" y="134" width="70" height="28" rx="0" fill="#eaf5ee" stroke="#c3d0dc"/>
+  <text x="368" y="153" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">1500</text>
+  <rect x="290" y="162" width="70" height="28" rx="0" fill="#eaf5ee" stroke="#c3d0dc"/>
+  <text x="298" y="181" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">road</text>
+  <rect x="360" y="162" width="70" height="28" rx="0" fill="#eaf5ee" stroke="#c3d0dc"/>
+  <text x="368" y="181" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">1700</text>
+  <text x="438" y="82" text-anchor="start" fill="#16232f" font-size="14" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">mean 800</text>
+  <text x="438" y="166" text-anchor="start" fill="#16232f" font-size="14" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">mean 1600</text>
+  <path d="M516 77 L562 98" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#head)"/>
+  <path d="M516 161 L562 132" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#head)"/>
+  <rect x="570" y="72" width="80" height="28" rx="0" fill="#dfe9f3" stroke="#c3d0dc"/>
+  <text x="578" y="91" text-anchor="start" fill="#16232f" font-size="14" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">kind</text>
+  <rect x="650" y="72" width="80" height="28" rx="0" fill="#dfe9f3" stroke="#c3d0dc"/>
+  <text x="658" y="91" text-anchor="start" fill="#16232f" font-size="14" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">price</text>
+  <rect x="570" y="100" width="80" height="28" rx="0" fill="#fdf3ec" stroke="#c3d0dc"/>
+  <text x="578" y="119" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">city</text>
+  <rect x="650" y="100" width="80" height="28" rx="0" fill="#fdf3ec" stroke="#c3d0dc"/>
+  <text x="658" y="119" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">800.0</text>
+  <rect x="570" y="128" width="80" height="28" rx="0" fill="#eaf5ee" stroke="#c3d0dc"/>
+  <text x="578" y="147" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">road</text>
+  <rect x="650" y="128" width="80" height="28" rx="0" fill="#eaf5ee" stroke="#c3d0dc"/>
+  <text x="658" y="147" text-anchor="start" fill="#16232f" font-size="14" xml:space="preserve">1600.0</text>
+  <text x="24" y="222" text-anchor="start" fill="#b3400e" font-size="15" xml:space="preserve">df.groupby(&quot;kind&quot;)[&quot;price&quot;].mean()</text>
+</svg>

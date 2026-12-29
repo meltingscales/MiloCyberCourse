@@ -1,0 +1,66 @@
+# 9o: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 9o
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. A CSV has a column size, and the first row has 512 in it. What does   rows[0]["size"] + rows[0]["size"]   give with csv.DictReader?
+#    a) 1024   b) 512512   c) an error
+q1: FILLMEIN
+
+# q2. Six servers were down for 1, 2, 2, 4, 5 and 400 minutes. What's the median?
+q2: FILLMEIN
+
+# q3. pairs = [("web", 4), ("mail", 9), ("dns", 9)]   Which name is first in   sorted(pairs, key=lambda p: (-p[1], p[0])) ?
+q3: FILLMEIN
+
+# q4. Which format fits   07/Mar/2026 ?
+#    a) %d/%m/%Y   b) %d/%b/%Y   c) %m/%d/%Y
+q4: FILLMEIN
+
+# q5. hits = Counter(["a", "b", "a", "c", "a"])   What is   hits["a"] ?
+q5: FILLMEIN
+
+# q6. An account fails 4 times, gets in, and fails 30 more times later. The rule: at least 10 failures before the login. Alarm? (yes or no)
+q6: FILLMEIN
+
+# q7. Which password is the best one against a dictionary attack?
+#    a) Football99!   b) P4ssw0rd2026   c) vu3-Kqe9-xtm7
+q7: FILLMEIN
+
+# q8. Expected shares 0.6 and 0.4, counted 0.5 and 0.5. What's the mean absolute deviation?
+q8: FILLMEIN
+
+# q9. Which line gives the mean size per country?
+#    a) df.groupby("country")["size"].mean()   b) df["country"].mean("size")   c) df.sort_values("size").mean()
+q9: FILLMEIN
+
+# q10. The number of alarms per week, over a year. Lines or bars fit best?
+q10: FILLMEIN
+
+# q11. Another program reads your .xlsx with openpyxl, and finds   =SUM(D2:D9)   and no number. Why?
+#    a) the file is broken   b) nobody has opened and saved it in Excel yet   c) SUM is spelled wrong
+q11: FILLMEIN
+
+# q12. An age is written as "thirty", and your function can't read it. What does it give back?
+q12: FILLMEIN
+
+# q13. An alarm rang 40 times, and 10 of them were real attacks. What's the precision?
+q13: FILLMEIN
+
+# q14. A log says   2026-12-24T00:20:00+0100   . Which time is that in UTC (like 14:05)?
+q14: FILLMEIN
+
+# q15. An alarm rule finds every attack, and also 300 harmless things a day. What's the danger?
+#    a) nobody looks at the alarms any more   b) the log gets too long   c) there is none
+q15: FILLMEIN
+
+# q16. A server answers with the status code 404. What does that mean?
+#    a) you aren't allowed   b) the page doesn't exist   c) the server is broken
+q16: FILLMEIN
+
+# q17. Which one belongs to the first steps when an account was taken over?
+#    a) lock the account   b) delete all logs   c) write to the attacker
+q17: FILLMEIN
+
+# q18. How do you say in cron: every day at 6:30?
+#    a) 6 30 * * *   b) 30 6 * * *   c) * * * 6 30
+q18: FILLMEIN

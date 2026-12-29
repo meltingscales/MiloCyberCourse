@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 222" width="760" height="222" font-family="Consolas, Menlo, monospace" font-size="15" role="img" aria-labelledby="t d">
+  <title id="t">A limit cuts through attacks and harmless events</title>
+  <desc id="d">A line from 0 to 60 failed logins. Attacks are at 14, 24 and 60, harmless events at 8, 30 and 47. A limit of 10 catches all attacks and rings twice for nothing. A limit of 40 misses two attacks.</desc>
+  <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker></defs>
+  <rect width="760" height="222" rx="8" fill="#ffffff"/>
+  <text x="24" y="30" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">failed logins from one address on one day</text>
+  <path d="M60 150 L730 150" stroke="#c3d0dc" stroke-width="2" fill="none"/>
+  <text x="60.0" y="174" text-anchor="middle" fill="#5a6975" font-size="13" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">0</text>
+  <text x="165.0" y="174" text-anchor="middle" fill="#5a6975" font-size="13" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">10</text>
+  <text x="270.0" y="174" text-anchor="middle" fill="#5a6975" font-size="13" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">20</text>
+  <text x="375.0" y="174" text-anchor="middle" fill="#5a6975" font-size="13" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">30</text>
+  <text x="480.0" y="174" text-anchor="middle" fill="#5a6975" font-size="13" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">40</text>
+  <text x="585.0" y="174" text-anchor="middle" fill="#5a6975" font-size="13" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">50</text>
+  <text x="690.0" y="174" text-anchor="middle" fill="#5a6975" font-size="13" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">60</text>
+  <circle cx="91.5" cy="150" r="8" fill="#5a6975" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="91.5" y="132" text-anchor="middle" fill="#5a6975" font-size="13" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">typos</text>
+  <circle cx="144.0" cy="150" r="8" fill="#2f6ea8" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="152.0" y="112" text-anchor="end" fill="#2f6ea8" font-size="13" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">caps lock</text>
+  <path d="M144.0 117 L144.0 141" stroke="#c3d0dc" stroke-width="1" fill="none"/>
+  <circle cx="207.0" cy="150" r="8" fill="#b3400e" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="207.0" y="132" text-anchor="middle" fill="#b3400e" font-size="13" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">slow attack</text>
+  <circle cx="312.0" cy="150" r="8" fill="#b3400e" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="312.0" y="132" text-anchor="middle" fill="#b3400e" font-size="13" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">attack</text>
+  <circle cx="375.0" cy="150" r="8" fill="#2f6ea8" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="375.0" y="112" text-anchor="middle" fill="#2f6ea8" font-size="13" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">alarm test</text>
+  <path d="M375.0 117 L375.0 141" stroke="#c3d0dc" stroke-width="1" fill="none"/>
+  <circle cx="553.5" cy="150" r="8" fill="#2f6ea8" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="553.5" y="132" text-anchor="middle" fill="#2f6ea8" font-size="13" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">old password</text>
+  <circle cx="690.0" cy="150" r="8" fill="#b3400e" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="690.0" y="132" text-anchor="middle" fill="#b3400e" font-size="13" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">attack</text>
+  <path d="M165.0 60 L165.0 162" stroke="#2c7a4b" stroke-width="2" fill="none" stroke-dasharray="6 4"/>
+  <text x="165.0" y="52" text-anchor="middle" fill="#2c7a4b" font-size="14" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">limit 10</text>
+  <path d="M480.0 60 L480.0 162" stroke="#2c7a4b" stroke-width="2" fill="none" stroke-dasharray="6 4"/>
+  <text x="480.0" y="52" text-anchor="middle" fill="#2c7a4b" font-size="14" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">limit 40</text>
+  <circle cx="70" cy="200" r="7" fill="#b3400e" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="84" y="205" text-anchor="start" fill="#16232f" font-size="13" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">really an attack</text>
+  <circle cx="220" cy="200" r="7" fill="#2f6ea8" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="234" y="205" text-anchor="start" fill="#16232f" font-size="13" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">harmless, but checked by a person</text>
+  <text x="480" y="205" text-anchor="start" fill="#5a6975" font-size="13" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">Everything right of the limit rings.</text>
+</svg>
