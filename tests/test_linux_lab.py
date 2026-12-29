@@ -17,6 +17,7 @@ COURSE = Path(__file__).resolve().parent.parent / "courses/course8-linux"
 spec = importlib.util.spec_from_file_location("linux_lab", COURSE / "linux_lab.py")
 lab = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(lab)
+pytestmark = pytest.mark.xdist_group("linux")  # one after the other: some labs change accounts and services
 linux = pytest.mark.skipif(sys.platform != "linux", reason="the labs need Linux")
 whole_computer = pytest.mark.skipif(sys.platform != "linux" or not os.environ.get("MILO_LINUX_ROOT_LABS"), reason="changes the computer: only in CI (MILO_LINUX_ROOT_LABS=1)")
 

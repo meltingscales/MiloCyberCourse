@@ -1,5 +1,6 @@
 """The "More examples" sections: each program there prints exactly the block under it."""
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -26,6 +27,9 @@ def _run(command: list[str], folder: Path, typed: list[str]) -> str:
 
 
 def _python(code: str, folder: Path, typed: list[str]) -> str:
+    for package in ("pandas", "matplotlib", "openpyxl"):
+        if re.search(rf"^(import|from) {package}\b", code, re.M):
+            pytest.importorskip(package)
     # input() doesn't show what's typed when it comes from a pipe, so it's echoed here, as on a real screen
     echo = "import builtins as _b\n_ask = _b.input\ndef _input(text=''):\n    answer = _ask(text)\n    print(answer)\n    return answer\n_b.input = _input\n" if typed else ""
     (folder / "_echo.py").write_text(echo + "import sys, runpy\nsys.argv = ['example.py']\nsys.path.insert(0, '.')\nrunpy.run_path('example.py', run_name='__main__')\n", encoding="utf-8")
