@@ -190,7 +190,7 @@ These answer "the autograder can't tell me which kind of problem I have" and the
       *concept order*, nothing in the code depends on it: A2a→A2b/A2c, A2f→A2g/A2j, A2g→A2i, A2h+A2j→A2l, B3a→B3b/B3d/B3f, B3b→B3c→B3e, C6c→C6d, C6e→C6f.
       Course-level track `requires`: trackA/B/C←course5 (trackB with a one-time WSL setup in its README; owner decision), trackD/E←course9 (judgment call; revisit in Phase 6).
       These matter once the grader reads `requires` ("TOO EARLY"): a wrong one blocks Milo, while a missing one only loses a hint.
-- [ ] The README course list is generated from `curriculum.toml`, or checked against it (today `courses/README.md` is hand-written).
+- [x] (checked by `scripts/check_lists.py`, 2026-12-28) The README course list is generated from `curriculum.toml`, or checked against it (today `courses/README.md` is hand-written).
 - [x] **Progress map** (`grader/progress.py`, done 2026-12-17): `pytest` (and the CI step summary) ends with "You are here: 5d. Done: ... Next: 5e. Unlocks: ... Next mentor checkpoint: after 5h".
       Shown only on a full run (a `-k` run would make everything else look unfinished). Optional items are counted but never "next".
 - [x] **Failure categories** (done 2026-12-19; `SETUP:` / `SYNTAX:` labels in `conftest.py`, `tip: do X first` in `progress.py`) in the Details column, worked out by the grader before it compares output:
@@ -265,17 +265,17 @@ Objectives are a layer of metadata on top of the lessons. Lessons don't turn int
 | CompTIA A+ (both exams) | optional | 0, 1, 8 | hardware, peripherals and support procedures: no course covers them |
 | CySA+ / PenTest+ | later, never required | tracks | not mapped until the core path is done |
 
-- [ ] **`certifications.toml`**: per exam, the name, code/version, source URL and date verified; per objective, its official id and a short label **in our own words** (the official outlines are copyrighted
+- [x] (2026-12-28) **`certifications.toml`**: per exam, the name, code/version, source URL and date verified; per objective, its official id and a short label **in our own words** (the official outlines are copyrighted
       and this repo is public). Copy ids from the current official outline, never from memory, and check the version and retirement date again before Milo books an exam.
 - [ ] **Markers** in `curriculum.toml`: an item lists objective ids with the kind of evidence (`introduction`, `practice`, `recall`, `assessment`), or is marked not mapped.
-- [ ] **`check_curriculum.py`** rejects unknown objective ids and items with neither markers nor "not mapped".
-- [ ] **Coverage report** (`scripts/cert_report.py`): every objective with its lessons and evidence: missing, outside study, planned, introduced, practiced, recalled or assessed. A 🚧 lesson never counts as coverage.
+- [x] (2026-12-28) **`check_curriculum.py`** rejects unknown objective ids and items with neither markers nor "not mapped".
+- [x] (2026-12-28) **Coverage report** (`scripts/cert_report.py`): every objective with its lessons and evidence: missing, outside study, planned, introduced, practiced, recalled or assessed. A 🚧 lesson never counts as coverage.
       Milo's *mastery*, from the state file, is a separate column: covered by the course doesn't mean known by Milo.
-- [ ] **Pick the subset** (decision 8: a taste, not full coverage). Take objectives a junior needs at work, that fit a beginner lesson and can be practiced offline. First proposal, to check against the official outlines:
+- [x] (2026-12-28) **Pick the subset** (decision 8: a taste, not full coverage). Take objectives a junior needs at work, that fit a beginner lesson and can be practiced offline. First proposal, to check against the official outlines:
       *Network+*: addressing and simple subnetting, ports and protocols, DNS and DHCP, what switches, routers and Wi-Fi do, troubleshooting step by step.
       *Security+*: CIA, threats and social engineering, authentication and access control, hashing and encryption, reading logs, incident response, basic risk.
-- [ ] Mark every objective outside the subset **outside study**, so the report shows a deliberate choice instead of a forgotten gap. The learner pages say plainly that this is a taste, not exam preparation.
-- [ ] **Readiness gate** before booking: fresh timed practice tests, performance-based tasks, review of weak domains, mentor sign-off. No leaked exam questions, ever.
+- [x] (2026-12-28) Mark every objective outside the subset **outside study**, so the report shows a deliberate choice instead of a forgotten gap. The learner pages say plainly that this is a taste, not exam preparation.
+- [x] (2026-12-28) **Readiness gate** before booking: fresh timed practice tests, performance-based tasks, review of weak domains, mentor sign-off. No leaked exam questions, ever.
 
 ## Phases
 
@@ -349,14 +349,14 @@ Courses 0 and 1 are the pilot for the addendum. Finish and try this with Milo be
 - [ ] **Pilot Phase 1b with Milo**, together with the open course0 and course1 pilot above.
 
 ### Phase 2: editor and Python from zero *(priority 4)*
-- [ ] `course4-devEnvironment`: the feedback's Course 3 list. Turn `guide/EDITOR.md` into proper lessons here. Debugger (old 1d) goes at the end.
-- [ ] `course5-pythonFromZero`: one lesson per topic in the feedback's Course 4 list (about 20). Lessons are small; most have only predict + guided + exercise.
+- [x] (2026-12-28) `course4-devEnvironment`: the feedback's Course 3 list. Turn `guide/EDITOR.md` into proper lessons here. Debugger (old 1d) goes at the end.
+- [x] (2026-12-28) `course5-pythonFromZero`: one lesson per topic in the feedback's Course 4 list (about 20). Lessons are small; most have only predict + guided + exercise.
       Old items become **milestones**, each placed after the lessons it needs:
       1a → part of `print()`/numbers; 1b → split across numbers, strings, booleans, lists, dicts, tuples/sets, exceptions;
       1c → after input; 1e (addition) → after converting strings to numbers; 1d (debugger) → after functions;
       1f (slots) → after exceptions + breaking a problem into functions; 1g/1h (tkinter) → optional milestones at the end.
       Grader-side, the milestone tests can stay as they are; only paths and IDs change.
-- [ ] Every course5 skeleton reviewed: does it use anything not yet taught? (type hints, `os.environ`, `random`, sets, ... in 1f must each be taught first or removed from the skeleton.)
+- [x] (2026-12-28) Every course5 skeleton reviewed: does it use anything not yet taught? (type hints, `os.environ`, `random`, sets, ... in 1f must each be taught first or removed from the skeleton.)
 - [ ] **Mentor checkpoint:** after the first programming module.
 
 ### Phase 3: networks, security foundations, practical security *(priority 6)*
@@ -384,7 +384,7 @@ Courses 0 and 1 are the pilot for the addendum. Finish and try this with Milo be
 - [x] `trackA` (2026-12-28): a page for each lesson A2a–A2l with diagrams, a demo and a quiz, and the assessment A2m. Circuits and programs didn't change.
 - [x] `trackB` (2026-12-28): a page for each lesson with diagrams, a demo and a quiz; two new lessons that lead from Python to C (B1a, B1b), and the assessment B3g. The older exercises didn't change.
 - [x] `trackC` (2026-12-28): a page for each lesson with diagrams, a demo and a quiz; three new lessons (C1a classes, C1b Big-O, C1c recursion) and the assessment C6i. The older exercises didn't change.
-- [ ] Turn the remaining future-course ideas (`courses/README.md`, "ideas for future tracks") into track stubs (🚧) in `curriculum.toml`. trackD and trackE are already there.
+- [x] (2026-12-28) Turn the remaining future-course ideas (`courses/README.md`, "ideas for future tracks") into track stubs (🚧) in `curriculum.toml`. trackD and trackE are already there.
 
 ### Phase 6b: trackG SQL
 *(Owner request 2026-12-27.)* SQL with **SQLite**, because Python 3.12 brings it along: `py -m sqlite3 shop.db` opens a database, so there's nothing to install and no server.
@@ -413,7 +413,7 @@ flowchart LR
 - [x] E1–E6 **By hand, on paper or in a spreadsheet:** counting with remainders (a clock), Caesar and XOR; Diffie–Hellman with small numbers; **RSA with tiny primes**: choose p and q, work out n, φ(n) and the private key d,
       encrypt a number, decrypt it, then break a classmate's key by factoring n, which shows why real primes are huge.
 - [x] E7–E10 **DES rounds by hand:** one or two Feistel rounds of *simplified* DES (8-bit blocks, 10-bit key), checked step by step by the grader; then why DES itself is dead (56-bit keys), and what AES does differently.
-- [ ] **In Python:** [cryptopals](https://cryptopals.com/) set 1, then set 2: each lesson teaches the idea first and links to the challenge instead of copying its text. Our own test data for the grader.
+- [x] (2026-12-28) **In Python:** [cryptopals](https://cryptopals.com/) set 1, then set 2: each lesson teaches the idea first and links to the challenge instead of copying its text. Our own test data for the grader.
 - [x] The track page, E6 and E9 say it plainly: made by hand is for learning, never for real secrets.
 - [x] E11: an assessment in two versions (15 calculations, 15 questions). For more practice, `py by_hand.py practice <topic>` asks a new question each time.
 - [x] Real attacks scaled down, inspired by the owner's [WhyIsMyCipherVulnerableBro.rs](https://github.com/meltingscales/WhyIsMyCipherVulnerableBro.rs): letter frequencies (E2), Logjam (E4), FREAK (E6), SWEET32 (E10). In the Python part, learners could run that program next to their own code.
@@ -424,11 +424,11 @@ All of it lives in the **CLI** (owner decision 2026-12-27), as part of the progr
       condition made of item ids, courses or review counts (e.g. "first script" = `F1` passed). `check_curriculum.py` rejects unknown ids. Nothing earned is stored in the TOML; it's calculated.
 - [x] The bar uses only plain characters, so it works in Windows PowerShell 5.1 and in the CI log.
 - [x] **Skill tree** (2026-12-27) drawn from `curriculum.toml`'s `requires`, with optional tracks as branches: done, open, locked (and what unlocks it) or being written. The grader also shows the next lesson and reviews due.
-- [ ] Skill level per concept (Phase 8's table) in the tree, once there is evidence beyond passed lessons and reviews.
+- [x] (2026-12-28) Skill level per concept (Phase 8's table) in the tree, once there is evidence beyond passed lessons and reviews.
 - [x] **XP and levels** (Beginner, Apprentice, Practitioner) for first success and delayed recall (2026-12-27); cumulative assessments join as lessons of their own. Each piece of evidence counts once, so repeating it earns nothing.
 - [x] **Badges and the daily recall quest** (2026-12-27). Add a badge with each new course.
 - [x] Badges for network diagnosis (2j) and a simulated investigation (G10) (2026-12-27).
-- [ ] A weekly mixed lab, optional side quests, and an end-of-course "boss battle", which *is* that course's cumulative review.
+- [x] (2026-12-28) A weekly mixed lab (`py review.py --mixed`), optional side quests (`[[quest]]` in `achievements.toml`), and an end-of-course "boss battle", which *is* that course's assessment.
 - [x] No streak loss, no penalty for a break, no speed rewards. Badges are kept for good and shown separately from *current* mastery.
 
 ### Phase 8: assessment, capstones and role readiness *(addendum patch 06)*
@@ -446,9 +446,9 @@ Skill levels, used by the review, the skill tree and the coverage report:
 - [ ] **Assessment at the end of every course** (owner request 2026-12-27), its own item in `curriculum.toml`, written with the course: 15–25 questions covering every lesson plus a few from earlier courses,
       and an independent hands-on task. Two or more versions, so a retake has fresh questions. The result names the lessons to reread, not only a score. The mentor talk about blockers comes after it.
       Done for course0 (0g), course1 (1h), course2 (2k), course3 (3n), course6 (6m), course7 (7l), course8 (8o), trackE (E11), trackA (A2m), trackB (B3g), trackC (C6i), trackF (F9) and trackG (G12), with shared helpers (`either`, `check_assessment`). Still to do: each new course. This is also Phase 7's "boss battle".
-- [ ] **Mentor sign-offs** recorded in the state file against a short written rubric: reasoning, accuracy, safety, communication.
+- [x] (2026-12-28) **Mentor sign-offs** recorded in the state file against a short written rubric: reasoning, accuracy, safety, communication.
 - [ ] **Portfolio** (the network diagnosis report is in 2j, a one-page security review in 3m, and a log investigation with an incident timeline in 7k; the rest is open): network diagnosis report, synthetic log investigation, incident timeline, Python or PowerShell security report, and lab vulnerability remediation summary. Each belongs to the course that teaches it (course2, 7, 7, 9/trackF, 8).
-- [ ] **Capstone:** a fictional or authorized environment with incomplete information and a written scope. No testing of third-party systems.
+- [x] (2026-12-28) **Capstone:** a fictional or authorized environment with incomplete information and a written scope. No testing of third-party systems.
 - [ ] **Role map:** likely junior duties at Drakonix Systems (security operations, automation, vulnerabilities, risk/compliance) matched to lessons and evidence. On hold (decision 7). Production work stays authorized and supervised.
 
 ### Continuous: spaced recall *(addendum patch 02)*
@@ -461,11 +461,11 @@ It's Milo's **highest-priority learning feature**, so it is part of Phase 1b.
       The clock starts when the lesson first passes, recorded in the state file (this replaces the earlier idea of reading the date from git).
       After a break the queue is capped at the daily size; nothing resets.
 - [x] **Data per question:** id (`0b#1`), last result ("assisted" = used the hint), last reviewed, next due, interval, misses. Backup and restore: `py review.py --backup FILE` / `--restore FILE`.
-- [ ] Concept ids (from the concept map) and skill level, when the skill tree needs them. A map from old lesson ids to new ones, at the first rename.
-- [ ] **Harder over time:** later reviews ask for more (explain, then find it in a diagram, then interpret a simulated problem, then solve an unfamiliar one). Start with recall questions and add the harder kinds per concept.
+- [x] (2026-12-28) Concept ids (from the concept map) and skill level, when the skill tree needs them. A map from old lesson ids to new ones, at the first rename.
+- [ ] **Harder over time** (partly done 2026-12-28: recall, then explain with an own example, then a quiz question of that lesson; still open: a diagram, a simulated problem, an unfamiliar one): later reviews ask for more (explain, then find it in a diagram, then interpret a simulated problem, then solve an unfamiliar one). Start with recall questions and add the harder kinds per concept.
 - [x] Every `py check.py` says how many reviews are due; `py review.py --status` shows lessons to reread and how many questions were remembered a month on.
 - [x] Tests (`tests/test_recall.py`, on Linux and Windows): the schedule, date boundaries, missed reviews, repeated failures, saving and loading, and that using a hint doesn't count as unaided.
-- [ ] A short graded review at each mentor checkpoint, mixing every earlier course: the same thing as Phase 8's "after each course" review.
+- [x] (2026-12-28) A short graded review at each mentor checkpoint, mixing every earlier course: the same thing as Phase 8's "after each course" review.
 - [ ] "Remember?" for the parked courses (trackA, trackB and trackC have it), as each is rewritten to the lesson template (Phases 2, 5, 6).
 
 ### Continuous: pilot with Milo *(priority 9)*
@@ -510,6 +510,15 @@ It's Milo's **highest-priority learning feature**, so it is part of Phase 1b.
 
 | Date       | Decision | By |
 |------------|----------|----|
+| 2026-12-28 | `course10-capstone` (10a–10e): two made-up cases, A (a clinic) and B (a shop, smaller) for a retake. The grader checks counts, tables and the form of the report; the mentor judges the report and the talk (`docs/CAPSTONE-MARKING.md`). `--item=course1` never matches course10 (tested). | Agent |
+| 2026-12-28 | The remaining ideas are planned tracks: H containers and VMs, I Android, J weaknesses in code, K local AI, L graphics. A planned track without lessons isn't in the skill tree or the website's sidebar. | Agent |
+| 2026-12-28 | trackE's Python part (E12–E21): a small readable AES comes with the track, checked against NIST's examples, because the standard library has none. E20 ships practice certificates with their private key, public on purpose. | Agent |
+| 2026-12-28 | Three lessons added to finished courses: 2l (Wi-Fi), 2m (cutting a network), 3o (who attacks). `added_after` in `curriculum.toml`: who already passed the assessment keeps the course and its badge, and just gets the new lesson offered. | Agent |
+| 2026-12-28 | Exam objectives mapped for Network+ N10-009, Security+ SY0-801 and ISC2 CC. CompTIA A+ isn't mapped: mostly hardware and support. The chosen subset is a proposal, for Henry to confirm. | Agent |
+| 2026-12-28 | A lesson passed under an old id counts as "done before": XP, reviews and hints move to the new id (`was`), but the lesson stays open, because it has new parts. | Agent |
+| 2026-12-28 | The level of an idea is calculated, never stored; Transfer needs a mentor sign-off. Mixed labs, side quests and sign-offs give no XP. Sign-offs are an honor system in the local state file. | Agent |
+| 2026-12-28 | `course4-devEnvironment` (4a–4i): the learner reads, changes, runs and repairs programs, and writes none. The debugger starts with straight-line programs (4h); loops and functions follow in 5t. | Agent |
+| 2026-12-28 | `course5-pythonFromZero` (5a–5x): one idea per lesson, with a demo, predictions (the first questions of `quiz.txt`), a `guided.py` that checks itself, and an exercise. The old course901 projects are milestones in it, and course901 is gone. | Agent |
 | 2026-12-28 | trackC is a full track: C6a–C6h keep ids, folders and code. New: C1a (classes), C1b (Big-O), C1c (recursion), and the assessment C6i. Snake comes right after the deque as a reward, and recursion right before the trees. | Agent |
 | 2026-12-28 | Finish the whole roadmap now, with several agents at once. course4 and course5 no longer wait for the pilot, so expect fixes after it. | Henry |
 | 2026-12-28 | trackB follows the lesson template, with an assessment (B3g). It assumed C, and Milo comes from Python, so it now starts with two new lessons, B1a and B1b. Their number sorts before the B3 lessons, whose ids stay. B3c has a quiz, so it isn't free any more and gives XP. | Agent |

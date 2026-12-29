@@ -9,7 +9,37 @@
 #                    needs       lesson or course ids that must all be passed
 #                    lessons     this many lessons passed, any lessons
 #                    remembered  this many review questions still known after a month's gap
-# [[quest]]        id, title, text, `after` (lesson or course ids that must be passed before it's suggested), and exactly one goal:
+# [[achievement]]
+id = "workshop"
+title = "Own workshop"
+text = "Repair a program that stops (4g) and one that's wrong without saying so (4h)"
+needs = ["4g", "4h"]
+
+[[achievement]]
+id = "first-program"
+title = "It does what I say"
+text = "Write a program that asks, decides and repeats (5e, 5h and 5k)"
+needs = ["5e", "5h", "5k"]
+
+[[achievement]]
+id = "from-zero"
+title = "From zero"
+text = "Finish Python from zero, assessment included (5a to 5x)"
+needs = ["5x"]
+
+[[achievement]]
+id = "the-key-stays-secret"
+title = "Without the key"
+text = "Read a secret out of AES, and change a message, without the key (E18, E19)"
+needs = ["E18", "E19"]
+
+[[achievement]]
+id = "capstone"
+title = "Case closed"
+text = "Solve a whole case, from the scope to the report (course10)"
+needs = ["course10"]
+
+[[quest]]        id, title, text, `after` (lesson or course ids that must be passed before it's suggested), and exactly one goal:
 #                    labs           this many weekly mixed labs finished (py review.py --mixed)
 #                    feedback       feedback given on this many lessons (py feedback.py 0a)
 #                    without_hints  this many lessons passed without a hint
