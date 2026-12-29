@@ -10,7 +10,7 @@ SIZE = 120      # one square, in pixels
 COLORS = {"X": "#f2c14e", "O": "#6bb7e0"}
 
 
-def draw_board(scene, board, line=()):
+def draw_board(scene: arcade.Scene, board: list[str], line: tuple[int, ...] = ()) -> None:
     """The lines, the X and O, and a green field behind the three that have won. (L2 has the same.)"""
     for square in range(9):
         left, top = square % 3 * SIZE, square // 3 * SIZE
@@ -29,15 +29,15 @@ class Play(arcade.Game):
     width = height = 3 * SIZE
     help = "Click on a square.   N: new game"
 
-    def __init__(self):
+    def __init__(self) -> None:
         self.new_game()
 
-    def new_game(self):
+    def new_game(self) -> None:
         self.board = [" "] * 9
         self.player = "X"
         self.won, self.draw_game = None, False
 
-    def click(self, x, y, button):
+    def click(self, x: int, y: int, button: str) -> None:
         if self.won or self.draw_game:
             return
         square = y // SIZE * 3 + x // SIZE
@@ -47,11 +47,11 @@ class Play(arcade.Game):
             self.won = tictactoe.winner(self.board)
             self.draw_game = tictactoe.is_draw(self.board)
 
-    def key(self, name):
+    def key(self, name: str) -> None:
         if name == "n":
             self.new_game()
 
-    def draw(self, scene):
+    def draw(self, scene: arcade.Scene) -> None:
         line = ()
         if self.won:
             line = [line for line in tictactoe.all_lines() if all(self.board[s] == self.won for s in line)][0]
@@ -60,7 +60,7 @@ class Play(arcade.Game):
             for square in tictactoe.free_squares(self.board):   # a small dot in each free square
                 scene.circle(square % 3 * SIZE + SIZE / 2, square // 3 * SIZE + SIZE / 2, 4, arcade.GREY)
 
-    def status(self):
+    def status(self) -> str:
         if self.won:
             return f"{self.won} has won!"
         return "A draw." if self.draw_game else f"It's {self.player}'s turn."

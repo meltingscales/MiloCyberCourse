@@ -33,18 +33,18 @@ class Play(arcade.Game):
     tick_ms = 100               # ten generations per second
     help = "Click: a cell on or off.   Space: run and stop   S: one step   C: empty   R: by chance   1, 2, 3, 4: patterns"
 
-    def __init__(self, seed=None):
+    def __init__(self, seed: int | None = None) -> None:
         self.rng = random.Random(seed)
         self.alive, self.running, self.generation, self.name = set(), False, 0, "an empty board"
 
-    def step(self):
+    def step(self) -> None:
         self.alive = life.next_generation(self.alive, COLUMNS, ROWS)
         self.generation += 1
 
-    def click(self, x, y, button):
+    def click(self, x: int, y: int, button: str) -> None:
         self.alive = self.alive ^ {(x // SIZE, y // SIZE)}
 
-    def key(self, name):
+    def key(self, name: str) -> None:
         if name == "space":
             self.running = not self.running
         elif name == "s":
@@ -59,11 +59,11 @@ class Play(arcade.Game):
                 self.name, left, top, rows = PATTERNS[name]
                 self.alive = life.cells_from_picture(rows, left, top, COLUMNS, ROWS)
 
-    def tick(self, seconds):
+    def tick(self, seconds: float) -> None:
         if self.running:
             self.step()
 
-    def draw(self, scene):
+    def draw(self, scene: arcade.Scene) -> None:
         for x in range(COLUMNS + 1):
             scene.line(x * SIZE, 0, x * SIZE, self.height, "#1d2d3a", 1)
         for y in range(ROWS + 1):
@@ -71,7 +71,7 @@ class Play(arcade.Game):
         for x, y in sorted(self.alive):
             scene.rect(x * SIZE + 1, y * SIZE + 1, SIZE - 2, SIZE - 2, "#7ddf9a")
 
-    def status(self):
+    def status(self) -> str:
         return f"{self.name}     generation {self.generation}     alive: {len(self.alive)}" + ("" if self.running else "     (stopped)")
 
 

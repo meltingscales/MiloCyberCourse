@@ -36,7 +36,7 @@ PICTURE = [[PAINTS[letter] for letter in row] for row in (
 )]
 
 
-def hexa(color):
+def hexa(color: tuple[int, int, int]) -> str:
     """(255, 0, 16) becomes "#ff0010", the way in which the window wants it."""
     return "#%02x%02x%02x" % color
 
@@ -46,18 +46,18 @@ class Play(arcade.Game):
     width, height = COLUMNS * SIZE, ROWS * SIZE + BAR
     help = "Click on two or more bubbles of the same color that hang together.   R: a new game"
 
-    def __init__(self, seed=None):
+    def __init__(self, seed: int | None = None) -> None:
         self.rng = random.Random(seed)
         self.new_game()
 
-    def new_game(self):
+    def new_game(self) -> None:
         self.board = [[self.rng.choice(list(COLORS)) for _ in range(COLUMNS)] for _ in range(ROWS)]
         self.clicks, self.rules_work = 0, True
 
-    def left(self):
+    def left(self) -> int:
         return sum(color != "" for row in self.board for color in row)
 
-    def click(self, x, y, button):
+    def click(self, x: int, y: int, button: str) -> None:
         self.rules_work = False         # until pop comes back: then the line under the picture is about pop, and not about paint.py
         after = bubbles.pop(self.board, x // SIZE, y // SIZE)
         self.rules_work = True
@@ -65,11 +65,11 @@ class Play(arcade.Game):
             self.board = after
             self.clicks += 1
 
-    def key(self, name):
+    def key(self, name: str) -> None:
         if name == "r":
             self.new_game()
 
-    def draw(self, scene):
+    def draw(self, scene: arcade.Scene) -> None:
         places = [(x, y, color) for y, row in enumerate(self.board) for x, color in enumerate(row) if color]
         for x, y, color in places:
             scene.circle((x + 0.5) * SIZE, (y + 0.5) * SIZE, 21, hexa(COLORS[color]))
@@ -89,7 +89,7 @@ class Play(arcade.Game):
                 if not self.board[y // per_place][x // per_place]:
                     scene.rect(x * SMALL, y * SMALL, SMALL, SMALL, hexa(paint.behind(PICTURE, x, y, wide, high)))
 
-    def status(self):
+    def status(self) -> str:
         text = f"Bubbles left: {self.left()}     clicks: {self.clicks}"
         if self.rules_work and bubbles.is_over(self.board):
             text = f"All gone, in {self.clicks} clicks! Press R." if self.left() == 0 else f"Over: nothing can pop any more, and {self.left()} are left. Press R."

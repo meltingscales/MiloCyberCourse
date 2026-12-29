@@ -147,7 +147,7 @@ With the first way, everybody gets it. If you test only with 5 and 10, you never
 **3. Old and new mixed up.** Everybody in a row passes their ball to the right, all at the same time. Three people, and one ball:
 
 ```python
-def pass_on(row, target):
+def pass_on(row: list[str], target: list) -> list:
     for n in range(len(row)):
         target[n] = row[n - 1]
     return target
@@ -167,7 +167,7 @@ In the second case, the first person has already given the ball away (and got no
 **4. Rules, tested at their borders.** A fan in a server room goes on at 30 degrees, and once it's on, it stays on down to 25:
 
 ```python
-def fan_on(is_on, degrees):
+def fan_on(is_on: bool, degrees: int) -> bool:
     if is_on:
         return degrees >= 25
     return degrees >= 30

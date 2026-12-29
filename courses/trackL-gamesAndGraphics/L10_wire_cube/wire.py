@@ -5,8 +5,11 @@ Angles are in degrees: 90 is a quarter turn. math.sin and math.cos want radians:
 """
 import math
 
+Point3D = tuple[float, float, float]    # (x, y, z): a place in space
+Point = tuple[float, float]             # (x, y): a place on the flat screen
 
-def turn(a, b, angle):
+
+def turn(a: float, b: float, angle: float) -> tuple[float, float]:
     """Turn the flat point (a, b) around (0, 0). Returns the new (a, b).
 
     new a = a * cos - b * sin        new b = a * sin + b * cos
@@ -15,17 +18,17 @@ def turn(a, b, angle):
     raise NotImplementedError("FILLMEIN")
 
 
-def turn_y(point, angle):
+def turn_y(point: Point3D, angle: float) -> Point3D:
     """Turn a point around the y axis, like a merry-go-round: y stays, and `turn` changes x and z (in this order)."""
     raise NotImplementedError("FILLMEIN")
 
 
-def turn_x(point, angle):
+def turn_x(point: Point3D, angle: float) -> Point3D:
     """Turn a point around the x axis, like a wheel that rolls away from you: x stays, and `turn` changes y and z (in this order)."""
     raise NotImplementedError("FILLMEIN")
 
 
-def project(point, width, height, zoom):
+def project(point: Point3D, width: int, height: int, zoom: float) -> Point | None:
     """Where on a screen of width x height pixels do you see this point? Returns (x, y) on the screen, not rounded.
 
     screen x = width / 2 + zoom * x / z
@@ -35,7 +38,7 @@ def project(point, width, height, zoom):
     raise NotImplementedError("FILLMEIN")
 
 
-def edges(corners):
+def edges(corners: list[Point3D]) -> list[tuple[int, int]]:
     """Which corners of a box are joined by an edge? Two corners are, if exactly ONE of their three numbers is different.
 
     corners: a list of points. Returns a list of pairs (i, j) of places in that list, with i smaller than j. A cube has 12.

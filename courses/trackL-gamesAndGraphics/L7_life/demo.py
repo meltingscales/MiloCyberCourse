@@ -3,12 +3,12 @@
 WIDTH = 32
 
 
-def lives_next(left, right):
+def lives_next(left: bool, right: bool) -> bool:
     """The rule: it lives in the next generation if exactly ONE of its two neighbors lives now."""
     return left != right
 
 
-def next_row(alive):
+def next_row(alive: set[int]) -> set[int]:
     new = set()                         # the old row stays as it is, until every cell has looked at it
     for x in range(WIDTH):
         left = (x - 1) % WIDTH in alive

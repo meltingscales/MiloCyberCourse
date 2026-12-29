@@ -41,7 +41,7 @@ LEVELS = [
 ]
 
 
-def read_level(rows):
+def read_level(rows: list[str]) -> tuple[dict, dict]:
     """The picture made of text becomes the two dictionaries that crates.py explains."""
     found = {}
     for y, row in enumerate(rows):
@@ -57,15 +57,15 @@ class Play(arcade.Game):
     width, height = 10 * SIZE, 7 * SIZE
     help = "Arrow keys: walk and push.   U: undo   R: start this level again   N: next level"
 
-    def __init__(self, number=0):
+    def __init__(self, number: int = 0) -> None:
         self.start(number)
 
-    def start(self, number):
+    def start(self, number: int) -> None:
         self.number = number % len(LEVELS)
         self.level, state = read_level(LEVELS[self.number])
         self.history = [state]
 
-    def key(self, name):
+    def key(self, name: str) -> None:
         if name in crates.DIRECTIONS:
             after = crates.move(self.level, self.history[-1], name)
             if after != self.history[-1]:
@@ -77,7 +77,7 @@ class Play(arcade.Game):
         elif name == "n":
             self.start(self.number + 1)
 
-    def draw(self, scene):
+    def draw(self, scene: arcade.Scene) -> None:
         state = self.history[-1]
         scene.rect(0, 0, self.width, self.height, "#2b3d4d")
         for x, y in self.level["walls"]:
@@ -96,7 +96,7 @@ class Play(arcade.Game):
         if len(self.history) > 1 and crates.is_solved(self.level, state):
             scene.banner("Solved! Press N for the next level.")
 
-    def status(self):
+    def status(self) -> str:
         return f"Level {self.number + 1} of {len(LEVELS)}     steps: {len(self.history) - 1}"
 
 

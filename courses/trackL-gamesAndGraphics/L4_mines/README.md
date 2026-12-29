@@ -81,7 +81,7 @@ This is called [flood fill](../../course0-computerFoundations/GLOSSARY.md#flood-
 
 **5. Chance, but fair.** The mines are hidden only *after* the first click, so nobody loses at once. `rng.sample(cells, 15)` picks 15 *different* things from a list. With 15 times `rng.choice`, you could get the same cell twice, and there would be too few mines.
 
-`rng` comes in from outside, as in 5u: the game gives a generator with real chance, and a test gives one with a fixed seed. (Once more, because it matters: `random` is right for games. For passwords and session ids, it's `secrets`.)
+`rng` (its hint is `random.Random`, a random generator) comes in from outside, as in 5u: the game gives a generator with real chance, and a test gives one with a fixed seed. (Once more, because it matters: `random` is right for games. For passwords and session ids, it's `secrets`.)
 
 ## Demo
 **Where:** the terminal in VS Code, in this lesson's folder. **Goal:** follow a to-do list, step by step.

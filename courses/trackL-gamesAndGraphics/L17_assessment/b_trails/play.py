@@ -21,17 +21,17 @@ class Play(arcade.Game):
     tick_ms = 30
     help = "Arrow keys: start, and turn.   R: a new game.   You are yellow."
 
-    def __init__(self):
+    def __init__(self) -> None:
         self.points = {"you": 0, "computer": 0}
         self.new_game()
 
-    def new_game(self):
+    def new_game(self) -> None:
         self.trails = {"you": [(7, 10)], "computer": [(20, 9)]}
         self.directions = {"you": "right", "computer": "left"}
         self.wanted, self.running, self.waited, self.winner, self.endless = "right", False, 0, None, False
         self.rules_work = True
 
-    def key(self, name):
+    def key(self, name: str) -> None:
         if name == "r":
             self.new_game()
         elif name in BACK and self.winner is None:
@@ -39,7 +39,7 @@ class Play(arcade.Game):
             if name != BACK[self.directions["you"]]:    # nobody can turn around on the spot
                 self.wanted = name
 
-    def tick(self, seconds):
+    def tick(self, seconds: float) -> None:
         if not self.running:
             return
         self.waited += seconds
@@ -60,7 +60,7 @@ class Play(arcade.Game):
             if self.winner in self.points:
                 self.points[self.winner] += 1
 
-    def draw(self, scene):
+    def draw(self, scene: arcade.Scene) -> None:
         for number in range(1, COLUMNS):
             scene.line(number * SIZE, 0, number * SIZE, self.height, "#1c2c3a", 1)
         for number in range(1, ROWS):
@@ -81,8 +81,8 @@ class Play(arcade.Game):
         if self.winner is not None:
             scene.banner({"you": "You win!", "computer": "The computer wins.", "draw": "Both crashed: a draw."}[self.winner] + "   R: again")
 
-    def draw_trails(self, scene, gliding):
-        def middle(place):
+    def draw_trails(self, scene: arcade.Scene, gliding: bool) -> None:
+        def middle(place: tuple[float, float]) -> tuple[float, float]:
             return (place[0] + 0.5) * SIZE, (place[1] + 0.5) * SIZE
         for name, trail in self.trails.items():
             head = trail[-1]
@@ -95,7 +95,7 @@ class Play(arcade.Game):
             scene.circle(x, y, 9, COLORS[name], "#ffffff")
             scene.circle(x, y, 4, "#14202b")
 
-    def status(self):
+    def status(self) -> str:
         text = f"You {self.points['you']} : {self.points['computer']} computer"
         if self.endless:
             return "One of your functions never ended. The terminal says which one."

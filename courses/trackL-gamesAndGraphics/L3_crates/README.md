@@ -54,6 +54,7 @@ In words: only two places decide. If there's a wall in front, it's a no. If ther
 The walls are a set of places, and so are the crates. So each of these questions is an `in` (5o).
 
 **3. What changes, and what doesn't.** The walls and the goals never move. They're in the dictionary `level`. The player and the crates do: they're in `state`. It pays to keep these two apart, because then a whole moment of the game is one small thing, that you can put away.
+The hints in `crates.py` say it, too: `Level = dict[str, set[Place]]` is a dictionary, with texts as keys and sets of places as values. `State` is only a `dict`, because its two values are of different kinds: one place, and a set of places.
 
 **4. Undo is a list of moments.** Each step makes a **new** state, and the program puts it at the end of a list, `history`. The last one is what you see. Undo takes the last one away, and there's the one before it, with everything in its old place. You don't have to calculate anything backwards.
 

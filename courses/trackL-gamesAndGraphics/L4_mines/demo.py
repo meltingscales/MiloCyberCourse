@@ -16,7 +16,7 @@ FRIENDS = {
 QUIET = {"dan", "hana"}
 
 
-def who_hears_it(start):
+def who_hears_it(start: str) -> set[str]:
     heard = {start}
     todo = [start]                      # they've heard it, and we haven't asked them yet whom they told
     while todo:

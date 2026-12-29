@@ -4,7 +4,7 @@ STEPS = {"N": (0, -1), "S": (0, 1), "W": (-1, 0), "E": (1, 0)}
 WALLS = {(2, 0), (2, 1)}                    # inside. Around the room (4 wide, 3 high) there's a wall, too
 
 
-def step(state, letter):
+def step(state: dict, letter: str) -> dict:
     """The state after this step. If there's a wall, it's the old state."""
     x, y = state["robot"]
     dx, dy = STEPS[letter]

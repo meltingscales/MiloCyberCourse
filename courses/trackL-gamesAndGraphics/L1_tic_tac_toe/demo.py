@@ -1,7 +1,7 @@
 """A smaller game than yours: one row with six squares. Who has two next to each other wins. Two people, or one who plays both."""
 
 
-def free_places(row):
+def free_places(row: list[str]) -> list[int]:
     free = []
     for place in range(len(row)):
         if row[place] == " ":
@@ -9,14 +9,14 @@ def free_places(row):
     return free
 
 
-def all_pairs():
+def all_pairs() -> list[tuple[int, int]]:
     pairs = []
     for place in range(5):              # five pairs: (0, 1), (1, 2), (2, 3), (3, 4), (4, 5)
         pairs.append((place, place + 1))
     return pairs
 
 
-def winner(row):
+def winner(row: list[str]) -> str | None:
     for a, b in all_pairs():
         if row[a] != " " and row[a] == row[b]:
             return row[a]
