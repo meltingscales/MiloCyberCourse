@@ -96,6 +96,8 @@ A glossary entry has a definition that makes sense on its own (it becomes the to
 * The lessons are also the [course website](https://meltingscales.github.io/MiloCyberCourse/), built from the same files by `scripts/build_site.py`.
   Link words to `GLOSSARY.md#term`: the first paragraph of the definition becomes the tooltip, so it has to make sense on its own.
 
+Python from 5m on has type hints on every function, in the files and on the page (see "Conventions" in `CLAUDE.md`).
+
 ## Copy-paste README skeleton
 
 ```markdown
