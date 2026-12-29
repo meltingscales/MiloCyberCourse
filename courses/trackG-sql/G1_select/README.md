@@ -62,6 +62,91 @@ In words: the query keeps the columns `name` and `os` and leaves out the others.
 
 **3. Two extras.** `LIMIT 3` at the end keeps only the first 3 rows. `SELECT DISTINCT os FROM computers` shows each *different* value once.
 
+## More examples
+
+These are optional. To try one, put it between the double quotes of `py sql.py G1 "..."`. (That works with several lines, too.)
+
+**1. You choose the order of the columns.** In the table `tickets`, `id` is the first column and `priority` the fourth. That doesn't matter:
+
+```sql
+SELECT priority, id, opened
+FROM tickets
+LIMIT 3;
+```
+
+```text
+  priority | id | opened
+  ---------+----+-----------------
+  medium   |  1 | 2026-11-02 13:30
+  medium   |  2 | 2026-11-02 16:30
+  medium   |  3 | 2026-11-02 19:00
+  (3 rows)
+```
+
+**2. The comma that isn't there.** You want the id and the category of each ticket:
+
+```sql
+SELECT id category
+FROM tickets
+LIMIT 3;
+```
+
+```text
+  category
+  --------
+         1
+         2
+         3
+  (3 rows)
+```
+
+One column instead of two, and no error. Without the comma, SQL reads: "show `id`, and call it `category`". So look at the result before you trust it: are the columns the ones you asked for? With `SELECT id, category` they are.
+
+**3. `DISTINCT` looks at the whole row.** With two columns, it shows each different *pair* once:
+
+```sql
+SELECT DISTINCT category, priority
+FROM tickets;
+```
+
+```text
+  category | priority
+  ---------+---------
+  password | medium
+  network  | medium
+  software | medium
+  malware  | medium
+  network  | high
+  password | high
+  printer  | medium
+  password | low
+  (8 rows)
+```
+
+`password` is there three times, and that's right: each time with another priority. A row is only left out if *everything* in it is a repeat.
+
+**4. Now you.** The first five tickets have the priorities medium, medium, medium, medium, high. How many rows does this give?
+
+```sql
+SELECT DISTINCT priority
+FROM tickets
+LIMIT 2;
+```
+
+<details><summary>Answer</summary>
+
+```text
+  priority
+  --------
+  medium
+  high
+  (2 rows)
+```
+
+Two, and they're different. `LIMIT` stands at the end and works at the end: first the repeats go, and then the first two of the rest are kept.
+
+</details>
+
 ## Try it
 
 Look at the tables first, then try a query. Nothing can break: every query gets a fresh copy of the data.

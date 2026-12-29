@@ -74,6 +74,80 @@ flowchart TD
 
 In words: with RemoteSigned, your own scripts run. A downloaded script only runs if its author signed it.
 
+## More examples
+
+These are extra: skip them if the idea is clear. To try one, save it as `try.ps1` in this lesson's folder, and run `.\try.ps1`.
+
+**1. Two variables in one text.** A text can use as many variables as you like.
+
+```powershell
+$Room = "B12"
+$Device = "printer"
+Write-Output "The $Device is in room $Room."
+```
+
+```text
+The printer is in room B12.
+```
+
+**2. The name that swallows too much.** You want `mill_report`, but this comes out:
+
+```powershell
+$Client = "mill"
+Write-Output "Folder: $Client_report"
+```
+
+```text
+Folder:
+```
+
+The report is gone, and there's no error. An underscore can be part of a variable's name, so PowerShell looked for a variable called `$Client_report`. It doesn't exist, so it's empty.
+A hyphen or a `\` can't be in the name, so there the name ends where you expect it:
+
+```powershell
+$Client = "mill"
+Write-Output "Folder: $Client-report"
+```
+
+```text
+Folder: mill-report
+```
+
+**3. `Set-Content` replaces, it doesn't add.** Two people at a help desk use the same script to leave a note for the next shift:
+
+```powershell
+Set-Content -Path "handover.txt" -Value "Room B12: printer is broken"
+Set-Content -Path "handover.txt" -Value "Room C04: new screen arrives Friday"
+cat handover.txt
+```
+
+```text
+Room C04: new screen arrives Friday
+```
+
+Only one line. The first note is gone, without a warning or an error. When a script writes a file, ask first: is there something in it that I still need? One way out is a file name for each room, like `"handover-$Room.txt"`.
+
+**4. Now you.** The client's name changes in line 3. What do the last two lines print?
+
+```powershell
+$Client = "harbor"
+$Folder = "$Client\2026"
+$Client = "mill"
+Write-Output "Client: $Client"
+Write-Output "Folder: $Folder"
+```
+
+<details><summary>Answer</summary>
+
+```text
+Client: mill
+Folder: harbor\2026
+```
+
+A script runs from top to bottom. In line 2, PowerShell put in the value of that moment, and `$Folder` has been a finished text since then. So set your names at the top, before the lines that use them.
+
+</details>
+
 ## Try it
 In the VS Code terminal, go to this lesson's folder and run one command by hand first:
 ```powershell

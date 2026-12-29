@@ -53,6 +53,113 @@ flowchart LR
 
 In words: `COUNT(*)` counts rows, so it says 1, which is wrong here. `COUNT(tickets.id)` only counts rows where there really is a ticket, so it says 0.
 
+## More examples
+
+If one more round helps, try these with `py sql.py G5 "..."`.
+
+**1. The lost ticket comes back.** In G4, a plain `JOIN` with `people` loses tickets about computers without an owner. Here are the malware tickets with a `LEFT JOIN`:
+
+```sql
+SELECT tickets.id, computers.name, people.name
+FROM tickets
+JOIN computers ON tickets.computer_id = computers.id
+LEFT JOIN people ON computers.owner_id = people.id
+WHERE category = 'malware'
+ORDER BY tickets.id;
+```
+
+```text
+  id | name   | name
+  ---+--------+-----------
+   4 | PC-105 | Liam Novak
+  15 | PC-102 | NULL
+  20 | PC-113 | Finn Berg
+  26 | PC-113 | Finn Berg
+  (4 rows)
+```
+
+Now all four are there. Each join has its own kind: every ticket has a computer, so the first one can stay a plain `JOIN`.
+
+**2. Who wrote to us from an unknown address?** The old tickets have an email address. Which ones don't belong to anybody in `people`?
+
+```sql
+SELECT old_tickets.id, old_tickets.email
+FROM old_tickets
+LEFT JOIN people ON old_tickets.email = people.email
+WHERE people.id IS NULL AND note = 'Forgot password';
+```
+
+```text
+  id | email
+  ---+------------------------
+   6 | finn.berg@example.org
+   9 | grace.lopez@Example.org
+  (2 rows)
+```
+
+Look closely: Finn's and Grace's real addresses end in `example.com`, and these end in `example.org`. Perhaps it's an old address. Perhaps somebody pretends to be them and wants a new password. A help desk should check that *before* it resets anything.
+
+**3. The `WHERE` that spoils it.** All computers with Windows 11, and their low-priority tickets if they have any:
+
+```sql
+SELECT computers.name, tickets.id
+FROM computers
+LEFT JOIN tickets ON tickets.computer_id = computers.id
+WHERE os = 'Windows 11' AND priority = 'low';
+```
+
+```text
+  name   | id
+  -------+---
+  PC-102 | 16
+  (1 row)
+```
+
+Where are the other two computers? Their ticket columns are `NULL`, and `NULL = 'low'` is never true, so `WHERE` throws them out again. A condition on the *second* table belongs to the `ON`, where it decides what is attached:
+
+```sql
+SELECT computers.name, tickets.id
+FROM computers
+LEFT JOIN tickets ON tickets.computer_id = computers.id AND priority = 'low'
+WHERE os = 'Windows 11';
+```
+
+```text
+  name   |   id
+  -------+-----
+  PC-101 | NULL
+  PC-102 |   16
+  PC-108 | NULL
+  (3 rows)
+```
+
+**4. Now you.** PC-101 and PC-108 have no tickets, and PC-102 has four. How many rows does the last query give *without* the `AND priority = 'low'`?
+
+<details><summary>Answer</summary>
+
+```sql
+SELECT computers.name, tickets.id
+FROM computers
+LEFT JOIN tickets ON tickets.computer_id = computers.id
+WHERE os = 'Windows 11';
+```
+
+```text
+  name   |   id
+  -------+-----
+  PC-101 | NULL
+  PC-102 |    9
+  PC-102 |   15
+  PC-102 |   16
+  PC-102 |   21
+  PC-108 | NULL
+  (6 rows)
+```
+
+Six: one half-empty row for each computer without tickets, and four for PC-102.
+
+</details>
+
 ## Try it
 
 Run these two, and compare the number of rows:

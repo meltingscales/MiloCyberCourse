@@ -60,10 +60,96 @@ In words: for each successful login (`good`), the join finds the failed logins (
 Then `COUNT(*)` per good login says how many there were.
 
 **3. Counting different values.** `COUNT(DISTINCT source)` counts each value once: how many *different* addresses, not how many rows.
+And `SUBSTR` from G6 can take a third value: how many characters you want. `SUBSTR(logged_at, 12, 5)` starts at character 12 and takes 5, so `2026-11-02 08:51` becomes `08:51`.
 
 **4. A query finds something to look into. It doesn't prove who did it.** Perhaps someone was on a night shift with a broken keyboard. A good analyst says "this looks like a guessed password, because...", and then checks.
 
 > Only look through logs that you're allowed to see: these practice ones, your own, or your employer's when it's your job.
+
+## More examples
+
+Optional: a warm-up on the same tables, and a bit of judging. Use `py sql.py G10 "..."`.
+
+**1. A story in three lines.** All logins with the username `o.novak` on one morning:
+
+```sql
+SELECT SUBSTR(logged_at, 12, 5) AS time, source, result
+FROM logins
+WHERE LOWER(username) = 'o.novak' AND logged_at LIKE '2026-11-09%'
+ORDER BY logged_at;
+```
+
+```text
+  time  | source    | result
+  ------+-----------+-------
+  09:23 | 10.0.0.27 | failed
+  09:25 | 10.0.0.27 | failed
+  09:27 | 10.0.0.27 | ok
+  (3 rows)
+```
+
+Two failures, then it works, all from the same address inside the company, within four minutes, at the start of a working day. That looks like somebody who isn't quite awake yet. (`LIKE '2026-11-09%'` is G6: the text starts with that day.)
+
+**2. Office hours?** At which hours of the day does somebody log in from one computer?
+
+```sql
+SELECT COUNT(*) AS attempts,
+       COUNT(DISTINCT SUBSTR(logged_at, 12, 2)) AS different_hours,
+       MIN(SUBSTR(logged_at, 12, 2)) AS first_hour,
+       MAX(SUBSTR(logged_at, 12, 2)) AS last_hour
+FROM logins
+WHERE source = '10.0.0.24';
+```
+
+```text
+  attempts | different_hours | first_hour | last_hour
+  ---------+-----------------+------------+----------
+         8 |               4 | 08         | 16
+  (1 row)
+```
+
+Two characters from position 12 on are the hour. `COUNT(*)` counts all 8 rows, and `COUNT(DISTINCT ...)` counts each hour once, however often somebody tried in it. Never before 8, never after 5 in the afternoon: this computer looks normal.
+
+**3. A row that meets itself.** People with the same last name sometimes get each other's mail. Who are they? Compare the table `staff` with itself:
+
+```sql
+SELECT one.name, two.name
+FROM staff AS one
+JOIN staff AS two ON SUBSTR(one.name, INSTR(one.name, ' ') + 1) = SUBSTR(two.name, INSTR(two.name, ' ') + 1)
+WHERE one.id < two.id
+ORDER BY one.id, two.id;
+```
+
+```text
+  name       | name
+  -----------+-----------
+  Finn Novak | Omar Novak
+  Chloe Kim  | Kira Kim
+  Chloe Kim  | Elif Kim
+  Kira Kim   | Elif Kim
+  Ana Lopez  | Noor Lopez
+  (5 rows)
+```
+
+The last condition does a lot. Without it, there are 20 rows: everybody is also paired with themselves (Finn Novak with Finn Novak), and each real pair is there twice, once in each order.
+
+**4. Now you.** Three short stories from another company, made up. Which one would you look at first?
+
+| | What the log says |
+|---|---|
+| A | `t.moss`: 9 failures in 2 minutes at 14:10, from a computer inside the office. No success afterwards. |
+| B | `j.ward`: one login at 03:12, right at the first try, from an address abroad that nobody has used before. |
+| C | `backup`: one failure every night at 02:00, for a week. |
+
+<details><summary>Answer</summary>
+
+B. There's no failure at all, so a query that counts failures never finds it. But somebody who already *has* the password doesn't need to guess. Perhaps `j.ward` is on holiday: ask, today, by phone.
+
+A comes next: ask at the desk of that computer. It may be a forgotten password, but it's fast. C is probably a program with an old password. It has to be repaired (is there a backup at all?), but it isn't an attack at first sight.
+
+These are good guesses, not proof. Another order can be right if you know more about the company.
+
+</details>
 
 ## Try it
 

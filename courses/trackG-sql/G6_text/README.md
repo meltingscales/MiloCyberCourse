@@ -62,6 +62,82 @@ In SQLite, `LIKE` ignores capitals: `'%wifi%'` also finds `WIFI`. (Some other da
 In words: in `router-12` the dash is character number 7. `SUBSTR('router-12', 7 + 1)` starts one further and gives `12`.
 So `SUBSTR(x, INSTR(x, '-') + 1)` means "everything after the dash", wherever the dash is.
 
+## More examples
+
+Optional. Two of these have no `FROM`: without a table, SQL just works out the values. Try them with `py sql.py G6 "..."`.
+
+**1. Making a username.** The IT team turns "Ana Patel" into `ana.patel`, for every new person in the same way:
+
+```sql
+SELECT name, LOWER(REPLACE(name, ' ', '.')) AS username, 'Hello ' || name || '!' AS greeting
+FROM people
+WHERE team = 'IT';
+```
+
+```text
+  name      | username  | greeting
+  ----------+-----------+-----------------
+  Ana Patel | ana.patel | Hello Ana Patel!
+  Ben Berg  | ben.berg  | Hello Ben Berg!
+  (2 rows)
+```
+
+The space in `'Hello '` is part of the text. Without it, you'd get `HelloAna Patel!`.
+
+**2. No dash, no dot, no luck.** Everything after the dot in `os`:
+
+```sql
+SELECT DISTINCT os, INSTR(os, '.') AS dot, SUBSTR(os, INSTR(os, '.') + 1) AS after_dot
+FROM computers
+ORDER BY os;
+```
+
+```text
+  os           | dot | after_dot
+  -------------+-----+-----------
+  Ubuntu 24.04 |  10 | 04
+  Windows 10   |   0 | Windows 10
+  Windows 11   |   0 | Windows 11
+  (3 rows)
+```
+
+`Windows 10` has no dot, so `INSTR` gives 0. Then `SUBSTR` starts at 0 + 1, the first character, and gives the whole text back. It looks like an answer, and it isn't one. A `WHERE os LIKE '%.%'` keeps only the rows that have a dot.
+
+**3. Is this address one of ours?** Real addresses end with `@example.com`. The `LIKE` gives 1 for yes and 0 for no:
+
+```sql
+SELECT 'kim@example.com.login.test' LIKE '%example.com%' AS has_it,
+       'kim@example.com.login.test' LIKE '%@example.com' AS ends_with_it;
+```
+
+```text
+  has_it | ends_with_it
+  -------+-------------
+       1 |            0
+  (1 row)
+```
+
+The address belongs to `login.test`, and has our name in the middle to look familiar. With a `%` on both sides, it slips through. Ask for the end of the text, not for "somewhere in it".
+
+**4. Now you.** What does this give? Count the characters.
+
+```sql
+SELECT LENGTH(TRIM('  two words ')) AS characters;
+```
+
+<details><summary>Answer</summary>
+
+```text
+  characters
+  ----------
+           9
+  (1 row)
+```
+
+`TRIM` only removes the spaces *around* the text. The one between `two` and `words` stays, and it's a character too: 3 + 1 + 5.
+
+</details>
+
 ## Try it
 
 ```powershell

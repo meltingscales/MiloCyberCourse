@@ -53,6 +53,102 @@ Both counts are whole numbers, so multiply by `1.0` first, or `3 / 2` gives `1` 
 
 **4. "Today".** Your answers have to stay the same tomorrow, so the task pretends that today is 2026-12-01. In real life you'd write `julianday('now')`.
 
+## More examples
+
+Optional: other questions about the same tables. Use `py sql.py G11 "..."`.
+
+**1. Count before you search.** How many rows *should* the Support department have in `installed`, and how many does it have?
+
+```sql
+SELECT COUNT(*) AS should_be
+FROM computers
+CROSS JOIN patches
+WHERE department = 'Support';
+```
+
+```text
+  should_be
+  ---------
+         18
+  (1 row)
+```
+
+```sql
+SELECT COUNT(*) AS there
+FROM installed
+JOIN computers ON installed.computer_id = computers.id
+WHERE department = 'Support';
+```
+
+```text
+  there
+  -----
+     11
+  (1 row)
+```
+
+7 are missing. Now you know how long the list of gaps has to be, before you write the harder query that names them. If your list has 12 rows, look for the mistake first.
+
+**2. The half `ON`.** One computer, PC-205, and the patches it should have. With both conditions after `ON`, that's 6 rows, one for each patch. With only the first one:
+
+```sql
+SELECT COUNT(*) AS row_count
+FROM computers
+CROSS JOIN patches
+LEFT JOIN installed ON installed.computer_id = computers.id
+WHERE computers.name = 'PC-205';
+```
+
+```text
+  row_count
+  ---------
+         30
+  (1 row)
+```
+
+Each of the 6 patches was paired with all 5 rows that this computer has in `installed`, whatever patch they're about. And no pair is empty any more, so the missing patch would never show up.
+
+**3. An average that hides the worst.** How many days did it take to install each normal patch?
+
+```sql
+SELECT patches.name, COUNT(*) AS installs, ROUND(AVG(julianday(installed_on) - julianday(released)), 1) AS days
+FROM installed
+JOIN patches ON installed.patch_id = patches.id
+WHERE LOWER(severity) = 'normal'
+GROUP BY patches.id
+ORDER BY patches.name;
+```
+
+```text
+  name               | installs | days
+  -------------------+----------+-----
+  browser fix        |       10 |  8.5
+  network driver fix |       10 |  9.2
+  printing fix       |       12 |  7.5
+  (3 rows)
+```
+
+About a week, that sounds good. But an average only knows the rows that are there. There are 13 computers, and the browser fix is on 10 of them. The other three are still waiting, and nobody counted their days. So always show the number of rows next to an average.
+
+**4. Now you.** Two teams, made up. Team A misses 12 patches on 40 computers. Team B misses 4 patches on 5 computers. Which team needs help first? And what's wrong with the first column?
+
+```sql
+SELECT 12 / 40 AS a_try, 1.0 * 12 / 40 AS team_a, 1.0 * 4 / 5 AS team_b;
+```
+
+<details><summary>Answer</summary>
+
+```text
+  a_try | team_a | team_b
+  ------+--------+-------
+      0 |    0.3 |    0.8
+  (1 row)
+```
+
+Team B: it misses 0.8 patches per computer, team A only 0.3. By the totals, 12 against 4, you'd have gone to the wrong team. The first column is a whole number divided by a whole number, so its decimals are gone, and 0 looks like "everything is fine".
+
+</details>
+
 ## Try it
 
 ```powershell
