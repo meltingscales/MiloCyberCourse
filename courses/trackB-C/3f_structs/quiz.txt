@@ -1,0 +1,19 @@
+# B3f: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py B3f
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. p is a POINTER to a struct with the field size. How do you write its size?
+q1: FILLMEIN
+
+# q2. And when p is the struct itself?
+q2: FILLMEIN
+
+# q3. struct Packet b = a;   b.size = 0;   Does a.size change? (yes or no)
+q3: FILLMEIN
+
+# q4. A struct has two ints and a char[8]. How many bytes does it need?
+q4: FILLMEIN
+
+# q5. Why do functions often get a pointer to a struct, even when they only read it?
+#    a) otherwise everything would be copied   b) structs can't be given to functions   c) pointers are safer
+q5: FILLMEIN

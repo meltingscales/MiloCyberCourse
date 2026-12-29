@@ -1,0 +1,22 @@
+# B3d: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py B3d
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What do you give to qsort, so that it knows which of two things comes first? (one word: a ...)
+q1: FILLMEIN
+
+# q2. qsort calls compare(a, b), and a has to come first. What does compare return?
+#    a) a negative number   b) 0   c) a positive number
+q2: FILLMEIN
+
+# q3. a is a const void *. What does   *(const int *)a   give you?
+#    a) an address   b) the int that is stored there   c) the size of an int
+q3: FILLMEIN
+
+# q4. Which work happens in a Python loop on each round, but not in C?
+#    a) looking up what kind of value it is   b) adding the numbers   c) reading the numbers from memory
+q4: FILLMEIN
+
+# q5. You calculate (total + x) % 1000 in each round of a long loop, and not only at the end. Why?
+#    a) it's faster   b) it looks better   c) the total never gets too big for its type
+q5: FILLMEIN

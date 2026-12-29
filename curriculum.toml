@@ -899,40 +899,72 @@ requires = ["course5"]
 [[course]]
 id = "trackB"
 folder = "trackB-C"
-title = "C, memory and exploitation (old course3)"
+title = "C, memory and exploitation"
 group = "track"
 status = "ready"
 requires = ["course5"]          # decision 2026-12-17: on Windows, the track README's WSL setup comes first
 
   [[course.item]]
+  id = "B1a"
+  title = "From Python to C"
+  minutes = [45, 75]
+  recalls = ["0d", "1c"]
+
+  [[course.item]]
+  id = "B1b"
+  title = "Arrays and addresses"
+  requires = ["B1a"]
+  minutes = [45, 75]
+  recalls = ["B1a", "2e"]
+
+  [[course.item]]
   id = "B3a"
-  title = "Hello world with printf"
+  title = "printf and its placeholders"
+  requires = ["B1b"]
+  minutes = [20, 35]
+  recalls = ["B1b", "B1a", "3b"]
 
   [[course.item]]
   id = "B3b"
   title = "malloc, calloc and free"
   requires = ["B3a"]
+  minutes = [40, 60]
+  recalls = ["B3a", "B1b", "3c"]
 
   [[course.item]]
   id = "B3c"
-  title = "memcpy and the null byte (freebie)"
-  xp = 0                        # a free example: it passes untouched
+  title = "Copying text, and the null byte"
   requires = ["B3b"]
+  minutes = [20, 30]
+  recalls = ["B3b", "B1b", "3f"]
 
   [[course.item]]
   id = "B3d"
   title = "Sorting 1M numbers: C vs Python"
-  requires = ["B3a"]
+  requires = ["B3b"]
+  minutes = [40, 70]
+  recalls = ["B3b", "B1a", "3g"]
 
   [[course.item]]
   id = "B3e"
   title = "Buffer overflow and command injection: exploit, then fix"
   requires = ["B3c"]
+  minutes = [90, 150]
+  recalls = ["B3c", "B3b", "0e"]
 
   [[course.item]]
   id = "B3f"
   title = "Structs"
-  requires = ["B3a"]
+  requires = ["B3c"]
+  minutes = [40, 70]
+  recalls = ["B3c", "B1b", "3a"]
+
+  [[course.item]]
+  id = "B3g"
+  title = "The assessment"
+  requires = ["B3d", "B3e", "B3f"]
+  minutes = [75, 120]
+  recalls = ["B3f", "B3e", "B3b"]
 
 [[course]]
 id = "trackC"

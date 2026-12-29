@@ -1,0 +1,19 @@
+# B1b: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py B1b
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. int a[4] is an array. What is the highest index you may use?
+q1: FILLMEIN
+
+# q2. An int needs 4 bytes, and a[0] is at the address 2000. At which address is a[3]?
+q2: FILLMEIN
+
+# q3. int n = 5;   int *p = &n;   *p = 9;   What is n now?
+q3: FILLMEIN
+
+# q4. A function should change a variable of main. What do you give it? (value / address / copy)
+q4: FILLMEIN
+
+# q5. You write to a[10], but the array has 10 numbers. What does C do?
+#    a) it always stops with an error   b) it makes the array longer   c) it writes into whatever is there
+q5: FILLMEIN

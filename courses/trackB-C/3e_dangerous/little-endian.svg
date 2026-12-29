@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 205" width="680" height="205" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">The int 0x0A0B0C0D in memory</title>
+  <desc id="d">The number is written 0A 0B 0C 0D. In memory it lies backwards: 0D, 0C, 0B, 0A.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="680" height="205" rx="8" fill="#ffffff"/>
+  <text x="20" y="52" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">you write</text>
+  <text x="140" y="52" text-anchor="start" fill="#16232f" font-size="17">0x</text>
+  <rect x="165" y="25" width="70" height="42" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="200.0" y="52" text-anchor="middle" fill="#16232f" font-size="16">0A</text>
+  <rect x="235" y="25" width="70" height="42" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="270.0" y="52" text-anchor="middle" fill="#16232f" font-size="16">0B</text>
+  <rect x="305" y="25" width="70" height="42" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="340.0" y="52" text-anchor="middle" fill="#16232f" font-size="16">0C</text>
+  <rect x="375" y="25" width="70" height="42" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="410.0" y="52" text-anchor="middle" fill="#16232f" font-size="16" font-weight="bold">0D</text>
+  <text x="20" y="142" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">in memory</text>
+  <rect x="165" y="115" width="70" height="42" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="200.0" y="142" text-anchor="middle" fill="#16232f" font-size="16" font-weight="bold">0D</text>
+  <rect x="235" y="115" width="70" height="42" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="270.0" y="142" text-anchor="middle" fill="#16232f" font-size="16">0C</text>
+  <rect x="305" y="115" width="70" height="42" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="340.0" y="142" text-anchor="middle" fill="#16232f" font-size="16">0B</text>
+  <rect x="375" y="115" width="70" height="42" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="410.0" y="142" text-anchor="middle" fill="#16232f" font-size="16">0A</text>
+  <path d="M405 70 L205 112" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <text x="470" y="142" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">the small end first</text>
+  <text x="200" y="180" text-anchor="middle" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">byte 0</text>
+  <text x="270" y="180" text-anchor="middle" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">byte 1</text>
+  <text x="340" y="180" text-anchor="middle" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">byte 2</text>
+  <text x="410" y="180" text-anchor="middle" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">byte 3</text>
+</svg>

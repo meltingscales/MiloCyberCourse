@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" width="720" height="230" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">The text cat in a buffer of 8 bytes</title>
+  <desc id="d">With the end: c, a, t, backslash 0, then four old bytes. Printing stops at the backslash 0. Without it: c, a, t, then the old bytes o, l, d, e, r. Printing goes on.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="720" height="230" rx="8" fill="#ffffff"/>
+  <text x="20" y="30" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">with its end</text>
+  <rect x="20" y="45" width="50" height="42" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="45.0" y="72" text-anchor="middle" fill="#16232f" font-size="16">c</text>
+  <rect x="70" y="45" width="50" height="42" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="95.0" y="72" text-anchor="middle" fill="#16232f" font-size="16">a</text>
+  <rect x="120" y="45" width="50" height="42" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="145.0" y="72" text-anchor="middle" fill="#16232f" font-size="16">t</text>
+  <rect x="170" y="45" width="50" height="42" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="195.0" y="72" text-anchor="middle" fill="#16232f" font-size="16" font-weight="bold">\0</text>
+  <rect x="220" y="45" width="50" height="42" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="245.0" y="72" text-anchor="middle" fill="#16232f" font-size="16">l</text>
+  <rect x="270" y="45" width="50" height="42" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="295.0" y="72" text-anchor="middle" fill="#16232f" font-size="16">d</text>
+  <rect x="320" y="45" width="50" height="42" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="345.0" y="72" text-anchor="middle" fill="#16232f" font-size="16">e</text>
+  <rect x="370" y="45" width="50" height="42" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="395.0" y="72" text-anchor="middle" fill="#16232f" font-size="16">r</text>
+  <text x="440" y="72" text-anchor="start" fill="#16232f" font-size="16">printf: cat</text>
+  <text x="20" y="130" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">the \0 is missing</text>
+  <rect x="20" y="145" width="50" height="42" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="45.0" y="172" text-anchor="middle" fill="#16232f" font-size="16">c</text>
+  <rect x="70" y="145" width="50" height="42" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="95.0" y="172" text-anchor="middle" fill="#16232f" font-size="16">a</text>
+  <rect x="120" y="145" width="50" height="42" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="145.0" y="172" text-anchor="middle" fill="#16232f" font-size="16">t</text>
+  <rect x="170" y="145" width="50" height="42" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="195.0" y="172" text-anchor="middle" fill="#16232f" font-size="16">o</text>
+  <rect x="220" y="145" width="50" height="42" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="245.0" y="172" text-anchor="middle" fill="#16232f" font-size="16">l</text>
+  <rect x="270" y="145" width="50" height="42" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="295.0" y="172" text-anchor="middle" fill="#16232f" font-size="16">d</text>
+  <rect x="320" y="145" width="50" height="42" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="345.0" y="172" text-anchor="middle" fill="#16232f" font-size="16">e</text>
+  <rect x="370" y="145" width="50" height="42" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="395.0" y="172" text-anchor="middle" fill="#16232f" font-size="16">r</text>
+  <text x="440" y="172" text-anchor="start" fill="#b3400e" font-size="16">printf: catolder...</text>
+  <text x="440" y="205" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">and on, until it finds a 0 somewhere</text>
+</svg>

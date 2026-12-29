@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" width="720" height="290" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">What one letter too many does</title>
+  <desc id="d">The struct has seat with 8 bytes, and travel_class directly behind it. The seat 12A fills three bytes, and the class stays 2. The input 12345678 and one more letter F fills all eight bytes, and the F lands in the class.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="720" height="290" rx="8" fill="#ffffff"/>
+  <text x="20" y="28" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">seat (8 bytes)</text>
+  <text x="430" y="28" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">class</text>
+  <text x="20" y="62" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">typed: 12A</text>
+  <rect x="20" y="72" width="50" height="42" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="45.0" y="99" text-anchor="middle" fill="#16232f" font-size="16">1</text>
+  <rect x="70" y="72" width="50" height="42" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="95.0" y="99" text-anchor="middle" fill="#16232f" font-size="16">2</text>
+  <rect x="120" y="72" width="50" height="42" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="145.0" y="99" text-anchor="middle" fill="#16232f" font-size="16">A</text>
+  <rect x="170" y="72" width="50" height="42" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="195.0" y="99" text-anchor="middle" fill="#16232f" font-size="16"></text>
+  <rect x="220" y="72" width="50" height="42" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="245.0" y="99" text-anchor="middle" fill="#16232f" font-size="16"></text>
+  <rect x="270" y="72" width="50" height="42" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="295.0" y="99" text-anchor="middle" fill="#16232f" font-size="16"></text>
+  <rect x="320" y="72" width="50" height="42" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="345.0" y="99" text-anchor="middle" fill="#16232f" font-size="16"></text>
+  <rect x="370" y="72" width="50" height="42" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="395.0" y="99" text-anchor="middle" fill="#16232f" font-size="16"></text>
+  <rect x="420" y="72" width="50" height="42" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="445.0" y="99" text-anchor="middle" fill="#16232f" font-size="16">2</text>
+  <text x="490" y="99" text-anchor="start" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif">class 2</text>
+  <text x="20" y="152" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">typed: 12345678F</text>
+  <rect x="20" y="162" width="50" height="42" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="45.0" y="189" text-anchor="middle" fill="#16232f" font-size="16">1</text>
+  <rect x="70" y="162" width="50" height="42" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="95.0" y="189" text-anchor="middle" fill="#16232f" font-size="16">2</text>
+  <rect x="120" y="162" width="50" height="42" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="145.0" y="189" text-anchor="middle" fill="#16232f" font-size="16">3</text>
+  <rect x="170" y="162" width="50" height="42" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="195.0" y="189" text-anchor="middle" fill="#16232f" font-size="16">4</text>
+  <rect x="220" y="162" width="50" height="42" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="245.0" y="189" text-anchor="middle" fill="#16232f" font-size="16">5</text>
+  <rect x="270" y="162" width="50" height="42" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="295.0" y="189" text-anchor="middle" fill="#16232f" font-size="16">6</text>
+  <rect x="320" y="162" width="50" height="42" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="345.0" y="189" text-anchor="middle" fill="#16232f" font-size="16">7</text>
+  <rect x="370" y="162" width="50" height="42" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="395.0" y="189" text-anchor="middle" fill="#16232f" font-size="16">8</text>
+  <rect x="420" y="162" width="50" height="42" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="445.0" y="189" text-anchor="middle" fill="#16232f" font-size="16" font-weight="bold">F</text>
+  <text x="490" y="189" text-anchor="start" fill="#b3400e" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">class F: first class for free</text>
+  <text x="20" y="240" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">Nobody asked for the class, and nobody typed it into a field called class.</text>
+  <text x="20" y="262" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">The input was one letter too long, and the next byte in memory was the class.</text>
+</svg>

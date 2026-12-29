@@ -60,6 +60,12 @@ text = "Finish the architecture track, assessment included (trackA)"
 needs = ["trackA"]
 
 [[achievement]]
+id = "memory-keeper"
+title = "Memory keeper"
+text = "Finish the C track, assessment included (trackB)"
+needs = ["trackB"]
+
+[[achievement]]
 id = "connected"
 title = "Connected"
 text = "Finish networks, assessment included (course2)"

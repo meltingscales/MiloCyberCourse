@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" width="720" height="270" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">A function gets a copy, or an address</title>
+  <desc id="d">On the left, main has lives = 3, and the function gets its own copy, also 3. Changing it to 2 doesn&#x27;t change main. On the right, the function gets the address 5000, where main&#x27;s 3 lies. It changes the original to 2.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="720" height="270" rx="8" fill="#ffffff"/>
+  <text x="20" y="30" text-anchor="start" fill="#16232f" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">hit(lives)</text>
+  <text x="385" y="30" text-anchor="start" fill="#16232f" font-size="16" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">hit(&amp;lives)</text>
+  <path d="M360 15 L360 255" stroke="#c3ced8" stroke-width="2.5" fill="none"/>
+  <text x="20" y="75" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">main</text>
+  <rect x="100" y="55" width="80" height="42" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="140.0" y="82" text-anchor="middle" fill="#16232f" font-size="16">3</text>
+  <text x="195" y="82" text-anchor="start" fill="#16232f" font-size="15">lives</text>
+  <text x="20" y="185" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">function</text>
+  <rect x="100" y="165" width="80" height="42" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="140.0" y="192" text-anchor="middle" fill="#16232f" font-size="16" font-weight="bold">3</text>
+  <path d="M140 100 L140 160" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <text x="152" y="135" text-anchor="start" fill="#b3400e" font-size="14" font-family="Segoe UI, Arial, sans-serif">copy</text>
+  <text x="195" y="192" text-anchor="start" fill="#16232f" font-size="15">n</text>
+  <text x="20" y="245" text-anchor="start" fill="#16232f" font-size="14" font-family="Segoe UI, Arial, sans-serif">The function changes its own copy. main keeps 3.</text>
+  <text x="385" y="75" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">main</text>
+  <rect x="465" y="55" width="80" height="42" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="505.0" y="82" text-anchor="middle" fill="#16232f" font-size="16" font-weight="bold">3</text>
+  <text x="560" y="82" text-anchor="start" fill="#16232f" font-size="15">lives, at 5000</text>
+  <text x="385" y="185" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">function</text>
+  <rect x="465" y="165" width="80" height="42" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="505.0" y="192" text-anchor="middle" fill="#16232f" font-size="16">5000</text>
+  <path d="M505 162 L505 103" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <text x="517" y="140" text-anchor="start" fill="#b3400e" font-size="14" font-family="Segoe UI, Arial, sans-serif">points at</text>
+  <text x="560" y="192" text-anchor="start" fill="#16232f" font-size="15">n</text>
+  <text x="385" y="245" text-anchor="start" fill="#16232f" font-size="14" font-family="Segoe UI, Arial, sans-serif">*n is the original. The function can change it.</text>
+</svg>

@@ -2,13 +2,40 @@
 
 [README](../../README.md) › [Courses](../README.md) › **trackB-C**
 
-> **Later track** (see the [course list](../README.md)). This was course3-C. It is optional, and you can start it once you've finished
-> course5-pythonFromZero. It still works and is still graded. Item IDs in the grader now start with `B` (e.g. `B3e`).
+> **Later track** (see the [course list](../README.md)). It's optional, and you can start it once you've finished course5-pythonFromZero.
+> Lesson ids start with `B`: the folder `3a_hello` is lesson **B3a**. (The numbers jump from 1 to 3, because the lessons with a 3 are older.)
 > **On Windows, do the [one-time WSL setup](#setup-on-windows-wsl) below first.**
 
 C is the language underneath almost everything: operating systems, Python itself, routers, game consoles.
 It's fast because it does exactly what you say and nothing more. That includes nothing to stop you
-from writing past the end of an array. Most of the history of exploitation is in this course.
+from writing past the end of an array. Most of the history of exploitation starts there.
+
+**Before you start:** Python from course5 (loops, `if`, functions), and [course3](../course3-securityFoundations/README.md) for the "Remember?" questions. [trackA](../trackA-architecture/README.md) isn't needed, but whoever did it will recognize addresses, pointers and the 0 at the end of a string.
+**Total time:** about 7–11 hours, over several sessions, plus the setup.
+
+```mermaid
+flowchart LR
+    B["B1a, B1b<br>C for Python people"] --> P["B3a<br>printf"] --> M["B3b<br>memory"]
+    M --> S["B3d<br>speed"] --> Z["B3g<br>assessment"]
+    M --> T["B3c<br>text"] --> X["B3e<br>attack and fix"] --> Z
+    T --> F["B3f<br>structs"] --> Z
+```
+
+In words: the first five lessons build on each other, up to memory and text. After that, you can do speed, the attacks and structs in the order you like. The assessment needs them all.
+
+## The lessons
+
+| # | Lesson | What you learn | Time |
+|---|---|---|---|
+| B1a | [From Python to C](1a_from_python/README.md) | compile and run; types, `if`, loops, functions | 45–75 min |
+| B1b | [Arrays and addresses](1b_addresses/README.md) | `&`, `*`, and a function that changes its caller's variable | 45–75 min |
+| B3a | [printf and its placeholders](3a_hello/README.md) | print every kind of value | 20–35 min |
+| B3b | [Asking for memory](3b_alloc/README.md) | `malloc`, `calloc`, `free`, and how to find a leak | 40–60 min |
+| B3c | [Copying text](3c_memcpy/README.md) | `strcpy`, `memcpy`, and the `\0` at the end (a finished example) | 20–30 min |
+| B3d | [Speed](3d_speed/README.md) | `qsort` with your own order, C against Python | 40–70 min |
+| B3e | [Why C is dangerous](3e_dangerous/README.md) | a buffer overflow and a command injection: use them, then fix them | 90–150 min |
+| B3f | [Structs](3f_structs/README.md) | values that belong together, and `->` | 40–70 min |
+| B3g | [The assessment](3g_assessment/README.md) | a program to write, one to repair, and 18 questions, in two versions | 75–120 min |
 
 ## Setup
 
@@ -16,7 +43,7 @@ C programs are built with a **compiler** called `gcc`, and this track's grader n
 (the exploits in B3e depend on how Linux lays out memory).
 
 * **Linux or macOS:** you probably have `gcc` already (`gcc --version`; on macOS run `xcode-select --install`).
-  Then grade with `pytest -k trackB`.
+  Then check with `python3 check.py trackB`, or one lesson with `python3 check.py B1a`.
 * **Windows:** follow the one-time WSL setup below.
 
 ### Setup on Windows (WSL)
@@ -39,42 +66,38 @@ running inside Windows. You'll type Linux commands into it. [course8](../course8
    ```bash
    source .venv/bin/activate
    gcc --version
-   pytest -k B3a
+   python check.py B1a
    ```
-   `gcc --version` should print a version number. `pytest -k B3a` should show **TODO** for B3a, which means "not done yet, but gradable".
+   `gcc --version` should print a version number. The check should show **TODO** for B1a, which means "not done yet, but gradable".
 
 **Every time you work on this track:** open Ubuntu, then
 ```bash
 cd ~/course
 source .venv/bin/activate
-pytest -k trackB          # or one lesson: pytest -k B3a
+python check.py B1a       # or the whole track: python check.py trackB
 ```
 Edit files in VS Code on Windows as usual, and commit and push with GitHub Desktop as usual. Only compiling and grading happen in Ubuntu.
+The programs that `gcc` makes (files without an ending, like `hello`) don't show up in GitHub Desktop: they're made from your `.c` files, so nobody needs them in the repository.
 
 **Optional, nicer:** in VS Code install the **WSL** and **C/C++** extensions, then Command Palette → **WSL: Open Folder in WSL…** and pick the course folder.
 VS Code's terminal is then an Ubuntu terminal, and you can debug C the same way you debug Python (`F5`).
 
-| Item | Folder | What you learn |
-|---|---|---|
-| 3a | `3a_hello/` | compiling, `printf` format specifiers |
-| 3b | `3b_alloc/` | `malloc` / `calloc` / `free`, uninitialized memory, leaks (AddressSanitizer) |
-| 3c | `3c_memcpy/` | **freebie**: `memcpy` vs `strcpy`, the `\0` terminator |
-| 3d | `3d_speed/` | qsort, function pointers, and why C is fast (vs `sort.py`) |
-| 3e | `3e_dangerous/` | **why C is dangerous**: a buffer overflow you exploit, then fix; a `popen` command injection you exploit, then fix |
-| 3f | `3f_structs/` | structs, pointers to structs, `->`, the ancestor of objects |
+## Want more?
 
-Where to learn:
 * *The C Programming Language* (K&R), the classic
 * *Effective C* by Robert Seacord (No Starch Press), modern and security-minded
-* *Hacking: The Art of Exploitation* by Jon Erickson (No Starch Press). Chapter 0x200 is C, 0x300 is exploitation. It's the perfect companion to 3e.
+* *Hacking: The Art of Exploitation* by Jon Erickson (No Starch Press). Chapter 0x200 is C, 0x300 is exploitation. It's the perfect companion to B3e.
 * CS50 (Harvard, free), weeks 1–5 are C: <https://cs50.harvard.edu/x/>
 * <https://www.w3schools.com/c/>
 
-> 3e is about *understanding* vulnerabilities so you can find and fix them. Only attack programs
+> B3e is about *understanding* vulnerabilities so you can find and fix them. Only attack programs
 > you own or have written permission to test.
+
+**Mentor checkpoint (suggested):** after B3g, show one of your two attacks from B3e, and explain the line that stops it.
 
 ## Connects to
 
-* 3b (`malloc`) and 3e (buffer overflow) explain how the dynamic array in [trackC](../trackC-dataStructures/) works underneath, and what goes wrong.
-* 3e's command injection runs with the program's rights: course0's [0e (least privilege)](../course0-computerFoundations/0e_users_and_admin/README.md) explains why that matters.
+* B3b (`malloc`) and B3e (buffer overflow) explain how the dynamic array in [trackC](../trackC-dataStructures/) works underneath, and what goes wrong.
+* [trackA](../trackA-architecture/README.md) shows the same ideas one level down: pointers (A2k), the 0 at the end of a string (A2j), and overflow (A2e).
+* B3e's command injection runs with the program's rights: course0's [0e (least privilege)](../course0-computerFoundations/0e_users_and_admin/README.md) explains why that matters.
 * The [concept map](../../docs/CONCEPT-MAP.md) shows every link between courses.

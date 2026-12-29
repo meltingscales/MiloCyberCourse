@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 215" width="700" height="215" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">An array of four ints in memory</title>
+  <desc id="d">port[0] is 22 at address 1000, port[1] is 80 at 1004, port[2] is 443 at 1008, port[3] is 8080 at 1012. What comes behind them, at 1016, belongs to something else.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="700" height="215" rx="8" fill="#ffffff"/>
+  <text x="20" y="30" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">int port[4] = {22, 80, 443, 8080};</text>
+  <rect x="40" y="90" width="110" height="42" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="95.0" y="117" text-anchor="middle" fill="#16232f" font-size="16">22</text>
+  <text x="95.0" y="80" text-anchor="middle" fill="#5a6975" font-size="14">1000</text>
+  <rect x="150" y="90" width="110" height="42" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="205.0" y="117" text-anchor="middle" fill="#16232f" font-size="16">80</text>
+  <text x="205.0" y="80" text-anchor="middle" fill="#5a6975" font-size="14">1004</text>
+  <rect x="260" y="90" width="110" height="42" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="315.0" y="117" text-anchor="middle" fill="#16232f" font-size="16">443</text>
+  <text x="315.0" y="80" text-anchor="middle" fill="#5a6975" font-size="14">1008</text>
+  <rect x="370" y="90" width="110" height="42" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="425.0" y="117" text-anchor="middle" fill="#16232f" font-size="16">8080</text>
+  <text x="425.0" y="80" text-anchor="middle" fill="#5a6975" font-size="14">1012</text>
+  <rect x="480" y="90" width="110" height="42" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="535.0" y="117" text-anchor="middle" fill="#16232f" font-size="16" font-weight="bold">?</text>
+  <text x="535.0" y="80" text-anchor="middle" fill="#5a6975" font-size="14">1016</text>
+  <text x="95" y="155" text-anchor="middle" fill="#16232f" font-size="15">port[0]</text>
+  <text x="205" y="155" text-anchor="middle" fill="#16232f" font-size="15">port[1]</text>
+  <text x="315" y="155" text-anchor="middle" fill="#16232f" font-size="15">port[2]</text>
+  <text x="425" y="155" text-anchor="middle" fill="#16232f" font-size="15">port[3]</text>
+  <text x="535" y="155" text-anchor="middle" fill="#b3400e" font-size="15">port[4]</text>
+  <text x="40" y="195" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">Each int needs 4 bytes, so the next one is 4 further.</text>
+  <text x="535" y="195" text-anchor="middle" fill="#b3400e" font-size="14" font-family="Segoe UI, Arial, sans-serif">not yours!</text>
+</svg>

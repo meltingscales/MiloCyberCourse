@@ -49,7 +49,7 @@ they ask about has passed (`grader/recall.py`).
 | **Logs and detection** | 0f (reading messages), F6 (event 4625) | 3j (who, what, when, from where), G10 (login audit), p4c (web access log), p4d (SSH brute force), 7g (a whole week), 7k, 8c, 8k (`auth.log`), 8n | – |
 | **Passwords and authentication** | 0e (accounts), F6 (brute force) | G10 (guessed passwords, spraying, accounts of leavers), p4e (leaked passwords), 6k (keys instead of passwords), 3g (salts, guessing, MFA), E9 (trying every key), 7c (counting possibilities), 7f (401), 8l (keys only) | – |
 | **Encodings and file formats** | 0b, F7 (zip, XML) | A2f (binary/hex), B3c, the UTF-16 note in 1d, 3f (encoding vs hashing vs encryption), E3 (letters as bits) | course5 (text and bytes) |
-| **Memory and data structures** | p1b (lists) | C6a (dynamic array), A2g (registers and memory), A2k (an array in LC-3), B3b (`malloc`), B3e (overflowing a buffer) | course5 (lists) |
+| **Memory and data structures** | p1b (lists) | C6a (dynamic array), A2g (registers and memory), A2k (an array in LC-3), B1b (an array in C), B3b (`malloc`), B3f (a struct), B3e (overflowing a buffer) | course5 (lists) |
 | **Addresses: who is this?** | 2b (private or public), 2c (same network?) | 2h (firewall rules), 2j, F6 and G10 (source addresses in a log), p4c, p4d, 7g (inside or outside), 8c, 8i (127.0.0.1 or 0.0.0.0), 8k | – |
 | **Reading a name or link** | 2d (from the right) | 2g (certificates are about names), 3h, p4l (phishing triage), 7a, 7d (whose certificate?) | course9 |
 | **Ports and listening programs** | 2e | 2h, 2j, 6k (SSH, port 22), 8i, 8m | – |
@@ -66,10 +66,10 @@ they ask about has passed (`grader/recall.py`).
 | **Patterns that shine through** | E2 (counting letters) | E6 (why padding), E10 (ECB, collisions) | trackE's Python part |
 | **Few possibilities = quickly guessed** | F6, 3g | E2 (25 shifts), E6 (small primes), E9 (56 bits), 7c | course9 |
 | **Bits and XOR** | E3, A2a (gates) | E7, E8, A2b, A2c (adding), A2f, B3 | trackE's Python part |
-| **Address or value?** | A2j (`LEA` and `LD`), A2k (a pointer) | B3 (pointers in C), B3e, C6 (linked structures) | – |
-| **When it doesn't fit: overflow, a missing end** | A2e (carry out), A2j (the 0 at the end) | B3c (the null byte), B3e (a buffer overflow) | – |
-| **Test the edges: 0, one, the biggest** | A2i (a loop with 0 rounds) | A2k, A2l (the borders of a range) | course5 |
-| **Build it from parts that work** | A2b, A2d (a circuit as a box) | A2e, F8 (functions) | course5 |
+| **Address or value?** | A2j (`LEA` and `LD`), A2k (a pointer), B1b (`&` and `*`) | B3b, B3d (a function's address), B3f (`->`), C6 (linked structures) | – |
+| **When it doesn't fit: overflow, a missing end** | A2e (carry out), A2j (the 0 at the end) | B1b (past the end of an array), B3c (the null byte), B3e (a buffer overflow) | – |
+| **Test the edges: 0, one, the biggest** | A2i (a loop with 0 rounds) | B1b (one number, five numbers), B3g, A2k, A2l (the borders of a range) | course5 |
+| **Build it from parts that work** | A2b, A2d (a circuit as a box) | A2e, B1a (functions in C), F8 (functions) | course5 |
 | **A record of when all is well** | 3j (know what's normal) | 7e (a baseline of hashes), 7g, 8m | course9 |
 | **Clocks and time zones** | 7j | 7k, 8k, 8n | course9 |
 | **A history that remembers: who, when, why** | 6a | 6e (undo without hiding), 6j (deleted isn't gone), 6l, 8m (settings in Git) | course9 |

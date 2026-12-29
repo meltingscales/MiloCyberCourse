@@ -1,0 +1,19 @@
+# B3a: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py B3a
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Which placeholder prints an int as a normal number?
+q1: FILLMEIN
+
+# q2. What does   printf("%.1f", 2.468);   print?
+q2: FILLMEIN
+
+# q3. What does   printf("[%4d]", 25);   print? Write a dot for each space.
+q3: FILLMEIN
+
+# q4. What does   printf("%x", 26);   print?
+q4: FILLMEIN
+
+# q5. A user types a text into the variable   input   . Which one is safe?
+#    a) printf(input);   b) printf("%s", input);   c) both
+q5: FILLMEIN

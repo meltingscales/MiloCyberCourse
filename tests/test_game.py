@@ -36,7 +36,7 @@ def test_lessons_give_xp_and_badges_and_unknown_ids_give_nothing():
 
 
 def test_free_examples_give_nothing():
-    assert (game.standing({"p4a", "B3c"}, {}).xp, titles(game.standing({"p4a", "B3c"}, {}))) == (0, set())
+    assert (game.standing({"p4a"}, {}).xp, titles(game.standing({"p4a"}, {}))) == (0, set())
 
 
 def test_reviews_add_xp_by_the_best_step_ever_reached():

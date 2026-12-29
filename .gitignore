@@ -9,6 +9,11 @@ build/
 a.out
 .venv/
 
+# trackB: compiled programs (files without a dot in their name), and the secret of 3e
+courses/trackB-C/*/*
+!courses/trackB-C/*/*.*
+courses/trackB-C/3e_dangerous/secret.txt
+
 # the learner's own progress (review.py)
 .milo/
 # the page made by: py check.py --report=my-answers.html

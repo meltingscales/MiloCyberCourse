@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 220" width="700" height="220" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">struct Packet in memory</title>
+  <desc id="d">16 bytes: id with 4 bytes at the start, size with 4 bytes from byte 4, kind with 8 bytes from byte 8. A pointer holds the address of the first byte.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="700" height="220" rx="8" fill="#ffffff"/>
+  <rect x="120" y="70" width="120" height="50" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="180" y="101" text-anchor="middle" fill="#16232f" font-size="16">id: 1</text>
+  <rect x="240" y="70" width="120" height="50" fill="#ddf0e2" stroke="#33506b" stroke-width="1.5"/>
+  <text x="300" y="101" text-anchor="middle" fill="#16232f" font-size="16">size: 60</text>
+  <rect x="360" y="70" width="240" height="50" fill="#fde8dc" stroke="#33506b" stroke-width="1.5"/>
+  <text x="480" y="101" text-anchor="middle" fill="#16232f" font-size="16">kind: &quot;DNS&quot;</text>
+  <text x="130" y="60" text-anchor="middle" fill="#5a6975" font-size="14">0</text>
+  <text x="245" y="60" text-anchor="middle" fill="#5a6975" font-size="14">4</text>
+  <text x="368" y="60" text-anchor="middle" fill="#5a6975" font-size="14">8</text>
+  <text x="600" y="60" text-anchor="middle" fill="#5a6975" font-size="14">16</text>
+  <text x="180" y="142" text-anchor="middle" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">4 bytes</text>
+  <text x="300" y="142" text-anchor="middle" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">4 bytes</text>
+  <text x="480" y="142" text-anchor="middle" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">8 bytes</text>
+  <text x="20" y="195" text-anchor="start" fill="#16232f" font-size="18" font-weight="bold">p</text>
+  <path d="M38 188 L122 124" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <text x="150" y="195" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">A pointer to the packet is the address of its first byte.</text>
+</svg>

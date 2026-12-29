@@ -1,0 +1,20 @@
+# B3c: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py B3c
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. How many bytes does the string "router" need in memory?
+q1: FILLMEIN
+
+# q2. And what does strlen("router") give?
+q2: FILLMEIN
+
+# q3. Who decides how many bytes memcpy copies?
+#    a) the \0 in the source   b) the size of the target   c) the number you give it
+q3: FILLMEIN
+
+# q4. A text in memory has lost its \0. What does printf("%s") do?
+#    a) it prints nothing   b) it goes on, and prints what's behind the text   c) it stops at the last letter
+q4: FILLMEIN
+
+# q5. char name[8];   What is the longest name that fits, in letters?
+q5: FILLMEIN

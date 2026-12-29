@@ -1,11 +1,14 @@
 import re
 import secrets
 import shutil
+import subprocess
 import time
+from pathlib import Path
 
 import pytest
 
-from helpers import compile_c, last_line, learner, load_module, reference, run_bin, run_py
+from helpers import (check_answers, check_assessment, compile_c, either, has_fillmein, last_line, learner, load_module, reference,
+                     run_bin, run_py)
 
 C = "trackB-C"
 P = "courses/trackB-C"
@@ -20,6 +23,8 @@ VULN_FIXED = f"{P}/3e_dangerous/vuln_fixed.c"
 LOOKUP = f"{P}/3e_dangerous/lookup.c"
 INJECTION = f"{P}/3e_dangerous/injection.py"
 LOOKUP_FIXED = f"{P}/3e_dangerous/lookup_fixed.c"
+PINS = f"{P}/1a_from_python/pins.c"
+ARRAYS = f"{P}/1b_addresses/arrays.c"
 PHONEBOOK = f"{P}/3e_dangerous/phonebook.txt"
 STUDENT = f"{P}/3f_structs/student.c"
 
@@ -47,6 +52,45 @@ def assert_clean(proc, what):
         summary = next((l for l in err.splitlines() if "SUMMARY" in l), "sanitizer error")
         raise AssertionError(f"{what}: {summary.strip()}")
     assert proc.returncode == 0, f"{what} exited with code {proc.returncode}: {err.strip()[:200]}"
+
+
+def compare_runs(rel, tmp_path, cases):
+    """Same output as the reference for each list of arguments, and no memory mistakes."""
+    mine, ref = build_pair(rel, tmp_path, ASAN)
+    for args in cases:
+        shown = f"./{Path(rel).stem} {' '.join(args)}"
+        try:
+            proc = run_bin(mine, args=args, timeout=10)
+        except subprocess.TimeoutExpired:
+            raise AssertionError(f"{shown} didn't end after 10 seconds. Is there a loop that never stops?") from None
+        assert_clean(proc, shown)
+        expected, got = out(run_bin(ref, args=args)).splitlines(), out(proc).splitlines()
+        for i, line in enumerate(expected):
+            assert i < len(got), f"{shown}: line {i + 1} is missing, expected {line!r}"
+            assert got[i] == line, f"{shown}: line {i + 1}: expected {line!r}, got {got[i]!r}"
+        assert len(got) == len(expected), f"{shown}: extra output: {got[len(expected):]}"
+
+
+# ---------- quick quizzes ----------
+LESSONS = ["1a_from_python", "1b_addresses", "3a_hello", "3b_alloc", "3c_memcpy", "3d_speed", "3e_dangerous", "3f_structs"]
+
+
+@pytest.mark.parametrize("rel", [
+    pytest.param(f"{P}/{lesson}/quiz.txt", id="B" + lesson[:2], marks=pytest.mark.item(C, f"B{lesson[:2]}", "quick quiz", files=[f"{P}/{lesson}/quiz.txt"]))
+    for lesson in LESSONS])
+def test_B_quiz(note, rel):
+    note(f"{check_answers(rel)} answers correct")
+
+
+# ---------- 1a-1b ----------
+@pytest.mark.item(C, "B1a", "strong PINs", files=[PINS])
+def test_B1a_pins(tmp_path):
+    compare_runs(PINS, tmp_path, [["4828", "4830"], ["7", "7"], ["998", "1002"], ["2985", "3002"], ["0", "3"], ["9", "8"]])
+
+
+@pytest.mark.item(C, "B1b", "sum, swap, reverse", files=[ARRAYS])
+def test_B1b_arrays(tmp_path):
+    compare_runs(ARRAYS, tmp_path, [["5", "8", "13", "21"], ["1", "2", "3", "4", "5"], ["7"], ["-4", "9"], [str(n) for n in range(10, 110, 10)]])
 
 
 # ---------- 3a-3c ----------
@@ -170,3 +214,42 @@ def test_B3f_structs(tmp_path):
     expected, got = out(run_bin(ref)).splitlines(), out(proc).splitlines()
     for i, line in enumerate(expected):
         assert i < len(got) and got[i] == line, f"line {i + 1}: expected {line!r}, got {got[i] if i < len(got) else None!r}"
+
+
+# ---------- 3g: the assessment ----------
+B3G = f"{P}/3g_assessment"
+LONG = "a-name-that-is-much-too-long"
+
+
+def reread(rel, lessons, check):
+    """Run check(rel), and put the lessons to reread in front of its message once the learner has written something."""
+    try:
+        check(rel)
+    except (AssertionError, pytest.fail.Exception) as err:
+        pytest.fail(("" if has_fillmein(rel) else f"Worth rereading: {lessons}. ") + str(err), pytrace=False)
+
+
+def grade_program(note, tmp_path, lessons, cases, a, b):
+    def grade(rel):
+        folder = tmp_path / Path(rel).stem
+        folder.mkdir()
+        compare_runs(rel, folder, cases)
+    either(note, lambda rel: reread(rel, lessons, grade), a, b)
+
+
+@pytest.mark.item(C, "B3g", "assessment: write it", files=[f"{B3G}/a1_hosts.c"], retake=[f"{B3G}/b1_users.c"])
+def test_B3g_write(tmp_path, note):
+    cases = [["web-01", "3", "printer", "9", "laptop", "0"], ["solo", "2"], ["x", "2", "y", "5", "z", "5"], ["none", "0", "zero", "0"],
+             [LONG, "4", "exactly-15-char", "1"], ["eleven-char", "3", "twelve-chars", "7"]]
+    grade_program(note, tmp_path, "B3b, B3f", cases, f"{B3G}/a1_hosts.c", f"{B3G}/b1_users.c")
+
+
+@pytest.mark.item(C, "B3g", "assessment: repair it", files=[f"{B3G}/a2_fix_labels.c"], retake=[f"{B3G}/b2_fix_initials.c"])
+def test_B3g_repair(tmp_path, note):
+    cases = [["laptop", "printer"], ["x"], ["ada", "ben", "cleo"], ["ada", "ben", "cleo", "dan", "eve", "finn"], ["eleven-char", "twelve-chars"], [LONG, "pc"]]
+    grade_program(note, tmp_path, "B1b, B3b, B3c", cases, f"{B3G}/a2_fix_labels.c", f"{B3G}/b2_fix_initials.c")
+
+
+@pytest.mark.item(C, "B3g", "assessment: questions", files=[f"{B3G}/quiz_a.txt"], retake=[f"{B3G}/quiz_b.txt"])
+def test_B3g_quiz(note):
+    either(note, check_assessment, f"{B3G}/quiz_a.txt", f"{B3G}/quiz_b.txt")

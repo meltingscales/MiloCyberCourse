@@ -1,0 +1,20 @@
+# B3b: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py B3b
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What is in the memory that malloc gives you?
+#    a) always zeros   b) whatever was there before   c) random numbers
+q1: FILLMEIN
+
+# q2. Which function gives you memory full of zeros?
+q2: FILLMEIN
+
+# q3. What does malloc give you when there's no memory left?
+q3: FILLMEIN
+
+# q4. A server forgets free() for each visitor. What happens?
+#    a) nothing: C cleans up after each visitor   b) it uses more and more memory   c) the next visitor sees an error at once
+q4: FILLMEIN
+
+# q5. After free(p), the program reads *p. Is that allowed? (yes or no)
+q5: FILLMEIN

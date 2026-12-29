@@ -92,14 +92,17 @@ Everyday Windows automation, one useful script per lesson. No Python needed.
 - Background material: https://github.com/meltingscales/cs-350/tree/master/Logisim (Logisim circuits from IIT ARC LC-3/C tutoring)
 - Ideas for later: subroutines + the stack (`JSR`/`RET`), a 4-bit ALU (ADD/AND/NOT + mux), building an LC-3 datapath in Logisim.
 
-### ✅ [trackB-C](trackB-C/README.md) (was course3; on Windows it needs WSL, see its Setup section)
+### ✅ [trackB-C](trackB-C/README.md) (opens after course5; on Windows it needs WSL, see its Setup section)
 
-- **B3a.** Hello world with `printf` examples
-- **B3b.** `malloc` and `calloc`: get a few bytes and `printf` them (uninitialized memory)
-- **B3c.** `memcpy` example (freebie) with `printf` before and after, showing the null byte: it's how `strcpy` and `memcpy` know when to stop
+- **B1a.** From Python to C: compile and run, types, `if`, loops, functions
+- **B1b.** Arrays and addresses: `&`, `*`, and AddressSanitizer
+- **B3a.** `printf` and its placeholders
+- **B3b.** `malloc`, `calloc` and `free`: uninitialized memory and leaks
+- **B3c.** `strcpy`, `memcpy` and the null byte (a finished example to read)
 - **B3d.** Why people use C: sorting 1 million numbers, C vs Python
 - **B3e.** Why C is dangerous: a buffer overflow and a `popen` command injection, each exploited and then fixed
 - **B3f.** Structs, the precursor to objects (`student.id`, `student.grade`, `student.class_name`)
+- **B3g.** The assessment: a program to write, one to repair, and 18 questions, in two versions
 
 ### ✅ [trackC-dataStructures](trackC-dataStructures/) (Python) (was course6)
 

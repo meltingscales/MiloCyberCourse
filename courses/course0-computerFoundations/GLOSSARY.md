@@ -168,7 +168,7 @@ If you have more than one Python installed, the editor has to be told which inte
 A program that translates source code into a program file the computer can run directly, *before* it runs.
 C uses a compiler (`gcc`); Python uses an [interpreter](#interpreter) instead.
 
-*Example:* `gcc` turns `hello.c` into a program that you can start.  *See also:* [interpreter](#interpreter), [source code](#source-code).  *Lesson:* [trackB](../trackB-C/README.md).
+*Example:* `gcc` turns `hello.c` into a program that you can start.  *See also:* [interpreter](#interpreter), [source code](#source-code).  *Lesson:* [B1a](../trackB-C/1a_from_python/README.md).
 
 ### REPL
 "Read, evaluate, print, loop": an interactive mode where you type one line of code and immediately see the result. Type `python` in a terminal to start one, and `exit()` to leave.
@@ -1081,6 +1081,78 @@ Values that lie next to each other in memory, so you can go from one to the next
 A value that is the address of something else. You follow it to get to the thing itself.
 
 *Example:* a register that holds x4001, where the number -4 is stored.  *See also:* [memory address](#memory-address), [array](#array).  *Lesson:* [A2k](../trackA-architecture/2k_max/README.md).
+
+## C and memory
+
+### placeholder
+A sign in a text, such as `%d` or `%s`, that is replaced by a value when the text is printed.
+
+*Example:* `printf("%d users", 3)` prints "3 users".  *See also:* [string](#string), [data type](#data-type).  *Lesson:* [B3a](../trackB-C/3a_hello/README.md).
+
+### heap
+The part of memory where a program can ask for more while it runs. It has to give it back itself.
+
+*Example:* `malloc(100)` asks for 100 bytes.  *See also:* [memory leak](#memory-leak), [pointer](#pointer).  *Lesson:* [B3b](../trackB-C/3b_alloc/README.md).
+
+### memory leak
+Memory that a program got and never gives back. A program that runs for a long time uses more and more.
+
+*See also:* [heap](#heap), [process](#process).  *Lesson:* [B3b](../trackB-C/3b_alloc/README.md).
+
+### uninitialized memory
+Memory that a program got, but hasn't written to yet. Old values may still be there.
+
+*See also:* [heap](#heap), [undefined behavior](#undefined-behavior).  *Lesson:* [B3b](../trackB-C/3b_alloc/README.md).
+
+### undefined behavior
+Something the rules of C don't allow, but nobody checks. Anything can happen: it seems to work, it crashes, or it opens a hole.
+
+*Example:* reading the 11th number of an array with 10.  *See also:* [AddressSanitizer](#addresssanitizer), [buffer overflow](#buffer-overflow).  *Lesson:* [B1b](../trackB-C/1b_addresses/README.md).
+
+### AddressSanitizer
+A tool in the compiler that watches every address while a C program runs, and stops at the first wrong one.
+
+*Example:* `gcc -fsanitize=address demo.c`  *See also:* [undefined behavior](#undefined-behavior), [compiler](#compiler).  *Lesson:* [B1b](../trackB-C/1b_addresses/README.md).
+
+### null byte
+A byte with the value 0. In C it marks the end of a string, and is written `\0`.
+
+*Example:* "cat" needs 4 bytes: three letters and the null byte.  *See also:* [string](#string), [buffer](#buffer).  *Lesson:* [B3c](../trackB-C/3c_memcpy/README.md).
+
+### buffer
+A piece of memory with a fixed size, where data waits until it's used.
+
+*Example:* `char name[16];`  *See also:* [buffer overflow](#buffer-overflow), [array](#array).  *Lesson:* [B3c](../trackB-C/3c_memcpy/README.md).
+
+### function pointer
+The address of a function. With it, one function can be given to another one, which then calls it.
+
+*Example:* `qsort` gets your compare function.  *See also:* [function](#function), [pointer](#pointer).  *Lesson:* [B3d](../trackB-C/3d_speed/README.md).
+
+### buffer overflow
+Writing more into a buffer than fits. What lies behind it in memory is overwritten, and an attacker can use that.
+
+*See also:* [buffer](#buffer), [exploit](#exploit).  *Lesson:* [B3e](../trackB-C/3e_dangerous/README.md).
+
+### little-endian
+Storing a number with its smallest byte first. PCs and phones do it that way.
+
+*Example:* 0x0A0B lies in memory as `0B 0A`.  *See also:* [hexadecimal (hex)](#hexadecimal-hex), [memory address](#memory-address).  *Lesson:* [B3e](../trackB-C/3e_dangerous/README.md).
+
+### command injection
+An attack where the input of a program ends up in a shell command, and brings its own command along.
+
+*Example:* a "name" like `Milo; whoami`.  *See also:* [shell](#shell), [allowlist](#allowlist).  *Lesson:* [B3e](../trackB-C/3e_dangerous/README.md).
+
+### allowlist
+A list of what's allowed. Everything that isn't on it is refused, so you can't forget something dangerous.
+
+*Example:* letters and spaces only, in a name.  *See also:* [command injection](#command-injection), [control](#control).  *Lesson:* [B3e](../trackB-C/3e_dangerous/README.md).
+
+### struct
+Several values under one name, next to each other in memory. The ancestor of the classes in Python.
+
+*Example:* a packet with an id, a size and a kind.  *See also:* [object](#object), [memory address](#memory-address).  *Lesson:* [B3f](../trackB-C/3f_structs/README.md).
 
 ## How this course works
 
