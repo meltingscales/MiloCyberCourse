@@ -91,6 +91,131 @@ Line by line:
 * `is_well_known(port)` gives back True or False, so it can stand behind an `if`. For 22, the function ends at `return True`. For 8080, it goes on to `return False`.
 * `show` only prints. So its line appears, but `result` is `None`.
 
+## More examples
+
+Read these if parameters or `return` are still a bit foggy. If not, go on.
+
+**1. The order matters.** The first value goes to the first parameter, whatever your variables are called:
+
+```python
+def minutes_for(megabytes, speed):
+    return megabytes / speed / 60
+
+print(minutes_for(6000, 50))
+print(minutes_for(50, 6000))
+```
+
+```text
+2.0
+0.0001388888888888889
+```
+
+The second call is the wrong way round. Python can't know that, so there's no error, only a strange number. When a result looks odd, compare the call with the `def` line.
+
+**2. Printed instead of returned.** This function should add a note to a name:
+
+```python
+def tag(name):
+    print(name + " (guest)")
+
+label = tag("Lea")
+print("Badge:", label)
+```
+
+```text
+Lea (guest)
+Badge: None
+```
+
+You see the right text, so it looks as if it worked. But the program itself got nothing: `label` is `None`. With `return`, the text goes to the program, and it lands where you want it:
+
+```python
+def tag(name):
+    return name + " (guest)"
+
+label = tag("Lea")
+print("Badge:", label)
+```
+
+```text
+Badge: Lea (guest)
+```
+
+**3. `return` too early.** Is there a very big file in the list? Look at where the `return` lines stand:
+
+```python
+def has_big_file(sizes):
+    for size in sizes:
+        if size > 1000:
+            return True
+        else:
+            return False
+
+print(has_big_file([5, 4000, 12]))
+```
+
+```text
+False
+```
+
+In the first round, 5 isn't big, so the function says `False` and is over. It never sees the 4000. You may only say "no" when you've seen all of them, so that's *after* the loop:
+
+```python
+def has_big_file(sizes):
+    for size in sizes:
+        if size > 1000:
+            return True
+    return False
+
+print(has_big_file([5, 4000, 12]))
+```
+
+```text
+True
+```
+
+**4. One function uses the answer of another.** Names of computers come from many people, in many forms:
+
+```python
+def clean(name):
+    return name.strip().lower()
+
+def same_computer(a, b):
+    return clean(a) == clean(b)
+
+print(same_computer(" PC-Sales ", "pc-sales"))
+print(same_computer("PC-Sales", "PC-Store"))
+```
+
+```text
+True
+False
+```
+
+`same_computer` doesn't need an `if`. The comparison is `True` or `False` already.
+
+**5. Now you.** What's printed, and what does `answer` contain at the end?
+
+```python
+def add_two(n):
+    n = n + 2
+    return n
+
+n = 5
+answer = add_two(n)
+print(n, answer)
+```
+
+<details><summary>Answer</summary>
+
+```text
+5 7
+```
+
+The `n` in the function is a variable of its own. It gets the *value* 5, and becomes 7. The `n` outside doesn't notice. The 7 only comes out because of `return`.
+
+</details>
+
 ## Predict
 Open [`quiz.txt`](quiz.txt). The questions q1 to q3 show short programs. Work out in your head what they print, and write it down. Only then type one of them into a file of your own, and run it. A wrong guess is useful: it shows you what to look at again.
 

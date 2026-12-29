@@ -109,6 +109,98 @@ scanner-2 at 08:15: 1
 
 One line of the log is cut off, and is skipped. Now try to break it: change `printer-3` into `printer 3`, with a space. Which line is skipped now, and why?
 
+## More examples
+
+Optional. If the log line in the picture is too long for you, begin with these shorter ones.
+
+**1. A small pattern.** A made-up log of a server room says how warm it is:
+
+```python
+import re
+
+PATTERN = re.compile(r"(?P<room>\S+) is at (?P<degrees>\d+) degrees")
+for line in ["room-4 is at 21 degrees", "room-4 is at high degrees", "room 4 is at 21 degrees"]:
+    m = PATTERN.match(line)
+    if m is None:
+        print("skipped:", line)
+    else:
+        print(m["room"], int(m["degrees"]) + 1)
+```
+
+```text
+room-4 22
+skipped: room-4 is at high degrees
+skipped: room 4 is at 21 degrees
+```
+
+`\d+` wants digits, so "high" doesn't fit. In the third line, `\S+` catches `room`, and then the pattern wants ` is at`, but there's a 4. The piece `degrees` is a text, so it needs `int`.
+
+**2. Sorted as text, sorted as time.** Three days on which a certificate was renewed:
+
+```python
+from datetime import datetime
+
+days = ["09/Feb/2026", "03/Aug/2026", "28/Jan/2026"]
+print(sorted(days))
+print(sorted(days, key=lambda day: datetime.strptime(day, "%d/%b/%Y")))
+```
+
+```text
+['03/Aug/2026', '09/Feb/2026', '28/Jan/2026']
+['28/Jan/2026', '09/Feb/2026', '03/Aug/2026']
+```
+
+As text, the 3rd of August comes first, because `03` is smaller than `09`. With the real times as the key, January is first.
+
+**3. A format that doesn't fit.** The time is written `14.30`, and the format says `%H:%M`:
+
+```python
+from datetime import datetime
+
+datetime.strptime("14.30", "%H:%M")
+```
+
+Python stops with `ValueError: time data '14.30' does not match format '%H:%M'`. Everything between the `%` signs has to be exactly the same, and here it's a point instead of a colon. Compare the two texts from left to right, sign by sign.
+
+**4. Which threshold?** Wrong passwords per address, on one made-up day:
+
+```python
+wrong = {"192.0.2.5": 2, "192.0.2.9": 7, "198.51.100.3": 640}
+for threshold in [2, 5, 100]:
+    print(threshold, [ip for ip, count in wrong.items() if count >= threshold])
+```
+
+```text
+2 ['192.0.2.5', '192.0.2.9', '198.51.100.3']
+5 ['192.0.2.9', '198.51.100.3']
+100 ['198.51.100.3']
+```
+
+With 2, everybody who mistypes twice is on the list. With 100, only the program is left. The 7 in the middle is the hard one: a person with a new password, or a careful attacker? No number answers that. Somebody has to look.
+
+**5. Now you.** What does this print?
+
+```python
+from collections import Counter
+from datetime import datetime
+
+times = ["2026-05-04 09:58", "2026-05-04 09:59", "2026-05-04 10:01"]
+per_hour = Counter(datetime.strptime(t, "%Y-%m-%d %H:%M").strftime("%d.%m. %H h") for t in times)
+print(per_hour.most_common(1))
+print(per_hour["04.05. 11 h"])
+```
+
+<details><summary>Answer</summary>
+
+```text
+[('04.05. 09 h', 2)]
+0
+```
+
+`strftime` leaves out the minutes, so the first two times become the same text, and they're counted together. The hour 11 was never seen, so the Counter says 0, and there's no `KeyError`.
+
+</details>
+
 ## Guided practice
 
 [`guided.py`](guided.py) has the badge reader of the front door, with the same steps as the exercise: `parse`, `load`, count, alarm. Do `parse` and `load` in the first sitting. `sorted(... for ... if ...)` takes a comprehension without brackets (9a).

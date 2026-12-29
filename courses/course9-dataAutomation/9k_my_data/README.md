@@ -76,6 +76,114 @@ Tue 06:34 UTC  4.2 km  Gale
 
 What does this small list already tell you about the person? Look at the times on Monday.
 
+## More examples
+
+You don't have to read these. They show what's inside a JSON file step by step, with made-up data.
+
+**1. One bracket after the other.** A list in a dictionary in a dictionary? Go in from the outside:
+
+```python
+import json
+
+with open("office.json", "w", encoding="utf-8") as f:
+    f.write('{"name": "Example Office", "wifi": {"guests": true, "channels": [1, 6, 11]}}')
+
+with open("office.json", encoding="utf-8") as f:
+    data = json.load(f)
+print(list(data))
+print(data["wifi"])
+print(data["wifi"]["channels"][2])
+```
+
+```text
+['name', 'wifi']
+{'guests': True, 'channels': [1, 6, 11]}
+11
+```
+
+If you don't know a file, print `list(data)` first: these are the keys. Then print one of them, and go deeper. You never have to guess the whole path at once.
+
+**2. `append` or `extend`?** Two parts of an export:
+
+```python
+part_1 = ["mon", "tue"]
+part_2 = ["wed", "thu"]
+
+wrong = []
+right = []
+for part in [part_1, part_2]:
+    wrong.append(part)
+    right.extend(part)
+print(len(wrong), wrong)
+print(len(right), right)
+```
+
+```text
+2 [['mon', 'tue'], ['wed', 'thu']]
+4 ['mon', 'tue', 'wed', 'thu']
+```
+
+With `append`, you get two *lists* in a list. If your loop later complains that an entry is a list and not a dictionary, look here first.
+
+**3. Missing, or empty?** The first person has the phone number `null`, and the second one has no such key at all:
+
+```python
+import json
+
+with open("people.json", "w", encoding="utf-8") as f:
+    f.write('[{"name": "mia", "phone": null}, {"name": "tom"}]')
+
+with open("people.json", encoding="utf-8") as f:
+    people = json.load(f)
+for person in people:
+    print(person["name"], person.get("phone", "no number"))
+for person in people:
+    print(person["name"], person.get("phone") or "no number")
+```
+
+```text
+mia None
+tom no number
+mia no number
+tom no number
+```
+
+`get` uses your own value only if the key isn't there. Mia's key is there, with `None` as its value. The `or` in the second loop helps with both: `None` counts as false (5p), so Python takes the text behind it.
+
+**4. A program that explains itself.** Somebody starts it without a word behind it:
+
+```python
+import sys
+
+if len(sys.argv) < 2:
+    print("Which month? For example:  py example.py 2026-05")
+else:
+    print("Looking for", sys.argv[1])
+```
+
+```text
+Which month? For example:  py example.py 2026-05
+```
+
+Without the check, it would be an `IndexError`, and that only helps people who know Python.
+
+**5. Now you.** An app saves this about its user. There's no name and no address in it. What can you find out anyway?
+
+```json
+[
+  {"ts": "2026-05-04T05:50:00Z", "wifi": "Home-Lea"},
+  {"ts": "2026-05-04T07:10:00Z", "wifi": "Clinic-Staff"},
+  {"ts": "2026-05-04T16:05:00Z", "wifi": "Clinic-Staff"},
+  {"ts": "2026-05-04T21:30:00Z", "wifi": "Home-Lea"}
+]
+```
+
+<details><summary>Answer</summary>
+
+The person is probably called Lea, or lives with one. They work in a clinic, leave the house at about six or seven (in UTC), and are away for most of the day. Four lines, and somebody knows when the home is empty. "There are no names in it" doesn't mean that it isn't personal.
+
+</details>
+
 ## Your turn
 
 Fill in the four functions in [`my_data.py`](my_data.py). [`sample_streaming_history.json`](sample_streaming_history.json) has made-up plays, in the same form as a real export.

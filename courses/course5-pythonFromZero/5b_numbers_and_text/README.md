@@ -145,6 +145,94 @@ Leave it with `exit()`. If you see `>>>` when you wanted to type a command like 
 
 **To start over:** change what you like, and run it again. In GitHub Desktop, *Discard changes* brings the old file back.
 
+## More examples
+
+These are extra. Read as many as you need. You can type each line into the REPL, too.
+
+**1. Repeat and join in one line.** `*` is done first, and then `+` puts the pieces together:
+
+```python
+print("#" * 4 + " STOP " + "#" * 4)
+print("+" + "-" * 12 + "+")
+```
+
+```text
+#### STOP ####
++------------+
+```
+
+The spaces around `STOP` are there because they stand in the quotes. `+` adds none.
+
+**2. What `len` counts.** Everything between the quotes: letters, dashes, spaces.
+
+```python
+print(len("QX4-77P-20B"))
+print(len(" "))
+print(len(""))
+```
+
+```text
+11
+1
+0
+```
+
+The licence key has 9 letters and digits, and two dashes. A space is a character as well. And `""` is a text, but there's nothing in it.
+
+**3. Text plus number.** You want to see `Desk 14`:
+
+```python
+print("Desk " + 14)
+```
+
+Python stops with `TypeError: can only concatenate str (not "int") to str`. "Concatenate" means "glue together", and `int` is the number. There are two repairs. Make a text of the 14, or use a comma:
+
+```python
+print("Desk " + "14")
+print("Desk", 14)
+```
+
+```text
+Desk 14
+Desk 14
+```
+
+With `+` you need the space in `"Desk "`. With the comma, you don't.
+
+**4. How long does the update take?** Updates of 250 MB for 6 computers, and the line makes 100 MB per minute:
+
+```python
+print("Megabytes:", 6 * 250)
+print("Minutes:", 6 * 250 / 100)
+```
+
+```text
+Megabytes: 1500
+Minutes: 15.0
+```
+
+The first one is an `int`. The second one is a float, because `/` always gives one.
+
+**5. Now you.** Three lines that look alike. What does each of them print?
+
+```python
+print(8 * 2)
+print("8" * 2)
+print("8 * 2")
+```
+
+<details><summary>Answer</summary>
+
+```text
+16
+88
+8 * 2
+```
+
+First a calculation with two numbers. Then a text that's repeated twice. Then one text, and Python doesn't look into it at all.
+
+</details>
+
 ## Predict
 
 Open [`quiz.txt`](quiz.txt). Its first 3 questions show a short program. Write down what it prints **before** you run anything. A wrong guess is useful: it shows you what to look at again.

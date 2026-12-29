@@ -89,6 +89,100 @@ the same: [('workshop', 95), ('shop', 95), ('warehouse', 95), ('office', 430)]
 
 Compare the lines `sorted` and `by pages`. Then, in the last part, take the minus sign away and run it again. What happens to the order? (`enumerate(ranking, start=1)` gives you each pair with a number next to it: 1, 2, 3.)
 
+## More examples
+
+A few more groups and rankings, if you'd like to see them with other data. Otherwise, go straight on.
+
+**1. A group can hold names.** Which computers still have the old version? The groups are lists again, but with text in them:
+
+```python
+computers = [("pc-1", "v3"), ("pc-2", "v2"), ("pc-3", "v3"), ("pc-4", "v1")]
+groups = {}
+for name, version in computers:
+    if version not in groups:
+        groups[version] = []
+    groups[version].append(name)
+
+for version in sorted(groups):
+    print(version, groups[version])
+```
+
+```text
+v1 ['pc-4']
+v2 ['pc-2']
+v3 ['pc-1', 'pc-3']
+```
+
+If you only count, you know that two computers are behind. With lists, you know which ones to visit.
+
+**2. Numbers that are text.** They were read from a CSV, and nobody converted them:
+
+```python
+sizes = ["250", "1000", "40"]
+print(sorted(sizes))
+print(sorted(sizes, key=lambda size: int(size)))
+```
+
+```text
+['1000', '250', '40']
+['40', '250', '1000']
+```
+
+Text is compared sign by sign, so "1000" comes before "250" (5g). The key makes a number for the *comparison* only. The list still has the texts in it.
+
+**3. Sort rows by a column.** Each row is a dictionary, as in 9a. So the key looks into it:
+
+```python
+tickets = [
+    {"id": 71, "floor": 2, "minutes": 15},
+    {"id": 72, "floor": 1, "minutes": 40},
+    {"id": 73, "floor": 2, "minutes": 90},
+]
+for t in sorted(tickets, key=lambda t: (t["floor"], -t["minutes"])):
+    print(t["floor"], t["id"], t["minutes"])
+```
+
+```text
+1 72 40
+2 73 90
+2 71 15
+```
+
+First by floor, from small to large. On the same floor, the longest one comes first, because of the minus. That's a good list for somebody who walks through the building.
+
+**4. The key can calculate.** Which department has the most open tickets? The groups are lists, so the size of each list decides:
+
+```python
+open_tickets = {"sales": [71, 80], "shop": [72], "office": [73, 74, 79]}
+for name, tickets in sorted(open_tickets.items(), key=lambda pair: -len(pair[1])):
+    print(name, len(tickets))
+```
+
+```text
+office 3
+sales 2
+shop 1
+```
+
+`pair[1]` is a whole list here, and `len` makes a number of it. Anything that gives a value to compare can be a key.
+
+**5. Now you.** In which order do the three come?
+
+```python
+points = [("tom", 5), ("mia", 8), ("lea", 5)]
+print(sorted(points, key=lambda pair: (pair[1], pair[0])))
+```
+
+<details><summary>Answer</summary>
+
+```text
+[('lea', 5), ('tom', 5), ('mia', 8)]
+```
+
+There's no minus sign, so the smallest number comes first. Tom and Lea both have 5, so the second part of the key decides, and that's the name: Lea before Tom.
+
+</details>
+
 ## Guided practice
 
 In [`guided.py`](guided.py) you group and sort the repairs of the workshop. Three functions, and `py guided.py` tells you which ones are `ok`.

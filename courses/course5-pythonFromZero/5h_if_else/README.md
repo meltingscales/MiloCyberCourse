@@ -181,7 +181,30 @@ too big for a mail
 
 900 is more than 500 as well, but Python never gets there. To repair it, ask for the biggest number first.
 
-**3. Now you.** What does this print with `guest`? And with `Admin`?
+**3. When you want more than one answer.** A laptop comes back from a colleague, and it can have several problems at once. Then every problem needs an `if` of its own:
+
+```python
+battery = 15
+updates_missing = True
+sticker = ""
+
+if battery < 20:
+    print("Charge it.")
+if updates_missing:
+    print("Install the updates.")
+if sticker == "":
+    print("It needs a new sticker.")
+```
+
+```text
+Charge it.
+Install the updates.
+It needs a new sticker.
+```
+
+With `elif`, you'd only hear about the battery. So ask yourself: do I want *one* of these, or *all that fit*?
+
+**4. Now you.** What does this print with `guest`? And with `Admin`?
 
 ```python
 role = input("Role? ")

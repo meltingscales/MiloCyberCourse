@@ -86,6 +86,104 @@ in seconds: 57.0  in minutes: 0.9
 
 `match` finds nothing, because the line starts with the date. Read the loop in part 2 slowly: that's the heart of this lesson. Then move the line `door opened at keypad south` to the top of the log, and run it again. What happens to the alarm?
 
+## More examples
+
+These are extra, and all about order and time. Read the first one in any case if the running count is still new to you.
+
+**1. The same events in another order.** `x` is a wrong password, and `ok` is a login. Both users have the same totals:
+
+```python
+from collections import Counter
+
+def story(events):
+    wrong = Counter()
+    for user, result in events:
+        if result == "x":
+            wrong[user] += 1
+        else:
+            print(f"{user} logged in after {wrong[user]} wrong ones")
+    print("totals:", dict(wrong))
+
+story([("mia", "x"), ("tom", "ok"), ("mia", "x"), ("tom", "x"), ("mia", "ok"), ("tom", "x")])
+```
+
+```text
+tom logged in after 0 wrong ones
+mia logged in after 2 wrong ones
+totals: {'mia': 2, 'tom': 2}
+```
+
+In the totals, you can't tell them apart. In the running count, Mia needed three tries, and Tom got in at once. (His two wrong ones came later. Maybe that's somebody else.)
+
+**2. Past midnight.** If you only have the clock time, the subtraction goes wrong:
+
+```python
+from datetime import datetime
+
+start = datetime.strptime("23:50", "%H:%M")
+end = datetime.strptime("00:20", "%H:%M")
+print((end - start).total_seconds() / 60)
+
+start = datetime.strptime("2026-05-04 23:50", "%Y-%m-%d %H:%M")
+end = datetime.strptime("2026-05-05 00:20", "%Y-%m-%d %H:%M")
+print((end - start).total_seconds() / 60)
+```
+
+```text
+-1410.0
+30.0
+```
+
+Without a day, Python takes the same day for both, so the end is before the start. A negative length of time is a good sign that something is missing. Attacks like the night, so keep the date.
+
+**3. Longer than a day.** Somebody was in the network from Monday to Wednesday:
+
+```python
+from datetime import datetime
+
+gap = datetime(2026, 5, 6, 10, 30) - datetime(2026, 5, 4, 8, 0)
+print(gap)
+print(gap.days)
+print(gap.total_seconds() / 3600, "hours")
+```
+
+```text
+2 days, 2:30:00
+2
+50.5 hours
+```
+
+(In the brackets are year, month, day, hour and minute.) `gap.days` only counts the full days, and forgets the 2.5 hours. For a report, use `total_seconds()`, and divide: by 60 for minutes, and by 3600 for hours.
+
+**4. Few tries, many names.** This address tries every account only once. (The log is made up.)
+
+```python
+tries = [("192.0.2.80", "mia"), ("192.0.2.80", "tom"), ("192.0.2.33", "lea"),
+         ("192.0.2.80", "lea"), ("192.0.2.33", "lea")]
+names = {}
+for ip, user in tries:
+    if ip not in names:
+        names[ip] = set()
+    names[ip].add(user)
+for ip, users in names.items():
+    print(ip, len(users), sorted(users))
+```
+
+```text
+192.0.2.80 3 ['lea', 'mia', 'tom']
+192.0.2.33 1 ['lea']
+```
+
+It's 9b's grouping, with a set in the place of the list. Two wrong passwords for *one* account: that's probably Lea with a new password. Three *different* accounts from one address: that's not somebody who forgot something.
+
+**5. Now you.** An alarm goes off when a login works after 3 or more wrong ones from the same address. The events of one address are: `x x ok x x x ok`. Nothing is ever set back to 0. How many alarms are there?
+
+<details><summary>Answer</summary>
+
+One. At the first `ok`, the count is 2, so it's fine. Then three more wrong ones make 5, and at the second `ok` it goes off.
+
+</details>
+
 ## Your turn
 
 [`auth.log`](auth.log) is one night of the server `web01`. In [`ssh_detector.py`](ssh_detector.py) the patterns are ready, and five functions are missing:

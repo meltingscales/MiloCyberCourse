@@ -123,6 +123,92 @@ Now take the line `city = city.strip()` out with a `#`, and run it again with th
 
 **To start over:** change what you like, and run it again. In GitHub Desktop, *Discard changes* brings the old file back.
 
+## More examples
+
+Skip these if you like. If you run one, type your own answers as well, and try to surprise the program.
+
+**1. Three questions, one line.** A form for a ticket. You can ask as often as you want, as long as each answer gets a name of its own:
+
+```python
+who = input("Who are you? ")
+device = input("Which device? ")
+problem = input("What's wrong? ")
+print(f"{who} / {device} / {problem}")
+```
+
+<!-- typed: Lea | printer 4 | paper jam -->
+```text
+Who are you? Lea
+Which device? printer 4
+What's wrong? paper jam
+Lea / printer 4 / paper jam
+```
+
+A person types a whole sentence? No problem. The answer goes up to the moment when somebody presses Enter.
+
+**2. Somebody only presses Enter.** Then you get an empty text, and not an error:
+
+```python
+city = input("City? ")
+print(f"[{city}] has {len(city)} letters.")
+```
+
+<!-- typed:  -->
+```text
+City?
+[] has 0 letters.
+```
+
+The program can't see that something is missing. In 5h you'll learn how to check for it.
+
+**3. `strip` only cleans the ends.** The spaces in the middle stay:
+
+```python
+typed = "   back    door  "
+print(f"[{typed.strip()}]")
+print(f"[{typed.strip().upper()}]")
+```
+
+```text
+[back    door]
+[BACK    DOOR]
+```
+
+**4. One form for everybody.** People type the number of a laptop in their own way. If all of it becomes capitals, you can find it again later:
+
+```python
+first = " lt-Ab12"
+second = "LT-AB12 "
+print(first.strip().upper())
+print(second.strip().upper())
+```
+
+```text
+LT-AB12
+LT-AB12
+```
+
+Two people, two ways of typing, and the same text at the end. That's worth a lot when you search a list with 500 laptops.
+
+**5. Now you.** Somebody types `29`. What does the second line say?
+
+```python
+age = input("How old are you? ")
+print("Next year:", age + "1")
+```
+
+<details><summary>Answer</summary>
+
+<!-- typed: 29 -->
+```text
+How old are you? 29
+Next year: 291
+```
+
+`age` is the text `"29"`, and `"1"` is glued to it. That's 262 years more, and not one. The next lesson repairs it.
+
+</details>
+
 ## Predict
 
 Open [`quiz.txt`](quiz.txt). Its first 2 questions show a short program. Write down what it prints **before** you run anything. A wrong guess is useful: it shows you what to look at again.

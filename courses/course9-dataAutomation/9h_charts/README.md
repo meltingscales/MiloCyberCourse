@@ -68,6 +68,92 @@ busiest hour: 9
 
 And two new files, `demo_bar.png` and `demo_line.png`. Click them. Then change `ax.set_ylim(bottom=0)` to `bottom=2`, run it again, and look at the end of the office line. What would you think now, if you only saw the picture? (These two files don't show up in GitHub Desktop: anybody can make them again.)
 
+## More examples
+
+Optional. The programs draw a picture into this folder, so you can look at each result.
+
+**1. Bars, with a title that says something.** How long did tickets take?
+
+```python
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+topics = ["password", "printer", "wifi"]
+minutes = [5, 15, 90]
+fig, ax = plt.subplots()
+ax.bar(topics, minutes)
+ax.set_title("Wi-Fi tickets take the longest")
+ax.set_ylabel("minutes per ticket")
+fig.savefig("topics.png")
+print("wrote topics.png")
+```
+
+```text
+wrote topics.png
+```
+
+Three bars, and the third one is far above the others. The title says what to see, and the label says in which unit. Without "minutes per ticket", people would think it's the *number* of tickets.
+
+**2. The line that goes backwards.** `plot` connects the points in the order that you give it. Here the days aren't sorted:
+
+```python
+days = [3, 1, 2]
+logins = [40, 10, 25]
+print(sorted(zip(days, logins)))
+```
+
+```text
+[(1, 10), (2, 25), (3, 40)]
+```
+
+With `ax.plot(days, logins)`, the line starts at day 3, jumps back to day 1, and then goes to day 2: a zigzag. So sort the pairs first. When a line chart looks like a scribble, that's the usual reason.
+
+**3. A quiet day is missing.** Alarms per day, counted with a dictionary. On day 3 nothing happened:
+
+```python
+seen = {1: 4, 2: 5, 4: 6, 5: 4}
+print(list(seen.values()))
+print([seen.get(day, 0) for day in range(1, 6)])
+```
+
+```text
+[4, 5, 6, 4]
+[4, 5, 0, 6, 4]
+```
+
+Draw the first list, and there are four points, as if there was no day 3. Draw the second one, and the line drops to 0 on that day. That's worth seeing: was it really quiet, or was the alarm system off?
+
+**4. How much does a cut axis lie?** Two departments with 52 and 58 tickets. The axis starts at 50:
+
+```python
+shop = 52
+office = 58
+print(f"really: {office / shop:.2f} times as many")
+print(f"in the picture: {(office - 50) / (shop - 50):.2f} times as high")
+```
+
+```text
+really: 1.12 times as many
+in the picture: 4.00 times as high
+```
+
+Nobody wrote a wrong number, and still the picture tells a wrong story. With bars, start at 0.
+
+**5. Now you.** Lines or bars? And what goes on the axis on the left?
+
+1. How warm was the server room, every hour of last night?
+2. How many laptops does each department have?
+3. How many updates were missing, on the first day of each month?
+
+<details><summary>Answer</summary>
+
+1. Lines: it changes over time. On the left: degrees.
+2. Bars: one for each department, and nothing is in between. On the left: number of laptops.
+3. Lines, because you want to see if it gets better. On the left: number of missing updates. (Bars would be fine too, if there are only a few months.)
+
+</details>
+
 ## Your turn
 
 In [`charts.py`](charts.py) you draw two pictures of data that you know: the grades from 9b, and the attacks from 9c. The program reads the files in *those* folders, so leave them where they are.

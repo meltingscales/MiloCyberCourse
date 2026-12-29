@@ -117,6 +117,91 @@ Change `seconds` to `59`, and to `3600`. Are the lines still right?
 
 **To start over:** change what you like, and run it again. In GitHub Desktop, *Discard changes* brings the old file back.
 
+## More examples
+
+You don't need these for the exercise. They're here if you'd like to see the operators at work a few more times.
+
+**1. An average needs brackets.** Two tickets took 4 and 8 minutes:
+
+```python
+print(4 + 8 / 2)
+print((4 + 8) / 2)
+```
+
+```text
+8.0
+6.0
+```
+
+Without the brackets, Python divides only the 8. The average is 6. So add up first, in brackets, and then divide.
+
+**2. When it fits exactly, and when it doesn't fit at all.** Boxes for 6 bottles, with 18 bottles, and then with 4:
+
+```python
+print(18 // 6, 18 % 6)
+print(4 // 6, 4 % 6)
+```
+
+```text
+3 0
+0 4
+```
+
+18 bottles make 3 full boxes, and nothing is left. 4 bottles don't fill any box, so all 4 are left. That's no error: 0 is a good answer.
+
+**3. Taking turns.** Three backup disks are used one after the other, numbers 0, 1 and 2. Which one is it on day 10?
+
+```python
+print(8 % 3)
+print(9 % 3)
+print(10 % 3)
+print(11 % 3)
+```
+
+```text
+2
+0
+1
+2
+```
+
+With `% 3`, the result goes 0, 1, 2, and then starts again at 0. It's never 3. On day 10, take disk 1. People use this for everything that goes in a circle, for example who's on duty.
+
+**4. How long does the download take?** 700 MB, at 12 MB per second:
+
+```python
+size = 700
+speed = 12
+print(f"{size / speed} seconds")
+print(f"{size / speed:.1f} seconds")
+```
+
+```text
+58.333333333333336 seconds
+58.3 seconds
+```
+
+Nobody wants to read the first line. `:.1f` keeps one digit.
+
+**5. Now you.** A program tries one PIN per second. How many full days does it need for all PINs with 4 digits, and for all with 6 digits? (There are `10 ** 4` and `10 ** 6` of them.)
+
+```python
+day = 24 * 60 * 60
+print(10 ** 4 // day)
+print(10 ** 6 // day)
+```
+
+<details><summary>Answer</summary>
+
+```text
+0
+11
+```
+
+A day has 86,400 seconds. 10,000 PINs are done before the first day is over, so it's 0 full days. Two more digits make it 100 times as many, and it takes more than 11 days. That's why length helps.
+
+</details>
+
 ## Predict
 
 Open [`quiz.txt`](quiz.txt). Its first 3 questions show a short program. Write down what it prints **before** you run anything. A wrong guess is useful: it shows you what to look at again.

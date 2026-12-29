@@ -61,6 +61,118 @@ You should see the window with all its buttons. Click one: nothing changes, and 
 
 Read the text at the top of [`calculator.py`](calculator.py). It has all the rules for the display.
 
+## More examples
+
+Optional, but a good warm-up before you write `press`. Nothing here is part of the solution. It's about the ideas behind it.
+
+**1. What the next click has to know.** A door shouldn't count a badge twice if somebody holds it to the reader for too long. So it has to remember the last one:
+
+```python
+class Reader:
+    def __init__(self):
+        self.last = None
+        self.count = 0
+
+    def scan(self, badge):
+        if badge == self.last:
+            print(badge, "again, ignored")
+            return
+        self.count += 1
+        self.last = badge
+        print(badge, "is number", self.count)
+
+reader = Reader()
+reader.scan("A17")
+reader.scan("A17")
+reader.scan("B02")
+```
+
+```text
+A17 is number 1
+A17 again, ignored
+B02 is number 2
+```
+
+At the start there's no last badge, so it's `None`. The special case comes first, and `return` ends the method. A calculator is built the same way: what do I know from before, and what does this key change?
+
+**2. Three small texts, or one number?** The keys 4, 0 and 7 are pressed:
+
+```python
+as_number = 0
+as_text = ""
+for key in ["4", "0", "7"]:
+    as_number = as_number + int(key)
+    as_text = as_text + key
+    print(as_number, as_text)
+print(float(as_text) / 2)
+```
+
+```text
+4 4
+4 40
+11 407
+203.5
+```
+
+Adding numbers gives 11, and that isn't what the person typed. Gluing gives `407`. It only becomes a number when there's something to calculate, in the last line.
+
+**3. Why `k=key`?** Here are three small functions, made in a loop, and called later. First without it:
+
+```python
+actions = []
+for key in ["a", "b", "c"]:
+    actions.append(lambda: print("you pressed", key))
+
+for action in actions:
+    action()
+```
+
+```text
+you pressed c
+you pressed c
+you pressed c
+```
+
+All of them say c! A lambda looks at `key` when it's *called*. By then, the loop is over, and `key` is `"c"`. With `k=key`, each one stores its own value while it's being made:
+
+```python
+actions = []
+for key in ["a", "b", "c"]:
+    actions.append(lambda k=key: print("you pressed", k))
+
+for action in actions:
+    action()
+```
+
+```text
+you pressed a
+you pressed b
+you pressed c
+```
+
+**4. A text that the window follows.** This small window uses `StringVar` and `grid`:
+
+```python
+import tkinter as tk
+
+root = tk.Tk()
+status = tk.StringVar(value="closed")
+tk.Label(root, textvariable=status).grid(row=0, column=0)
+tk.Button(root, text="Open", command=lambda: status.set("open")).grid(row=1, column=0)
+tk.Button(root, text="Close", command=lambda: status.set("closed")).grid(row=1, column=1)
+root.mainloop()
+```
+
+You see the word `closed`, and below it two buttons next to each other. A click on `Open` changes the word to `open`. Nobody calls `config` here: the label watches `status`, and shows every new text.
+
+**5. Now you.** Do it on paper, like the table above. Which number does this calculator show after `9 - 4 * 2 =`? And what's the right answer in school?
+
+<details><summary>Answer</summary>
+
+The calculator shows 10. At `*`, the waiting `-` is calculated first: 9 - 4 is 5. Then it's 5 * 2. In school, `*` comes before `-`, so it's 9 - 8, and that's 1. Python itself does it like in school: `print(9 - 4 * 2)` gives 1 (5d).
+
+</details>
+
 ## Predict
 Open [`quiz.txt`](quiz.txt). The questions q1 to q2 show short programs. Work out in your head what they print, and write it down. Only then type one of them into a file of your own, and run it. A wrong guess is useful: it shows you what to look at again. The questions q3 to q5 are about this calculator: use a table like the one above, on paper.
 

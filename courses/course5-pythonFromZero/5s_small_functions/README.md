@@ -82,6 +82,114 @@ Test one step alone. In the terminal, in this folder, start the REPL with `py`, 
 
 The import printed nothing, thanks to the last lines of the file (5q). `exit()` ends the REPL.
 
+## More examples
+
+Optional. They're a bit longer than usual, because this lesson is about whole programs.
+
+**1. What `split(";")` leaves behind.** It cuts exactly at the sign that you name, and nothing else:
+
+```python
+line = "camera; hall ;2021"
+parts = line.split(";")
+print(parts)
+print(parts[1] == "hall", parts[1].strip() == "hall")
+```
+
+```text
+['camera', ' hall ', '2021']
+False True
+```
+
+`split()` with empty brackets throws spaces away. `split(";")` keeps them. So clean each part before you compare it.
+
+**2. One function that does too much.** It counts, and it prints:
+
+```python
+def report(ages):
+    old = 0
+    for age in ages:
+        if age > 4:
+            old += 1
+    print(f"{old} old computers")
+
+report([2, 7, 5])
+```
+
+```text
+2 old computers
+```
+
+It works. But the boss would now like the number in a mail, and also a warning from 10 on. With this function you can't do either: the number only exists on the screen. Take the two jobs apart:
+
+```python
+def count_old(ages):
+    old = 0
+    for age in ages:
+        if age > 4:
+            old += 1
+    return old
+
+def sentence(number):
+    return f"{number} old computers"
+
+old = count_old([2, 7, 5])
+print(sentence(old))
+print("warning needed:", old >= 10)
+```
+
+```text
+2 old computers
+warning needed: False
+```
+
+Now you can try out `count_old` alone, and use its answer as often as you like.
+
+**3. A plan, and then the program.** The task: "Here's the list of borrowed laptops. Who has had one for more than 30 days?" First the plan, in words:
+
+1. A line and a limit come in, and True or False goes out: is this one too long?
+2. A line comes in, and only the name goes out.
+3. The main part goes through the list, and prints the names.
+
+```python
+def is_too_long(line, limit):
+    name, days = line.split(";")
+    return int(days) > limit
+
+def name_of(line):
+    return line.split(";")[0]
+
+def main():
+    print("try it:", is_too_long("test;30", 30), is_too_long("test;31", 30))
+    for line in ["mia;12", "tom;45", "lea;31"]:
+        if is_too_long(line, 30):
+            print("write to", name_of(line))
+
+if __name__ == "__main__":
+    main()
+```
+
+```text
+try it: False True
+write to tom
+write to lea
+```
+
+Each step of the plan became one function. The first line of `main` tries out the difficult one, right at the border: 30 days are still fine, and 31 aren't. Now you can trust it in the loop.
+
+**4. Now you.** No code this time. The task is: "In this file are the names of all files in a folder. How many pictures are there (`.jpg` or `.png`)?" Which small functions would you write? What comes in, and what goes out?
+
+<details><summary>Answer</summary>
+
+There's more than one good plan. For example:
+
+1. `is_picture(name)`: a name comes in, True or False goes out. You can try it at once, also with `PHOTO.JPG` in capitals.
+2. `count_pictures(names)`: a list comes in, a number goes out. It calls the first one in a loop.
+3. The main part reads the file into a list, and prints the number.
+
+Reading, deciding and showing are separate. If somebody wants `.gif` too, you change only the first function.
+
+</details>
+
 ## Predict
 Open [`quiz.txt`](quiz.txt). The questions q1 to q2 show short programs. Work out in your head what they print, and write it down. Only then type one of them into a file of your own, and run it. A wrong guess is useful: it shows you what to look at again.
 

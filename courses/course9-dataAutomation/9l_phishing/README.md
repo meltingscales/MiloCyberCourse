@@ -93,6 +93,88 @@ threshold 3: caught 2, false alarms 0, missed 1, left alone 3 | precision 1.00, 
 
 The file with macros, `report.docm` (7b), got 0 points. No threshold can catch it; only a new rule can. Add one: 3 points for `.docm` at the end. What happens to the recall?
 
+## More examples
+
+Optional. Two are about the rules, and three about measuring them. All the addresses are made up.
+
+**1. In the link, or in the host?** The rule should be about `clinic.example`:
+
+```python
+from urllib.parse import urlparse
+
+for url in ["https://Portal.Clinic.example/start",
+            "https://files.test/clinic.example/login",
+            "https://clinic.example@files.test/login"]:
+    print("clinic.example" in url, urlparse(url).hostname)
+```
+
+```text
+False portal.clinic.example
+True files.test
+True files.test
+```
+
+Searching in the whole link gives three wrong answers. The first link is really theirs, but it has capitals in it. In the second one, the name is only a folder. And in the third one, it stands before an `@` (7a). `hostname` gets all of them right, and also makes the letters small. So look at the host, and never at the link as a whole.
+
+**2. Points for something else.** The same idea works for logins. Each sign alone is harmless:
+
+```python
+def signs(login):
+    found = []
+    if login["country"] not in login["usual"]:
+        found.append(("new country", 2))
+    if login["hour"] < 5:
+        found.append(("in the night", 1))
+    if login["new_device"]:
+        found.append(("new device", 2))
+    return found
+
+holiday = {"country": "IT", "usual": ["US"], "hour": 14, "new_device": False}
+strange = {"country": "IT", "usual": ["US"], "hour": 3, "new_device": True}
+for login in [holiday, strange]:
+    found = signs(login)
+    print(sum(points for reason, points in found), found)
+```
+
+```text
+2 [('new country', 2)]
+5 [('new country', 2), ('in the night', 1), ('new device', 2)]
+```
+
+Somebody on holiday gets 2 points, and that's no reason to lock them out. All three signs together make 5. And you can say at once why.
+
+**3. Precision and recall by hand.** Last month there were 12 alarms. 9 of them were real attacks. Later it turned out that 1 more attack had raised no alarm.
+
+| Question | Calculation | Result |
+|---|---|---|
+| How many of the *alarms* were right? (precision) | 9 / 12 | 0.75 |
+| How many of the *attacks* did we catch? (recall) | 9 / (9 + 1) | 0.9 |
+
+The 9 stands on top both times. Only the group below it changes: first all the alarms, then all the attacks.
+
+**4. Why accuracy fools you.** 2,000 mails, and 4 of them are bad. One filter does nothing at all. The other one catches all four, and flags 10 good mails too:
+
+```python
+total = 2000
+print(f"does nothing: {(total - 4) / total:.1%} right, {0 / 4:.0%} caught")
+print(f"real filter:  {(total - 10) / total:.1%} right, {4 / 4:.0%} caught")
+```
+
+```text
+does nothing: 99.8% right, 0% caught
+real filter:  99.5% right, 100% caught
+```
+
+By accuracy, the filter that does nothing is the better one! So when somebody sells you a tool that is "99.5% accurate", ask how many attacks it misses.
+
+**5. Now you.** Three attacks got 6, 4 and 2 points. Four good mails got 0, 1, 2 and 3 points. What happens with a threshold of 2 (2 or more is flagged), and what with 4?
+
+<details><summary>Answer</summary>
+
+With 2: all three attacks are caught, and there are two false alarms (the mails with 2 and 3). With 4: no false alarms, but the attack with 2 points is missed. No threshold gets everything right here, because an attack with 2 points and a good mail with 3 are in the wrong order. Only a better rule would help.
+
+</details>
+
 ## Guided practice
 
 [`guided.py`](guided.py) has the four boxes, the two shares, and the check for a domain. The first three help you in the second sitting, and `is_ours` in the first one.

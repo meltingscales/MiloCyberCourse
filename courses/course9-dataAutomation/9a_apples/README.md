@@ -101,6 +101,102 @@ busy days: ['Tuesday', 'Thursday', 'Friday']
 
 Look at `adding text: 46`. Nothing is broken there: both values are text. Then change Friday's 48 in `demo.csv` to 8, save, and run it again. Which number moves a lot, and which one doesn't? To start over, change it back.
 
+## More examples
+
+You don't need these for the exercise. They're for the three parts of "The idea", with other numbers.
+
+**1. An invisible space in the header.** Somebody typed a space after the comma. (The program makes its own small CSV first, so you can run it as it is.)
+
+```python
+import csv
+
+with open("staff.csv", "w", encoding="utf-8") as f:
+    f.write("name, floor\nmia, 2\ntom, 3\n")
+
+with open("staff.csv", newline="", encoding="utf-8") as f:
+    rows = list(csv.DictReader(f))
+print(rows[0])
+print(rows[0][" floor"])
+```
+
+```text
+{'name': 'mia', ' floor': ' 2'}
+ 2
+```
+
+The key is `" floor"`, with a space at the front (and the value has one, too). `rows[0]["floor"]` stops with a `KeyError`, although you can see the column. So when a column "isn't there", print the first row, and look at the quotes.
+
+**2. The median with an even number.** Six people waited for the help desk, in minutes:
+
+```python
+import statistics
+
+waits = [30, 5, 8, 2, 6, 9]
+print(sorted(waits))
+print("median:", statistics.median(waits))
+print("mean:", statistics.mean(waits))
+```
+
+```text
+[2, 5, 6, 8, 9, 30]
+median: 7.0
+mean: 10
+```
+
+There's no single one in the middle, so it's halfway between 6 and 8. You don't have to sort the list yourself. `median` does that.
+
+**3. The same mean, and another story.** Two servers, and how many logins each had on five days:
+
+```python
+import statistics
+
+mail = [50, 52, 48, 51, 49]
+backup = [0, 0, 0, 0, 250]
+for logins in [mail, backup]:
+    print(statistics.mean(logins), statistics.median(logins), round(statistics.stdev(logins), 1))
+```
+
+```text
+50 50 1.6
+50 0 111.8
+```
+
+The mean says "50 logins a day" for both. The other two numbers show that `backup` is something else: nothing on most days, and then 250 at once. That's the day that you want to look at.
+
+**4. Read a comprehension.** This one picks, and also changes what it picks:
+
+```python
+files = ["Report.PDF", "photo.jpg", "invoice.pdf"]
+small = [name.lower() for name in files if name.lower().endswith(".pdf")]
+print(small)
+```
+
+```text
+['report.pdf', 'invoice.pdf']
+```
+
+Read it in this order: *for each name in files*; only *if* it ends with `.pdf`; take `name.lower()`. If it's too much for one line, write the loop with four lines. It does the same.
+
+**5. Now you.** What does this print, and why isn't it 9?
+
+```python
+rows = [{"item": "cable", "count": "4"}, {"item": "mouse", "count": "5"}]
+total = ""
+for row in rows:
+    total += row["count"]
+print(total)
+```
+
+<details><summary>Answer</summary>
+
+```text
+45
+```
+
+The values from a CSV are text, and `+=` glues text together. Start with `total = 0`, and add `int(row["count"])`. Or in one line: `sum(int(row["count"]) for row in rows)`.
+
+</details>
+
 ## Guided practice
 
 Open [`guided.py`](guided.py). There are three small functions to fill in, about printers. Run `py guided.py` after each one: a line says `ok` when it's right, and `todo` or `not yet` when it isn't. Use a normal loop or a list comprehension, whichever you like.

@@ -85,6 +85,102 @@ Line by line:
 
 Open `demo_out.txt` in VS Code. Then run the demo again. Why is the file still as short as before? (`"w"` started a new one.)
 
+## More examples
+
+Skip these if you like. All of them write their own small file first, so you can copy them into a new file and run them.
+
+**1. See the invisible character.** One line, with and without `.strip()`:
+
+```python
+with open("door.txt", "w", encoding="utf-8") as file:
+    file.write("open\n")
+
+with open("door.txt", encoding="utf-8") as file:
+    for line in file:
+        print(len(line), len(line.strip()))
+        print(line == "open", line.strip() == "open")
+```
+
+```text
+5 4
+False True
+```
+
+`open` has 4 letters, and the fifth character is the line break. If you forget the `.strip()`, your `if` never fits, and you get no error either.
+
+**2. All in one line.** Three devices, one after the other:
+
+```python
+with open("list.txt", "w", encoding="utf-8") as file:
+    for name in ["router", "camera", "phone"]:
+        file.write(name)
+
+with open("list.txt", encoding="utf-8") as file:
+    print(file.read())
+```
+
+```text
+routercameraphone
+```
+
+`write` only writes what you give it. The repair is an f-string with a line break at its end:
+
+```python
+with open("list.txt", "w", encoding="utf-8") as file:
+    for name in ["router", "camera", "phone"]:
+        file.write(f"{name}\n")
+
+with open("list.txt", encoding="utf-8") as file:
+    for line in file:
+        print("-", line.strip())
+```
+
+```text
+- router
+- camera
+- phone
+```
+
+**3. From one file into another.** This is a very common job: out of a long file, you want only the lines that matter. Here it's `doors.txt` from the demo, and everything that Ada did goes into a file of its own:
+
+```python
+found = 0
+with open("doors.txt", encoding="utf-8") as source:
+    with open("ada.txt", "w", encoding="utf-8") as target:
+        for line in source:
+            if "ada" in line:
+                target.write(line)
+                found += 1
+print(found, "lines copied")
+```
+
+```text
+2 lines copied
+```
+
+Two files are open at the same time, and each one has its own name. There's no `\n` in the `write` this time. `line` still has its own, because nobody stripped it. And `doors.txt` isn't changed: evidence stays as it is.
+
+**4. Now you.** What's in the file at the end?
+
+```python
+for word in ["one", "two", "three"]:
+    with open("notes.txt", "w", encoding="utf-8") as file:
+        file.write(f"{word}\n")
+
+with open("notes.txt", encoding="utf-8") as file:
+    print(file.read().strip())
+```
+
+<details><summary>Answer</summary>
+
+```text
+three
+```
+
+The `open` stands *in* the loop. So the file is opened three times, and each `"w"` throws away what was there. Two repairs: open it once, above the loop. Or use `"a"`, if the old lines should stay.
+
+</details>
+
 ## Predict
 Open [`quiz.txt`](quiz.txt). The questions q1 to q3 show short programs. Work out in your head what they print, and write it down. Only then type one of them into a file of your own, and run it. A wrong guess is useful: it shows you what to look at again.
 

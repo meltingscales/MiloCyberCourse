@@ -109,6 +109,99 @@ Line by line:
 * The loop counts senders. Follow the arrows: in each round, one number grows, or a new key appears.
 * The last loop prints the result in alphabetical order. The braces in the f-string can hold a look-up too.
 
+## More examples
+
+Skip these if you're fine with `get` and the counting pattern. If not, draw the dictionary as a small table with two columns, and change it line by line.
+
+**1. A key exists only once.** Which laptop belongs to whom?
+
+```python
+owner = {"LT-08": "mia", "LT-15": "tom"}
+owner["LT-15"] = "lea"
+owner["LT-51"] = "tom"
+print(owner)
+print(len(owner))
+```
+
+```text
+{'LT-08': 'mia', 'LT-15': 'lea', 'LT-51': 'tom'}
+3
+```
+
+`LT-15` was there already, so its value was replaced, without a warning. `LT-51` is new, so it's added. That's why a typo in a key isn't noticed: you'd just get one more pair.
+
+**2. Asking doesn't add anything.** `get` looks something up, and leaves the dictionary alone:
+
+```python
+floors = {"mia": 2}
+print(floors.get("sam", 0))
+print(floors)
+```
+
+```text
+0
+{'mia': 2}
+```
+
+Sam still isn't in it. In the counting pattern, it's the `counts[name] = ...` on the left that stores something.
+
+**3. Add amounts, not only 1.** Who downloads how much? Each line of this made-up log is a name and a number of MB:
+
+```python
+log = ["mia 40", "tom 900", "mia 10", "tom 1100"]
+total = {}
+for line in log:
+    parts = line.split()
+    name = parts[0]
+    megabytes = int(parts[1])
+    total[name] = total.get(name, 0) + megabytes
+
+for name in sorted(total):
+    print(f"{name}: {total[name]} MB")
+```
+
+```text
+mia: 50 MB
+tom: 2000 MB
+```
+
+It's the counting pattern with one change: instead of `+ 1`, it's `+ megabytes`. With `+ 1` you'd learn that both had two downloads. You'd miss that one of them moved 2,000 MB.
+
+**4. A dictionary as a rule book.** Which programs are allowed, and until when? Everything that isn't in the book is a "no":
+
+```python
+allowed = {"browser": "always", "video": "after 17:00"}
+for program in ["browser", "video", "torrent"]:
+    print(program, "-", allowed.get(program, "ask the help desk"))
+```
+
+```text
+browser - always
+video - after 17:00
+torrent - ask the help desk
+```
+
+You don't need an `if` for each program. To change a rule, you change the dictionary, and not the code.
+
+**5. Now you.** What does this print?
+
+```python
+sizes = {}
+for word in ["fan", "disk", "key"]:
+    sizes[len(word)] = word
+print(sizes)
+```
+
+<details><summary>Answer</summary>
+
+```text
+{3: 'key', 4: 'disk'}
+```
+
+The keys are lengths this time. `fan` and `key` both have 3 letters, so the second one replaces the first. Two pairs are left, and 3 keeps its place at the front.
+
+</details>
+
 ## Predict
 Open [`quiz.txt`](quiz.txt). The questions q1 to q3 show short programs. Work out in your head what they print, and write it down. Only then type one of them into a file of your own, and run it. A wrong guess is useful: it shows you what to look at again.
 

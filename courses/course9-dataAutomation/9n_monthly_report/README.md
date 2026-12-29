@@ -102,6 +102,87 @@ What we don't know: if it was the same person.
 
 Which limit would you take for a real back door? There's more than one good answer, but you should be able to say what it costs.
 
+## More examples
+
+Optional. This is a big exercise, so here are its ideas one at a time, with other data.
+
+**1. "For how long" changes everything.** The same wrong PINs at two doors, counted in two ways:
+
+```python
+from collections import Counter
+
+events = [("Mon", "lab"), ("Mon", "lab"), ("Mon", "lab"), ("Mon", "lab"),
+          ("Mon", "gate"), ("Tue", "gate"), ("Wed", "gate"), ("Thu", "gate")]
+print(Counter(door for day, door in events))
+print(Counter(events).most_common(1))
+```
+
+```text
+Counter({'lab': 4, 'gate': 4})
+[(('Mon', 'lab'), 4)]
+```
+
+For the whole week, both doors have 4. Per day, the lab has 4 on Monday, and the gate never has more than 1. Somebody tried hard at the lab. At the gate, four people may just have mistyped. But a patient attacker, one try per day, looks exactly the same. So write into your report which rule you used.
+
+**2. A check is for one day.** On Monday the electrician tested the lab door, and somebody wrote that down:
+
+```python
+checked = {("Mon", "lab"): "test by the electrician"}
+for alarm in [("Mon", "lab"), ("Thu", "lab")]:
+    print(alarm, "->", checked.get(alarm, "not checked yet"))
+```
+
+```text
+('Mon', 'lab') -> test by the electrician
+('Thu', 'lab') -> not checked yet
+```
+
+The key is a pair, so both parts have to fit. If the key were only `"lab"`, Thursday's alarm would be called a test too, and nobody would go and look.
+
+**3. A list of lines becomes a page.** The program collects the lines, and joins them at the end:
+
+```python
+lines = ["# Doors", "", "| Door | Alarms |", "|---|---|"]
+for door, alarms in [("lab", 2), ("gate", 0)]:
+    lines.append(f"| {door} | {alarms} |")
+lines.append("")
+lines.append("Next step: Omar changes the PIN of the lab.")
+print("\n".join(lines))
+```
+
+```text
+# Doors
+
+| Door | Alarms |
+|---|---|
+| lab | 2 |
+| gate | 0 |
+
+Next step: Omar changes the PIN of the lab.
+```
+
+The empty texts become empty lines. Markdown needs them around the table. Put the output into a file with the ending `.md`, and open the preview in VS Code (`Ctrl+Shift+V`).
+
+**4. From Omar's language to Ruth's.**
+
+| For Omar | For Ruth |
+|---|---|
+| 3 hosts with outdated firmware in VLAN 20 | Three cameras need an update. Until then, a stranger could switch them off. |
+| MFA not enforced for 4 accounts | Four people still log in with only a password. |
+| 96% of phishing mails were blocked | 2 of 50 dangerous mails got through. Nobody clicked. |
+
+The right side isn't just shorter. It says what could *happen*, and it uses numbers that you can imagine. Omar still gets his words, in the table with the details.
+
+**5. Now you.** Rewrite this for Ruth: "Unusual outbound traffic from 192.0.2.44 outside of business hours, cause unknown." It's the computer in the meeting room, and it sent 3 GB on Sunday night.
+
+<details><summary>Answer</summary>
+
+For example: "On Sunday night, the computer in the meeting room sent a large amount of data to the internet. We don't know yet what it was. Omar has disconnected it, and will check it on Monday. Until then, please use the small room."
+
+It says what happened, what we don't know, who does what, and what it means for her. (Did Omar really disconnect it? Only write that if it's true.)
+
+</details>
+
 ## Your turn
 
 Everything is in [`report.py`](report.py). It's long, but the functions are small, and each one says exactly what it gives back. Look into the data first: [`logins.csv`](logins.csv), [`checked.csv`](checked.csv), [`computers.csv`](computers.csv), [`mails.csv`](mails.csv).

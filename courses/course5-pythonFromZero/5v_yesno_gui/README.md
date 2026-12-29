@@ -92,6 +92,115 @@ You should see a small window with the question, and no buttons. The terminal sh
 
 (On Linux, tkinter may be missing. `sudo apt install python3-tk` gets it. In a terminal without a screen, a window can't open.)
 
+## More examples
+
+Take these if classes or callbacks are still foggy. The first two don't need a window.
+
+**1. An object remembers.** Each ticket counts its own reminders:
+
+```python
+class Ticket:
+    def __init__(self, title):
+        self.title = title
+        self.reminders = 0
+
+    def remind(self):
+        self.reminders += 1
+        print(f"{self.title}: reminder {self.reminders}")
+
+printer = Ticket("printer")
+wifi = Ticket("wifi")
+printer.remind()
+wifi.remind()
+printer.remind()
+```
+
+```text
+printer: reminder 1
+wifi: reminder 1
+printer: reminder 2
+```
+
+A normal variable in a function is gone when the function ends. `self.reminders` belongs to the object, so it's still there at the next call. And each object has its own.
+
+**2. `self` was forgotten.** This lamp doesn't go on:
+
+```python
+class Lamp:
+    def __init__(self):
+        self.is_on = False
+
+    def switch(self):
+        is_on = True
+
+lamp = Lamp()
+lamp.switch()
+print(lamp.is_on)
+```
+
+```text
+False
+```
+
+`is_on = True` makes a new variable that only lives in `switch`. The lamp's own value is `self.is_on`. There's no error, so look for a missing `self.` when an object "forgets" something.
+
+**3. A window with a counter.** Somebody at the front door clicks once for each visitor:
+
+```python
+import tkinter as tk
+
+class Counter:
+    def __init__(self, root):
+        self.visitors = 0
+        self.label = tk.Label(root, text="Visitors: 0")
+        self.label.pack()
+        self.button = tk.Button(root, text="One more", command=self.on_more)
+        self.button.pack()
+
+    def on_more(self):
+        self.visitors += 1
+        self.label.config(text=f"Visitors: {self.visitors}")
+
+root = tk.Tk()
+counter = Counter(root)
+root.mainloop()
+```
+
+You see a small window with the text `Visitors: 0`, and under it the button `One more`. After three clicks, the text is `Visitors: 3`. Changing `self.visitors` isn't enough: the label only shows what you tell it with `config`.
+
+**4. Called too early.** Now somebody writes `command=self.on_more()`, with brackets. The window opens, and the text is `Visitors: 1`, although nobody has clicked. Then you click, and nothing happens at all.
+
+Python ran `on_more` while it was building the button. The method has no `return`, so it gave back `None`, and that's what the button got: nothing to do. Take the brackets away, and it works.
+
+**5. Now you.** What does this print?
+
+```python
+class Door:
+    def __init__(self, name):
+        self.name = name
+        self.opened = 0
+
+    def open(self):
+        self.opened += 1
+
+front = Door("front")
+back = Door("back")
+front.open()
+front.open()
+back = front
+print(back.name, back.opened)
+```
+
+<details><summary>Answer</summary>
+
+```text
+front 2
+```
+
+`back = front` doesn't change the back door. It says that the name `back` now stands for the *same object* as `front`. So you see the front door, which was opened twice.
+
+</details>
+
 ## Predict
 Open [`quiz.txt`](quiz.txt). q1 shows a short program with a class. Work out in your head what it prints, and write it down. Then type it into a file of your own, and run it.
 

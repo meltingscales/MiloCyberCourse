@@ -121,6 +121,96 @@ Line by line:
 
 **To start over:** change what you like, and run it again. In GitHub Desktop, *Discard changes* brings the old file back.
 
+## More examples
+
+You can skip these if the demo was clear. If you're not sure yet, take them one by one: look at the program, guess, and only then look at the output.
+
+**1. Commas or your own spaces?** A comma gives you one space. If you want more, or none, write the text yourself: every space between the quotes stays.
+
+```python
+print("Mouse:", 12)
+print("Mouse:     12")
+print("Keyboard:  3")
+```
+
+```text
+Mouse: 12
+Mouse:     12
+Keyboard:  3
+```
+
+The first line has a text and a number. The other two are one text each, with the spaces typed in.
+
+**2. One space too many.** This happens to everybody:
+
+```python
+print("Price: ", 5)
+print("Price:", 5)
+print("You have", 3, "messages", ".")
+print("You have", 3, "messages.")
+```
+
+```text
+Price:  5
+Price: 5
+You have 3 messages .
+You have 3 messages.
+```
+
+In the first line there's a space in the text, *and* one from the comma. In the third one, the comma puts a space in front of the dot. The repair is the same both times: let the comma make the space, and put the dot into the text.
+
+**3. The text that ends too early.** This program doesn't run:
+
+```python
+print('It's closed today')
+```
+
+Python stops with `SyntaxError: unterminated string literal (detected at line 1)`. For Python, the text is over at the second `'`, so it's only `It`. The rest makes no sense to it. Take the other kind of quotes around it:
+
+```python
+print("It's closed today")
+```
+
+```text
+It's closed today
+```
+
+**4. A message for the office.** Work texts often mix all of it: an empty line, numbers, and a note for whoever changes the program next.
+
+```python
+# Send this when the Wi-Fi in the meeting room is down
+print("To everybody on floor", 2)
+print()
+print("The Wi-Fi is down until", 11, "o'clock.")
+print("Please use the cable at your desk.")
+```
+
+```text
+To everybody on floor 2
+
+The Wi-Fi is down until 11 o'clock.
+Please use the cable at your desk.
+```
+
+**5. Now you.** What does this print? Watch the `#` signs.
+
+```python
+# print("one")
+print("two")  # print("three")
+print("# four")
+```
+
+<details><summary>Answer</summary>
+
+```text
+two
+# four
+```
+
+The first line is switched off. In the second one, only the part behind the `#` is. And in the last one, the `#` stands between quotes, so it's text like any other.
+
+</details>
+
 ## Predict
 
 Open [`quiz.txt`](quiz.txt). Its first 3 questions show a short program. Write down what it prints **before** you run anything. A wrong guess is useful: it shows you what to look at again.

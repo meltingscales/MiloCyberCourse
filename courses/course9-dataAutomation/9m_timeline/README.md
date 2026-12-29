@@ -85,6 +85,88 @@ the timeline, in UTC:
 
 As written, the person with the box comes at 15:21, and the parcel arrives at 16:19, almost an hour later. In UTC it's a different story. Change the 2 minutes of the camera into 0. Would the order change?
 
+## More examples
+
+Optional, but clocks confuse everybody. Draw a line with the hours if it helps.
+
+**1. Two times, one moment.** One office is in Paris, and one in India:
+
+```python
+from datetime import datetime, timezone
+
+paris = datetime.strptime("2026-02-10 09:00 +0100", "%Y-%m-%d %H:%M %z")
+india = datetime.strptime("2026-02-10 13:30 +0530", "%Y-%m-%d %H:%M %z")
+print(paris.astimezone(timezone.utc))
+print(india.astimezone(timezone.utc))
+print(paris == india)
+```
+
+```text
+2026-02-10 08:00:00+00:00
+2026-02-10 08:00:00+00:00
+True
+```
+
+The clocks on the wall show something else, but it's the same moment, and Python knows that. There are offsets with half hours too, so don't count on whole ones.
+
+**2. The label and the calculation.** A log is written in local time, at UTC + 2. It says 18:00. Here's the wrong way, and then the right one:
+
+```python
+from datetime import datetime, timedelta, timezone
+
+written = datetime(2026, 7, 3, 18, 0)
+print(written.replace(tzinfo=timezone.utc))
+local = written.replace(tzinfo=timezone(timedelta(hours=2)))
+print(local.astimezone(timezone.utc))
+```
+
+```text
+2026-07-03 18:00:00+00:00
+2026-07-03 16:00:00+00:00
+```
+
+The first line only puts a sign "this is UTC" on a time that isn't. It's wrong by two hours, and nothing tells you. In the second way, you first say what's *true* (UTC + 2), and then let Python calculate.
+
+**3. The day changes, too.** Shortly after midnight in India:
+
+```python
+from datetime import datetime, timezone
+
+local = datetime.strptime("2026-03-01 01:30 +0530", "%Y-%m-%d %H:%M %z")
+print(local.astimezone(timezone.utc))
+```
+
+```text
+2026-02-28 20:00:00+00:00
+```
+
+In UTC it's still the evening before, and even another month. So if you search a log for "March 1", you won't find this event. When you look for a day, also look a few hours before and after it.
+
+**4. Fast or slow?** Say it as a sentence first: "The clock is 4 minutes fast, so it shows *too much*."
+
+```python
+from datetime import datetime, timedelta
+
+shown = datetime(2026, 7, 3, 7, 31)
+print("4 minutes fast:", shown - timedelta(minutes=4))
+print("4 minutes slow:", shown + timedelta(minutes=4))
+```
+
+```text
+4 minutes fast: 2026-07-03 07:27:00
+4 minutes slow: 2026-07-03 07:35:00
+```
+
+If you mix them up, the time isn't wrong by 4 minutes, but by 8.
+
+**5. Now you.** The alarm system writes UTC, and its clock is 5 minutes fast: *18:20 window open*. The door writes local time, at UTC + 1: *19:16 door open*. What came first?
+
+<details><summary>Answer</summary>
+
+The window. It was really open at 18:15 UTC. The door was opened at 18:16 UTC, one minute later. Without the correction of the clock, it would be the other way round, and you'd tell the story backwards.
+
+</details>
+
 ## Your turn
 
 **First sitting.** Open the three logs, [`vpn.log`](vpn.log), [`fileserver.log`](fileserver.log) and [`door.csv`](door.csv), and look at how each of them writes the time. Then fill in `to_utc` and `load_vpn` in [`timeline.py`](timeline.py). The patterns are ready.

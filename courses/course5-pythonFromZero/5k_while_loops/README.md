@@ -136,6 +136,119 @@ Type `done` right away. How many rounds does the second loop make then?
 
 **To start over:** change what you like, and run it again. In GitHub Desktop, *Discard changes* brings the old file back.
 
+## More examples
+
+Optional. For each loop, ask two questions: what makes it stop, and which line brings it there?
+
+**1. As long as there's enough.** A printer has 90 sheets, and each job needs 25:
+
+```python
+sheets = 90
+jobs = 0
+while sheets >= 25:
+    sheets -= 25
+    jobs += 1
+print(f"{jobs} jobs, {sheets} sheets left")
+```
+
+```text
+3 jobs, 15 sheets left
+```
+
+90, 65, 40, 15. At 15 the question is `False`, so the loop ends. (You know this from 5d: it's `90 // 25` and `90 % 25`, done step by step.)
+
+**2. The loop that jumps over its end.** Don't run this one, or have `Ctrl+C` ready:
+
+```python
+n = 10
+while n != 0:
+    print(n)
+    n -= 3
+```
+
+It prints 10, 7, 4, 1, and then -2, -5, and so on without end. `n` is never *exactly* 0. With `>` it can't be missed:
+
+```python
+n = 10
+while n > 0:
+    print(n)
+    n -= 3
+print("stop")
+```
+
+```text
+10
+7
+4
+1
+stop
+```
+
+**3. A list of unknown length.** Somebody counts the devices in a room, and presses only Enter when there are no more:
+
+```python
+devices = []
+while True:
+    name = input("Device (Enter to finish)? ")
+    if name == "":
+        break
+    devices.append(name)
+print(f"{len(devices)} devices: {devices}")
+```
+
+<!-- typed: screen | phone | -->
+```text
+Device (Enter to finish)? screen
+Device (Enter to finish)? phone
+Device (Enter to finish)?
+2 devices: ['screen', 'phone']
+```
+
+The `if` stands *before* the `append`. The other way round, the empty text would end up in the list.
+
+**4. Slow down a guesser.** Many logins make you wait longer after each wrong password. Here the waiting time grows from 1 second, always times 4:
+
+```python
+wait = 1
+total = 0
+tries = 0
+while wait < 1000:
+    total += wait
+    wait = wait * 4
+    tries += 1
+print(f"{tries} wrong tries cost {total} seconds")
+```
+
+```text
+5 wrong tries cost 341 seconds
+```
+
+You hardly notice 1 or 4 seconds after a typo. A program that wants to try thousands of passwords is stopped by it.
+
+**5. Now you.** `break` in a `for` loop: which lines appear?
+
+```python
+for file in ["plan.txt", "game.exe", "notes.txt"]:
+    print("checking", file)
+    if file == "game.exe":
+        print("stop!")
+        break
+print("finished")
+```
+
+<details><summary>Answer</summary>
+
+```text
+checking plan.txt
+checking game.exe
+stop!
+finished
+```
+
+`notes.txt` is never checked, because `break` leaves the loop in the second round. `finished` isn't indented, so it's printed in any case.
+
+</details>
+
 ## Predict
 
 Open [`quiz.txt`](quiz.txt). Its first 3 questions show a short program. Write down what it prints **before** you run anything. A wrong guess is useful: it shows you what to look at again.
