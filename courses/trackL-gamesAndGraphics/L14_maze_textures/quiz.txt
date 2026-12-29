@@ -1,0 +1,23 @@
+# L14: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py L14
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. The ray hits a wall at (6.0, 3.25), side is "x", and dx is above 0. What is u?
+q1: FILLMEIN
+
+# q2. The same place, but the ray came from the other side: dx is below 0. What is u now?
+q2: FILLMEIN
+
+# q3. You walk towards a wall that's to your right and ahead (45 degrees). With slide, you ...
+#    a) stop   b) go along the wall   c) bounce back
+q3: FILLMEIN
+
+# q4. `place` gives ahead = -2 for a crystal. Where is it?
+#    a) on your left   b) below the floor   c) behind you
+q4: FILLMEIN
+
+# q5. A crystal is 5 ahead and covers columns 40 to 43. The walls there are 7, 7, 3 and 3 ahead. In how many of these columns do you see it?
+q5: FILLMEIN
+
+# q6. In an online game, the server sends you the places of ALL players, also of those behind walls, and your computer hides them. Can a changed program show them? (yes or no)
+q6: FILLMEIN

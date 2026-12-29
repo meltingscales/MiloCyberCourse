@@ -1,0 +1,22 @@
+# L13: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py L13
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. The screen is 320 pixels wide. How many rays do you need for one picture?
+q1: FILLMEIN
+
+# q2. You're at x = 4.4, and dx is 0.2. How far do you fly until the next x line?
+q2: FILLMEIN
+
+# q3. You're at x = 4.4 again, and dx is -0.8. How far now?
+q3: FILLMEIN
+
+# q4. next_x is 2.7 and next_y is 2.1. Which kind of line do you cross first? (x or y)
+q4: FILLMEIN
+
+# q5. A wall looks 80 pixels high. Then you walk until it's only a quarter as far away. How high does it look now?
+q5: FILLMEIN
+
+# q6. What goes wrong if you use the distance along the ray for the height, and not the distance ahead?
+#    a) far walls get too dark   b) straight walls look bent   c) you can walk through walls
+q6: FILLMEIN

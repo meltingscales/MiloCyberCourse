@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" font-family="Segoe UI, Arial, sans-serif">
+<title>A step against a wall is split into two halves, and one of them still works</title>
+<rect width="720" height="300" fill="white"/>
+<text x="170.0" y="28.0" font-size="17" fill="#222" text-anchor="middle" font-weight="bold">without slide</text>
+<rect x="240" y="40" width="60" height="200" fill="#b9785c" stroke="#222" stroke-width="1.5" />
+<text x="270.0" y="146.0" font-size="15" fill="white" text-anchor="middle" font-weight="bold">wall</text>
+<circle cx="190.0" cy="190.0" r="20" fill="#eef3f8" stroke="#222" stroke-width="2"/>
+<line x1="190.0" y1="190.0" x2="250.0" y2="130.0" stroke="#c8452c" stroke-width="3"/>
+<polygon points="250.0,130.0 239.8,134.1 245.9,140.2" fill="#c8452c" stroke="none" stroke-width="2"/>
+<text x="80.0" y="270.0" font-size="15" fill="#222" text-anchor="start">the whole step is refused: you stick</text>
+<text x="520.0" y="28.0" font-size="17" fill="#222" text-anchor="middle" font-weight="bold">with slide</text>
+<rect x="590" y="40" width="60" height="200" fill="#b9785c" stroke="#222" stroke-width="1.5" />
+<text x="620.0" y="146.0" font-size="15" fill="white" text-anchor="middle" font-weight="bold">wall</text>
+<circle cx="540.0" cy="190.0" r="20" fill="#eef3f8" stroke="#222" stroke-width="2"/>
+<line x1="540.0" y1="190.0" x2="600.0" y2="190.0" stroke="#c8452c" stroke-width="3"/>
+<polygon points="600.0,190.0 589.9,185.7 589.9,194.3" fill="#c8452c" stroke="none" stroke-width="2"/>
+<line x1="540.0" y1="190.0" x2="540.0" y2="115.0" stroke="#2e8b57" stroke-width="3"/>
+<polygon points="540.0,115.0 535.7,125.1 544.3,125.1" fill="#2e8b57" stroke="none" stroke-width="2"/>
+<text x="514.0" y="195.0" font-size="14" fill="#c8452c" text-anchor="end">x: no room</text>
+<text x="530.0" y="140.0" font-size="14" fill="#2e8b57" text-anchor="end">y: room</text>
+<circle cx="540.0" cy="115.0" r="20" fill="none" stroke="#2e8b57" stroke-width="2"/>
+<text x="410.0" y="270.0" font-size="15" fill="#222" text-anchor="start">only the half against the wall is refused</text>
+</svg>

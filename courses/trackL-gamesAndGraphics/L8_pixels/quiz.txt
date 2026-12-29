@@ -1,0 +1,23 @@
+# L8: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py L8
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Which pixel is frame[3][7]?
+#    a) column 3 of row 7   b) column 7 of row 3   c) the 21st pixel
+q1: FILLMEIN
+
+# q2. You go one pixel DOWN on the screen. Which number changes, and how?
+#    a) y gets 1 bigger   b) y gets 1 smaller   c) x gets 1 bigger
+q2: FILLMEIN
+
+# q3. row = [0, 0]   frame = [row, row, row]   frame[1][0] = 5   How many fives do you see when you print the frame?
+q3: FILLMEIN
+
+# q4. A line goes from (2, 10) to (8, 13), both ends included. How many pixels does it have?
+q4: FILLMEIN
+
+# q5. A BMP file has 24 bits per pixel, and your picture is 5 pixels wide. How many bytes does one row take in the file, with the extra ones?
+q5: FILLMEIN
+
+# q6. You rename photo.bmp to photo.txt. Is it still a BMP picture inside? (yes or no)
+q6: FILLMEIN

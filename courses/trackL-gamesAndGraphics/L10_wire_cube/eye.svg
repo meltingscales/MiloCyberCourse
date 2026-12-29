@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" font-family="Segoe UI, Arial, sans-serif">
+<title>The same tree twice as far away looks half as high on the screen</title>
+<rect width="720" height="300" fill="white"/>
+<circle cx="40.0" cy="210.0" r="7" fill="#222"/>
+<text x="26.0" y="240.0" font-size="15" fill="#222" text-anchor="start">your eye</text>
+<line x1="40.0" y1="210.0" x2="690.0" y2="210.0" stroke="#999" stroke-width="1.5"/>
+<line x1="200.0" y1="60.0" x2="200.0" y2="210.0" stroke="#1f6fb2" stroke-width="4"/>
+<text x="200.0" y="46.0" font-size="16" fill="#1f6fb2" text-anchor="middle" font-weight="bold">screen</text>
+<line x1="340.0" y1="210.0" x2="340.0" y2="80.0" stroke="#2e8b57" stroke-width="6"/>
+<polygon points="318.0,114.0 362.0,114.0 340.0,74.0" fill="#2e8b57" stroke="#2e8b57" stroke-width="2"/>
+<line x1="40.0" y1="210.0" x2="340.0" y2="74.0" stroke="#2e8b57" stroke-width="1.5" stroke-dasharray="6 4"/>
+<circle cx="200.0" cy="137.5" r="6" fill="#2e8b57"/>
+<text x="340.0" y="236.0" font-size="16" fill="#2e8b57" text-anchor="middle" font-weight="bold">z = 2</text>
+<line x1="640.0" y1="210.0" x2="640.0" y2="80.0" stroke="#c8452c" stroke-width="6"/>
+<polygon points="618.0,114.0 662.0,114.0 640.0,74.0" fill="#c8452c" stroke="#c8452c" stroke-width="2"/>
+<line x1="40.0" y1="210.0" x2="640.0" y2="74.0" stroke="#c8452c" stroke-width="1.5" stroke-dasharray="6 4"/>
+<circle cx="200.0" cy="173.7" r="6" fill="#c8452c"/>
+<text x="640.0" y="236.0" font-size="16" fill="#c8452c" text-anchor="middle" font-weight="bold">z = 4</text>
+<text x="44.0" y="286.0" font-size="16" fill="#222" text-anchor="start">Both trees are equally high. On the screen, the far one ends half as high up: divide by z.</text>
+</svg>

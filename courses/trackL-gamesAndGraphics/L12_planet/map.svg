@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" font-family="Segoe UI, Arial, sans-serif">
+<title>From the place on the ball to the place on the map</title>
+<rect width="720" height="360" fill="white"/>
+<circle cx="160.0" cy="160.0" r="120" fill="#eef3f8" stroke="#222" stroke-width="2"/>
+<path d="M 56.1 220.0 L 263.9 220.0" fill="none" stroke="#999" stroke-width="1.5"/>
+<path d="M 40.0 160.0 L 280.0 160.0" fill="none" stroke="#222" stroke-width="1.5"/>
+<path d="M 56.1 100.0 L 263.9 100.0" fill="none" stroke="#999" stroke-width="1.5"/>
+<path d="M 160 40 A 60.0 120 0 0 1 160 280" fill="none" stroke="#999" stroke-width="1.5"/>
+<path d="M 160 40 A 60.0 120 0 0 0 160 280" fill="none" stroke="#999" stroke-width="1.5"/>
+<line x1="160.0" y1="40.0" x2="160.0" y2="280.0" stroke="#222" stroke-width="1.5"/>
+<circle cx="212.0" cy="100.0" r="7" fill="#c8452c"/>
+<text x="160.0" y="30.0" font-size="15" fill="#222" text-anchor="middle">north pole</text>
+<text x="160.0" y="304.0" font-size="15" fill="#222" text-anchor="middle">south pole</text>
+<rect x="370" y="70" width="320" height="160" fill="#eef3f8" stroke="#222" stroke-width="2" />
+<line x1="370.0" y1="70.0" x2="370.0" y2="230.0" stroke="#ccd" stroke-width="1"/>
+<line x1="396.7" y1="70.0" x2="396.7" y2="230.0" stroke="#ccd" stroke-width="1"/>
+<line x1="423.3" y1="70.0" x2="423.3" y2="230.0" stroke="#ccd" stroke-width="1"/>
+<line x1="450.0" y1="70.0" x2="450.0" y2="230.0" stroke="#ccd" stroke-width="1"/>
+<line x1="476.7" y1="70.0" x2="476.7" y2="230.0" stroke="#ccd" stroke-width="1"/>
+<line x1="503.3" y1="70.0" x2="503.3" y2="230.0" stroke="#ccd" stroke-width="1"/>
+<line x1="530.0" y1="70.0" x2="530.0" y2="230.0" stroke="#222" stroke-width="1.5"/>
+<line x1="556.7" y1="70.0" x2="556.7" y2="230.0" stroke="#ccd" stroke-width="1"/>
+<line x1="583.3" y1="70.0" x2="583.3" y2="230.0" stroke="#ccd" stroke-width="1"/>
+<line x1="610.0" y1="70.0" x2="610.0" y2="230.0" stroke="#ccd" stroke-width="1"/>
+<line x1="636.7" y1="70.0" x2="636.7" y2="230.0" stroke="#ccd" stroke-width="1"/>
+<line x1="663.3" y1="70.0" x2="663.3" y2="230.0" stroke="#ccd" stroke-width="1"/>
+<line x1="690.0" y1="70.0" x2="690.0" y2="230.0" stroke="#ccd" stroke-width="1"/>
+<line x1="370.0" y1="96.7" x2="690.0" y2="96.7" stroke="#ccd" stroke-width="1"/>
+<line x1="370.0" y1="123.3" x2="690.0" y2="123.3" stroke="#ccd" stroke-width="1"/>
+<line x1="370.0" y1="150.0" x2="690.0" y2="150.0" stroke="#222" stroke-width="1.5"/>
+<line x1="370.0" y1="176.7" x2="690.0" y2="176.7" stroke="#ccd" stroke-width="1"/>
+<line x1="370.0" y1="203.3" x2="690.0" y2="203.3" stroke="#ccd" stroke-width="1"/>
+<circle cx="556.7" cy="123.3" r="7" fill="#c8452c"/>
+<line x1="226.0" y1="100.0" x2="542.7" y2="123.3" stroke="#c8452c" stroke-width="1.5" stroke-dasharray="6 4"/>
+<polygon points="542.7,123.3 532.9,118.3 532.2,126.9" fill="#c8452c" stroke="none" stroke-width="2"/>
+<text x="370.0" y="252.0" font-size="15" fill="#1f6fb2" text-anchor="middle">0</text>
+<text x="362.0" y="75.0" font-size="15" fill="#c8452c" text-anchor="end">0</text>
+<text x="530.0" y="252.0" font-size="15" fill="#1f6fb2" text-anchor="middle">0.5</text>
+<text x="362.0" y="155.0" font-size="15" fill="#c8452c" text-anchor="end">0.5</text>
+<text x="690.0" y="252.0" font-size="15" fill="#1f6fb2" text-anchor="middle">1</text>
+<text x="362.0" y="235.0" font-size="15" fill="#c8452c" text-anchor="end">1</text>
+<text x="610.0" y="252.0" font-size="17" fill="#1f6fb2" text-anchor="middle" font-weight="bold">u</text>
+<text x="362.0" y="195.0" font-size="17" fill="#c8452c" text-anchor="end" font-weight="bold">v</text>
+<text x="530.0" y="58.0" font-size="16" fill="#222" text-anchor="middle">the map</text>
+<text x="40.0" y="342.0" font-size="16" fill="#222" text-anchor="start">u: once around the ball. v: from the north pole down to the south pole.</text>
+</svg>

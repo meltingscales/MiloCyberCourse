@@ -1,0 +1,21 @@
+# L11: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py L11
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. A cube has 6 sides. How many triangles do you need for the whole cube?
+q1: FILLMEIN
+
+# q2. Two of the three weights are 0.2 and 0.5. What's the third one?
+q2: FILLMEIN
+
+# q3. At a point, the weights are 1.1, 0.1 and -0.2. Is the point inside of the triangle? (yes or no)
+q3: FILLMEIN
+
+# q4. The weights are 0.5, 0.25 and 0.25. The three corners have u = 0, u = 1 and u = 0. What is u at this point?
+q4: FILLMEIN
+
+# q5. How many sides of a cube can you see at the same time, at most?
+q5: FILLMEIN
+
+# q6. Half way between a corner that's near and one that's far away, on the screen. Which corner is this place closer to, on the real cube? (near or far)
+q6: FILLMEIN

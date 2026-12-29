@@ -1,0 +1,23 @@
+# L9: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py L9
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. A texture is 40 pixels wide. In which column is u = 0.2?
+q1: FILLMEIN
+
+# q2. And in which column is u = 3.5?
+q2: FILLMEIN
+
+# q3. What is -0.25 % 1 in Python?
+#    a) -0.25   b) 0.25   c) 0.75
+q3: FILLMEIN
+
+# q4. A picture with 10 x 10 pixels becomes 30 x 30 with resize. How many pixels of the new picture get the color of ONE old pixel?
+q4: FILLMEIN
+
+# q5. The color (90, 160, 20) times 2. What comes out? Write it like (1, 2, 3).
+q5: FILLMEIN
+
+# q6. Why does resize ask for the MIDDLE of each pixel, with + 0.5?
+#    a) it's faster   b) the picture gets sharper   c) so that no side of the picture gets more than the other
+q6: FILLMEIN
