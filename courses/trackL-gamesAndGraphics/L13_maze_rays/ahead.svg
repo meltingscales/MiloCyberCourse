@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" font-family="Segoe UI, Arial, sans-serif">
+<title>The rays to the side are longer, although the wall is straight</title>
+<rect width="720" height="320" fill="white"/>
+<rect x="40" y="34" width="520" height="26" fill="#b9785c" stroke="#222" stroke-width="1.5" />
+<text x="300.0" y="52.0" font-size="15" fill="white" text-anchor="middle" font-weight="bold">a straight wall</text>
+<line x1="300.0" y1="260.0" x2="160.0" y2="60.0" stroke="#1f6fb2" stroke-width="1.5"/>
+<line x1="300.0" y1="260.0" x2="235.0" y2="60.0" stroke="#1f6fb2" stroke-width="1.5"/>
+<line x1="300.0" y1="260.0" x2="300.0" y2="60.0" stroke="#222" stroke-width="2.5"/>
+<line x1="300.0" y1="260.0" x2="440.0" y2="60.0" stroke="#1f6fb2" stroke-width="2.5"/>
+<circle cx="300.0" cy="260.0" r="8" fill="#222"/>
+<text x="300.0" y="288.0" font-size="16" fill="#222" text-anchor="middle" font-weight="bold">you</text>
+<text x="310.0" y="130.0" font-size="16" fill="#222" text-anchor="start" font-weight="bold">3.00</text>
+<text x="400.0" y="165.0" font-size="16" fill="#1f6fb2" text-anchor="start" font-weight="bold">3.66</text>
+<path d="M 300 200 A 60 60 0 0 1 334.4 210.9" fill="none" stroke="#c8452c" stroke-width="2"/>
+<text x="308.0" y="194.0" font-size="14" fill="#c8452c" text-anchor="start">35°</text>
+<text x="470.0" y="190.0" font-size="16" fill="#c8452c" text-anchor="start" font-weight="bold">3.66 * cos(35°) = 3.00</text>
+<text x="470.0" y="214.0" font-size="15" fill="#222" text-anchor="start">That's how far the wall</text>
+<text x="470.0" y="234.0" font-size="15" fill="#222" text-anchor="start">is ahead of you.</text>
+</svg>

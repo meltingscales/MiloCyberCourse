@@ -2106,3 +2106,66 @@ requires = ["course5"]
   minutes = [45, 75]
   recalls = ["L6", "L4", "5d"]
   certs = []
+
+  [[course.item]]
+  id = "L8"
+  title = "Pixels: a picture, a line and a file"
+  minutes = [75, 120]
+  recalls = ["5o", "5j", "0b"]
+  certs = []
+
+  [[course.item]]
+  id = "L9"
+  title = "Textures: one small picture for a whole world"
+  requires = ["L8"]
+  minutes = [60, 100]
+  recalls = ["L8", "5d", "5f"]
+  certs = []
+
+  [[course.item]]
+  id = "L10"
+  title = "A cube of lines"
+  requires = ["L9"]
+  minutes = [75, 120]
+  recalls = ["L9", "L8", "5o"]
+  certs = []
+
+  [[course.item]]
+  id = "L11"
+  title = "A cube with textures"
+  requires = ["L10"]
+  minutes = [90, 150]
+  recalls = ["L10", "L9", "5m"]
+  certs = []
+
+  [[course.item]]
+  id = "L12"
+  title = "A planet"
+  requires = ["L11"]
+  minutes = [75, 120]
+  recalls = ["L11", "L9", "5m"]
+  certs = []
+
+  [[course.item]]
+  id = "L13"
+  title = "A maze in 3D, part 1: rays"
+  requires = ["L12"]
+  minutes = [90, 150]
+  recalls = ["L12", "L10", "5k"]
+  certs = []
+
+  [[course.item]]
+  id = "L14"
+  title = "A maze in 3D, part 2: textures and things"
+  requires = ["L13"]
+  minutes = [90, 150]
+  recalls = ["L13", "L9", "5i"]
+  certs = []
+
+  [[course.item]]
+  id = "L15"
+  title = "What DOOM did differently"
+  requires = ["L14"]
+  minutes = [90, 150]
+  recalls = ["L14", "L11", "5s"]
+  certs = []

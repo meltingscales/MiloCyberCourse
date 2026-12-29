@@ -154,6 +154,26 @@ Asking questions of a database with SQL. No Python needed, and nothing extra to 
 - ✅ G11 [Project: the patch inventory](trackG-sql/G11_patches/README.md): `CROSS JOIN`, what should be there but isn't
 - ✅ G12 [The assessment](trackG-sql/G12_assessment/README.md): 6 queries and 20 questions on a new database
 
+### ✅ [trackL-gamesAndGraphics](trackL-gamesAndGraphics/README.md) (opens after course5)
+
+Write the few functions that make a game a game, and then play it.
+
+- ✅ L1 [Tic-tac-toe: who has won?](trackL-gamesAndGraphics/L1_tic_tac_toe/README.md): the rules of a game as five small functions
+- ✅ L2 [An opponent that never loses](trackL-gamesAndGraphics/L2_never_loses/README.md): a function that calls itself, and looks ahead to the end
+- ✅ L3 [Crates: movement, walls and undo](trackL-gamesAndGraphics/L3_crates/README.md): push crates, and take steps back
+- ✅ L4 [Mines: neighbors, edges, and an area that opens](trackL-gamesAndGraphics/L4_mines/README.md): one click opens a whole area
+- ✅ L5 [Falling blocks: turn, fit, and clear the row](trackL-gamesAndGraphics/L5_falling_blocks/README.md): tables, and a quarter turn
+- ✅ L6 [Bricks: speed, bouncing, and angles](trackL-gamesAndGraphics/L6_bricks/README.md): speed times time, and what sine and cosine are good for
+- ✅ L7 [Life: four rules that make machines](trackL-gamesAndGraphics/L7_life/README.md): patterns that blink, walk, and build others
+- ✅ L8 [Pixels: a picture, a line and a file](trackL-gamesAndGraphics/L8_pixels/README.md): write a dot, a line and a whole picture file yourself
+- ✅ L9 [Textures: one small picture for a whole world](trackL-gamesAndGraphics/L9_textures/README.md): tiles without an end, bigger, smaller, darker
+- ✅ L10 [A cube of lines](trackL-gamesAndGraphics/L10_wire_cube/README.md): places in space, turning, and why far things look small
+- ✅ L11 [A cube with textures](trackL-gamesAndGraphics/L11_textured_cube/README.md): triangles, and why the walls of old games swim
+- ✅ L12 [A planet](trackL-gamesAndGraphics/L12_planet/README.md): one ray per pixel, a map on a ball, day and night
+- ✅ L13 [A maze in 3D, part 1: rays](trackL-gamesAndGraphics/L13_maze_rays/README.md): walk through your own map, with one ray per column
+- ✅ L14 [A maze in 3D, part 2: textures and things](trackL-gamesAndGraphics/L14_maze_textures/README.md): pictures on the walls, sliding along them, and six crystals
+- ✅ L15 [What DOOM did differently](trackL-gamesAndGraphics/L15_doom/README.md): walls at any angle, and a tree that knows the right order
+
 ## Ideas for later
 
 Nothing is written yet, and maybe not all of it will be. Each idea has a place, so that it isn't forgotten. They aren't in the skill tree or in the website's menu until the first lesson exists.
@@ -193,18 +213,6 @@ Reading code to find the hole in it, and practicing on computers that are made f
 A language model that runs on your own computer. Would open after course8.
 
 - ollama/localAI
-
-### ✅ [trackL-gamesAndGraphics](trackL-gamesAndGraphics/README.md) (opens after course5)
-
-Write the few functions that make a game a game, and then play it.
-
-- ✅ L1 [Tic-tac-toe: who has won?](trackL-gamesAndGraphics/L1_tic_tac_toe/README.md): the rules of a game as five small functions
-- ✅ L2 [An opponent that never loses](trackL-gamesAndGraphics/L2_never_loses/README.md): a function that calls itself, and looks ahead to the end
-- ✅ L3 [Crates: movement, walls and undo](trackL-gamesAndGraphics/L3_crates/README.md): push crates, and take steps back
-- ✅ L4 [Mines: neighbors, edges, and an area that opens](trackL-gamesAndGraphics/L4_mines/README.md): one click opens a whole area
-- ✅ L5 [Falling blocks: turn, fit, and clear the row](trackL-gamesAndGraphics/L5_falling_blocks/README.md): tables, and a quarter turn
-- ✅ L6 [Bricks: speed, bouncing, and angles](trackL-gamesAndGraphics/L6_bricks/README.md): speed times time, and what sine and cosine are good for
-- ✅ L7 [Life: four rules that make machines](trackL-gamesAndGraphics/L7_life/README.md): patterns that blink, walk, and build others
 
 ### Ideas without a track of their own
 

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" font-family="Segoe UI, Arial, sans-serif">
+<title>The point p makes three small triangles, and each one is the weight of the corner opposite to it</title>
+<rect width="720" height="340" fill="white"/>
+<polygon points="190.0,190.0 360.0,270.0 50.0,250.0" fill="#f6c9be" stroke="white" stroke-width="2"/>
+<polygon points="190.0,190.0 50.0,250.0 200.0,40.0" fill="#c8dff2" stroke="white" stroke-width="2"/>
+<polygon points="190.0,190.0 200.0,40.0 360.0,270.0" fill="#cde9d6" stroke="white" stroke-width="2"/>
+<polygon points="200.0,40.0 360.0,270.0 50.0,250.0" fill="none" stroke="#222" stroke-width="3"/>
+<circle cx="190.0" cy="190.0" r="6" fill="#222"/>
+<text x="200.0" y="30.0" font-size="19" fill="#c8452c" text-anchor="middle" font-weight="bold">a</text>
+<text x="372.0" y="278.0" font-size="19" fill="#1f6fb2" text-anchor="start" font-weight="bold">b</text>
+<text x="28.0" y="258.0" font-size="19" fill="#2e8b57" text-anchor="start" font-weight="bold">c</text>
+<text x="194.0" y="178.0" font-size="19" fill="#222" text-anchor="start" font-weight="bold">p</text>
+<text x="400.0" y="70.0" font-size="16" fill="#c8452c" text-anchor="start">area b, c, p : whole area</text>
+<text x="400.0" y="92.0" font-size="17" fill="#c8452c" text-anchor="start" font-weight="bold">weight of a = 0.31</text>
+<text x="400.0" y="135.0" font-size="16" fill="#1f6fb2" text-anchor="start">area c, a, p : whole area</text>
+<text x="400.0" y="157.0" font-size="17" fill="#1f6fb2" text-anchor="start" font-weight="bold">weight of b = 0.30</text>
+<text x="400.0" y="200.0" font-size="16" fill="#2e8b57" text-anchor="start">area a, b, p : whole area</text>
+<text x="400.0" y="222.0" font-size="17" fill="#2e8b57" text-anchor="start" font-weight="bold">weight of c = 0.39</text>
+<text x="400.0" y="268.0" font-size="17" fill="#222" text-anchor="start">Together: 1.</text>
+<text x="50.0" y="318.0" font-size="16" fill="#222" text-anchor="start">The nearer p comes to a corner, the bigger the triangle opposite to it.</text>
+</svg>

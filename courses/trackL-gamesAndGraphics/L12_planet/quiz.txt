@@ -1,0 +1,23 @@
+# L12: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py L12
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What is the dot product of (1, 2, 3) and (4, 0, -1)?
+q1: FILLMEIN
+
+# q2. Two arrows of length 1 have the dot product 0. How do they stand?
+#    a) they point the same way   b) at a right angle   c) opposite ways
+q2: FILLMEIN
+
+# q3. unit((0, 3, 4)): what comes out? Write it like (1, 2, 3).
+q3: FILLMEIN
+
+# q4. A ball has radius 5. Your ray passes its center at a distance of 3. How long is the part of the ray from the edge of the ball to the place nearest to the center?
+q4: FILLMEIN
+
+# q5. You look at the planet from the front. Which v has its equator?
+q5: FILLMEIN
+
+# q6. Why is one half of the planet nearly black?
+#    a) its places look away from the sun   b) it's farther away   c) the map is dark there
+q6: FILLMEIN

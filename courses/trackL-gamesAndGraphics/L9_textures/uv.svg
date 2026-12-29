@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 320" width="700" height="320" font-family="Segoe UI, Arial, sans-serif">
+<title>u and v on a texture with 4 x 4 pixels, and a second copy next to it</title>
+<rect width="700" height="320" fill="white"/>
+<g opacity="1">
+<rect x="70" y="60" width="55" height="55" fill="#d9534f" stroke="white" stroke-width="1" />
+</g>
+<g opacity="1">
+<rect x="125" y="60" width="55" height="55" fill="#f0ad4e" stroke="white" stroke-width="1" />
+</g>
+<g opacity="1">
+<rect x="180" y="60" width="55" height="55" fill="#5cb85c" stroke="white" stroke-width="1" />
+</g>
+<g opacity="1">
+<rect x="235" y="60" width="55" height="55" fill="#5bc0de" stroke="white" stroke-width="1" />
+</g>
+<g opacity="1">
+<rect x="70" y="115" width="55" height="55" fill="#5cb85c" stroke="white" stroke-width="1" />
+</g>
+<g opacity="1">
+<rect x="125" y="115" width="55" height="55" fill="#5bc0de" stroke="white" stroke-width="1" />
+</g>
+<g opacity="1">
+<rect x="180" y="115" width="55" height="55" fill="#d9534f" stroke="white" stroke-width="1" />
+</g>
+<g opacity="1">
+<rect x="235" y="115" width="55" height="55" fill="#f0ad4e" stroke="white" stroke-width="1" />
+</g>
+<g opacity="1">
+<rect x="70" y="170" width="55" height="55" fill="#d9534f" stroke="white" stroke-width="1" />
+</g>
+<g opacity="1">
+<rect x="125" y="170" width="55" height="55" fill="#f0ad4e" stroke="white" stroke-width="1" />
+</g>
+<g opacity="1">
+<rect x="180" y="170" width="55" height="55" fill="#5cb85c" stroke="white" stroke-width="1" />
+</g>
+<g opacity="1">
+<rect x="235" y="170" width="55" height="55" fill="#5bc0de" stroke="white" stroke-width="1" />
+</g>
+<g opacity="1">
+<rect x="70" y="225" width="55" height="55" fill="#5cb85c" stroke="white" stroke-width="1" />
+</g>
+<g opacity="1">
+<rect x="125" y="225" width="55" height="55" fill="#5bc0de" stroke="white" stroke-width="1" />
+</g>
+<g opacity="1">
+<rect x="180" y="225" width="55" height="55" fill="#d9534f" stroke="white" stroke-width="1" />
+</g>
+<g opacity="1">
+<rect x="235" y="225" width="55" height="55" fill="#f0ad4e" stroke="white" stroke-width="1" />
+</g>
+<g opacity="0.35">
+<rect x="290" y="60" width="55" height="55" fill="#d9534f" stroke="white" stroke-width="1" />
+</g>
+<g opacity="0.35">
+<rect x="345" y="60" width="55" height="55" fill="#f0ad4e" stroke="white" stroke-width="1" />
+</g>
+<g opacity="0.35">
+<rect x="400" y="60" width="55" height="55" fill="#5cb85c" stroke="white" stroke-width="1" />
+</g>
+<g opacity="0.35">
+<rect x="455" y="60" width="55" height="55" fill="#5bc0de" stroke="white" stroke-width="1" />
+</g>
+<g opacity="0.35">
+<rect x="290" y="115" width="55" height="55" fill="#5cb85c" stroke="white" stroke-width="1" />
+</g>
+<g opacity="0.35">
+<rect x="345" y="115" width="55" height="55" fill="#5bc0de" stroke="white" stroke-width="1" />
+</g>
+<g opacity="0.35">
+<rect x="400" y="115" width="55" height="55" fill="#d9534f" stroke="white" stroke-width="1" />
+</g>
+<g opacity="0.35">
+<rect x="455" y="115" width="55" height="55" fill="#f0ad4e" stroke="white" stroke-width="1" />
+</g>
+<g opacity="0.35">
+<rect x="290" y="170" width="55" height="55" fill="#d9534f" stroke="white" stroke-width="1" />
+</g>
+<g opacity="0.35">
+<rect x="345" y="170" width="55" height="55" fill="#f0ad4e" stroke="white" stroke-width="1" />
+</g>
+<g opacity="0.35">
+<rect x="400" y="170" width="55" height="55" fill="#5cb85c" stroke="white" stroke-width="1" />
+</g>
+<g opacity="0.35">
+<rect x="455" y="170" width="55" height="55" fill="#5bc0de" stroke="white" stroke-width="1" />
+</g>
+<g opacity="0.35">
+<rect x="290" y="225" width="55" height="55" fill="#5cb85c" stroke="white" stroke-width="1" />
+</g>
+<g opacity="0.35">
+<rect x="345" y="225" width="55" height="55" fill="#5bc0de" stroke="white" stroke-width="1" />
+</g>
+<g opacity="0.35">
+<rect x="400" y="225" width="55" height="55" fill="#d9534f" stroke="white" stroke-width="1" />
+</g>
+<g opacity="0.35">
+<rect x="455" y="225" width="55" height="55" fill="#f0ad4e" stroke="white" stroke-width="1" />
+</g>
+<rect x="70" y="60" width="220" height="220" fill="none" stroke="#222" stroke-width="3" />
+<text x="70.0" y="48.0" font-size="15" fill="#1f6fb2" text-anchor="middle">0</text>
+<text x="125.0" y="48.0" font-size="15" fill="#1f6fb2" text-anchor="middle">0.25</text>
+<text x="180.0" y="48.0" font-size="15" fill="#1f6fb2" text-anchor="middle">0.5</text>
+<text x="235.0" y="48.0" font-size="15" fill="#1f6fb2" text-anchor="middle">0.75</text>
+<text x="290.0" y="48.0" font-size="15" fill="#1f6fb2" text-anchor="middle">1</text>
+<text x="345.0" y="48.0" font-size="15" fill="#999" text-anchor="middle">1.25</text>
+<text x="400.0" y="48.0" font-size="15" fill="#999" text-anchor="middle">1.5</text>
+<text x="455.0" y="48.0" font-size="15" fill="#999" text-anchor="middle">1.75</text>
+<text x="510.0" y="48.0" font-size="15" fill="#999" text-anchor="middle">2</text>
+<text x="60.0" y="65.0" font-size="15" fill="#c8452c" text-anchor="end">0</text>
+<text x="60.0" y="120.0" font-size="15" fill="#c8452c" text-anchor="end">0.25</text>
+<text x="60.0" y="175.0" font-size="15" fill="#c8452c" text-anchor="end">0.5</text>
+<text x="60.0" y="230.0" font-size="15" fill="#c8452c" text-anchor="end">0.75</text>
+<text x="60.0" y="285.0" font-size="15" fill="#c8452c" text-anchor="end">1</text>
+<text x="532.0" y="48.0" font-size="17" fill="#1f6fb2" text-anchor="start" font-weight="bold">u</text>
+<text x="48.0" y="308.0" font-size="17" fill="#c8452c" text-anchor="start" font-weight="bold">v</text>
+<circle cx="202.0" cy="126.0" r="6" fill="#222"/>
+<circle cx="422.0" cy="126.0" r="6" fill="#222"/>
+<line x1="210.0" y1="126.0" x2="414.0" y2="126.0" stroke="#222" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="310.0" y="308.0" font-size="16" fill="#222" text-anchor="start">u = 1.6 is the same place as u = 0.6</text>
+<text x="80.0" y="308.0" font-size="16" fill="#222" text-anchor="start">u = 0.6, v = 0.3</text>
+</svg>

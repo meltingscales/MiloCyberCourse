@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" width="640" height="330" font-family="Segoe UI, Arial, sans-serif">
+<title>A picture is a list of rows: frame[2][5] is column 5 of row 2</title>
+<rect width="640" height="330" fill="white"/>
+<rect x="150" y="60" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="190" y="60" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="230" y="60" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="270" y="60" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="310" y="60" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="350" y="60" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="390" y="60" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="430" y="60" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="470" y="60" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="150" y="100" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="190" y="100" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="230" y="100" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="270" y="100" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="310" y="100" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="350" y="100" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="390" y="100" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="430" y="100" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="470" y="100" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="150" y="140" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="190" y="140" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="230" y="140" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="270" y="140" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="310" y="140" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="350" y="140" width="40" height="40" fill="#f2b84b" stroke="#9ab" stroke-width="1" />
+<rect x="390" y="140" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="430" y="140" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="470" y="140" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="150" y="180" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="190" y="180" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="230" y="180" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="270" y="180" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="310" y="180" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="350" y="180" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="390" y="180" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="430" y="180" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="470" y="180" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="150" y="220" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="190" y="220" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="230" y="220" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="270" y="220" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="310" y="220" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="350" y="220" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="390" y="220" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="430" y="220" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<rect x="470" y="220" width="40" height="40" fill="#eef3f8" stroke="#9ab" stroke-width="1" />
+<text x="170.0" y="50.0" font-size="15" fill="#999" text-anchor="middle">0</text>
+<text x="210.0" y="50.0" font-size="15" fill="#999" text-anchor="middle">1</text>
+<text x="250.0" y="50.0" font-size="15" fill="#999" text-anchor="middle">2</text>
+<text x="290.0" y="50.0" font-size="15" fill="#999" text-anchor="middle">3</text>
+<text x="330.0" y="50.0" font-size="15" fill="#999" text-anchor="middle">4</text>
+<text x="370.0" y="50.0" font-size="15" fill="#999" text-anchor="middle">5</text>
+<text x="410.0" y="50.0" font-size="15" fill="#999" text-anchor="middle">6</text>
+<text x="450.0" y="50.0" font-size="15" fill="#999" text-anchor="middle">7</text>
+<text x="490.0" y="50.0" font-size="15" fill="#999" text-anchor="middle">8</text>
+<text x="138.0" y="85.0" font-size="15" fill="#999" text-anchor="end">0</text>
+<text x="138.0" y="125.0" font-size="15" fill="#999" text-anchor="end">1</text>
+<text x="138.0" y="165.0" font-size="15" fill="#999" text-anchor="end">2</text>
+<text x="138.0" y="205.0" font-size="15" fill="#999" text-anchor="end">3</text>
+<text x="138.0" y="245.0" font-size="15" fill="#999" text-anchor="end">4</text>
+<line x1="150.0" y1="24.0" x2="510.0" y2="24.0" stroke="#1f6fb2" stroke-width="2"/>
+<polygon points="510.0,24.0 499.9,19.7 499.9,28.3" fill="#1f6fb2" stroke="none" stroke-width="2"/>
+<text x="520.0" y="29.0" font-size="17" fill="#1f6fb2" text-anchor="start" font-weight="bold">x</text>
+<line x1="108.0" y1="60.0" x2="108.0" y2="260.0" stroke="#c8452c" stroke-width="2"/>
+<polygon points="108.0,260.0 112.3,249.9 103.7,249.9" fill="#c8452c" stroke="none" stroke-width="2"/>
+<text x="108.0" y="282.0" font-size="17" fill="#c8452c" text-anchor="middle" font-weight="bold">y</text>
+<rect x="147" y="137" width="366" height="46" fill="none" stroke="#c8452c" stroke-width="3" />
+<text x="524.0" y="166.0" font-size="16" fill="#c8452c" text-anchor="start">row 2</text>
+<text x="370.0" y="165.0" font-size="15" fill="#222" text-anchor="middle" font-weight="bold">5</text>
+<text x="150.0" y="296.0" font-size="16" fill="#222" text-anchor="start">frame[2] is the whole red row. frame[2][5] is the yellow pixel.</text>
+</svg>

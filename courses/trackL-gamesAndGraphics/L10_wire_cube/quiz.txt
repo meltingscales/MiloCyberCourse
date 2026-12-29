@@ -1,0 +1,23 @@
+# L10: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py L10
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. cos of an angle is 1 and sin is 0. Which angle is it?
+#    a) 0 degrees   b) 90 degrees   c) 180 degrees
+q1: FILLMEIN
+
+# q2. turn(0, 1, 90): the point (0, 1) makes a quarter turn. Where is it now?
+#    a) (1, 0)   b) (-1, 0)   c) (0, -1)
+q2: FILLMEIN
+
+# q3. You turn a point around the y axis. Which of its three numbers stays the same?
+q3: FILLMEIN
+
+# q4. A tree is 60 pixels high on the screen. You go back until it's three times as far away. How many pixels high is it now?
+q4: FILLMEIN
+
+# q5. A screen is 200 x 100 pixels, zoom is 50. Where is the point (4, 1, 2) on it? Write x and y like (1, 2).
+q5: FILLMEIN
+
+# q6. Are the corners (1, 1, -1) and (1, -1, 1) of the cube joined by an edge? (yes or no)
+q6: FILLMEIN

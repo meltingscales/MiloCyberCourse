@@ -1896,6 +1896,83 @@ A board of cells with a rule for each cell: it looks at its neighbors, and then 
 
 *Example:* Conway's Game of Life.  *See also:* [wrap-around](#wrap-around).  *Lesson:* [L7](../trackL-gamesAndGraphics/L7_life/README.md).
 
+## Graphics
+
+### pixel
+One dot of a picture. It has exactly one color, and it's the smallest thing that a screen can change.
+
+*Example:* a picture of 1920 x 1080 has about two million of them.  *See also:* [frame (games)](#frame-games), [byte](#byte).  *Lesson:* [L8](../trackL-gamesAndGraphics/L8_pixels/README.md).
+
+### bitmap (BMP)
+A picture file that lists the color of each pixel, one after the other. Before that comes a header, which says how wide and how high the picture is.
+
+*Example:* `cat.bmp`, whose first two bytes are the letters `BM`.  *See also:* [pixel](#pixel), [byte](#byte).  *Lesson:* [L8](../trackL-gamesAndGraphics/L8_pixels/README.md).
+
+### texture
+A picture that gets put on something in a game or a film: a wall, a floor, a ball.
+
+*Example:* one small picture of bricks, repeated along a whole street.  *See also:* [u and v](#u-and-v), [sprite](#sprite).  *Lesson:* [L9](../trackL-gamesAndGraphics/L9_textures/README.md).
+
+### u and v
+A place in a texture, as two numbers from 0 to 1. u says how far from left to right, v how far from top to bottom. That way, it doesn't matter how many pixels the picture has.
+
+*Example:* `u = 0.5, v = 0.5` is the middle of every picture.  *See also:* [texture](#texture).  *Lesson:* [L9](../trackL-gamesAndGraphics/L9_textures/README.md).
+
+### perspective
+What's far away looks smaller. On a screen, you get it by dividing by the distance.
+
+*Example:* two rails that seem to meet in the distance.  *See also:* [ray casting](#ray-casting).  *Lesson:* [L10](../trackL-gamesAndGraphics/L10_wire_cube/README.md).
+
+### weights (in a triangle)
+Three numbers that make 1 together. They say how much each corner of a triangle counts at a certain point. With them, you can mix colors or places in a texture. The technical name is *barycentric coordinates*.
+
+*Example:* in the middle of a triangle, all three are 1/3.  *See also:* [u and v](#u-and-v).  *Lesson:* [L11](../trackL-gamesAndGraphics/L11_textured_cube/README.md).
+
+### back side
+A side of an object that looks away from you. Drawing it would be wasted work, so a program leaves it out (*backface culling*).
+
+*Example:* three of the six sides of a box, at least.  *See also:* [texture](#texture).  *Lesson:* [L11](../trackL-gamesAndGraphics/L11_textured_cube/README.md).
+
+### ray
+A straight line that starts at one point and flies in one direction. Programs use it to find out what you see there.
+
+*Example:* the beam of a laser pointer.  *See also:* [ray casting](#ray-casting), [dot product](#dot-product).  *Lesson:* [L12](../trackL-gamesAndGraphics/L12_planet/README.md).
+
+### dot product
+One number that says how much two arrows point the same way. You multiply their parts in pairs, and add up. With arrows of length 1, it's 1 for the same direction, 0 for a right angle and -1 for opposite directions.
+
+*Example:* (1, 2) and (3, 4) give 1 * 3 + 2 * 4 = 11.  *See also:* [ray](#ray), [normal](#normal).  *Lesson:* [L12](../trackL-gamesAndGraphics/L12_planet/README.md).
+
+### normal
+An arrow that points straight away from a surface. It says which way the surface looks, and so how much light it gets.
+
+*Example:* a flagpole on flat ground.  *See also:* [dot product](#dot-product).  *Lesson:* [L12](../trackL-gamesAndGraphics/L12_planet/README.md).
+
+### ray casting
+A fast way to show a maze in 3D: for each column of the screen, one ray flies over a flat map until it meets a wall. The nearer the wall, the higher it's drawn.
+
+*Example:* *Wolfenstein 3D* (1992).  *See also:* [ray](#ray), [fisheye](#fisheye), [BSP tree](#bsp-tree).  *Lesson:* [L13](../trackL-gamesAndGraphics/L13_maze_rays/README.md).
+
+### fisheye
+A picture in which straight lines look bent, as through the peephole in a door. In a ray caster, it comes from taking the length of the ray in place of the distance ahead.
+
+*Example:* a straight wall that bulges in the middle.  *See also:* [ray casting](#ray-casting).  *Lesson:* [L13](../trackL-gamesAndGraphics/L13_maze_rays/README.md).
+
+### sprite
+A flat picture that stands in the game world and always turns its face to you.
+
+*Example:* the crystals in L14, or the monsters in games of the 1990s.  *See also:* [texture](#texture).  *Lesson:* [L14](../trackL-gamesAndGraphics/L14_maze_textures/README.md).
+
+### painter's algorithm
+Paint what's far away first, and what's near over it. Then what's near covers what's behind it, all by itself.
+
+*Example:* first the mountains, then the house, then the tree in front of it.  *See also:* [BSP tree](#bsp-tree).  *Lesson:* [L15](../trackL-gamesAndGraphics/L15_doom/README.md).
+
+### BSP tree
+A tree of walls. Each wall divides the others into those in front of it and those behind it. With that, a program finds the right order for painting from any place, without measuring distances. BSP means *binary space partitioning*.
+
+*Example:* *DOOM* (1993) stores one for each level.  *See also:* [tree](#tree), [recursion](#recursion), [painter's algorithm](#painters-algorithm).  *Lesson:* [L15](../trackL-gamesAndGraphics/L15_doom/README.md).
+
 ## How this course works
 
 ### lesson

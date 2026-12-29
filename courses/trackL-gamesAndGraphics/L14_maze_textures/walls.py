@@ -1,0 +1,59 @@
+"""L14: pictures on the walls, a way to walk along them, and things that stand around. Write the five functions.
+
+The maze and the angles are as in L13: "." is floor, y grows down, angle 0 looks to the right (+x), 90 looks down the map (+y).
+"""
+import math
+
+
+def wall_u(x, y, side, dx, dy):
+    """The ray hit the wall at (x, y). How far from the left edge of the wall's picture is that (0.0 to 1.0)?
+
+    side "x": the wall stands along y, so it's the decimals of y (y % 1). side "y": it's the decimals of x.
+    Then the picture would be mirrored on two of the four sides of a block. So take 1 minus that number
+    if side is "x" and dx is below 0, and if side is "y" and dy is above 0.
+    """
+    raise NotImplementedError("FILLMEIN")
+
+
+def brightness(ahead):
+    """Farther is darker: 1 - ahead / 12, but never below 0.15."""
+    raise NotImplementedError("FILLMEIN")
+
+
+def slide(maze, x, y, step_x, step_y):
+    """You're at (x, y) and want to go (step_x, step_y) farther. Returns your new place (x, y).
+
+    Try the two directions one after the other: first only x. If there's room (see `room`), take it.
+    Then only y, from where you are now. So at a wall, you still get the half of the step that goes along it.
+    """
+    raise NotImplementedError("FILLMEIN")
+
+
+def place(x, y, view, thing_x, thing_y):
+    """You stand at (x, y) and look in the direction `view`. Where is the thing, seen from you? Returns (ahead, right).
+
+    Take the way from you to the thing: way_x = thing_x - x, way_y = thing_y - y.
+    ahead = way_x * cos(view) + way_y * sin(view)       below 0: it's behind you
+    right = way_y * cos(view) - way_x * sin(view)       below 0: it's on your left
+    """
+    raise NotImplementedError("FILLMEIN")
+
+
+def seen_columns(first, last, ahead, walls):
+    """In which columns of the screen do you see the thing? Returns a list of column numbers, from small to big.
+
+    The thing would cover the columns `first` to `last` (both included), but they may lie outside of the screen.
+    walls[c] says how far ahead the wall in column c is; there's one number for each column of the screen.
+    You see the thing in a column if it's nearer than the wall there. A thing with `ahead` below 0.1 is behind you: no columns at all.
+    """
+    raise NotImplementedError("FILLMEIN")
+
+
+# ---------------- given ----------------
+def room(maze, x, y, body=0.2):
+    """GIVEN. Is there room for you at (x, y)? You're not a point: all four corners of a small square around you must be on the floor."""
+    for corner_x in (x - body, x + body):
+        for corner_y in (y - body, y + body):
+            if maze[math.floor(corner_y)][math.floor(corner_x)] != ".":
+                return False
+    return True
