@@ -1,0 +1,30 @@
+# 4f: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 4f
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. setup-ana.txt: which tool does Ana have to install?
+q1: FILLMEIN
+
+# q2. Does Ana have to do something about the line with skip? (yes or no)
+q2: FILLMEIN
+
+# q3. setup-ben.txt: what kind of problem does Ben have? (setup / folder / typo / permission)
+q3: FILLMEIN
+
+# q4. setup-cleo.txt has two times FIX. Which one does Cleo repair first? (one word)
+q4: FILLMEIN
+
+# q5. Cleo installed the new Python. In the same terminal, the check still finds the old one. What does she try first?
+#    a) install it again   b) open a new terminal   c) delete the course folder
+q5: FILLMEIN
+
+# q6. Now Python is fine, but pytest is still missing, although Cleo installed it last year. Why?
+#    a) packages get too old after a year   b) it was installed for the old Python, and the new one has its own packages   c) Git deleted it
+q6: FILLMEIN
+
+# q7. What does the line   pytest>=8   ask for?
+#    a) exactly version 8   b) version 8 or newer   c) eight copies of pytest
+q7: FILLMEIN
+
+# q8. Run the check on your own PC, and repair what it finds. When everything is right, which two words begin its last line?
+q8: FILLMEIN

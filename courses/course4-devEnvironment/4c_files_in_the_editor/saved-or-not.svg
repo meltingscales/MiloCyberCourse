@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" width="760" height="270" font-family="Segoe UI, Arial, sans-serif" font-size="15" role="img" aria-labelledby="t d">
+  <title id="t">Saved or not: the dot on the tab</title>
+  <desc id="d">Before saving, the tab shows a dot, the screen says 45 and the disk still says 30. After Ctrl+S, the tab shows an x, and both say 45.</desc>
+  <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker></defs>
+  <rect width="760" height="270" rx="8" fill="#ffffff"/>
+  <text x="20" y="30" fill="#16232f" font-size="16" text-anchor="start" font-weight="bold" xml:space="preserve">You typed, but didn&#x27;t save</text>
+  <rect x="20" y="45" width="340" height="90" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <rect x="20" y="45" width="340" height="32" rx="0" fill="#dfe7ef" stroke="#33506b" stroke-width="1.5"/>
+  <rect x="20" y="45" width="140" height="32" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="34" y="66" fill="#16232f" font-size="14" text-anchor="start" xml:space="preserve">order.py</text>
+  <circle cx="140" cy="61" r="6" fill="#b3400e"/>
+  <text x="40" y="112" fill="#16232f" font-size="16" text-anchor="start" font-family="Consolas, Menlo, monospace" xml:space="preserve">boxes = 45</text>
+  <text x="345" y="112" fill="#5a6975" font-size="14" text-anchor="end" xml:space="preserve">on your screen</text>
+  <rect x="20" y="165" width="340" height="45" rx="0" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="40" y="193" fill="#16232f" font-size="16" text-anchor="start" font-family="Consolas, Menlo, monospace" xml:space="preserve">boxes = 30</text>
+  <text x="345" y="193" fill="#5a6975" font-size="14" text-anchor="end" xml:space="preserve">on the disk</text>
+  <text x="400" y="30" fill="#16232f" font-size="16" text-anchor="start" font-weight="bold" xml:space="preserve">After Ctrl+S</text>
+  <rect x="400" y="45" width="340" height="90" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <rect x="400" y="45" width="340" height="32" rx="0" fill="#dfe7ef" stroke="#33506b" stroke-width="1.5"/>
+  <rect x="400" y="45" width="140" height="32" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="414" y="66" fill="#16232f" font-size="14" text-anchor="start" xml:space="preserve">order.py</text>
+  <text x="513" y="67" fill="#16232f" font-size="18" text-anchor="start" xml:space="preserve">×</text>
+  <text x="420" y="112" fill="#16232f" font-size="16" text-anchor="start" font-family="Consolas, Menlo, monospace" xml:space="preserve">boxes = 45</text>
+  <text x="725" y="112" fill="#5a6975" font-size="14" text-anchor="end" xml:space="preserve">on your screen</text>
+  <rect x="400" y="165" width="340" height="45" rx="0" fill="#eef3f8" stroke="#2f6b3a" stroke-width="1.5"/>
+  <text x="420" y="193" fill="#16232f" font-size="16" text-anchor="start" font-family="Consolas, Menlo, monospace" xml:space="preserve">boxes = 45</text>
+  <text x="725" y="193" fill="#5a6975" font-size="14" text-anchor="end" xml:space="preserve">on the disk</text>
+  <line x1="570" y1="137" x2="570" y2="162" stroke="#b3400e" stroke-width="1.8" marker-end="url(#head)"/>
+  <text x="585" y="155" fill="#b3400e" font-size="14" text-anchor="start" xml:space="preserve">Ctrl+S</text>
+  <text x="20" y="245" fill="#5a6975" font-size="14" text-anchor="start" xml:space="preserve">Python, the grader and Git only ever read the disk.</text>
+</svg>

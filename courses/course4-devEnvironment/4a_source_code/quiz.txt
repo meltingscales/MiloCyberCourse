@@ -1,0 +1,34 @@
+# 4a: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 4a
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Read this program from top to bottom:
+#       city = "Oslo"
+#       # city = "Rome"
+#       print("First:", city)
+#       city = "Lima"
+#       print("Then:", city)
+#  What does the first print show? Write the whole line.
+q1: FILLMEIN
+
+# q2. And what does the second print show?
+q2: FILLMEIN
+
+# q3. Which of these is a plain text file?
+#    a) notepad.exe   b) photo.jpg   c) card.py
+q3: FILLMEIN
+
+# q4. Who reads a line that starts with # ?
+#    a) only people   b) only Python   c) both
+q4: FILLMEIN
+
+# q5. You open a program in Notepad. The colors are gone. What happened to the file?
+#    a) it's damaged   b) nothing: the editor makes the colors, they aren't in the file   c) Notepad deleted them
+q5: FILLMEIN
+
+# q6. Everything below line 8 suddenly has the color of a text in quotes. What is the likely reason?
+#    a) a quote is missing at the end of a text   b) the file is too long   c) line 8 is a comment
+q6: FILLMEIN
+
+# q7. A colleague writes a program in Word and saves it as plan.docx. Can Python run it? (yes or no)
+q7: FILLMEIN

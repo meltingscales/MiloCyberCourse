@@ -1,0 +1,34 @@
+# 4c: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 4c
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Find the file loans.txt by its name. In which folder is it?
+q1: FILLMEIN
+
+# q2. Which file in the office folder knows where the projector is?
+q2: FILLMEIN
+
+# q3. How many files in the office folder mention Rosa Lindt?
+q3: FILLMEIN
+
+# q4. One invoice isn't paid yet. What's its number?
+q4: FILLMEIN
+
+# q5. Open finance\travel.txt. On which line is the trip to Bergen? (the line number)
+q5: FILLMEIN
+
+# q6. The tab of your file has a dot where the x should be. What does that mean?
+#    a) the file has an error   b) your last changes aren't on the disk yet   c) the file is open twice
+q6: FILLMEIN
+
+# q7. You changed a file and forgot to save it. You run the grader. Which version does it see?
+#    a) the one on your screen   b) the last one you saved   c) neither
+q7: FILLMEIN
+
+# q8. A new program has no colors, and its full name is report.py.txt. What do you do?
+#    a) rename it, so that it ends in .py   b) install it   c) type the colors
+q8: FILLMEIN
+
+# q9. You saved something wrong over a good file, and closed the tab. Where does VS Code keep the earlier version?
+#    a) in the Recycle Bin   b) in the Problems tab   c) in the Timeline
+q9: FILLMEIN

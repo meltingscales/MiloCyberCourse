@@ -371,51 +371,69 @@ id = "course4"
 folder = "course4-devEnvironment"
 title = "Editor and development environment"
 group = "core"
-status = "planned"
+status = "ready"
 requires = ["course3"]
 
   [[course.item]]
   id = "4a"
   title = "Source code: a program is a text file"
+  minutes = [25, 40]
+  recalls = ["3i", "1e", "0a"]
 
   [[course.item]]
   id = "4b"
   title = "VS Code: open the folder, find your way"
+  minutes = [30, 45]
+  recalls = ["4a", "1b", "3g"]
   requires = ["4a"]
 
   [[course.item]]
   id = "4c"
   title = "Make, save and find files"
+  minutes = [35, 50]
+  recalls = ["4b", "0b", "3j"]
   requires = ["4b"]
 
   [[course.item]]
   id = "4d"
   title = "Run a program from the editor"
+  minutes = [35, 50]
+  recalls = ["4c", "1e", "1a"]
   requires = ["4c"]
 
   [[course.item]]
   id = "4e"
   title = "Interpreters and extensions"
+  minutes = [35, 50]
+  recalls = ["4d", "0e", "1f"]
   requires = ["4d"]
 
   [[course.item]]
   id = "4f"
   title = "Is everything set up?"
+  minutes = [35, 50]
+  recalls = ["4e", "4b", "0c"]
   requires = ["4e"]
 
   [[course.item]]
   id = "4g"
   title = "Reading Python's error messages"
+  minutes = [50, 80]
+  recalls = ["4f", "4d", "0f"]
   requires = ["4f"]
 
   [[course.item]]
   id = "4h"
   title = "A first look at the debugger"
+  minutes = [40, 60]
+  recalls = ["4g", "4c", "2j"]
   requires = ["4g"]
 
   [[course.item]]
   id = "4i"
   title = "The assessment"
+  minutes = [60, 90]
+  recalls = ["4h", "4f", "1c"]
   requires = ["4h"]
 
 [[course]]

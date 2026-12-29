@@ -1,0 +1,7 @@
+# A shopping list for pip, with two mistakes. pip-messages.txt says what pip thinks of it.
+# (Don't install from this file. Only repair it.)
+# FILLMEIN: delete this line when the list is right.
+pytset>=8
+pandas>=2.2
+matplotlib=>3.8
+openpyxl>=3.1

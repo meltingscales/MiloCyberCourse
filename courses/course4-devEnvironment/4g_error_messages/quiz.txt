@@ -1,0 +1,33 @@
+# 4g: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 4g
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Here is an error:
+#       Traceback (most recent call last):
+#         File "C:\work\guests.py", line 12, in <module>
+#           print("Coming:", comming)
+#                            ^^^^^^^
+#       NameError: name 'comming' is not defined
+#  In which line of the program did it happen? (the number)
+q1: FILLMEIN
+
+# q2. What do you do about that error?
+#    a) install comming with pip   b) compare the spelling with the line where the name got its value   c) move the file
+q2: FILLMEIN
+
+# q3. A program has a SyntaxError in line 20. How many of its lines run?
+#    a) none   b) 19   c) all but line 20
+q3: FILLMEIN
+
+# q4. A program has a NameError in line 20. Do the lines before it run? (yes or no)
+q4: FILLMEIN
+
+# q5. Which error do you get for   "Rooms: " + 5   ?
+q5: FILLMEIN
+
+# q6. ModuleNotFoundError: No module named 'pandas'. The name is spelled right. What do you do?
+#    a) pip: install the packages of the course   b) write pandas in quotes   c) make a file with that name
+q6: FILLMEIN
+
+# q7. You repaired one mistake, and now there's a different error, further down. Is that progress? (yes or no)
+q7: FILLMEIN

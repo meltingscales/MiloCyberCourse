@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" width="860" height="400" font-family="Segoe UI, Arial, sans-serif" font-size="15" role="img" aria-labelledby="t d">
+  <title id="t">VS Code while the debugger is paused</title>
+  <desc id="d">A sketch. On the left the list of variables: price 20, amount 3, total 60. In the editor a red dot on line 5 and the marked line 5, shipping = 5, which isn&#x27;t done yet. On top the buttons Continue F5, Step Over F10 and Stop Shift+F5.</desc>
+  <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker></defs>
+  <rect width="860" height="400" rx="8" fill="#ffffff"/>
+  <text x="20" y="30" fill="#5a6975" font-size="14" text-anchor="start" xml:space="preserve">A sketch of VS Code, paused on line 5 of demo.py</text>
+  <rect x="20" y="45" width="240" height="270" rx="0" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="34" y="70" fill="#5a6975" font-size="13" text-anchor="start" xml:space="preserve">VARIABLES</text>
+  <text x="50" y="100" fill="#16232f" font-size="16" text-anchor="start" font-family="Consolas, Menlo, monospace" xml:space="preserve">price = 20</text>
+  <text x="50" y="128" fill="#16232f" font-size="16" text-anchor="start" font-family="Consolas, Menlo, monospace" xml:space="preserve">amount = 3</text>
+  <text x="50" y="156" fill="#16232f" font-size="16" text-anchor="start" font-family="Consolas, Menlo, monospace" xml:space="preserve">total = 60</text>
+  <text x="34" y="200" fill="#5a6975" font-size="14" text-anchor="start" xml:space="preserve">shipping isn&#x27;t in the list:</text>
+  <text x="34" y="220" fill="#5a6975" font-size="14" text-anchor="start" xml:space="preserve">line 5 isn&#x27;t done yet.</text>
+  <rect x="260" y="45" width="580" height="270" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <rect x="400" y="55" width="400" height="38" rx="6" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="415" y="80" fill="#16232f" font-size="14" text-anchor="start" xml:space="preserve">Continue F5</text>
+  <text x="530" y="80" fill="#16232f" font-size="14" text-anchor="start" font-weight="bold" xml:space="preserve">Step Over F10</text>
+  <text x="660" y="80" fill="#16232f" font-size="14" text-anchor="start" xml:space="preserve">Stop Shift+F5</text>
+  <rect x="262" y="184" width="576" height="28" rx="0" fill="#fff3b0" stroke="#fff3b0" stroke-width="1.5"/>
+  <text x="318" y="119" fill="#5a6975" font-size="15" text-anchor="end" font-family="Consolas, Menlo, monospace" xml:space="preserve">2</text>
+  <text x="340" y="119" font-size="16" font-family="Consolas, Menlo, monospace" xml:space="preserve"><tspan fill="#16232f">price = </tspan><tspan fill="#1f6f8b">20</tspan></text>
+  <text x="318" y="147" fill="#5a6975" font-size="15" text-anchor="end" font-family="Consolas, Menlo, monospace" xml:space="preserve">3</text>
+  <text x="340" y="147" font-size="16" font-family="Consolas, Menlo, monospace" xml:space="preserve"><tspan fill="#16232f">amount = </tspan><tspan fill="#1f6f8b">3</tspan></text>
+  <text x="318" y="175" fill="#5a6975" font-size="15" text-anchor="end" font-family="Consolas, Menlo, monospace" xml:space="preserve">4</text>
+  <text x="340" y="175" font-size="16" font-family="Consolas, Menlo, monospace" xml:space="preserve"><tspan fill="#16232f">total = price * amount</tspan></text>
+  <text x="318" y="203" fill="#5a6975" font-size="15" text-anchor="end" font-family="Consolas, Menlo, monospace" xml:space="preserve">5</text>
+  <text x="340" y="203" font-size="16" font-family="Consolas, Menlo, monospace" xml:space="preserve"><tspan fill="#16232f">shipping = </tspan><tspan fill="#1f6f8b">5</tspan></text>
+  <text x="318" y="231" fill="#5a6975" font-size="15" text-anchor="end" font-family="Consolas, Menlo, monospace" xml:space="preserve">6</text>
+  <text x="340" y="231" font-size="16" font-family="Consolas, Menlo, monospace" xml:space="preserve"><tspan fill="#16232f">total = total + shipping</tspan></text>
+  <text x="318" y="259" fill="#5a6975" font-size="15" text-anchor="end" font-family="Consolas, Menlo, monospace" xml:space="preserve">7</text>
+  <text x="340" y="259" font-size="16" font-family="Consolas, Menlo, monospace" xml:space="preserve"><tspan fill="#16232f">print(</tspan><tspan fill="#a3420f">&quot;To pay:&quot;</tspan><tspan fill="#16232f">, total)</tspan></text>
+  <circle cx="280" cy="198" r="7" fill="#b3400e"/>
+  <line x1="330" y1="355" x2="283" y2="212" stroke="#b3400e" stroke-width="1.8" marker-end="url(#head)"/>
+  <text x="340" y="345" fill="#16232f" font-size="15" text-anchor="start" xml:space="preserve">the breakpoint: you put it here</text>
+  <text x="340" y="366" fill="#5a6975" font-size="14" text-anchor="start" xml:space="preserve">with a click left of the line number</text>
+  <line x1="700" y1="350" x2="700" y2="216" stroke="#b3400e" stroke-width="1.8" marker-end="url(#head)"/>
+  <text x="610" y="368" fill="#16232f" font-size="15" text-anchor="start" xml:space="preserve">the marked line is the NEXT one</text>
+</svg>

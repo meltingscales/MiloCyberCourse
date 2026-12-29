@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 560" width="860" height="560" font-family="Segoe UI, Arial, sans-serif" font-size="15" role="img" aria-labelledby="t d">
+  <title id="t">The parts of a VS Code window</title>
+  <desc id="d">A sketch. 1: the narrow bar with icons on the left. 2: the side bar with the explorer. 3: the editor with tabs and line numbers. 4: the panel below with the tabs Problems, Output and Terminal. 5: the status bar at the bottom.</desc>
+  <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker></defs>
+  <rect width="860" height="560" rx="8" fill="#ffffff"/>
+  <text x="20" y="30" fill="#5a6975" font-size="14" text-anchor="start" xml:space="preserve">A sketch of the VS Code window (colors and icons differ on your PC)</text>
+  <rect x="20" y="45" width="820" height="440" rx="6" fill="#ffffff" stroke="#33506b" stroke-width="2"/>
+  <rect x="20" y="45" width="820" height="30" rx="0" fill="#dfe7ef" stroke="#33506b" stroke-width="1.5"/>
+  <text x="35" y="65" fill="#16232f" font-size="14" text-anchor="start" xml:space="preserve">File   Edit   Selection   View   Go   Run   Terminal   Help</text>
+  <rect x="20" y="75" width="46" height="380" rx="0" fill="#d3dde8" stroke="#33506b" stroke-width="1.5"/>
+  <rect x="33" y="92" width="20" height="20" rx="3" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <rect x="33" y="134" width="20" height="20" rx="3" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <rect x="33" y="176" width="20" height="20" rx="3" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <rect x="33" y="218" width="20" height="20" rx="3" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <rect x="33" y="260" width="20" height="20" rx="3" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <rect x="66" y="75" width="214" height="380" rx="0" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="78" y="98" fill="#5a6975" font-size="13" text-anchor="start" xml:space="preserve">EXPLORER</text>
+  <text x="78" y="124" fill="#16232f" font-size="14" text-anchor="start" font-weight="bold" xml:space="preserve">MILOCYBERCOURSE</text>
+  <text x="88" y="150" fill="#16232f" font-size="14" text-anchor="start" font-family="Consolas, Menlo, monospace" xml:space="preserve">&gt; courses</text>
+  <text x="88" y="175" fill="#16232f" font-size="14" text-anchor="start" font-family="Consolas, Menlo, monospace" xml:space="preserve">&gt; docs</text>
+  <text x="88" y="200" fill="#16232f" font-size="14" text-anchor="start" font-family="Consolas, Menlo, monospace" xml:space="preserve">&gt; grader</text>
+  <text x="88" y="225" fill="#16232f" font-size="14" text-anchor="start" font-family="Consolas, Menlo, monospace" xml:space="preserve">&gt; guide</text>
+  <text x="88" y="250" fill="#16232f" font-size="14" text-anchor="start" font-family="Consolas, Menlo, monospace" xml:space="preserve">   check.py</text>
+  <text x="88" y="275" fill="#16232f" font-size="14" text-anchor="start" font-family="Consolas, Menlo, monospace" xml:space="preserve">   README.md</text>
+  <rect x="280" y="75" width="560" height="230" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <rect x="280" y="75" width="560" height="30" rx="0" fill="#dfe7ef" stroke="#33506b" stroke-width="1.5"/>
+  <rect x="280" y="75" width="130" height="30" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="292" y="95" fill="#16232f" font-size="14" text-anchor="start" xml:space="preserve">demo.py</text>
+  <text x="390" y="95" fill="#16232f" font-size="16" text-anchor="start" xml:space="preserve">×</text>
+  <path d="M808 82 L808 98 L822 90 z" fill="#2f6b3a"/>
+  <text x="797" y="95" fill="#2f6b3a" font-size="13" text-anchor="end" xml:space="preserve">Run</text>
+  <text x="312" y="135" fill="#5a6975" font-size="14" text-anchor="end" font-family="Consolas, Menlo, monospace" xml:space="preserve">1</text>
+  <text x="330" y="135" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve"><tspan fill="#4d7a3e"># This program greets a new colleague.</tspan></text>
+  <text x="312" y="161" fill="#5a6975" font-size="14" text-anchor="end" font-family="Consolas, Menlo, monospace" xml:space="preserve">2</text>
+  <text x="330" y="161" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve"><tspan fill="#16232f">name = </tspan><tspan fill="#a3420f">&quot;Sam&quot;</tspan></text>
+  <text x="312" y="187" fill="#5a6975" font-size="14" text-anchor="end" font-family="Consolas, Menlo, monospace" xml:space="preserve">3</text>
+  <text x="330" y="187" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve"><tspan fill="#16232f">desk = </tspan><tspan fill="#1f6f8b">12</tspan></text>
+  <text x="312" y="213" fill="#5a6975" font-size="14" text-anchor="end" font-family="Consolas, Menlo, monospace" xml:space="preserve">4</text>
+  <text x="330" y="213" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve"><tspan fill="#16232f">print(</tspan><tspan fill="#a3420f">&quot;Welcome,&quot;</tspan><tspan fill="#16232f">, name)</tspan></text>
+  <rect x="280" y="305" width="560" height="150" rx="0" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="295" y="327" fill="#5a6975" font-size="13" text-anchor="start" xml:space="preserve">PROBLEMS     OUTPUT</text>
+  <text x="450" y="327" fill="#16232f" font-size="13" text-anchor="start" font-weight="bold" xml:space="preserve">TERMINAL</text>
+  <line x1="450" y1="333" x2="516" y2="333" stroke="#16232f" stroke-width="2"/>
+  <text x="295" y="360" fill="#16232f" font-size="14" text-anchor="start" font-family="Consolas, Menlo, monospace" xml:space="preserve">PS C:\...\MiloCyberCourse&gt; py check.py 4a</text>
+  <rect x="20" y="455" width="820" height="30" rx="0" fill="#33506b" stroke="#33506b" stroke-width="1.5"/>
+  <text x="35" y="475" fill="#ffffff" font-size="14" text-anchor="start" xml:space="preserve">main</text>
+  <text x="825" y="475" fill="#ffffff" font-size="14" text-anchor="end" xml:space="preserve">Ln 1, Col 1    UTF-8    Python    3.12.10</text>
+  <circle cx="43" cy="420" r="12" fill="#b3400e"/>
+  <text x="43" y="425" fill="#ffffff" font-size="14" text-anchor="middle" font-weight="bold" xml:space="preserve">1</text>
+  <circle cx="170" cy="420" r="12" fill="#b3400e"/>
+  <text x="170" y="425" fill="#ffffff" font-size="14" text-anchor="middle" font-weight="bold" xml:space="preserve">2</text>
+  <circle cx="620" cy="270" r="12" fill="#b3400e"/>
+  <text x="620" y="275" fill="#ffffff" font-size="14" text-anchor="middle" font-weight="bold" xml:space="preserve">3</text>
+  <circle cx="620" cy="420" r="12" fill="#b3400e"/>
+  <text x="620" y="425" fill="#ffffff" font-size="14" text-anchor="middle" font-weight="bold" xml:space="preserve">4</text>
+  <circle cx="300" cy="470" r="12" fill="#b3400e"/>
+  <text x="300" y="475" fill="#ffffff" font-size="14" text-anchor="middle" font-weight="bold" xml:space="preserve">5</text>
+  <circle cx="32" cy="510" r="12" fill="#b3400e"/>
+  <text x="32" y="515" fill="#ffffff" font-size="14" text-anchor="middle" font-weight="bold" xml:space="preserve">1</text>
+  <text x="50" y="515" fill="#16232f" font-size="14" text-anchor="start" xml:space="preserve">activity bar</text>
+  <circle cx="170" cy="510" r="12" fill="#b3400e"/>
+  <text x="170" y="515" fill="#ffffff" font-size="14" text-anchor="middle" font-weight="bold" xml:space="preserve">2</text>
+  <text x="188" y="515" fill="#16232f" font-size="14" text-anchor="start" xml:space="preserve">side bar: the explorer</text>
+  <circle cx="380" cy="510" r="12" fill="#b3400e"/>
+  <text x="380" y="515" fill="#ffffff" font-size="14" text-anchor="middle" font-weight="bold" xml:space="preserve">3</text>
+  <text x="398" y="515" fill="#16232f" font-size="14" text-anchor="start" xml:space="preserve">editor, with tabs</text>
+  <circle cx="570" cy="510" r="12" fill="#b3400e"/>
+  <text x="570" y="515" fill="#ffffff" font-size="14" text-anchor="middle" font-weight="bold" xml:space="preserve">4</text>
+  <text x="588" y="515" fill="#16232f" font-size="14" text-anchor="start" xml:space="preserve">panel</text>
+  <circle cx="680" cy="510" r="12" fill="#b3400e"/>
+  <text x="680" y="515" fill="#ffffff" font-size="14" text-anchor="middle" font-weight="bold" xml:space="preserve">5</text>
+  <text x="698" y="515" fill="#16232f" font-size="14" text-anchor="start" xml:space="preserve">status bar</text>
+</svg>

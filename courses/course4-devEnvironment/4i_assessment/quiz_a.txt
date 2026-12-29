@@ -1,0 +1,77 @@
+# 4i: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 4i
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Which of these files holds source code?
+#    a) setup.exe   b) tidy.py   c) logo.png
+q1: FILLMEIN
+
+# q2. Read this program:
+#       color = "red"
+#       color = "blue"
+#       # color = "green"
+#       print(color)
+#  What does it print?
+q2: FILLMEIN
+
+# q3. The terminal says   PS C:\Users\eve\Documents>   and the grader isn't found. What did Eve open in VS Code?
+#    a) the course folder   b) a folder that isn't the course folder   c) the terminal of another PC
+q3: FILLMEIN
+
+# q4. In which tab of the panel do you type commands? (Terminal / Problems / Output)
+q4: FILLMEIN
+
+# q5. You want to find every file that mentions 192.0.2.14. Which keys?
+#    a) Ctrl+P   b) Ctrl+S   c) Ctrl+Shift+F
+q5: FILLMEIN
+
+# q6. You fixed a mistake, but the program still does the old thing. The tab has a dot. What did you forget?
+#    a) to save   b) to restart the PC   c) to close the terminal
+q6: FILLMEIN
+
+# q7. log_report.py opens the file log.txt by its plain name. In which folder does Python look for it?
+#    a) in the folder of log_report.py   b) in the terminal's current folder   c) in every folder
+q7: FILLMEIN
+
+# q8. A program hangs. Which keys stop it, in the terminal?
+q8: FILLMEIN
+
+# q9. What does an interpreter do?
+#    a) it colors the code   b) it reads source code and runs it   c) it searches for files
+q9: FILLMEIN
+
+# q10. py -0 shows a star next to one version. What does the star mean?
+#    a) it's the newest that exists   b) it's the one that py starts   c) it's broken
+q10: FILLMEIN
+
+# q11. An extension for a clock wants to be installed. Its publisher is unknown, it's 3 days old and has 40 installs. Best choice?
+#    a) install it: it's only a clock   b) don't install it, or look for a known one first   c) install it as administrator
+q11: FILLMEIN
+
+# q12. The setup check shows   FIX   on the second and on the fifth line. Where do you start? (second or fifth)
+q12: FILLMEIN
+
+# q13. Which file is the shopping list of packages for this course?
+q13: FILLMEIN
+
+# q14. Here is an error:
+#       Traceback (most recent call last):
+#         File "C:\work\week.py", line 8, in <module>
+#           print("Days: " + days)
+#                 ~~~~~~~~~^~~~~~
+#       TypeError: can only concatenate str (not "int") to str
+#  What is wrong?
+#    a) days has no value   b) a text and a number are joined with a plus   c) the file week.py is missing
+q14: FILLMEIN
+
+# q15. SyntaxError: '(' was never closed. What is missing?
+q15: FILLMEIN
+
+# q16. The debugger is paused on the line   total = 5   . The line before was   total = 2   . What is total now?
+q16: FILLMEIN
+
+# q17. Which key runs one line and pauses again at the next one?
+q17: FILLMEIN
+
+# q18. A program can read a file, but isn't allowed to write into C:\Windows. Which kind of problem is that? (setup / folder / typo / permission)
+q18: FILLMEIN
