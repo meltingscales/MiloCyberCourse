@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" width="720" height="230" font-family="Segoe UI, Arial, sans-serif" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">input stops, waits, and gives back a text</title>
+  <desc id="d">The program shows Name? and waits. Somebody types Kim and presses Enter. The text &quot;Kim&quot; is stored under name.</desc>
+  <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker></defs>
+  <rect width="720" height="230" rx="8" fill="#ffffff"/>
+  <rect x="20" y="50" width="300" height="46" rx="5" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="170.0" y="79.3" text-anchor="middle" fill="#16232f" font-size="18" font-family="Consolas, Menlo, monospace" xml:space="preserve">name = input(&quot;Name? &quot;)</text>
+  <text x="170" y="35" text-anchor="middle" fill="#5a6975" font-size="15">the program</text>
+  <rect x="440" y="50" width="260" height="46" rx="5" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="570.0" y="79.3" text-anchor="middle" fill="#16232f" font-size="18" font-family="Consolas, Menlo, monospace" xml:space="preserve">Name? Kim</text>
+  <text x="570" y="35" text-anchor="middle" fill="#5a6975" font-size="15">the screen</text>
+  <path d="M326 62 L434 62" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <text x="380" y="52" text-anchor="middle" fill="#16232f" font-size="14">1. asks</text>
+  <path d="M570 100 L570 150" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <text x="582" y="130" text-anchor="start" fill="#16232f" font-size="14">2. Enter</text>
+  <rect x="20" y="155" width="300" height="46" rx="5" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="170.0" y="184.3" text-anchor="middle" fill="#16232f" font-size="18" font-family="Consolas, Menlo, monospace" xml:space="preserve">name:  &quot;Kim&quot;</text>
+  <path d="M434 178 L326 178" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <rect x="440" y="155" width="260" height="46" rx="5" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="570.0" y="184.3" text-anchor="middle" fill="#16232f" font-size="18" font-family="Consolas, Menlo, monospace" xml:space="preserve">&quot;Kim&quot;</text>
+  <text x="380" y="168" text-anchor="middle" fill="#16232f" font-size="14">3. stores</text>
+</svg>

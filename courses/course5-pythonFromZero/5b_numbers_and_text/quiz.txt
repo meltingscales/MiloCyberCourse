@@ -1,0 +1,25 @@
+# 5b: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 5b
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What does this print?
+#      print("10" + "5")
+q1: FILLMEIN
+
+# q2. What does this print?
+#      print(9 / 3)
+q2: FILLMEIN
+
+# q3. What does this print?
+#      print(len("a b c"))
+q3: FILLMEIN
+
+# q4. Which type does the value   0.5   have? (int / float / str)
+q4: FILLMEIN
+
+# q5. What does Python do with   "7" + 1   ?
+#    a) it gives 8   b) it gives 71   c) it stops with an error
+q5: FILLMEIN
+
+# q6. You see   >>>   and want to go back to PowerShell. What do you type?
+q6: FILLMEIN

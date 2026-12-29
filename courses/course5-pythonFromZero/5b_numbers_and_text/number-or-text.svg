@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" width="720" height="250" font-family="Segoe UI, Arial, sans-serif" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">A number or a text</title>
+  <desc id="d">42 without quotes is a number: 42 + 1 is 43. &quot;42&quot; in quotes is text: &quot;42&quot; + &quot;1&quot; is &quot;421&quot;.</desc>
+  <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker></defs>
+  <rect width="720" height="250" rx="8" fill="#ffffff"/>
+  <rect x="20" y="45" width="325" height="60" rx="5" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="182.5" y="83.4" text-anchor="middle" fill="#16232f" font-size="24" font-family="Consolas, Menlo, monospace" xml:space="preserve">42</text>
+  <text x="182" y="32" text-anchor="middle" fill="#16232f" font-size="16" font-weight="bold">a number (int)</text>
+  <rect x="20" y="150" width="160" height="46" rx="5" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="100.0" y="179.3" text-anchor="middle" fill="#16232f" font-size="18" font-family="Consolas, Menlo, monospace" xml:space="preserve">42 + 1</text>
+  <path d="M188 173 L232 173" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <rect x="240" y="150" width="105" height="46" rx="5" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="292.5" y="179.3" text-anchor="middle" fill="#16232f" font-size="18" font-family="Consolas, Menlo, monospace" xml:space="preserve">43</text>
+  <text x="182" y="226" text-anchor="middle" fill="#5a6975" font-size="15">+ calculates</text>
+  <path d="M100 108 L100 146" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <rect x="375" y="45" width="325" height="60" rx="5" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="537.5" y="83.4" text-anchor="middle" fill="#16232f" font-size="24" font-family="Consolas, Menlo, monospace" xml:space="preserve">&quot;42&quot;</text>
+  <text x="537" y="32" text-anchor="middle" fill="#16232f" font-size="16" font-weight="bold">a text (str)</text>
+  <rect x="375" y="150" width="160" height="46" rx="5" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="455.0" y="179.3" text-anchor="middle" fill="#16232f" font-size="18" font-family="Consolas, Menlo, monospace" xml:space="preserve">&quot;42&quot; + &quot;1&quot;</text>
+  <path d="M543 173 L587 173" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <rect x="595" y="150" width="105" height="46" rx="5" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="647.5" y="179.3" text-anchor="middle" fill="#16232f" font-size="18" font-family="Consolas, Menlo, monospace" xml:space="preserve">&quot;421&quot;</text>
+  <text x="537" y="226" text-anchor="middle" fill="#5a6975" font-size="15">+ glues together</text>
+  <path d="M455 108 L455 146" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+</svg>

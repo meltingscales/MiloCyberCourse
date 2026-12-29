@@ -49,7 +49,7 @@ title = "After networking"
 
 [[checkpoint]]
 id = "first-programming"
-title = "After the first programming module (exact lesson set when course5 is written)"
+title = "After the first programming module (5x)"
 
 [[checkpoint]]
 id = "security-foundations"
@@ -499,65 +499,87 @@ id = "course5"
 folder = "course5-pythonFromZero"
 title = "Programming from zero (Python)"
 group = "core"
-status = "planned"
+status = "ready"
 requires = ["course4"]
 checkpoint_after = "first-programming"
 
   [[course.item]]
   id = "5a"
   title = "print"
+  minutes = [25, 40]
+  recalls = ["4g", "4a", "1e"]
 
   [[course.item]]
   id = "5b"
   title = "Numbers and text"
   requires = ["5a"]
   was = ["p1a"]
+  minutes = [35, 60]
+  recalls = ["5a", "1a"]
 
   [[course.item]]
   id = "5c"
   title = "Variables"
   requires = ["5b"]
+  minutes = [30, 45]
+  recalls = ["5b", "5a", "3j"]
 
   [[course.item]]
   id = "5d"
   title = "Operators"
   requires = ["5c"]
+  minutes = [30, 50]
+  recalls = ["5c", "5b", "2e"]
 
   [[course.item]]
   id = "5e"
   title = "input"
   requires = ["5d"]
-  was = ["p1c"]
+  minutes = [30, 45]
+  recalls = ["5d", "5b", "0f"]
 
   [[course.item]]
   id = "5f"
   title = "Text into numbers"
   requires = ["5e"]
+  was = ["p1c"]
+  minutes = [35, 55]
+  recalls = ["5e", "5c", "3f"]
 
   [[course.item]]
   id = "5g"
   title = "Comparisons, True and False"
   requires = ["5f"]
+  minutes = [30, 45]
+  recalls = ["5f", "5d", "3g"]
 
   [[course.item]]
   id = "5h"
   title = "if, elif, else"
   requires = ["5g"]
+  minutes = [35, 60]
+  recalls = ["5g", "5e", "2h"]
 
   [[course.item]]
   id = "5i"
   title = "Lists"
   requires = ["5h"]
+  minutes = [35, 60]
+  recalls = ["5h", "5e", "2e"]
 
   [[course.item]]
   id = "5j"
   title = "for loops"
   requires = ["5i"]
+  minutes = [40, 65]
+  recalls = ["5i", "5g", "3j"]
 
   [[course.item]]
   id = "5k"
   title = "while loops"
   requires = ["5j"]
+  minutes = [35, 60]
+  recalls = ["5j", "5h", "1a"]
 
   [[course.item]]
   id = "5l"
@@ -1080,16 +1102,8 @@ status = "ready"
 requires = []
 
   [[course.item]]
-  id = "p1a"
-  title = "What is a REPL"
-
-  [[course.item]]
   id = "p1b"
   title = "Basic data types"
-
-  [[course.item]]
-  id = "p1c"
-  title = "Reading input from a user"
 
   [[course.item]]
   id = "p1d"

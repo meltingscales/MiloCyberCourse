@@ -1,0 +1,23 @@
+# 5e: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 5e
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Somebody types   4   and presses Enter. What does the last line on the screen say?
+#      n = input("Number? ")
+#      print(n * 3)
+q1: FILLMEIN
+
+# q2. What does this print?
+#      print("  Main Door ".strip().upper())
+q2: FILLMEIN
+
+# q3. name   is   "  Kim"   with two spaces. There's a line   name.strip()   and nothing else. What is in name afterwards?
+#    a) "Kim"   b) still "  Kim"   c) nothing
+q3: FILLMEIN
+
+# q4. Your program shows   Port?   and then nothing happens. What's going on?
+#    a) it has crashed   b) it waits for you to type something   c) Python isn't installed
+q4: FILLMEIN
+
+# q5. Which method makes   server-01   out of   SERVER-01   ?
+q5: FILLMEIN

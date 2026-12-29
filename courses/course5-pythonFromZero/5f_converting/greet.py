@@ -1,4 +1,4 @@
-"""1c: reading input from a user (stdin) and printing output (stdout).
+"""5f: reading input from a user (stdin) and printing output (stdout).
 
 Ask for a name, then an age (two separate input() calls, in that order).
 The LAST line you print must be exactly:

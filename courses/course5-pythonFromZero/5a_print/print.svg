@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 210" width="720" height="210" font-family="Segoe UI, Arial, sans-serif" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">The parts of a print line</title>
+  <desc id="d">print is the name of the instruction. The brackets hold what it gets. The quotes say that Backup finished is text.</desc>
+  <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker></defs>
+  <rect width="720" height="210" rx="8" fill="#ffffff"/>
+  <rect x="40" y="80" width="90" height="46" rx="5" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="85.0" y="110.0" text-anchor="middle" fill="#16232f" font-size="20" font-family="Consolas, Menlo, monospace" xml:space="preserve">print</text>
+  <rect x="136" y="80" width="26" height="46" rx="5" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="149.0" y="110.0" text-anchor="middle" fill="#16232f" font-size="20" font-family="Consolas, Menlo, monospace" xml:space="preserve">(</text>
+  <rect x="168" y="80" width="260" height="46" rx="5" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="298.0" y="110.0" text-anchor="middle" fill="#16232f" font-size="20" font-family="Consolas, Menlo, monospace" xml:space="preserve">&quot;Backup finished&quot;</text>
+  <rect x="434" y="80" width="26" height="46" rx="5" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="447.0" y="110.0" text-anchor="middle" fill="#16232f" font-size="20" font-family="Consolas, Menlo, monospace" xml:space="preserve">)</text>
+  <text x="85" y="50" text-anchor="middle" fill="#16232f" font-size="15">what to do</text>
+  <text x="298" y="50" text-anchor="middle" fill="#16232f" font-size="15">what to show: text, in quotes</text>
+  <text x="298" y="165" text-anchor="middle" fill="#16232f" font-size="15">brackets around what it gets</text>
+  <path d="M185 158 L152 132" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <path d="M411 158 L444 132" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <path d="M475 103 L525 103" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <rect x="535" y="70" width="170" height="66" rx="5" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="620" y="92" text-anchor="middle" fill="#5a6975" font-size="13">on the screen</text>
+  <text x="620" y="118" text-anchor="middle" fill="#16232f" font-size="16" font-family="Consolas, Menlo, monospace" xml:space="preserve">Backup finished</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" width="720" height="200" font-family="Segoe UI, Arial, sans-serif" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">A list and its indexes</title>
+  <desc id="d">The list users has four entries: ada with the index 0 or -4, ben with 1 or -3, cleo with 2 or -2, dan with 3 or -1.</desc>
+  <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker></defs>
+  <rect width="720" height="200" rx="8" fill="#ffffff"/>
+  <text x="20" y="98" text-anchor="start" fill="#16232f" font-size="20" font-weight="bold" font-family="Consolas, Menlo, monospace" xml:space="preserve">users</text>
+  <rect x="130" y="65" width="132" height="54" rx="5" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="196.0" y="99.0" text-anchor="middle" fill="#16232f" font-size="20" font-family="Consolas, Menlo, monospace" xml:space="preserve">&quot;ada&quot;</text>
+  <text x="196" y="48" text-anchor="middle" fill="#16232f" font-size="20" font-weight="bold">0</text>
+  <text x="196" y="150" text-anchor="middle" fill="#5a6975" font-size="20">-4</text>
+  <rect x="272" y="65" width="132" height="54" rx="5" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="338.0" y="99.0" text-anchor="middle" fill="#16232f" font-size="20" font-family="Consolas, Menlo, monospace" xml:space="preserve">&quot;ben&quot;</text>
+  <text x="338" y="48" text-anchor="middle" fill="#16232f" font-size="20" font-weight="bold">1</text>
+  <text x="338" y="150" text-anchor="middle" fill="#5a6975" font-size="20">-3</text>
+  <rect x="414" y="65" width="132" height="54" rx="5" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="480.0" y="99.0" text-anchor="middle" fill="#16232f" font-size="20" font-family="Consolas, Menlo, monospace" xml:space="preserve">&quot;cleo&quot;</text>
+  <text x="480" y="48" text-anchor="middle" fill="#16232f" font-size="20" font-weight="bold">2</text>
+  <text x="480" y="150" text-anchor="middle" fill="#5a6975" font-size="20">-2</text>
+  <rect x="556" y="65" width="132" height="54" rx="5" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="622.0" y="99.0" text-anchor="middle" fill="#16232f" font-size="20" font-family="Consolas, Menlo, monospace" xml:space="preserve">&quot;dan&quot;</text>
+  <text x="622" y="48" text-anchor="middle" fill="#16232f" font-size="20" font-weight="bold">3</text>
+  <text x="622" y="150" text-anchor="middle" fill="#5a6975" font-size="20">-1</text>
+  <text x="20" y="48" text-anchor="start" fill="#5a6975" font-size="15">index</text>
+  <text x="20" y="150" text-anchor="start" fill="#5a6975" font-size="15">from the end</text>
+  <text x="196" y="182" text-anchor="middle" fill="#b3400e" font-size="15">the first</text>
+  <text x="622" y="182" text-anchor="middle" fill="#b3400e" font-size="15">the last</text>
+</svg>

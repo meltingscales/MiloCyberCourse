@@ -1,0 +1,26 @@
+# 5d: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 5d
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What does this print?
+#      print(20 - 3 * 5)
+q1: FILLMEIN
+
+# q2. What does this print?
+#      print(23 // 6, 23 % 6)
+q2: FILLMEIN
+
+# q3. What does this print?
+#      print(f"{2.5 * 3:.2f}")
+q3: FILLMEIN
+
+# q4. A film has 95 minutes. Which line gives the minutes that are left after the full hours?
+#    a) 95 / 60   b) 95 // 60   c) 95 % 60
+q4: FILLMEIN
+
+# q5. n % 2   is 1. What do you know about n? (even / odd)
+q5: FILLMEIN
+
+# q6. What does   :.2f   change?
+#    a) the value of the variable   b) only what you see   c) both
+q6: FILLMEIN
