@@ -1,0 +1,64 @@
+# L17: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py L17
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. A board is 6 squares wide. Its squares have the numbers 0, 1, 2, ... row by row, as in tic-tac-toe. In which column is square 15? (The first column is column 0.)
+q1: FILLMEIN
+
+# q2. Undo: the list `history` has only the first state in it. You press undo twice, and then you make two moves. How many states are in the list now?
+q2: FILLMEIN
+
+# q3. This is a map: a dot is free, and # is a wall. You start in the bottom left corner, and you can go left, right, up and down.
+#       .#..
+#       .##.
+#       ..#.
+#  How many free places can you get to? The place where you start counts, too.
+q3: FILLMEIN
+
+# q4. You open an area with a to-do list, and two neighbors have put the same cell on the list. What should happen when it comes out the second time?
+#    a) skip it, because it was visited   b) visit it again, and put its neighbors on the list again   c) stop the loop
+q4: FILLMEIN
+
+# q5. Falling blocks: the well has 20 rows. 2 full rows are taken out, and somebody forgets to add new ones. What does well[18] give now?
+#    a) an empty row   b) the lowest row   c) an IndexError
+q5: FILLMEIN
+
+# q6. You turn a piece to the right, again and again. After how many quarter turns does EVERY piece look as it did at the beginning?
+q6: FILLMEIN
+
+# q7. A game shows 60 pictures per second, and a ball moves 5 pixels from each picture to the next. How many pixels per second is that?
+q7: FILLMEIN
+
+# q8. Two boxes are at the same height. The first one starts at x = 20 and is 40 pixels wide. The second one starts at x = 59 and is 10 wide. Do they overlap, with the rule of the lesson? (yes or no)
+q8: FILLMEIN
+
+# q9. A board without an edge is 12 cells wide. You're in column 2, and you go 5 to the left. In which column are you now?
+q9: FILLMEIN
+
+# q10. Life: three living cells stand in a row, side by side, and everything around them is empty. How many cells are alive in the next generation?
+q10: FILLMEIN
+
+# q11. A BMP picture with 24 bits per pixel is 7 pixels wide and 3 pixels high. How many bytes do its three rows take together, with the extra bytes?
+q11: FILLMEIN
+
+# q12. A texture is 8 pixels wide, and it's stretched over a wall that is 40 pixels wide. From which column of the texture does pixel 17 of the wall get its color?
+q12: FILLMEIN
+
+# q13. A door is 40 pixels high on the screen, and it's 6 meters away. You go nearer, until it's 2 meters away. How many pixels high is it now?
+q13: FILLMEIN
+
+# q14. The corners of a triangle have the colors (200, 0, 0), (0, 200, 0) and (0, 0, 200). At one point, the weights are 0.5, 0 and 0.5. Which color is there? Write it like (1, 2, 3).
+q14: FILLMEIN
+
+# q15. A planet: at one place, the arrow that points straight up from the ground is (0, 0.8, 0.6). The arrow to the sun is (0, 0, 1). How bright is it there, from 0 to 1?
+q15: FILLMEIN
+
+# q16. A ray starts at x = 8.5, and it goes to the LEFT: dx is -0.2. How far does it fly until the next x line?
+q16: FILLMEIN
+
+# q17. You stand at (2, 3) on the map and look DOWN the map (+y). y grows down. A crystal is at (4, 7). Where is it, seen from you?
+#    a) 4 ahead and 2 to the right   b) 4 ahead and 2 to the left   c) 2 ahead and 4 to the left
+q17: FILLMEIN
+
+# q18. A tree of walls: A is at the top, B is in front of A, and C is behind A. You stand BEHIND A. In which order are the three painted? Write three letters.
+q18: FILLMEIN

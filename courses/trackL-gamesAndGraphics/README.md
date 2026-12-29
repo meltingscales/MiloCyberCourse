@@ -17,7 +17,7 @@ In words: three of the seven games from the first half. All pictures in these le
 | [course5](../course5-pythonFromZero/README.md) (Python) | functions, lists, dictionaries, sets, loops. **You won't need classes** |
 | nothing else | no extra packages. The mathematics (an angle, a bit of space) is explained where you need it |
 
-**Total time:** about 7–11 hours for the seven games, over many sessions. The graphics are 11–18 hours more.
+**Total time:** about 7–11 hours for the seven games, over many sessions. The graphics are 11–18 hours more, and the assessment about 2.
 
 ## The lessons
 
@@ -27,7 +27,7 @@ flowchart LR
     A -.-> B["L2<br>never loses<br>(the hardest)"]
     P["L8, L9<br>pixels and textures"] --> Q["L10, L11, L12<br>cubes and a planet"] --> R["L13, L14, L15<br>a maze in 3D"]
     D --> M["L16 🚧<br>MiloCraft"]
-    R --> M --> Z["L17 🚧<br>assessment"]
+    R --> M --> Z["L17<br>assessment"]
 ```
 
 In words: there are two halves. L1 to L7 are games, and L8 to L15 are about drawing. Each half starts from course5, so if you'd rather begin with pictures, start with L8. L2 can wait: nothing after it needs it.
@@ -57,7 +57,7 @@ In words: there are two halves. L1 to L7 are games, and L8 to L15 are about draw
 | L14 | [A maze in 3D, part 2](L14_maze_textures/README.md) | walls with pictures, and walking along them | 90–150 min |
 | L15 | [What *DOOM* did differently](L15_doom/README.md) | sorting a world, so that near things cover far ones | 90–150 min |
 | L16 | Project: **MiloCraft**, a small world of blocks | everything together: walk, dig, build, collect | 🚧 |
-| L17 | The assessment | two versions | 🚧 |
+| L17 | [The assessment](L17_assessment/README.md) | two small games that you haven't seen, and 18 questions, in two versions | 90–150 min |
 
 ## How to work on the games
 
