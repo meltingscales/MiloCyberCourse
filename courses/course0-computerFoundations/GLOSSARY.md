@@ -1148,6 +1148,11 @@ A result that needs more bits than there are. The part that doesn't fit is lost,
 
 *Example:* 255 + 1 in 8 bits gives 0.  *See also:* [carry](#carry), [two's complement](#twos-complement).  *Lesson:* [A2e](../trackA-architecture/2e_adder4/README.md).
 
+### LC-3
+A small computer that was designed for teaching how a CPU works, with eight registers and only 15 instructions. It isn't sold as a chip, so you run it in a simulator.
+
+*Example:* `ADD R3, R4, #5` is one of its instructions.  *See also:* [register](#register), [assembly language](#assembly-language).  *Lesson:* [A2g](../trackA-architecture/2g_add/README.md), and [what is the LC-3?](../trackA-architecture/README.md#what-is-the-lc-3)
+
 ### register
 A place inside the CPU that holds one number. There are only a few, and calculating happens there.
 

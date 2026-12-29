@@ -87,6 +87,65 @@ bash -c "echo Hello Milo; whoami"
 
 **You should see** the greeting, and then your user name.
 
+## More examples
+
+Cases for both halves of the lesson. The first two belong to the overflow, the others to the injection.
+
+**1. See the bytes of a number.** This prints the four bytes of an int in the order in which they lie in memory. 443 is 0x01BB:
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int port = 443;
+    unsigned char *byte = (unsigned char *)&port;
+    for (int i = 0; i < 4; i++) {
+        printf("%02x ", byte[i]);
+    }
+    printf("\n");
+    return 0;
+}
+```
+
+```text
+bb 01 00 00
+```
+
+The smallest part, `bb`, comes first. (`(unsigned char *)&port` means: take the address of `port`, but read single bytes there.) Change 443 to another number, and guess first.
+
+**2. An overflow doesn't stop at the neighbour.** Back to the ticket of the demo. Its note at the start is `window`. Now somebody types 11 characters, `12345678Fhi`:
+
+| bytes | field | what lands there |
+|---|---|---|
+| 0 to 7 | `seat` | `12345678` |
+| 8 | `travel_class` | `F` |
+| 9 and 10 | the first two of `note` | `hi` |
+
+So the note is `hindow` now. The first letters were overwritten, and the rest is old. In real attacks, the program often crashes at such an accidental hit. For a defender, a program that crashes with long inputs is a warning sign.
+
+**3. Forbidding one sign isn't enough.** A programmer heard about `;`, and refuses every input that contains it. In Ubuntu, try this:
+
+```bash
+bash -c 'echo Hello $(whoami)'
+```
+
+There's no `;` in it. Still, the shell runs `whoami` first, and puts its output into the text. `|`, `&` and a new line can start commands, too. That's the weak point of every list of forbidden things: you need to know all of them.
+
+**4. Now you.** A tool asks for a server name. Its allowlist is: letters, digits, dots and hyphens. Which of these inputs does it take?
+
+```
+web-01.example.com
+192.0.2.7
+web-01 | sort
+$(whoami)
+```
+
+<details><summary>Answer</summary>
+
+The first two. The third has spaces and a <code>|</code>, and the last one has a <code>$</code> and parentheses. The programmer didn't have to think of any of these tricks: whatever isn't on the list stays outside. The price is that a new kind of name, for example one with an underscore, is refused until somebody adds it.
+
+</details>
+
 ## Your turn
 
 There are four parts. You can check after each one, with `cd ~/course` and `python check.py B3e`.

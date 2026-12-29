@@ -79,6 +79,58 @@ py grader/lc3.py run courses/trackA-architecture/2i_multiply/demo.asm --set R2=0
 
 **You should see** 32 for the first one: 1, doubled five times. In the trace, watch R0 grow, R2 shrink, and `CC` change to Z at the end. The last one gives 2, but 1, doubled zero times, is 1. That's the edge from part 4.
 
+## More examples
+
+Three small programs with a jump, and one question. If the demo was clear, you can go on.
+
+**1. A jump without a loop.** `BR` can also skip a line, like an `if`. This one makes sure that R2 is never negative:
+
+```asm
+        ADD R2, R2, #0      ; changes nothing, but sets N, Z or P
+        BRzp FINE           ; zero or positive: skip the next line
+        AND R2, R2, #0
+FINE    HALT
+```
+
+With R2 = -7 you get 0, and with R2 = 7 it stays 7. The first line looks useless. But the condition codes belong to the last register that was *written*, and at the start of a program nobody has written R2 yet.
+
+**2. Two lines swapped.** This is the loop of part 3, but the counter is changed first:
+
+```asm
+LOOP    ADD R2, R2, #-1
+        ADD R0, R0, R0
+        BRp LOOP
+```
+
+Now `BRp` looks at R0, not at the counter. With R0 = 1 and R2 = 3 it doesn't stop after 3 rounds, but after 15. Then R0 has become too big for 16 bits, and looks negative: -32768. (That's A2e's overflow.) R2 is -12 by then.
+
+**3. How often does it fit?** There are R1 files, and 6 of them fit on one page of the report. How many pages will be full? Take away 6 until it's negative, and count:
+
+```asm
+        AND R0, R0, #0
+LOOP    ADD R1, R1, #-6
+        BRn DONE            ; there weren't 6 left
+        ADD R0, R0, #1
+        BR LOOP
+DONE    HALT
+```
+
+With R1 = 20, it goes 14, 8, 2, -4. R0 is 3. That's a division, without an instruction for it. Try the edges: with R1 = 5 you get 0, and with R1 = 6 you get 1.
+
+**4. Now you.** This loop should run until R2 is 0. With R2 = 6, it works. What happens with R2 = 5?
+
+```asm
+LOOP    ADD R2, R2, #-2
+        BRnp LOOP
+        HALT
+```
+
+<details><summary>Answer</summary>
+
+It never stops. R2 goes 3, 1, -1, -3 and so on, and jumps over the 0. <code>BRnp</code> says "as long as it isn't exactly 0". With <code>BRp</code>, it stops at -1. When you test a counter, "is it still positive?" is safer than "is it exactly 0?".
+
+</details>
+
 ## Your turn
 
 Finish [`multiply.asm`](multiply.asm): R0 = R1 × R2. Multiplying is adding again and again: 6 × 7 is 6 + 6 + 6 + 6 + 6 + 6 + 6. Think about the edge first: what has to happen when R2 is 0?

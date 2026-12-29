@@ -77,6 +77,62 @@ gcc -Wall -std=c11 demo.c -o demo && ./demo
 
 **You should see** `aefillrw`, then `wrllifea`. The second function only calls the first one, with `a` and `b` swapped.
 
+## More examples
+
+Four short looks at comparing and at big numbers. Go on to the exercise if you'd rather write code.
+
+**1. Which answer does compare give?** Here's the function `by_letter` of the demo, by hand:
+
+| `a` | `b` | is `a` smaller? | is `a` bigger? | it returns | so `qsort` puts first |
+|---|---|---|---|---|---|
+| `m` | `t` | yes | no | -1 | `m` |
+| `t` | `m` | no | yes | 1 | `m` |
+| `k` | `k` | no | no | 0 | it doesn't matter |
+
+The first two rows ask about the same pair, only the other way round, and both times `m` comes first. A compare function has to fit together like this. If it says "a comes first" in both rows, `qsort` gets lost.
+
+**2. Why `x - y` is a trap.** With small numbers it seems to work: 3 - 8 is -5, so 3 comes first. Now take two big ones: x is 2,000,000,000 and y is -2,000,000,000. The answer has to be positive, because x is bigger. On paper, x - y is 4,000,000,000. But an int ends at 2,147,483,647, so it doesn't fit. On most PCs, what's left is -294,967,296. That's negative, so `qsort` thinks that x is the smaller one.
+
+**3. The remainder, in every round or at the end.** Both give the same:
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int parts[3] = {870, 465, 998};
+    int at_the_end = 0;
+    int each_round = 0;
+    for (int i = 0; i < 3; i++) {
+        at_the_end = at_the_end + parts[i];
+        each_round = (each_round + parts[i]) % 100;
+        printf("%d %d\n", at_the_end, each_round);
+    }
+    printf("%d\n", at_the_end % 100);
+    return 0;
+}
+```
+
+```text
+870 70
+1335 35
+2333 33
+33
+```
+
+The left column grows and grows. The right one never needs more than two digits, however many numbers come.
+
+**4. Now you.** `word` is `"notebook"`, with 8 letters, and `by_letter` is the function of the demo. What's in `word` after this line?
+
+```c
+qsort(word, 4, sizeof word[0], by_letter);
+```
+
+<details><summary>Answer</summary>
+
+<code>enotbook</code>. The second value says how many things there are, and here it's only 4. So <code>qsort</code> sorts <code>note</code> to <code>enot</code>, and doesn't touch the rest. If a sorted list is "nearly" right, look at this number.
+
+</details>
+
 ## Your turn
 
 [`sort.py`](sort.py) is finished. It makes a million numbers, sorts them, and prints one line. Finish [`sort.c`](sort.c), so that it prints the same line: a compare function for ints, the call of `qsort`, and the checksum with the `printf`. (`%llu` is the placeholder for an `unsigned long long`.)

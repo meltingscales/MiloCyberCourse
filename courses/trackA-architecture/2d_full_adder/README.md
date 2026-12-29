@@ -71,6 +71,32 @@ In words: the first half adder adds A and B. The second one adds Cin to that sum
 
 **You should see** a box with two pins on the left and two on the right. Point at a pin with the mouse to see its name. You can place a second box in the same way.
 
+## More examples
+
+These are about the thinking behind the circuit. Read them if you like, or start building.
+
+**1. You've always added three things.** Calculate 58 + 67 on paper. On the right, 8 + 7 is 15: write 5, carry 1. In the next column there are three things: 5 + 6 + 1 is 12. Why is the carry never more than 1? The biggest column possible is 9 + 9 + 1, and that's 19. In binary it's the same, only with smaller digits. So one wire for the carry is always enough.
+
+**2. The pattern of the wrong rows tells you where to look.** You try all 8 rows, and some are wrong. Don't change anything yet. Write down which ones:
+
+| What's wrong | Where to look first |
+|---|---|
+| only rows with Cin = 1 | the wire from Cin, and the place where it arrives |
+| Cout is 0 in all rows, and S is right | the last gate, or the wire to the pin Cout |
+| S and Cout are both wrong in many rows | inside the box `half_adder`: both boxes have the same mistake |
+
+The last one is the good and the bad side of a part that you use twice. A mistake in it shows up everywhere, but you only have to repair it once. That's true for a function in Python, too.
+
+**3. The order doesn't matter.** You connected A to the pin Cin of your circuit, and Cin to A, by accident. Will the grader notice? No: 1 + 0 + 0 is the same as 0 + 0 + 1. The three inputs have different names, but the circuit only counts how many of them are 1.
+
+**4. Now you.** Imagine a circuit that adds **four** bits. What's the biggest result, and how many outputs does it need?
+
+<details><summary>Answer</summary>
+
+The biggest result is 1 + 1 + 1 + 1, so 4. In binary that's 100, and that needs three outputs. This is why adders stop at three inputs: with three, two outputs are just enough.
+
+</details>
+
 ## Your turn
 
 Finish [`full_adder.circ`](full_adder.circ). Fill in the table on paper first. Then build it: with two of your boxes, or with single gates in the main circuit; the grader accepts both. Try all 8 rows with the Poke Tool, save, then check: `py check.py A2d`.

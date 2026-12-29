@@ -84,6 +84,59 @@ Read [`demo.py`](demo.py). Each function counts its own steps. Then run it. **Yo
 
 Look at the last two rows: n doubles. What does each column do? (The `:10` in the last lines of the program only makes columns: it prints the value 10 characters wide.) Add 4000 to the list at the bottom, and predict the row first.
 
+## More examples
+
+Four times counting steps. All of them are optional.
+
+**1. A loop isn't always O(n).** This function shows the start of a log, however long the log is:
+
+```python
+def preview(lines):
+    steps = 0
+    for number in range(5):
+        steps += 1          # here it would print lines[number]
+    return steps
+
+print(preview(["login"] * 100), preview(["login"] * 100000))
+```
+
+```text
+5 5
+```
+
+There's a loop, but it always goes round 5 times. More data, same number of steps: O(1). Don't ask "is there a loop?", ask "does it get longer when there's more data?".
+
+**2. Halving, when the thing isn't there.** Nine open ports, sorted: 22, 25, 53, 80, 110, 143, 443, 993, 995. Is 100 open?
+
+| low | high | middle | port there | then |
+|---|---|---|---|---|
+| 0 | 8 | 4 | 110 | 110 is bigger than 100, so go left |
+| 0 | 3 | 1 | 25 | too small, go right |
+| 2 | 3 | 2 | 53 | too small, go right |
+| 3 | 3 | 3 | 80 | too small, go right |
+| 4 | 3 | | | low is bigger than high: it isn't there |
+
+Four looks for nine ports. Look at the fourth row: `low` and `high` are the same, and there's still one place to check. If you stop there, you miss exactly one value.
+
+**3. Two lists from work.** You have 5,000 addresses from a log, and 2,000 blocked ones. Which of the 5,000 are blocked? If you compare each with each, it's up to 5,000 · 2,000 = 10,000,000 steps. If you first put the 2,000 into a set, it's about 2,000 + 5,000 = 7,000 steps. That's more than a thousand times less work, and one line more in the program.
+
+**4. Now you.** How many steps does this print for a million? And which Big-O is it?
+
+```python
+n = 1000000
+steps = 0
+while n > 1:
+    n = n // 10
+    steps += 1
+print(steps)
+```
+
+<details><summary>Answer</summary>
+
+6, and it's O(log n). Here nine tenths are thrown away each time, and not only one half, so it's even fewer steps than with halving (about 20). For ten million it would be 7: one more step when n gets ten times as big. That's the same *kind* of growth as halving.
+
+</details>
+
 ## Your turn
 
 Finish the three functions in [`steps.py`](steps.py). They get a `CountingList`, which behaves like a list that you can only read, and counts how often you do it. The task is to give the right answer **and** to need few steps.

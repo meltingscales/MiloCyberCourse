@@ -55,6 +55,42 @@ Write them below each other. From the right: 1 + 1 is `10`, so write 0 and carry
 
 **You should see** 0110. Check it: 4 + 2 is 6.
 
+## More examples
+
+Do these on paper, or skip them if the columns are clear.
+
+**1. One carry in the middle.** 1010 + 0011 is 10 + 3:
+
+```
+carries    0 1 0
+         1 0 1 0
+       + 0 0 1 1
+         -------
+         1 1 0 1
+```
+
+From the right: 0 + 1 is 1, and nothing is carried. Then 1 + 1 is `10`: write 0, carry 1. Then 0 + 0 and the carry is 1. Then 1 + 0 is 1. Check: 8 + 4 + 1 is 13.
+
+**2. The numbers don't have the same length.** What's 1101 + 10? Write them so that they end at the same place **on the right**. If you line them up on the left, you add 10 as if it were 1000:
+
+| | lined up on the left (wrong) | lined up on the right |
+|---|---|---|
+| first number | `1101` | `1101` |
+| second number | `10` + two empty places | two empty places + `10` |
+| what you really add | 13 + 8 = 21 | 13 + 2 = 15, so `1111` |
+
+It helps to fill up the short one with zeros: 0010. The same mistake happens with our normal numbers, in a column of prices for example.
+
+**3. A forgotten carry.** Somebody calculates 0110 + 0110, and gets 0000: "1 + 1 is 0, and 1 + 1 is 0". But 6 + 6 can't be 0. The first 1 + 1 gives 0 and a carry, and this carry goes into the next column. Always do a quick check with normal numbers. The right result is 1100, and that's 12.
+
+**4. Now you.** What's 1001 + 0101? Check it with normal numbers, too.
+
+<details><summary>Answer</summary>
+
+1110. From the right: 1 + 1 is `10`, write 0 and carry 1. Then 0 + 0 and the carry is 1. Then 0 + 1 is 1. Then 1 + 0 is 1. Check: 9 + 5 is 14, and 8 + 4 + 2 is 14.
+
+</details>
+
 ## Your turn
 
 Build it in [`half_adder.circ`](half_adder.circ), with the outputs `S` and `C`. Use any gates, but not Logisim's own Adder: the grader refuses it. Save, then check: `py check.py A2c`.

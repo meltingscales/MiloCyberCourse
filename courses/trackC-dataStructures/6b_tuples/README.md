@@ -88,6 +88,74 @@ seat 9F: free
 Behind that is one more line that starts with `TypeError`: a list tried to be a key. (`unhashable` means "I can't calculate a hash from that". The exact words depend on your Python version.)
 `tickets.get(seat, 0)` gives the number for this seat, or 0 when it isn't there yet. That's the usual way to count.
 
+## More examples
+
+Four uses of tuples that you'll meet in real programs. Optional.
+
+**1. Unpacking in a `for`.** When a list holds tuples, you can give the parts names directly in the loop:
+
+```python
+open_ports = [("web-01", 443), ("mail", 25), ("web-01", 80)]
+for host, port in open_ports:
+    print(port, "on", host)
+```
+
+```text
+443 on web-01
+25 on mail
+80 on web-01
+```
+
+Without unpacking, you'd write `entry[0]` and `entry[1]`, and nobody could read that a week later.
+
+**2. The numbers don't fit.** Three values, but two names:
+
+```python
+try:
+    host, port = ("web-01", 443, "open")
+except ValueError:
+    print("that didn't fit")
+host, *details = ("web-01", 443, "open")
+print(details)
+```
+
+```text
+that didn't fit
+[443, 'open']
+```
+
+Python doesn't quietly drop a value, it stops. If you don't know how many there will be, the star takes the rest.
+
+**3. Comparing versions.** Which version is newer, 3.9 or 3.10? Compare them as text, and as tuples:
+
+```python
+print("3.10" > "3.9")
+print((3, 10) > (3, 9))
+```
+
+```text
+False
+True
+```
+
+As text, Python compares sign by sign: 3, then the dot, then `1` against `9`, and 1 is smaller. A tuple is compared value by value: 3 and 3 are the same, then 10 is more than 9. A program that compares versions as text tells you that you're up to date when you aren't. With updates that close security holes, that's bad.
+
+**4. Now you.** A server counts wrong passwords in this dictionary. What does it print?
+
+```python
+wrong = {("ada", "192.0.2.7"): 3, ("ada", "198.51.100.4"): 1}
+wrong[("ada", "192.0.2.7")] += 1
+print(len(wrong))
+print(wrong[("ada", "192.0.2.7")])
+print(("192.0.2.7", "ada") in wrong)
+```
+
+<details><summary>Answer</summary>
+
+<code>2</code>, <code>4</code> and <code>False</code>. The key is the *pair* of user and address, so the same user from two addresses is counted twice. In the last line, the two parts are swapped. The order belongs to the tuple, so that's a different key.
+
+</details>
+
 ## Your turn
 
 [`tuples.py`](tuples.py) has two parts. First six questions: try each one in the interactive Python, and write down what comes out. When they're done, delete the line `FILLMEIN = None`. Then three functions to write: `min_max`, `count_visits` and `neighbors`. The text below each `def` says what comes in and what goes out.

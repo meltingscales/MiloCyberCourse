@@ -68,7 +68,7 @@
   <rect x="430" y="212" width="80" height="38" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
   <text x="470" y="236" text-anchor="middle" fill="#16232f" font-size="15"></text>
   <text x="522" y="236" text-anchor="start" fill="#5a6975" font-size="14"></text>
-  <path d="M145 229 L330 229 L330 117 L358 117" stroke="#b3400e" stroke-width="2" fill="none"/>
+  <path d="M145 229 L330 229 L330 117 L362 117" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#head)"/>
   <text x="430" y="285" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">65,536 places. Each one has an</text>
   <text x="430" y="303" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">address, and holds 16 bits.</text>
 </svg>

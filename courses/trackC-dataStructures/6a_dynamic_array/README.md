@@ -92,6 +92,60 @@ tuesday: 6  total: 14
 
 With only 10 things, "ten more" wins. That's typical: Big-O tells you who wins in the end, not who wins with a handful.
 
+## More examples
+
+More about size, capacity and indexes. If the demo was enough, skip this.
+
+**1. Six values, step by step.** The array starts with capacity 1, and doubles when it's full:
+
+| append | size after it | capacity after it | values copied |
+|---|---|---|---|
+| 1st | 1 | 1 | 0 |
+| 2nd | 2 | 2 | 1 |
+| 3rd | 3 | 4 | 2 |
+| 4th | 4 | 4 | 0 |
+| 5th | 5 | 8 | 4 |
+| 6th | 6 | 8 | 0 |
+
+Seven copies for six values. The next expensive one is the 9th, and then the 17th.
+
+**2. Making room from the wrong side.** There's a free place at the end, and we want to have one at index 0. What if we start in front?
+
+```python
+places = ["a", "b", "c", None]
+for i in range(1, 4):
+    places[i] = places[i - 1]
+    print(places)
+```
+
+```text
+['a', 'a', 'c', None]
+['a', 'a', 'a', None]
+['a', 'a', 'a', 'a']
+```
+
+Already in the first round, the `b` is overwritten, and then the `a` is handed on to the end. It's like people in a full row of seats: the one next to the free seat has to move first.
+
+**3. A million log lines.** How many values are copied until all of them are in? With doubling, it's 1,048,575: about one for each line. With "ten places more each time", it's about 50,000,000,000. At 100 million copies per second, that's a hundredth of a second, or more than 8 minutes. The programs differ in one line.
+
+**4. Now you.** This class has square brackets, but stores nothing at all. What does it print?
+
+```python
+class Countdown:
+    def __getitem__(self, index):
+        return 10 - index
+
+c = Countdown()
+print(c[3])
+print(c[-1])
+```
+
+<details><summary>Answer</summary>
+
+<code>7</code> and <code>11</code>. Python only hands over what's in the brackets, also a -1. That -1 means "the last one" is a rule of Python's lists, and not of the brackets. If your own class should have this rule, you have to write it.
+
+</details>
+
 ## Your turn
 
 Finish the class `DynamicArray` in [`dynamic_array.py`](dynamic_array.py). `FixedArray` is given: a block that can't grow. Store the values only there, not in a Python list.

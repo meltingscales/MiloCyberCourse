@@ -91,6 +91,56 @@ steps to the wolf in the chain: 6
 
 Where would a `dog` go? Follow the rule from the root down. Then hook it up in the program, and look for it with `steps_to`.
 
+## More examples
+
+Trees are best done on paper. Here are four more, and you may skip them.
+
+**1. Where does a new key go?** The root is 40. On its left is 20, on its right is 60. Below 20, there's 30 on the right. Now 33 comes in:
+
+| We stand at | 33 is | so go |
+|---|---|---|
+| 40 | smaller | left |
+| 20 | bigger | right |
+| 30 | bigger | right, and there's nobody |
+
+So 33 becomes the right child of 30. Only three comparisons, and the whole side of 60 was never touched.
+
+**2. Each child looks right, and the tree is still wrong.** Look at this one:
+
+```
+        40
+       /  \
+     20    60
+       \
+        45
+```
+
+45 is bigger than 20, so it's on the correct side of 20. But it's also on the *left* side of 40, and there, everything has to be smaller than 40. What happens when somebody looks for 45? At the 40 the search goes to the right, then left of 60, and there's nothing. The key is in the tree, and nobody can find it. The rule is about the whole side, and not only about the direct child.
+
+**3. Numbers stored as text.** You read port numbers from a file, and forget `int(...)`:
+
+```python
+print(sorted([443, 80, 8080]))
+print(sorted(["443", "80", "8080"]))
+print("9" < "80")
+```
+
+```text
+[80, 443, 8080]
+['443', '80', '8080']
+False
+```
+
+A tree with texts works, it only has another order: sign by sign, as in a dictionary. It gets bad when you mix both. If you put in `80` and look for `"80"`, Python stops with a `TypeError`, because it can't say which of the two is smaller.
+
+**4. Now you.** You want to put the keys 1 to 7 into an empty tree, and it should have only 3 levels. Which key do you put in first? And then?
+
+<details><summary>Answer</summary>
+
+First 4, the one in the middle. Then 2 and 6, and then 1, 3, 5 and 7. It's the halving from C1b: take the middle, then the middle of each half. There are other orders that work, for example 4, 2, 1, 3, 6, 5, 7. But 4 has to come first, because the first key stays the root.
+
+</details>
+
 ## Your turn
 
 Finish the class `BST` in [`bst.py`](bst.py). Go in this order: `insert`, `contains`, `min`, `max` (loops are enough), then `inorder` and `height` (recursion), and `remove` at the very end.

@@ -59,7 +59,7 @@ To make a number negative without the wheel: **turn every bit around, and add 1*
 
 With 4 bits, there's room for -8 to 7. With 5 bits, there are 32 patterns: half of them are negative, and the other half is 0 and the positive ones.
 
-**4. An instruction is a number too.** A program for the LC-3 is a list of 16-bit numbers. This is how `ADD R4, R1, #7` becomes one of them:
+**4. An instruction is a number too.** The [LC-3](../README.md#what-is-the-lc-3) is the small teaching computer that you'll program from the next lesson on. A program for it is a list of 16-bit numbers. This is how `ADD R4, R1, #7` becomes one of them:
 
 ![The 16 bits in five groups: 0001 for ADD, 100 for the target R4, 001 for the first register R1, a 1 that says a number follows, and 00111 for the number 7. Together that's x1867](instruction.svg)
 
@@ -82,6 +82,45 @@ py -c "print(0b01011100, hex(92), int('5C', 16))"
 ```
 
 **You should see** `92 0x5c 92`. `0b` in front means binary, and `0x` means hex. Change the numbers and try your own.
+
+## More examples
+
+Number systems need practice more than explanation. Take the ones you need, on paper.
+
+**1. From a normal number to bits.** Take away the biggest place that fits, again and again. Here with 150, and the places 128, 64, 32, 16, 8, 4, 2, 1:
+
+| left over | biggest place that fits | then left |
+|---|---|---|
+| 150 | 128 | 22 |
+| 22 | 16 | 6 |
+| 6 | 4 | 2 |
+| 2 | 2 | 0 |
+
+So 128, 16, 4 and 2 get a 1, and the others a 0: 1001 0110. In hex that's x96. Python agrees:
+
+```python
+print(f"{150:08b}")
+print(hex(150))
+```
+
+```text
+10010110
+0x96
+```
+
+(`:08b` means: in binary, with 8 places, filled up with zeros.)
+
+**2. Seven bits, and the groups.** What's 1110101 in hex? If you start on the left, you get 1110 and 101, so "xE5". That's wrong. Start on the **right**: 0101, and then 111, filled up to 0111. So it's x75.
+
+**3. The same bits can be two numbers.** What's 11110100? If it's a number without a sign, it's 244. If it's two's complement, it starts with 1, so it's negative. Which one? Turn it around: 00001011. Add 1: 00001100, and that's 12. So it's -12. Nothing in the bits tells you which one is meant. The program has to know. Programs that mix this up have had serious security holes.
+
+**4. Now you.** You find the word x1DA9 in a program for the LC-3. Which instruction is it? Write the bits first, then use the table of part 4.
+
+<details><summary>Answer</summary>
+
+<code>ADD R6, R6, #9</code>. The bits are 0001 1101 1010 1001. In the groups of an instruction: 0001 is ADD, 110 is R6 (the target), 110 is R6 again, then a 1 (a number follows), and 01001 is 9.
+
+</details>
 
 ## Your turn
 
