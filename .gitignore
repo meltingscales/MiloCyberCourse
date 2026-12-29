@@ -32,3 +32,7 @@ courses/course9-dataAutomation/9j_cleanup/demo_clean.csv
 # 5r writes these; try.py is where learners type a lesson's examples
 courses/course5-pythonFromZero/5r_files/*_out.txt
 courses/course5-pythonFromZero/*/try.py
+
+# trackL: pictures that the learner's programs save
+courses/trackL-gamesAndGraphics/*/picture.png
+courses/trackL-gamesAndGraphics/*/my_picture.bmp

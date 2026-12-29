@@ -6,7 +6,7 @@
 id = "files"
 idea = "Files, extensions and real file types"
 taught = ["0b"]
-returns = ["1d", "F3", "F7", "9i", "7b", "8b", "4a", "4c", "D8"]
+returns = ["1d", "F3", "F7", "9i", "7b", "8b", "4a", "4c", "D8", "L8"]
 
 [[concept]]
 id = "disguise"
@@ -66,7 +66,7 @@ returns = ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "8h", "8j", "5s
 id = "control-flow"
 idea = "Variables, conditions, loops"
 taught = ["F1", "F3"]
-returns = ["4a", "4h", "5c", "5h", "5j", "5k", "A2i", "A2l", "C6a", "C6b", "C6c", "C6d", "C6g", "C6e", "C6f", "C6h", "C6i", "8h"]
+returns = ["4a", "4h", "5c", "5h", "5j", "5k", "A2i", "A2l", "C6a", "C6b", "C6c", "C6d", "C6g", "C6e", "C6f", "C6h", "C6i", "8h", "L4", "L13"]
 
 [[concept]]
 id = "functions"
@@ -102,7 +102,7 @@ returns = ["5b", "5e", "5f", "5g", "5p", "5w", "A2f", "A2j", "B3c", "G7", "D1", 
 id = "missing-values"
 idea = "Missing values"
 taught = ["G2"]
-returns = ["G5", "G8", "G9", "G11", "9j", "5m", "5n", "5p", "9k", "D7", "D9"]
+returns = ["G5", "G8", "G9", "G11", "9j", "5m", "5n", "5p", "9k", "D7", "D9", "L2", "L10", "L12"]
 
 [[concept]]
 id = "missing-rows"
@@ -132,7 +132,7 @@ returns = ["G10", "9e", "6k", "3g", "E9", "7c", "7f", "8l", "2l", "5g", "5k", "5
 id = "encodings"
 idea = "Encodings and file formats"
 taught = ["0b", "F7"]
-returns = ["A2f", "B3c", "1d", "3f", "E3", "5r", "E12"]
+returns = ["A2f", "B3c", "1d", "3f", "E3", "5r", "E12", "L8"]
 
 [[concept]]
 id = "data-structures"
@@ -210,7 +210,7 @@ returns = ["3m", "9d", "7j", "7k", "6j", "6l", "8n", "10d", "10e", "9m"]
 id = "modular-arithmetic"
 idea = "Counting on a clock (remainders)"
 taught = ["E1"]
-returns = ["E2", "E4", "E5", "E6", "E7", "5d", "E13", "E18"]
+returns = ["E2", "E4", "E5", "E6", "E7", "5d", "E13", "E18", "L1", "L7", "L9"]
 
 [[concept]]
 id = "one-way"
@@ -240,7 +240,7 @@ returns = ["E7", "E8", "A2b", "A2c", "A2f", "B3a", "B3b", "B3c", "B3d", "B3e", "
 id = "pointers"
 idea = "Address or value?"
 taught = ["A2j", "A2k", "B1b"]
-returns = ["B3b", "B3d", "B3f", "C1a", "C6c"]
+returns = ["B3b", "B3d", "B3f", "C1a", "C6c", "L3", "L5", "L7"]
 
 [[concept]]
 id = "overflow"
@@ -252,7 +252,7 @@ returns = ["B1b", "B3c", "B3e", "C6a"]
 id = "edge-cases"
 idea = "Test the edges: 0, one, the biggest"
 taught = ["A2i"]
-returns = ["B1b", "B3g", "A2k", "A2l", "C1b", "C6c", "C6d", "C6i", "5g", "5k", "5m", "5s", "5t", "D2"]
+returns = ["B1b", "B3g", "A2k", "A2l", "C1b", "C6c", "C6d", "C6i", "5g", "5k", "5m", "5s", "5t", "D2", "L1", "L4", "L5", "L7", "L8"]
 
 [[concept]]
 id = "building-blocks"
@@ -318,7 +318,7 @@ returns = ["C6e", "C6f"]
 id = "a-thing-made"
 idea = "A thing made of smaller ones (trees, recursion)"
 taught = ["1c"]
-returns = ["2d", "C1c", "C6e", "C6f", "8g"]
+returns = ["2d", "C1c", "C6e", "C6f", "8g", "L2", "L15"]
 
 [[concept]]
 id = "which-version-and"
@@ -330,7 +330,7 @@ returns = ["4f", "5q", "8f", "10b"]
 id = "trust-what-comes"
 idea = "Trust what comes in? Check it first"
 taught = ["5p"]
-returns = ["5u", "7b", "B3e", "9n"]
+returns = ["5u", "7b", "B3e", "9n", "L1"]
 
 [[concept]]
 id = "who-would-do"
@@ -378,10 +378,40 @@ returns = ["B3e", "D6", "D8", "D10", "9n"]
 id = "the-visitors-side"
 idea = "The visitor's side can't be trusted"
 taught = ["2f"]
-returns = ["D2", "D3", "D4", "D7", "D10"]
+returns = ["D2", "D3", "D4", "D7", "D10", "L14"]
 
 [[concept]]
 id = "say-whats-allowed"
 idea = "Say what's allowed, not what's forbidden"
 taught = ["2h"]
 returns = ["B3e", "D2", "D5", "D6", "D8"]
+
+[[concept]]
+id = "expect-the-best"
+idea = "Expect the best answer of the other side"
+taught = ["3a"]
+returns = ["L2"]
+
+[[concept]]
+id = "speed-times-time"
+idea = "Speed times time, and angles (sine, cosine)"
+taught = ["L6"]
+returns = ["L10", "L13", "L14"]
+
+[[concept]]
+id = "weights-that-make"
+idea = "Weights that make 1 (mixing)"
+taught = ["L11"]
+returns = ["L12"]
+
+[[concept]]
+id = "which-side-and"
+idea = "Which side, and how much do two directions agree?"
+taught = ["L11"]
+returns = ["L12", "L14", "L15"]
+
+[[concept]]
+id = "do-the-work"
+idea = "Do the work once, in advance"
+taught = ["L12"]
+returns = ["L15"]

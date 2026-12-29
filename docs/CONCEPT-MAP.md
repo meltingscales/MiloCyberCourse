@@ -27,7 +27,7 @@ they ask about has passed (`grader/recall.py`).
 
 | Idea | First taught | Comes back in | Planned |
 |---|---|---|---|
-| **Files, extensions and real file types** | 0b | 1d (moving files), F3 (sort by extension; `invoice.pdf.exe` → Programs), F7 (a `.docx` is a zip), 9i (so is an `.xlsx`), 7b (attachments, macros), 8b (Linux: capitals count, no `.exe`), 4a (a program is plain text, a `.docx` isn't), 4c (`plan.py.txt`), D8 (`cat.png.html`, the first bytes of a picture) | – |
+| **Files, extensions and real file types** | 0b | 1d (moving files), F3 (sort by extension; `invoice.pdf.exe` → Programs), F7 (a `.docx` is a zip), 9i (so is an `.xlsx`), 7b (attachments, macros), 8b (Linux: capitals count, no `.exe`), 4a (a program is plain text, a `.docx` isn't), 4c (`plan.py.txt`), D8 (`cat.png.html`, the first bytes of a picture), L8 (a BMP written byte by byte) | – |
 | **Disguise and lookalikes** | 0b (`invoice.pdf.exe`), 0d (`svch0st.exe`) | F3, 9l (phishing triage), 3h (phishing), 7a (lookalike domains), 7b, 6l (almost the same mail address), 4e (`ms-pyhton.python`), 4f (a package with nearly the right name), 2l (an evil twin) | – |
 | **Programs vs processes** | 0a, 0d | 1e (running a program starts a process), B3e (attacking a running program), 8g, 8i (services), C1a (one class, many objects), 4e (the interpreter is a program that reads your text) | – |
 | **Users and privilege** | 0e | F1 (execution policy), F6 (why `admin` is the target), 6k (SSH keys), B3e (injected commands run with the program's rights), 3d (access review), 3e (authentication vs authorization), 8e (sudo, service accounts), 8d (rwx), 4e (an extension runs with your rights), 2l (the router's own administrator), D4 (the role comes from the server's data) | – |
@@ -37,18 +37,18 @@ they ask about has passed (`grader/recall.py`).
 | **Shells and terminals** | 1a, 1g | trackF (PowerShell scripts), trackB (bash in WSL), 8a, 8c (pipes) | – |
 | **Local vs remote** | 0c | 2a (clients and servers), 2b (localhost), 6k (SSH keys), 6b (commit isn't push), 6h (clone, fetch, pull), 8l, 2l (Wi-Fi is only the first few meters) | – |
 | **Automation: write it once, run it often** | 1a ("why type?") | F1 (scripts), every trackF and p4 item, 8h, 8j, 5s, 9n (a report every month) | – |
-| **Variables, conditions, loops** | F1, F3 (PowerShell) | 4a, 4h (watching values change), 5c (variables), 5h (`if`), 5j (`for`), 5k (`while`), A2i (a loop in assembly), A2l (is it in the range?), C6 (loops over data structures), 8h (shell variables) | with "you met this in F3" links |
+| **Variables, conditions, loops** | F1, F3 (PowerShell) | 4a, 4h (watching values change), 5c (variables), 5h (`if`), 5j (`for`), 5k (`while`), A2i (a loop in assembly), A2l (is it in the range?), C6 (loops over data structures), 8h (shell variables), L4 (a to-do list), L13 (a ray that must end) | with "you met this in F3" links |
 | **Functions** | F8 | 5l, 5m (parameters, `return`), 5s (one job each), 5u, B3 (C functions), C1a (methods), C1c (a function that calls itself) | – |
 | **Records: objects, rows, structs** | F2, F4 | 9b (dicts), 9g (DataFrame rows), C1a (your own kind of object), C6b (tuples), B3f (structs), 5n (dictionaries), 5o (tuples), 5s (a list of dictionaries), 9a (a row is a dictionary), 9m (one shape for all events) | – |
 | **Tables, CSV and spreadsheets** | F4, F5, G1 | G4 and G5 (joining tables), 9a, 9b, 9g (pandas), 9i (Excel), 9j (cleanup), 9n | – |
 | **Grouping and summarising** | F5 | F6 (count per account), 9c (top attackers), 9d, 9g (`groupby`), G3 (`GROUP BY`), G8, G9 (per trip, then per boat), 8c (`sort \| uniq -c`), 5n (the counting pattern), 5r, 5s, 9b, 9n (per address and day) | – |
 | **Text vs numbers (data types)** | F4 (`[int]` on CSV text) | 5b (`42` and `"42"`), 5e (`input()` gives text), 5f (`int`, `float`), 5g (`"9" > "10"`), 5p, 5w, A2f (binary, two's complement), A2j (letters are numbers), B3c (bytes, the null byte), G7 (`CAST`), D1, D2 (everything in a request is text) | – |
-| **Missing values** | G2 (`NULL`) | G5 (rows without a match), G8 (unpaid jobs, cars still in the shop), G9 (trips without a report), G11 (computers without a patch), 9j (cleanup), 5m (`None`), 5n (`.get`), 5p, 9k (`null`), D7, D9 (`None == None` opens a door) | – |
+| **Missing values** | G2 (`NULL`) | G5 (rows without a match), G8 (unpaid jobs, cars still in the shop), G9 (trips without a report), G11 (computers without a patch), 9j (cleanup), 5m (`None`), 5n (`.get`), 5p, 9k (`null`), D7, D9 (`None == None` opens a door), L2 (0 isn't "nothing found"), L10 (`None`: behind you), L12 (missed) | – |
 | **What should be there but isn't** | G5 (`LEFT JOIN`) | G9 (missing reports), G11 (missing patches: every pair first), 7e (a file that's gone), 8m (a list of questions) | – |
 | **Ids that point at things** | 0d (PID) | G4 (primary and foreign keys), B3 (pointers), C6c (links between nodes), 7i (CVE numbers), D3 (session ids), D4 (somebody else's number in the address) | – |
 | **Logs and detection** | 0f (reading messages), F6 (event 4625) | 3j (who, what, when, from where), G10 (login audit), 9c (web access log), 9d (SSH brute force), 7g (a whole week), 7k, 8c, 8k (`auth.log`), 8n, C6h (what's usual, what comes next), 5c (a log line is a sentence with other values), 5h, 5j, 5n (failed logins per account), 5r (from a log file to a report), 5x, 10b (a hole in a log), 10c (loud isn't dangerous), 9m, 9n, D9 (an error number, no passwords in the log) | – |
 | **Passwords and authentication** | 0e (accounts), F6 (brute force) | G10 (guessed passwords, spraying, accounts of leavers), 9e (leaked passwords), 6k (keys instead of passwords), 3g (salts, guessing, MFA), E9 (trying every key), 7c (counting possibilities), 7f (401), 8l (keys only), 2l (a short Wi-Fi password), 5g (length), 5k (a limit on tries), 5q (`secrets`, not `random`), D3 (sessions), D9 (salt and scrypt, built) | – |
-| **Encodings and file formats** | 0b, F7 (zip, XML) | A2f (binary/hex), B3c, the UTF-16 note in 1d, 3f (encoding vs hashing vs encryption), E3 (letters as bits), 5r (`utf-8`, the line break is a character), E12 (bytes, hex, Base64) | – |
+| **Encodings and file formats** | 0b, F7 (zip, XML) | A2f (binary/hex), B3c, the UTF-16 note in 1d, 3f (encoding vs hashing vs encryption), E3 (letters as bits), 5r (`utf-8`, the line break is a character), E12 (bytes, hex, Base64), L8 (a header, little-endian) | – |
 | **Memory and data structures** | 5i (lists) | C6a (dynamic array), C6c, C6d (linked lists), C6e, C6f (trees), C6g (a deque and a set together), A2g (registers and memory), A2k (an array in LC-3), B1b (an array in C), B3b (`malloc`), B3f (a struct), B3e (overflowing a buffer) | – |
 | **Addresses: who is this?** | 2b (private or public), 2c (same network?) | 2h (firewall rules), 2j, F6 and G10 (source addresses in a log), 9c, 9d, 7g (inside or outside), 8c, 8i (127.0.0.1 or 0.0.0.0), 8k, 2m (which piece of a /25 or /26), 10c (one visitor, two addresses), 9m, 9n | – |
 | **Reading a name or link** | 2d (from the right) | 2g (certificates are about names), 3h, 9l (phishing triage), 7a, 7d (whose certificate?) | – |
@@ -61,14 +61,14 @@ they ask about has passed (`grader/recall.py`).
 | **Ask who needs it: fewer doors, fewer rights** | 0e, 2e | 3c (attack surface), 3d, 3m, 7f (a folder open to everybody), 8d, 8e, 8m, 4e (do I need this extension?), 2m (least privilege for devices), 3o (insiders) | – |
 | **Hashes and keys** | 3f | 3g (stored passwords), 2g (certificates), 6k (SSH keys), 9e, E4–E6 (sharing a key, public and private keys), 7e (`Get-FileHash`, a baseline), 6a (commit ids), 8f (signed packages), 8l, C6b (the hash behind a dictionary), E19 (HMAC: a hash with a key), E20 (all of them in TLS), 10b (a manifest for evidence), D9 (slow hashes) | – |
 | **Incidents: contain first, write a timeline** | 3k | 3m, 9d (timeline of a break-in), 7j, 7k, 6j (a leaked password), 6l (an investigation), 8n, 10d (contain, keep evidence), 10e, 9m (three logs, three clocks) | – |
-| **Counting on a clock (remainders)** | E1 | E2 (letters), E4, E5, E6 (powers), E7 (turning bits), 5d (`//` and `%`), E13, E18 | – |
+| **Counting on a clock (remainders)** | E1 | E2 (letters), E4, E5, E6 (powers), E7 (turning bits), 5d (`//` and `%`), E13, E18, L1 (row and column), L7 (a board without an edge), L9 (`% 1` repeats a picture) | – |
 | **Easy one way, hard the other way** | 3f (a hash has no way back), E1 | E4 (which power?), E6 (factoring), E16 (AES needs the key) | – |
 | **Patterns that shine through** | E2 (counting letters) | E6 (why padding), E10 (ECB, collisions), E14 (points for good English), E15 (the length of the key), E16 (ECB, spotted by a program), E18 | – |
 | **Few possibilities = quickly guessed** | F6, 3g | E2 (25 shifts), E6 (small primes), E9 (56 bits), 7c, 2l (a short Wi-Fi password), 5q (a guessed seed), E14 (256 keys), 9e (a dictionary attack), D3 (ids that count up), D9 | – |
 | **Bits and XOR** | E3, A2a (gates) | E7, E8, A2b, A2c (adding), A2f, B3, E13 (in Python), E15, E17 (CBC), E19 (flipping one letter) | – |
-| **Address or value?** | A2j (`LEA` and `LD`), A2k (a pointer), B1b (`&` and `*`) | B3b, B3d (a function's address), B3f (`->`), C1a (a second name isn't a second object), C6c | – |
+| **Address or value?** | A2j (`LEA` and `LD`), A2k (a pointer), B1b (`&` and `*`) | B3b, B3d (a function's address), B3f (`->`), C1a (a second name isn't a second object), C6c, L3 (undo needs copies), L5 (`[row] * 3`), L7 (new from old) | – |
 | **When it doesn't fit: overflow, a missing end** | A2e (carry out), A2j (the 0 at the end) | B1b (past the end of an array), B3c (the null byte), B3e (a buffer overflow), C6a (a full block moves) | – |
-| **Test the edges: 0, one, the biggest** | A2i (a loop with 0 rounds) | B1b (one number, five numbers), B3g, A2k, A2l (the borders of a range), C1b (the last name), C6c, C6d (empty, one node), C6i, 5g (`>` or `>=`), 5k (a limit of 1), 5m (an empty list), 5s, 5t, D2 (0, 1, 5, 6, -7) | – |
+| **Test the edges: 0, one, the biggest** | A2i (a loop with 0 rounds) | B1b (one number, five numbers), B3g, A2k, A2l (the borders of a range), C1b (the last name), C6c, C6d (empty, one node), C6i, 5g (`>` or `>=`), 5k (a limit of 1), 5m (an empty list), 5s, 5t, D2 (0, 1, 5, 6, -7), L1 (square 9 and -1), L4 (corner, edge, middle), L5 (one row above the well), L7 (rules at each border), L8 (outside of the picture) | – |
 | **Build it from parts that work** | A2b, A2d (a circuit as a box) | A2e, B1a (functions in C), F8 (functions), C6d (`pop` uses `remove_node`), C6e, 5l, 5s | – |
 | **A record of when all is well** | 3j (know what's normal) | 7e (a baseline of hashes), 7g, 8m, 10b, 9a (what's normal?), 9f (expected against counted) | – |
 | **Clocks and time zones** | 7j | 7k, 8k, 8n, 10b (how wrong is this clock?), 10c (three systems), 9m, 9o | – |
@@ -79,9 +79,9 @@ they ask about has passed (`grader/recall.py`).
 | **Permission and scope** | 2e, 3l | B3e, 3m, 7h (only your own network), 10a (yes, ask, or no), D10 (the scope of a review) | – |
 | **What happens with twice as much? (Big-O)** | C1b | C6a (doubling), C6c, C6d, C6e (balanced or crooked), C6f (few levels), C6g, C6h (keep the counts), C6i | – |
 | **Halve what's left** | C1b (binary search) | C6e (built into the links), C6f (which door?) | – |
-| **A thing made of smaller ones (trees, recursion)** | 1c (folders) | 2d (names in DNS), C1c, C6e, C6f, 8g (parent processes) | – |
+| **A thing made of smaller ones (trees, recursion)** | 1c (folders) | 2d (names in DNS), C1c, C6e, C6f, 8g (parent processes), L2 (a function that looks ahead), L15 (a tree of walls) | – |
 | **Which version, and whose copy?** | 4e (which Python runs it) | 4f (a package belongs to one Python), 5q (modules), 8f (packages), 10b (4.10 and 4.9) | – |
-| **Trust what comes in? Check it first** | 5p (bad input) | 5u (`parse_bet`), 7b, B3e (unchecked input), 9n (CSV injection) | – |
+| **Trust what comes in? Check it first** | 5p (bad input) | 5u (`parse_bet`), 7b, B3e (unchecked input), 9n (CSV injection), L1 (is this move allowed?) | – |
 | **Who would do this, and how sure are we?** | 3o | G10 (a suspicion isn't a proof), 6l, 7k (what we don't know yet), 10c | – |
 | **Cut a big problem into small ones: tries are added, not multiplied** | E15 | E18 | – |
 | **Encrypted isn't unchanged: seal it, and check that first** | E19 | E20, E21 | – |
@@ -89,8 +89,13 @@ they ask about has passed (`grader/recall.py`).
 | **A rule, its threshold and its false alarms** | 9c (a limit per minute) | 9f (a flag isn't a proof), 9l (precision and recall), 9n (comparing limits, alert fatigue), 9o | – |
 | **One number for many: what does it hide?** | 9a (mean and median) | 9e (bits), 9f, 9h (honest axes), 9l (accuracy) | – |
 | **Data that turns into a command** | D5 (SQL) | B3e (the shell), D6 (a page), D8 (a path), D10, 9n (a cell in Excel) | – |
-| **The visitor's side can't be trusted** | 2f (hidden isn't protected) | D2 (forms), D3 (cookies), D4 (roles), D7 (who sent the form?), D10 | – |
+| **The visitor's side can't be trusted** | 2f (hidden isn't protected) | D2 (forms), D3 (cookies), D4 (roles), D7 (who sent the form?), D10, L14 (hidden players in online games) | – |
 | **Say what's allowed, not what's forbidden** | 2h (default deny) | B3e (allowlist), D2, D5 (columns), D6, D8 (why removing bad words fails) | – |
+| **Expect the best answer of the other side** | 3a (who would attack this?) | L2 (minimax) | – |
+| **Speed times time, and angles (sine, cosine)** | L6 | L10 (turning), L13 (the fisheye), L14 (walking) | – |
+| **Weights that make 1 (mixing)** | L11 | L12 (light) | – |
+| **Which side, and how much do two directions agree?** | L11 (`edge`) | L12 (light), L14 (`ahead`), L15 (`side`) | – |
+| **Do the work once, in advance** | L12 (rays) | L15 (the tree) | – |
 
 ## When you add or change a lesson
 

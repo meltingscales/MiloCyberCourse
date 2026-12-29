@@ -17,7 +17,7 @@ In words: three of the seven games from the first half. All pictures in these le
 | [course5](../course5-pythonFromZero/README.md) (Python) | functions, lists, dictionaries, sets, loops. **You won't need classes** |
 | nothing else | no extra packages. The mathematics (an angle, a bit of space) is explained where you need it |
 
-**Total time:** about 7–11 hours for the seven games, over many sessions. The graphics are about as long again.
+**Total time:** about 7–11 hours for the seven games, over many sessions. The graphics are 11–18 hours more.
 
 ## The lessons
 
@@ -26,8 +26,8 @@ flowchart LR
     A["L1<br>who has won?"] --> C["L3, L4<br>movement and<br>neighbors"] --> D["L5, L6, L7<br>real-time games<br>and patterns"]
     A -.-> B["L2<br>never loses<br>(the hardest)"]
     P["L8, L9<br>pixels and textures"] --> Q["L10, L11, L12<br>cubes and a planet"] --> R["L13, L14, L15<br>a maze in 3D"]
-    D --> Z["L16<br>assessment"]
-    R --> Z
+    D --> M["L16 🚧<br>MiloCraft"]
+    R --> M --> Z["L17 🚧<br>assessment"]
 ```
 
 In words: there are two halves. L1 to L7 are games, and L8 to L15 are about drawing. Each half starts from course5, so if you'd rather begin with pictures, start with L8. L2 can wait: nothing after it needs it.
@@ -48,15 +48,16 @@ In words: there are two halves. L1 to L7 are games, and L8 to L15 are about draw
 
 | # | Lesson | What you learn | Time |
 |---|---|---|---|
-| L8 | Pixels | a picture as numbers, and a picture file that you write yourself | 🚧 |
-| L9 | Textures | putting a picture onto a surface | 🚧 |
-| L10 | A cube of lines | points in space, turning them, and perspective | 🚧 |
-| L11 | A cube with textures | filling a triangle | 🚧 |
-| L12 | A planet | a ray that meets a ball, and light | 🚧 |
-| L13 | A maze in 3D, part 1 | the method of *Wolfenstein 3D*: one ray for each column | 🚧 |
-| L14 | A maze in 3D, part 2 | walls with pictures, and walking along them | 🚧 |
-| L15 | What *DOOM* did differently | sorting a world, so that near things cover far ones | 🚧 |
-| L16 | The assessment | two versions | 🚧 |
+| L8 | [Pixels](L8_pixels/README.md) | a picture as numbers, and a picture file that you write yourself | 75–120 min |
+| L9 | [Textures](L9_textures/README.md) | putting a picture onto a surface | 60–100 min |
+| L10 | [A cube of lines](L10_wire_cube/README.md) | points in space, turning them, and perspective | 75–120 min |
+| L11 | [A cube with textures](L11_textured_cube/README.md) | filling a triangle | 90–150 min |
+| L12 | [A planet](L12_planet/README.md) | a ray that meets a ball, and light | 75–120 min |
+| L13 | [A maze in 3D, part 1](L13_maze_rays/README.md) | the method of *Wolfenstein 3D*: one ray for each column | 90–150 min |
+| L14 | [A maze in 3D, part 2](L14_maze_textures/README.md) | walls with pictures, and walking along them | 90–150 min |
+| L15 | [What *DOOM* did differently](L15_doom/README.md) | sorting a world, so that near things cover far ones | 90–150 min |
+| L16 | Project: **MiloCraft**, a small world of blocks | everything together: walk, dig, build, collect | 🚧 |
+| L17 | The assessment | two versions | 🚧 |
 
 ## How to work on the games
 
@@ -88,6 +89,15 @@ You can also ask the grader before everything is finished. It tests each functio
 
 **Something isn't right?** `No module named 'tkinter'` means that the part of Python that makes windows is missing. On Windows, it comes with Python. In Ubuntu (also in WSL), it's `sudo apt install python3-tk`. The lessons were made for Windows, so play there, and not in WSL.
 
+## How to work on the graphics
+
+It's the same: a file with a few functions for you, `demo.py`, `play.py` and `quiz.txt`. Four things are different:
+
+* **Go in order.** A later lesson uses your functions from earlier ones. The maze in L14, for example, needs your files from L8, L9 and L13.
+* **P** saves what you see as `picture.png` in the lesson's folder, and **Esc** closes the window.
+* `py play.py --picture` makes the picture without opening a window.
+* The workbench is `canvas.py`. It shows 160 x 100 pixels, each of them four times as wide and high. The pictures for the walls are in `textures`, and you can paint your own.
+
 ## Your own games
 
 After L7, you know everything for a game of your own. Some ideas, from small to big: Connect Four (L1 with other lines), a memory game, a maze with keys (L3), Pong for two (L6 with two paddles). Copy the folder of the lesson that's most like it, to a place outside of the course, and change it. `arcade.py` has to be one folder above it.
@@ -96,6 +106,8 @@ Two more games are elsewhere in the course: [Snake](../trackC-dataStructures/6g_
 
 ## Connects to
 
+* [0b (files)](../course0-computerFoundations/0b_files_and_extensions/README.md): a header says what a file really is. In L8, you write one.
+* [E1 (the clock)](../trackE-crypto/E1_clock/README.md): the remainder `%` repeats a texture without an end.
 * [5u](../course5-pythonFromZero/5u_slots/README.md) and [5v](../course5-pythonFromZero/5v_yesno_gui/README.md): chance from outside, and windows that call your functions. Every game here uses both.
 * [3e (who are you?)](../course3-securityFoundations/3e_who_are_you/README.md) and [D2 (forms)](../trackD-webSecurity/D2_forms/README.md): a move is a request. Check it, and don't trust it.
 * [C1c (recursion)](../trackC-dataStructures/1c_recursion/README.md): L2's idea, with folders in folders.

@@ -13,7 +13,7 @@ The certification map, mentor sign-offs, mixed labs, side quests and the portfol
 1. **Pilot** with Milo, from 0a on, and fix what blocks. Everything below depends on it. Expect changes in all later courses, too.
 2. **After the 0a–0c pilot:** give 0a–0c the new template sections too (Ready?, Why it matters, More examples, Explain it back). They stay as they are until Milo has tried them.
 3. **On a real Windows PC**, by hand: VS Code in course4, the debugger in 5t, Ubuntu (WSL) in course8 and trackB, Logisim in trackA. The tests can't see those.
-4. **Planned tracks** H to L (containers, Android, code weaknesses, local AI, graphics), when somebody wants one.
+4. **Planned tracks** H to K (containers, Android, code weaknesses, local AI), when somebody wants one.
 
 ## The problem in one paragraph
 
@@ -99,6 +99,7 @@ them after `course0`–`course9`.
 | `trackB-C`                    | `course3-C`                | ✅ B1a–B3g, rewritten to the lesson template (2026-12-28) |
 | `trackC-dataStructures`       | `course6-dataStructures`   | ✅ C1a–C6i, rewritten to the lesson template (2026-12-28) |
 | `trackD-webSecurity`          | README ideas: DjangoGirls, bWAPP | ✅ 11 lessons (D1–D11), opens after course5 |
+| `trackL-gamesAndGraphics`     | README idea: texture mapping, a basic DOOM engine | L1–L15 ✅ (2026-12-29), opens after course5. 🚧 L16 (project "MiloCraft") and L17 (assessment) |
 | `trackE-crypto`               | Owner idea 2026-12-28 (by hand); README ideas: cryptopals, TLS/SSL basics | ✅ by-hand part (E1–E11), opens after course3. 🚧 Python part, after course5 |
 | `trackF-powershell`           | new (owner request 2026-12-19)  | ✅ F1–F9. Opens after course1, not course5: it needs no Python |
 | `trackG-sql`                  | new (owner request 2026-12-27)  | ✅ ready (G1–G12): see [Phase 6b](#phase-6b-trackg-sql). Opens after course1: it needs no Python |
@@ -510,6 +511,8 @@ It's Milo's **highest-priority learning feature**, so it is part of Phase 1b.
 
 | Date       | Decision | By |
 |------------|----------|----|
+| 2026-12-29 | trackL gets a project at the end, L16 "MiloCraft": a small world of blocks in first person, in the learner's own functions. The assessment is L17. | Henry |
+| 2026-12-29 | trackL-gamesAndGraphics (optional) opens after course5 only. The learner writes 3–6 small functions per lesson; window, keys and drawing are given, and everything runs with `py play.py`. L1–L7 are games (L2, minimax, is the hardest, and nothing requires it). L8–L15 are graphics in pure Python: 160 x 100 pixels, no packages; the two halves don't need each other. | Henry (the idea), Claude |
 | 2026-12-29 | trackA serves its own unchanged copy of the LC-3 Assembly Lab Manual (Georgiou and Strader, CSU San Bernardino), with the authors' names and a link to the original, in case that goes offline. The PDF names no license: take the copy down if the authors ask. | Henry |
 | 2026-12-29 | Every lesson gets a section "More examples" (owner request): 2–4 worked cases between the demo and the exercise, optional for the learner, with real output (`tests/test_more_examples.py`). 0a–0c get theirs after the pilot, with their other changes. | Henry |
 | 2026-12-29 | ARTEX is a pentesting platform run by AI agents, and goes to the planned trackJ, as a case study for defenders. Learners don't install it: its author took the source code down after it was abused, and only copies from others and a commercial version are left (MITRE ATT&CK, S9069). | Henry (what it is), Claude (how to use it) |

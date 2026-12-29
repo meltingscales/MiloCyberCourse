@@ -28,7 +28,7 @@ One exception: course7-practicalSecurity can be started any time after course3.
 ## Later tracks
 
 Optional advanced material. Pick the ones that interest you, in any order, once you have finished the beginner course each one needs
-(trackF: course1-terminal; trackA, trackB and trackC: course5-pythonFromZero).
+(trackF: course1-terminal; trackA, trackB, trackC, trackD and trackL: course5-pythonFromZero).
 
 ### ✅ [trackF-powershell](trackF-powershell/README.md) (open after course1)
 

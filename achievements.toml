@@ -294,6 +294,24 @@ title = "Seven holes"
 text = "Find, prove and repair the seven holes of the shop, and write the report (D10)"
 needs = ["D10"]
 
+[[achievement]]
+id = "game-maker"
+title = "Player one"
+text = "Write the rules of four games: tic-tac-toe, crates, mines and falling blocks (L1, L3, L4, L5)"
+needs = ["L1", "L3", "L4", "L5"]
+
+[[achievement]]
+id = "unbeatable"
+title = "Unbeatable"
+text = "Write an opponent that never loses (L2)"
+needs = ["L2"]
+
+[[achievement]]
+id = "world-builder"
+title = "World builder"
+text = "Write the tree that knows from any place which wall is in front (L15)"
+needs = ["L15"]
+
 [[quest]]
 id = "tell-us"
 title = "Tell us"
