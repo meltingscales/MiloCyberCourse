@@ -102,7 +102,8 @@ def export(path: Path) -> None:
     print("Copy everything below and send it to your mentor. Read it through first: leave out anything private.\n")
     for entry in entries:
         version = f", course version {entry['version']}" if entry["version"] else ""
-        print(f"{entry['lesson']}: {titles.get(entry['lesson'], '(older lesson)')} ({entry['date']}{version})")
+        was = f", then called {entry['was']}" if entry.get("was") else ""
+        print(f"{entry['lesson']}{was}: {titles.get(entry['lesson'], '(older lesson)')} ({entry['date']}{version})")
         for key, question, _ in QUESTIONS:
             if key in entry["answers"]:
                 answer = entry["answers"][key]

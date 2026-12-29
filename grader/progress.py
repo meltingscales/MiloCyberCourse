@@ -106,6 +106,7 @@ def progress_lines(entries) -> list[str]:
         for c in order[order.index(next_course):]:
             if c.get("checkpoint_after"):
                 lines.append(f"Next mentor checkpoint: at the end of {c['id']} ({checkpoints.get(c['checkpoint_after'], '')})")
+                lines.append(f"  To prepare for it:  py review.py --checkpoint {c['checkpoint_after']}")
                 break
     return lines
 

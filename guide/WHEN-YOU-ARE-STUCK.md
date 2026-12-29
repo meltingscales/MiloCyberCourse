@@ -52,6 +52,8 @@ Run your program yourself on the input from the hint and compare the result with
 **Try:** look up the word in the [Glossary](../courses/course0-computerFoundations/GLOSSARY.md), and re-read the lessons listed in "Before you start". Under each word are related words and the lesson that teaches it.
 If the lesson uses something no earlier lesson taught, **that's the course's fault, not yours.** Tell your mentor, or write it down with `py feedback.py 0a` (use your lesson's name).
 
+**You knew it once, but it's gone?** That's normal. `py review.py --status` shows which lessons are worth rereading, and `py review.py` brings the ideas back a few at a time ([how it works](CHECKING-YOUR-WORK.md#your-daily-review-5-minutes)).
+
 ## 6. Is it just too advanced right now?
 
 **Signs:** you've done all of the above and still have no idea.

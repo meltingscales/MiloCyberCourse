@@ -3,13 +3,19 @@
 The questions are the ones in the lessons' "## Remember?" sections, so there is nothing extra to write for a new lesson.
 A question joins the review when the lesson it asks about ("From 0b: ...") has passed the grader; conftest.py records that.
 A correct answer moves a question to a longer interval (STEPS), a shaky one to a shorter one, a wrong one back to a day.
+A question also gets harder with its step (stage()): first recall, then explain it with an example of your own, then a quiz question about that lesson.
 
 State: <course folder>/.milo/state.json (gitignored, personal):
-    {"schema": 1,
+    {"schema": 2,
      "lessons": {"0a": {"passed": "2026-12-27"}},
      "reviews": {"0b#1": {"step": 2, "due": "2026-12-30", "last": "2026-12-27", "best": 2, "result": "correct", "misses": 0}},
-     "feedback": [{"lesson": "0a", "date": "2026-12-27", "version": "abc1234", "answers": {"clarity": "clear"}}]}
-"feedback" is only there once feedback.py has saved something, and "hints" once `check.py --hint` has (see hints.py).
+     "renamed": {"p1a": {"passed": "2026-12-27"}},             lessons passed under an id that no longer exists (see rename)
+     "hints": {"0b": {"answers.txt#q2": 3}},                   how far the learner went (hints.py)
+     "feedback": [{"lesson": "0a", "date": "2026-12-27", "version": "abc1234", "answers": {"clarity": "clear"}}],
+     "labs": [{"kind": "mixed", "date": ..., "asked": 10, "answers": {"0b": [1, 2]}, "questions": [...]}],     right and total per lesson (lab.py)
+     "signoffs": [{"for": "networking", "date": ..., "levels": {"reasoning": 2, ...}, "note": "..."}]}         (mentor.py)
+load() brings an older file up to date, one schema number at a time, and moves what was saved under old lesson ids to the new ones.
+Nothing is written until the next save(), which first keeps a copy of a file with an older schema (state-schema1.json).
 "0b#1" is question 1 of the Remember? section in lesson 0b. Add new questions at the end of a section, so the numbers stay put.
 Stdlib only.
 """
@@ -19,14 +25,17 @@ import html
 import json
 import os
 import re
+import shutil
 import tomllib
 from dataclasses import dataclass
 from datetime import date, timedelta
 from pathlib import Path
 
-SCHEMA = 1
+SCHEMA = 2
+CURRICULUM = Path(__file__).resolve().parent.parent / "curriculum.toml"  # next to the grader, whichever repo is graded
 STEPS = [0, 1, 3, 7, 14, 30, 60, 90]  # days until the next review; a new question starts at step 0 (the same day)
 DAILY = 7                             # questions per day, so a long break never turns into a mountain
+EXPLAIN_FROM, QUIZ_FROM = 3, 5        # from these steps on, a review asks for more (after a gap of 7 and of 30 days)
 RESULTS = ("correct", "partial", "assisted", "wrong")
 
 
@@ -50,7 +59,66 @@ def state_path(root: Path) -> Path:
 
 
 def empty_state() -> dict:
-    return {"schema": SCHEMA, "lessons": {}, "reviews": {}}
+    return {"schema": SCHEMA, "lessons": {}, "reviews": {}, "renamed": {}, "hints": {}, "feedback": [], "labs": [], "signoffs": []}
+
+
+def _from_1(state: dict) -> None:
+    """Schema 2 always has every section; schema 1 only had the ones in use."""
+    for section, empty in empty_state().items():
+        state.setdefault(section, empty)
+
+
+UPGRADES = {1: _from_1}  # {schema: what brings a file of that schema to the next one}
+
+
+def renames() -> dict[str, str]:
+    """{old lesson id: new one}, from `was` in curriculum.toml. An old id that is still a lesson of its own hasn't moved yet."""
+    courses = tomllib.loads(CURRICULUM.read_text(encoding="utf-8"))["course"]
+    items = [i for c in courses for i in c.get("item", [])]
+    current = {i["id"] for i in items}
+    return {old: i["id"] for i in items for old in i.get("was", []) if old not in current}
+
+
+def _merge_reviews(a: dict, b: dict) -> dict:
+    """One history of two: the newest answer decides what's next, the best step stays, and the other one's XP is kept as `merged`."""
+    older, newer = sorted((a, b), key=lambda r: r["last"])
+    return newer | {"best": max(a["best"], b["best"]), "misses": a["misses"] + b["misses"],
+                    "merged": min(a["best"], b["best"]) + a.get("merged", 0) + b.get("merged", 0)}
+
+
+def rename(state: dict, new_ids: dict[str, str]) -> None:
+    """Move everything saved under an old lesson id to its new id. Safe to repeat.
+
+    An old pass is NOT a pass of the new lesson, which has more parts (a quiz, usually). It moves to "renamed": its XP stays (game.py),
+    its reviews go on, and the lesson shows as "done before" until its new parts pass too.
+    """
+    for old, new in new_ids.items():
+        if old in state["lessons"]:
+            state["renamed"].setdefault(old, state["lessons"].pop(old))
+        for qid in [q for q in state["reviews"] if q.partition("#")[0] == old]:
+            target, review = f"{new}#{qid.partition('#')[2]}", state["reviews"].pop(qid)
+            state["reviews"][target] = _merge_reviews(state["reviews"][target], review) if target in state["reviews"] else review
+        for question, layer in state["hints"].pop(old, {}).items():
+            used = state["hints"].setdefault(new, {})
+            used[question] = max(layer, used.get(question, 0))
+    for entry in state["feedback"]:
+        if entry["lesson"] in new_ids:
+            entry["was"], entry["lesson"] = entry["lesson"], new_ids[entry["lesson"]]  # the text it's about was the old one
+    for signoff in state["signoffs"]:
+        signoff["for"] = new_ids.get(signoff["for"], signoff["for"])
+    for lab in state["labs"]:
+        for old in lab["answers"].keys() & new_ids.keys():
+            (right, total), (r, t) = lab["answers"].pop(old), lab["answers"].get(new_ids[old], (0, 0))
+            lab["answers"][new_ids[old]] = [right + r, total + t]
+
+
+def done_before(state: dict) -> dict[str, list[str]]:
+    """{lesson: its old ids that passed}, for lessons whose new version hasn't passed yet."""
+    found: dict[str, list[str]] = {}
+    for old, new in renames().items():
+        if old in state["renamed"] and new not in state["lessons"]:
+            found.setdefault(new, []).append(old)
+    return found
 
 
 def load(path: Path) -> dict:
@@ -60,7 +128,10 @@ def load(path: Path) -> dict:
         state = json.loads(path.read_text(encoding="utf-8"))
         if state["schema"] > SCHEMA:
             raise StateError(f"{path} was written by a newer version of the course. Get the latest updates (guide/GETTING-UPDATES.md).")
-        for lesson in state["lessons"].values():
+        while state["schema"] < SCHEMA:
+            UPGRADES[state["schema"]](state)
+            state["schema"] += 1
+        for lesson in [*state["lessons"].values(), *state["renamed"].values()]:
             date.fromisoformat(lesson["passed"])
         for review in state["reviews"].values():
             date.fromisoformat(review["due"]), date.fromisoformat(review["last"])
@@ -68,6 +139,11 @@ def load(path: Path) -> dict:
                 raise ValueError("bad review")
             if review["misses"] < 0 or review["result"] not in RESULTS:
                 raise ValueError("bad review")
+        for entry in [*state["labs"], *state["signoffs"]]:
+            date.fromisoformat(entry["date"])
+        if any(not isinstance(level, int) for s in state["signoffs"] for level in s["levels"].values()):
+            raise ValueError("bad sign-off")
+        rename(state, renames())
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as err:
         raise StateError(f"{path} can't be read ({err}). Show it to your mentor, or rename it to start fresh.") from err
     return state
@@ -76,6 +152,12 @@ def load(path: Path) -> dict:
 def save(path: Path, state: dict) -> None:
     """Write a temporary file first, then swap it in: a crash halfway can't destroy the old one."""
     path.parent.mkdir(exist_ok=True)
+    try:
+        old = json.loads(path.read_text(encoding="utf-8"))["schema"]
+        if old < state["schema"]:
+            shutil.copy(path, path.with_name(f"state-schema{old}.json"))
+    except (OSError, ValueError, KeyError, TypeError):
+        pass  # there's no older file to keep
     temp = path.with_suffix(".tmp")
     temp.write_text(json.dumps(state, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     os.replace(temp, path)
@@ -150,16 +232,21 @@ def due_questions(questions: list[Question], dependents: dict[str, int], state: 
     """Due today or earlier, most urgent first: how late (compared with its interval), then misses and how much builds on it."""
     ranked = []
     for q in questions:
-        lesson = state["lessons"].get(q.source)
-        if lesson is None:
+        lesson, review = state["lessons"].get(q.source), state["reviews"].get(q.id)
+        if lesson is None and review is None:  # (a review without a passed lesson: that lesson was renamed, and its history goes on)
             continue
-        review = state["reviews"].get(q.id)
         due = date.fromisoformat(review["due"] if review else lesson["passed"])
         if due <= today:
             late = (today - due).days / max(1, STEPS[review["step"]] if review else 0)
             misses = review["misses"] if review else 0
             ranked.append((-(late + misses + dependents.get(q.source, 0) / 10), len(ranked), q))
     return [q for _, _, q in sorted(ranked, key=lambda r: r[:2])]
+
+
+def stage(review: dict | None) -> str:
+    """How hard the next question is: "recall", then "explain" (with an example of your own), then "quiz" (a quiz question about the lesson)."""
+    step = review["step"] if review else 0
+    return "quiz" if step >= QUIZ_FROM else "explain" if step >= EXPLAIN_FROM else "recall"
 
 
 def left_today(state: dict, today: date) -> int:
@@ -179,5 +266,7 @@ def answer(state: dict, question_id: str, result: str, today: date) -> dict:
         step = max(1, old["step"] - 1)
     review = {"step": step, "best": max(step, old["best"]) if result == "correct" else old["best"], "due": (today + timedelta(days=STEPS[step])).isoformat(), "last": today.isoformat(),
               "result": result, "misses": old["misses"] + (result == "wrong")}
+    if old.get("merged"):
+        review["merged"] = old["merged"]
     state["reviews"][question_id] = review
     return review

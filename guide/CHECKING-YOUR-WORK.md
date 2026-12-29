@@ -135,6 +135,7 @@ Your skill tree (+- is an optional branch):
 You are here: 0d  Processes   (courses/course0-computerFoundations/README.md)
   usually takes 20-30 min. Check it with:  py check.py 0d
 Next mentor checkpoint: at the end of course1 (After terminal foundations)
+  To prepare for it:  py review.py --checkpoint terminal
 ```
 
 It tells you which lesson is next, how long it usually takes, and when to meet your mentor. On GitHub it's in the run's **Summary** too.
@@ -154,6 +155,9 @@ Beginner  120 XP  ######..............  280 XP to Apprentice
 * **Badges** mark milestones, like your first script. The grader shows the next one to aim for; [achievements.toml](../achievements.toml) lists them all.
 * There are no streaks and no points for speed. Taking a break costs nothing, and you never lose XP or a badge.
   Doing the same lesson again gives nothing extra, so there's no reason to.
+* Sometimes a lesson gets a new name and new parts. Your XP and reviews stay. It's shown as "done before", and it's open again until you've done the new parts.
+
+**Side quests** are small extras, like trying one lesson of an optional track. You see one suggestion a week, for example after your daily review. They give no XP and have no deadline: skip them if you like.
 
 ## Your daily review (5 minutes)
 
@@ -179,10 +183,46 @@ flowchart LR
 In words: it asks up to 7 questions. Answer from memory, look at the course's answer, and say honestly whether you had it.
 What you remember comes back after longer and longer gaps; what you forgot comes back tomorrow. Type `h` for a hint or `q` to stop.
 
+* **The questions grow with you.** At first you only have to remember. After a few weeks you explain it to an imaginary colleague, with your own example. After a month or more you get a quiz question about the same lesson.
 * It isn't graded, and nobody else sees it. A wrong answer just means that question needs another visit.
 * Missed a day, or a month? Nothing is lost, and you still get at most 7 questions a day.
-* `py review.py --status` shows what's due and which lessons are worth rereading.
+* `py review.py --status` shows what's due, which lessons are worth rereading, and how far you've come with each idea (below).
 * Your history is only on this PC, in the hidden folder `.milo`. To keep a copy somewhere else: `py review.py --backup D:\my-review.json`.
+
+## Once a week: a mixed lab (10 minutes)
+
+In a lesson, you know what the questions are about. In real work, you don't. So once you've finished a course, try this now and then:
+
+```powershell
+py review.py --mixed
+```
+
+It asks about 10 questions from all the courses you've finished, mixed up. Type the letter of your answer, `?` if you don't know, or `q` to stop.
+At the end you see a result for each course, and which lessons are worth rereading. It isn't graded and changes nothing in your XP. You can do it again whenever you like: you get other questions first.
+
+## Before you meet your mentor
+
+After some courses there's a **checkpoint**: you and your mentor look at how it's going. Prepare for it with questions from every course up to there:
+
+```powershell
+py review.py --checkpoint             # the names of the checkpoints
+py review.py --checkpoint terminal    # the review for one of them
+```
+
+Show the result to your mentor. It's no exam: it helps you both to see what to talk about. Your mentor then asks you to explain a few things, and saves a **sign-off** on your PC with `py mentor.py`.
+
+## How far have you come?
+
+`py review.py --status` lists the big ideas of the course by level. So does your [answers page](#your-answers-as-a-web-page), when you make it on your PC.
+
+```mermaid
+flowchart LR
+    A["Recognition<br>you passed the<br>lesson's quiz"] --> B["Recall<br>you remembered it<br>on a later day"] --> C["Application<br>you used it again in<br>another lesson, without a hint"] --> D["Transfer<br>you used it in a project<br>or assessment, and your<br>mentor signed it off"]
+```
+
+In words: first you recognize an idea in a quiz. Then you remember it days later. Then you use it in another lesson without a hint. In the end you use it on a new problem, and your mentor agrees.
+
+It's an estimate, to show you where you are. Nobody expects every idea at the last level, and you can skip a level: using an idea counts, even if you haven't reviewed it yet.
 
 ## Tell us how the lesson went (1 minute)
 
