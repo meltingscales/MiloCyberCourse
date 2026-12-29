@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 336" width="480" height="336" font-family="Segoe UI, Arial, sans-serif">
+  <title>The second level of Crates: a room with a wall in the middle, two crates, two goals and the player</title>
+  <rect width="480" height="336" fill="#14202b"/>
+  <rect x="0" y="0" width="480" height="336" fill="#2b3d4d" stroke="none"/>
+  <rect x="192" y="0" width="48" height="48" fill="#5b6f80" stroke="#2b3d4d"/>
+  <rect x="192" y="288" width="48" height="48" fill="#5b6f80" stroke="#2b3d4d"/>
+  <rect x="432" y="96" width="48" height="48" fill="#5b6f80" stroke="#2b3d4d"/>
+  <rect x="384" y="0" width="48" height="48" fill="#5b6f80" stroke="#2b3d4d"/>
+  <rect x="432" y="240" width="48" height="48" fill="#5b6f80" stroke="#2b3d4d"/>
+  <rect x="0" y="96" width="48" height="48" fill="#5b6f80" stroke="#2b3d4d"/>
+  <rect x="0" y="240" width="48" height="48" fill="#5b6f80" stroke="#2b3d4d"/>
+  <rect x="384" y="288" width="48" height="48" fill="#5b6f80" stroke="#2b3d4d"/>
+  <rect x="48" y="0" width="48" height="48" fill="#5b6f80" stroke="#2b3d4d"/>
+  <rect x="48" y="288" width="48" height="48" fill="#5b6f80" stroke="#2b3d4d"/>
+  <rect x="192" y="96" width="48" height="48" fill="#5b6f80" stroke="#2b3d4d"/>
+  <rect x="144" y="0" width="48" height="48" fill="#5b6f80" stroke="#2b3d4d"/>
+  <rect x="192" y="240" width="48" height="48" fill="#5b6f80" stroke="#2b3d4d"/>
+  <rect x="240" y="0" width="48" height="48" fill="#5b6f80" stroke="#2b3d4d"/>
+  <rect x="240" y="288" width="48" height="48" fill="#5b6f80" stroke="#2b3d4d"/>
+  <rect x="144" y="288" width="48" height="48" fill="#5b6f80" stroke="#2b3d4d"/>
+  <rect x="432" y="48" width="48" height="48" fill="#5b6f80" stroke="#2b3d4d"/>
+  <rect x="432" y="192" width="48" height="48" fill="#5b6f80" stroke="#2b3d4d"/>
+  <rect x="0" y="48" width="48" height="48" fill="#5b6f80" stroke="#2b3d4d"/>
+  <rect x="0" y="192" width="48" height="48" fill="#5b6f80" stroke="#2b3d4d"/>
+  <rect x="336" y="0" width="48" height="48" fill="#5b6f80" stroke="#2b3d4d"/>
+  <rect x="336" y="288" width="48" height="48" fill="#5b6f80" stroke="#2b3d4d"/>
+  <rect x="192" y="48" width="48" height="48" fill="#5b6f80" stroke="#2b3d4d"/>
+  <rect x="192" y="192" width="48" height="48" fill="#5b6f80" stroke="#2b3d4d"/>
+  <rect x="432" y="0" width="48" height="48" fill="#5b6f80" stroke="#2b3d4d"/>
+  <rect x="432" y="144" width="48" height="48" fill="#5b6f80" stroke="#2b3d4d"/>
+  <rect x="0" y="0" width="48" height="48" fill="#5b6f80" stroke="#2b3d4d"/>
+  <rect x="432" y="288" width="48" height="48" fill="#5b6f80" stroke="#2b3d4d"/>
+  <rect x="0" y="144" width="48" height="48" fill="#5b6f80" stroke="#2b3d4d"/>
+  <rect x="96" y="0" width="48" height="48" fill="#5b6f80" stroke="#2b3d4d"/>
+  <rect x="0" y="288" width="48" height="48" fill="#5b6f80" stroke="#2b3d4d"/>
+  <rect x="96" y="288" width="48" height="48" fill="#5b6f80" stroke="#2b3d4d"/>
+  <rect x="288" y="0" width="48" height="48" fill="#5b6f80" stroke="#2b3d4d"/>
+  <rect x="288" y="288" width="48" height="48" fill="#5b6f80" stroke="#2b3d4d"/>
+  <circle cx="360" cy="120" r="9" fill="#f2c14e" stroke="none"/>
+  <circle cx="360" cy="168" r="9" fill="#f2c14e" stroke="none"/>
+  <rect x="101" y="101" width="38" height="38" fill="#b9803f" stroke="#14202b"/>
+  <line x1="109" y1="109" x2="131" y2="131" stroke="#14202b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="109" y1="131" x2="131" y2="109" stroke="#14202b" stroke-width="2" stroke-linecap="round"/>
+  <rect x="341" y="149" width="38" height="38" fill="#58b368" stroke="#14202b"/>
+  <line x1="349" y1="157" x2="371" y2="179" stroke="#14202b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="349" y1="179" x2="371" y2="157" stroke="#14202b" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="312" cy="216" r="17" fill="#6bb7e0" stroke="none"/>
+  <circle cx="306" cy="212" r="3" fill="#14202b" stroke="none"/>
+  <circle cx="318" cy="212" r="3" fill="#14202b" stroke="none"/>
+</svg>

@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 520" width="860" height="520" font-family="Segoe UI, Arial, sans-serif">
+  <title>A tree of boards. X can play three squares. After each one, O answers. The values go back up: minus 1, 0 and 1, and X takes the 1</title>
+  <defs><marker id="blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#33506b"/></marker><marker id="red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker><marker id="green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2e7d4f"/></marker></defs>
+  <rect width="860" height="520" fill="#ffffff"/>
+  <text x="20" y="50" text-anchor="start" fill="#b3400e" font-size="15" font-weight="bold">X&#x27;s turn:</text>
+  <text x="20" y="70" text-anchor="start" fill="#b3400e" font-size="15">take the best</text>
+  <rect x="385" y="24" width="28" height="28" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="399" y="44.16" text-anchor="middle" fill="#b3400e" font-size="19.599999999999998" font-weight="bold">X</text>
+  <rect x="413" y="24" width="28" height="28" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="427" y="44.16" text-anchor="middle" fill="#33506b" font-size="19.599999999999998" font-weight="bold">O</text>
+  <rect x="441" y="24" width="28" height="28" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="455" y="44.16" text-anchor="middle" fill="#b3400e" font-size="19.599999999999998" font-weight="bold">X</text>
+  <rect x="385" y="52" width="28" height="28" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="399" y="72.16" text-anchor="middle" fill="#33506b" font-size="19.599999999999998" font-weight="bold">O</text>
+  <rect x="413" y="52" width="28" height="28" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="427" y="72.16" text-anchor="middle" fill="#33506b" font-size="19.599999999999998" font-weight="bold">O</text>
+  <rect x="441" y="52" width="28" height="28" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="455" y="72.16" text-anchor="middle" fill="#b3400e" font-size="19.599999999999998" font-weight="bold">X</text>
+  <rect x="385" y="80" width="28" height="28" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <rect x="413" y="80" width="28" height="28" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <rect x="441" y="80" width="28" height="28" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="500" y="60" text-anchor="start" fill="#b3400e" font-size="15">best of -1, 0 and 1</text>
+  <text x="500" y="84" text-anchor="start" fill="#b3400e" font-size="19" font-weight="bold">value 1</text>
+  <text x="20" y="210" text-anchor="start" fill="#33506b" font-size="15" font-weight="bold">O&#x27;s turn:</text>
+  <text x="20" y="230" text-anchor="start" fill="#33506b" font-size="15">take the worst</text>
+  <text x="20" y="250" text-anchor="start" fill="#33506b" font-size="15">one for X</text>
+  <path d="M427 112 L232 176" stroke="#5a6975" stroke-width="1.5" fill="none"/>
+  <rect x="190" y="180" width="28" height="28" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="204" y="200.16" text-anchor="middle" fill="#b3400e" font-size="19.599999999999998" font-weight="bold">X</text>
+  <rect x="218" y="180" width="28" height="28" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="232" y="200.16" text-anchor="middle" fill="#33506b" font-size="19.599999999999998" font-weight="bold">O</text>
+  <rect x="246" y="180" width="28" height="28" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="260" y="200.16" text-anchor="middle" fill="#b3400e" font-size="19.599999999999998" font-weight="bold">X</text>
+  <rect x="190" y="208" width="28" height="28" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="204" y="228.16" text-anchor="middle" fill="#33506b" font-size="19.599999999999998" font-weight="bold">O</text>
+  <rect x="218" y="208" width="28" height="28" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="232" y="228.16" text-anchor="middle" fill="#33506b" font-size="19.599999999999998" font-weight="bold">O</text>
+  <rect x="246" y="208" width="28" height="28" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="260" y="228.16" text-anchor="middle" fill="#b3400e" font-size="19.599999999999998" font-weight="bold">X</text>
+  <rect x="190" y="236" width="28" height="28" rx="0" fill="#fdf3d0" stroke="#5a6975" stroke-width="1"/>
+  <text x="204" y="256.16" text-anchor="middle" fill="#b3400e" font-size="19.599999999999998" font-weight="bold">X</text>
+  <rect x="218" y="236" width="28" height="28" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <rect x="246" y="236" width="28" height="28" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="232" y="284" text-anchor="middle" fill="#5a6975" font-size="15">worst of -1 and 0</text>
+  <text x="232" y="306" text-anchor="middle" fill="#b3400e" font-size="19" font-weight="bold">value -1</text>
+  <path d="M427 112 L502 176" stroke="#5a6975" stroke-width="1.5" fill="none"/>
+  <rect x="460" y="180" width="28" height="28" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="474" y="200.16" text-anchor="middle" fill="#b3400e" font-size="19.599999999999998" font-weight="bold">X</text>
+  <rect x="488" y="180" width="28" height="28" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="502" y="200.16" text-anchor="middle" fill="#33506b" font-size="19.599999999999998" font-weight="bold">O</text>
+  <rect x="516" y="180" width="28" height="28" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="530" y="200.16" text-anchor="middle" fill="#b3400e" font-size="19.599999999999998" font-weight="bold">X</text>
+  <rect x="460" y="208" width="28" height="28" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="474" y="228.16" text-anchor="middle" fill="#33506b" font-size="19.599999999999998" font-weight="bold">O</text>
+  <rect x="488" y="208" width="28" height="28" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="502" y="228.16" text-anchor="middle" fill="#33506b" font-size="19.599999999999998" font-weight="bold">O</text>
+  <rect x="516" y="208" width="28" height="28" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="530" y="228.16" text-anchor="middle" fill="#b3400e" font-size="19.599999999999998" font-weight="bold">X</text>
+  <rect x="460" y="236" width="28" height="28" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <rect x="488" y="236" width="28" height="28" rx="0" fill="#fdf3d0" stroke="#5a6975" stroke-width="1"/>
+  <text x="502" y="256.16" text-anchor="middle" fill="#b3400e" font-size="19.599999999999998" font-weight="bold">X</text>
+  <rect x="516" y="236" width="28" height="28" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="502" y="284" text-anchor="middle" fill="#5a6975" font-size="15">worst of 1 and 0</text>
+  <text x="502" y="306" text-anchor="middle" fill="#16232f" font-size="19" font-weight="bold">value 0</text>
+  <path d="M427 112 L777 176" stroke="#5a6975" stroke-width="1.5" fill="none"/>
+  <rect x="735" y="180" width="28" height="28" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="749" y="200.16" text-anchor="middle" fill="#b3400e" font-size="19.599999999999998" font-weight="bold">X</text>
+  <rect x="763" y="180" width="28" height="28" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="777" y="200.16" text-anchor="middle" fill="#33506b" font-size="19.599999999999998" font-weight="bold">O</text>
+  <rect x="791" y="180" width="28" height="28" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="805" y="200.16" text-anchor="middle" fill="#b3400e" font-size="19.599999999999998" font-weight="bold">X</text>
+  <rect x="735" y="208" width="28" height="28" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="749" y="228.16" text-anchor="middle" fill="#33506b" font-size="19.599999999999998" font-weight="bold">O</text>
+  <rect x="763" y="208" width="28" height="28" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="777" y="228.16" text-anchor="middle" fill="#33506b" font-size="19.599999999999998" font-weight="bold">O</text>
+  <rect x="791" y="208" width="28" height="28" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="805" y="228.16" text-anchor="middle" fill="#b3400e" font-size="19.599999999999998" font-weight="bold">X</text>
+  <rect x="735" y="236" width="28" height="28" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <rect x="763" y="236" width="28" height="28" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <rect x="791" y="236" width="28" height="28" rx="0" fill="#fdf3d0" stroke="#5a6975" stroke-width="1"/>
+  <text x="805" y="256.16" text-anchor="middle" fill="#b3400e" font-size="19.599999999999998" font-weight="bold">X</text>
+  <text x="777" y="284" text-anchor="middle" fill="#5a6975" font-size="15">X has won</text>
+  <text x="777" y="306" text-anchor="middle" fill="#2e7d4f" font-size="19" font-weight="bold">value 1</text>
+  <path d="M232 314 L166 366" stroke="#5a6975" stroke-width="1.5" fill="none"/>
+  <rect x="130" y="370" width="24" height="24" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="142" y="387.28" text-anchor="middle" fill="#b3400e" font-size="16.799999999999997" font-weight="bold">X</text>
+  <rect x="154" y="370" width="24" height="24" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="166" y="387.28" text-anchor="middle" fill="#33506b" font-size="16.799999999999997" font-weight="bold">O</text>
+  <rect x="178" y="370" width="24" height="24" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="190" y="387.28" text-anchor="middle" fill="#b3400e" font-size="16.799999999999997" font-weight="bold">X</text>
+  <rect x="130" y="394" width="24" height="24" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="142" y="411.28" text-anchor="middle" fill="#33506b" font-size="16.799999999999997" font-weight="bold">O</text>
+  <rect x="154" y="394" width="24" height="24" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="166" y="411.28" text-anchor="middle" fill="#33506b" font-size="16.799999999999997" font-weight="bold">O</text>
+  <rect x="178" y="394" width="24" height="24" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="190" y="411.28" text-anchor="middle" fill="#b3400e" font-size="16.799999999999997" font-weight="bold">X</text>
+  <rect x="130" y="418" width="24" height="24" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="142" y="435.28" text-anchor="middle" fill="#b3400e" font-size="16.799999999999997" font-weight="bold">X</text>
+  <rect x="154" y="418" width="24" height="24" rx="0" fill="#fdf3d0" stroke="#5a6975" stroke-width="1"/>
+  <text x="166" y="435.28" text-anchor="middle" fill="#33506b" font-size="16.799999999999997" font-weight="bold">O</text>
+  <rect x="178" y="418" width="24" height="24" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="166" y="464" text-anchor="middle" fill="#5a6975" font-size="14">O has won</text>
+  <text x="166" y="484" text-anchor="middle" fill="#b3400e" font-size="17" font-weight="bold">value -1</text>
+  <path d="M232 314 L306 366" stroke="#5a6975" stroke-width="1.5" fill="none"/>
+  <rect x="270" y="370" width="24" height="24" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="282" y="387.28" text-anchor="middle" fill="#b3400e" font-size="16.799999999999997" font-weight="bold">X</text>
+  <rect x="294" y="370" width="24" height="24" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="306" y="387.28" text-anchor="middle" fill="#33506b" font-size="16.799999999999997" font-weight="bold">O</text>
+  <rect x="318" y="370" width="24" height="24" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="330" y="387.28" text-anchor="middle" fill="#b3400e" font-size="16.799999999999997" font-weight="bold">X</text>
+  <rect x="270" y="394" width="24" height="24" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="282" y="411.28" text-anchor="middle" fill="#33506b" font-size="16.799999999999997" font-weight="bold">O</text>
+  <rect x="294" y="394" width="24" height="24" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="306" y="411.28" text-anchor="middle" fill="#33506b" font-size="16.799999999999997" font-weight="bold">O</text>
+  <rect x="318" y="394" width="24" height="24" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="330" y="411.28" text-anchor="middle" fill="#b3400e" font-size="16.799999999999997" font-weight="bold">X</text>
+  <rect x="270" y="418" width="24" height="24" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="282" y="435.28" text-anchor="middle" fill="#b3400e" font-size="16.799999999999997" font-weight="bold">X</text>
+  <rect x="294" y="418" width="24" height="24" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <rect x="318" y="418" width="24" height="24" rx="0" fill="#fdf3d0" stroke="#5a6975" stroke-width="1"/>
+  <text x="330" y="435.28" text-anchor="middle" fill="#33506b" font-size="16.799999999999997" font-weight="bold">O</text>
+  <text x="306" y="464" text-anchor="middle" fill="#5a6975" font-size="14">in the end: draw</text>
+  <text x="306" y="484" text-anchor="middle" fill="#16232f" font-size="17" font-weight="bold">value 0</text>
+  <path d="M502 314 L446 366" stroke="#5a6975" stroke-width="1.5" fill="none"/>
+  <rect x="410" y="370" width="24" height="24" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="422" y="387.28" text-anchor="middle" fill="#b3400e" font-size="16.799999999999997" font-weight="bold">X</text>
+  <rect x="434" y="370" width="24" height="24" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="446" y="387.28" text-anchor="middle" fill="#33506b" font-size="16.799999999999997" font-weight="bold">O</text>
+  <rect x="458" y="370" width="24" height="24" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="470" y="387.28" text-anchor="middle" fill="#b3400e" font-size="16.799999999999997" font-weight="bold">X</text>
+  <rect x="410" y="394" width="24" height="24" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="422" y="411.28" text-anchor="middle" fill="#33506b" font-size="16.799999999999997" font-weight="bold">O</text>
+  <rect x="434" y="394" width="24" height="24" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="446" y="411.28" text-anchor="middle" fill="#33506b" font-size="16.799999999999997" font-weight="bold">O</text>
+  <rect x="458" y="394" width="24" height="24" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="470" y="411.28" text-anchor="middle" fill="#b3400e" font-size="16.799999999999997" font-weight="bold">X</text>
+  <rect x="410" y="418" width="24" height="24" rx="0" fill="#fdf3d0" stroke="#5a6975" stroke-width="1"/>
+  <text x="422" y="435.28" text-anchor="middle" fill="#33506b" font-size="16.799999999999997" font-weight="bold">O</text>
+  <rect x="434" y="418" width="24" height="24" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="446" y="435.28" text-anchor="middle" fill="#b3400e" font-size="16.799999999999997" font-weight="bold">X</text>
+  <rect x="458" y="418" width="24" height="24" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="446" y="464" text-anchor="middle" fill="#5a6975" font-size="14">in the end: X wins</text>
+  <text x="446" y="484" text-anchor="middle" fill="#2e7d4f" font-size="17" font-weight="bold">value 1</text>
+  <path d="M502 314 L596 366" stroke="#5a6975" stroke-width="1.5" fill="none"/>
+  <rect x="560" y="370" width="24" height="24" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="572" y="387.28" text-anchor="middle" fill="#b3400e" font-size="16.799999999999997" font-weight="bold">X</text>
+  <rect x="584" y="370" width="24" height="24" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="596" y="387.28" text-anchor="middle" fill="#33506b" font-size="16.799999999999997" font-weight="bold">O</text>
+  <rect x="608" y="370" width="24" height="24" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="620" y="387.28" text-anchor="middle" fill="#b3400e" font-size="16.799999999999997" font-weight="bold">X</text>
+  <rect x="560" y="394" width="24" height="24" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="572" y="411.28" text-anchor="middle" fill="#33506b" font-size="16.799999999999997" font-weight="bold">O</text>
+  <rect x="584" y="394" width="24" height="24" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="596" y="411.28" text-anchor="middle" fill="#33506b" font-size="16.799999999999997" font-weight="bold">O</text>
+  <rect x="608" y="394" width="24" height="24" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="620" y="411.28" text-anchor="middle" fill="#b3400e" font-size="16.799999999999997" font-weight="bold">X</text>
+  <rect x="560" y="418" width="24" height="24" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <rect x="584" y="418" width="24" height="24" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="596" y="435.28" text-anchor="middle" fill="#b3400e" font-size="16.799999999999997" font-weight="bold">X</text>
+  <rect x="608" y="418" width="24" height="24" rx="0" fill="#fdf3d0" stroke="#5a6975" stroke-width="1"/>
+  <text x="620" y="435.28" text-anchor="middle" fill="#33506b" font-size="16.799999999999997" font-weight="bold">O</text>
+  <text x="596" y="464" text-anchor="middle" fill="#5a6975" font-size="14">in the end: draw</text>
+  <text x="596" y="484" text-anchor="middle" fill="#16232f" font-size="17" font-weight="bold">value 0</text>
+  <text x="430" y="510" text-anchor="middle" fill="#5a6975" font-size="15">The new mark is yellow. The values travel from the bottom to the top.</text>
+</svg>

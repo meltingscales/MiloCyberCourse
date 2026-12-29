@@ -194,12 +194,17 @@ A language model that runs on your own computer. Would open after course8.
 
 - ollama/localAI
 
-### 🚧 trackL-gamesAndGraphics
+### ✅ [trackL-gamesAndGraphics](trackL-gamesAndGraphics/README.md) (opens after course5)
 
-What a game does sixty times a second. Would open after course5.
+Write the few functions that make a game a game, and then play it.
 
-- Basic game rendering code: texture mapping to triangles on a cube
-- Basic DOOM engine: small parts that render or control movement
+- ✅ L1 [Tic-tac-toe: who has won?](trackL-gamesAndGraphics/L1_tic_tac_toe/README.md): the rules of a game as five small functions
+- ✅ L2 [An opponent that never loses](trackL-gamesAndGraphics/L2_never_loses/README.md): a function that calls itself, and looks ahead to the end
+- ✅ L3 [Crates: movement, walls and undo](trackL-gamesAndGraphics/L3_crates/README.md): push crates, and take steps back
+- ✅ L4 [Mines: neighbors, edges, and an area that opens](trackL-gamesAndGraphics/L4_mines/README.md): one click opens a whole area
+- ✅ L5 [Falling blocks: turn, fit, and clear the row](trackL-gamesAndGraphics/L5_falling_blocks/README.md): tables, and a quarter turn
+- ✅ L6 [Bricks: speed, bouncing, and angles](trackL-gamesAndGraphics/L6_bricks/README.md): speed times time, and what sine and cosine are good for
+- ✅ L7 [Life: four rules that make machines](trackL-gamesAndGraphics/L7_life/README.md): patterns that blink, walk, and build others
 
 ### Ideas without a track of their own
 

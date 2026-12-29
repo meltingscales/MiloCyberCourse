@@ -1,0 +1,30 @@
+# L2: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py L2
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What does this print?
+#       def f(n):
+#           if n == 0:
+#               return 0
+#           return n + f(n - 1)
+#       
+#       print(f(4))
+q1: FILLMEIN
+
+# q2. It's MY turn. My three moves lead to boards that are worth -1, 0 and -1 for me. What's this board worth?
+q2: FILLMEIN
+
+# q3. It's the OTHER one's turn. Their moves lead to boards that are worth 1, 0 and 1 for me. What's this board worth for me?
+q3: FILLMEIN
+
+# q4. A function calls itself, but has no case where it stops. What happens?
+#    a) Python gives a RecursionError   b) it gives back None   c) Python doesn't allow you to write it
+q4: FILLMEIN
+
+# q5. You try a move on the board, to look what happens. What must you do before you give back the answer?
+#    a) nothing   b) take the mark away again   c) change the player
+q5: FILLMEIN
+
+# q6. Why doesn't a chess program do the same, until the end of the game?
+#    a) chess has no winner   b) there are far too many possible games   c) chess programs don't use recursion
+q6: FILLMEIN

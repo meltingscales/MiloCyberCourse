@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" font-family="Segoe UI, Arial, sans-serif">
+  <title>A shape of four cells in a box of 3 by 3, before and after a quarter turn. The cell (0, 0) goes to (2, 0)</title>
+  <defs><marker id="blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#33506b"/></marker><marker id="red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker><marker id="green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2e7d4f"/></marker></defs>
+  <rect width="760" height="300" fill="#ffffff"/>
+  <rect x="70" y="50" width="64" height="64" rx="0" fill="#fdf3d0" stroke="#33506b" stroke-width="2"/>
+  <text x="102" y="88" text-anchor="middle" fill="#16232f" font-size="17" font-weight="bold">0, 0</text>
+  <rect x="134" y="50" width="64" height="64" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="198" y="50" width="64" height="64" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="70" y="114" width="64" height="64" rx="0" fill="#e3edf6" stroke="#33506b" stroke-width="2"/>
+  <text x="102" y="152" text-anchor="middle" fill="#16232f" font-size="17" font-weight="bold">0, 1</text>
+  <rect x="134" y="114" width="64" height="64" rx="0" fill="#ddf0e2" stroke="#33506b" stroke-width="2"/>
+  <text x="166" y="152" text-anchor="middle" fill="#16232f" font-size="17" font-weight="bold">1, 1</text>
+  <rect x="198" y="114" width="64" height="64" rx="0" fill="#fde8dc" stroke="#33506b" stroke-width="2"/>
+  <text x="230" y="152" text-anchor="middle" fill="#16232f" font-size="17" font-weight="bold">2, 1</text>
+  <rect x="70" y="178" width="64" height="64" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="134" y="178" width="64" height="64" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="198" y="178" width="64" height="64" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <text x="102" y="42" text-anchor="middle" fill="#5a6975" font-size="14">0</text>
+  <text x="56" y="88" text-anchor="middle" fill="#5a6975" font-size="14">0</text>
+  <text x="166" y="42" text-anchor="middle" fill="#5a6975" font-size="14">1</text>
+  <text x="56" y="152" text-anchor="middle" fill="#5a6975" font-size="14">1</text>
+  <text x="230" y="42" text-anchor="middle" fill="#5a6975" font-size="14">2</text>
+  <text x="56" y="216" text-anchor="middle" fill="#5a6975" font-size="14">2</text>
+  <text x="166" y="272" text-anchor="middle" fill="#16232f" font-size="16">before</text>
+  <rect x="450" y="50" width="64" height="64" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="514" y="50" width="64" height="64" rx="0" fill="#e3edf6" stroke="#33506b" stroke-width="2"/>
+  <text x="546" y="88" text-anchor="middle" fill="#16232f" font-size="17" font-weight="bold">1, 0</text>
+  <rect x="578" y="50" width="64" height="64" rx="0" fill="#fdf3d0" stroke="#33506b" stroke-width="2"/>
+  <text x="610" y="88" text-anchor="middle" fill="#16232f" font-size="17" font-weight="bold">2, 0</text>
+  <rect x="450" y="114" width="64" height="64" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="514" y="114" width="64" height="64" rx="0" fill="#ddf0e2" stroke="#33506b" stroke-width="2"/>
+  <text x="546" y="152" text-anchor="middle" fill="#16232f" font-size="17" font-weight="bold">1, 1</text>
+  <rect x="578" y="114" width="64" height="64" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="450" y="178" width="64" height="64" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="514" y="178" width="64" height="64" rx="0" fill="#fde8dc" stroke="#33506b" stroke-width="2"/>
+  <text x="546" y="216" text-anchor="middle" fill="#16232f" font-size="17" font-weight="bold">1, 2</text>
+  <rect x="578" y="178" width="64" height="64" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <text x="482" y="42" text-anchor="middle" fill="#5a6975" font-size="14">0</text>
+  <text x="436" y="88" text-anchor="middle" fill="#5a6975" font-size="14">0</text>
+  <text x="546" y="42" text-anchor="middle" fill="#5a6975" font-size="14">1</text>
+  <text x="436" y="152" text-anchor="middle" fill="#5a6975" font-size="14">1</text>
+  <text x="610" y="42" text-anchor="middle" fill="#5a6975" font-size="14">2</text>
+  <text x="436" y="216" text-anchor="middle" fill="#5a6975" font-size="14">2</text>
+  <text x="546" y="272" text-anchor="middle" fill="#16232f" font-size="16">after turn(cells, 3)</text>
+  <path d="M290 146 L415 146" stroke="#33506b" stroke-width="3" fill="none" marker-end="url(#blue)"/>
+  <text x="352" y="130" text-anchor="middle" fill="#16232f" font-size="14">(x, y) becomes</text>
+  <text x="352" y="172" text-anchor="middle" fill="#16232f" font-size="16" font-weight="bold">(2 - y, x)</text>
+</svg>

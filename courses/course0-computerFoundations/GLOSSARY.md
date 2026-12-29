@@ -1839,6 +1839,63 @@ A way of hashing that needs time and memory on purpose. It's used to store passw
 
 *Example:* scrypt, bcrypt and Argon2.  *See also:* [hash](#hash), [salt](#salt), [brute-force attack](#brute-force-attack).  *Lesson:* [D9](../trackD-webSecurity/D9_secrets_and_errors/README.md).
 
+## Games
+
+### game state
+All the values that say how a game stands right now. If you save them, you can go on later at exactly the same point.
+
+*Example:* in tic-tac-toe, the nine squares, and whose turn it is.  *See also:* [variable](#variable), [snapshot](#snapshot).  *Lesson:* [L1](../trackL-gamesAndGraphics/L1_tic_tac_toe/README.md).
+
+### minimax
+A way for a program to choose its move: it tries all moves up to the end of the game. In its own turn it takes the best result, and in the other player's turn it expects the worst.
+
+*Example:* a tic-tac-toe program that never loses.  *See also:* [recursion](#recursion).  *Lesson:* [L2](../trackL-gamesAndGraphics/L2_never_loses/README.md).
+
+### collision (games)
+Two things in a game want to be in the same place. The program has to notice it, and decide what happens. (For hashes, the word means [something else](#collision).)
+
+*Example:* the player walks against a wall, or the ball hits a brick.  *See also:* [game state](#game-state).  *Lesson:* [L3](../trackL-gamesAndGraphics/L3_crates/README.md), [L6](../trackL-gamesAndGraphics/L6_bricks/README.md).
+
+### snapshot
+A copy of everything, as it is at one moment. Whatever happens later doesn't change it.
+
+*Example:* an undo key goes back to the snapshot before the last step.  *See also:* [backup](#backup), [game state](#game-state).  *Lesson:* [L3](../trackL-gamesAndGraphics/L3_crates/README.md).
+
+### flood fill
+A way to find everything that hangs together: start at one place, go on to its neighbors, then to theirs, until a border stops you.
+
+*Example:* the paint bucket in a drawing program.  *See also:* [loop](#loop).  *Lesson:* [L4](../trackL-gamesAndGraphics/L4_mines/README.md).
+
+### list of lists
+A list whose entries are lists. It's the simplest way to store a table: one inner list for each row.
+
+*Example:* `grid[2][5]` is the row 2, and in it the place 5.  *See also:* [list](#list), [index](#index).  *Lesson:* [L5](../trackL-gamesAndGraphics/L5_falling_blocks/README.md).
+
+### frame (games)
+One picture of a game or a film. If about 60 of them are shown in a second, it looks like movement. (In networks and in C, the word means other things.)
+
+*Example:* "60 fps" means 60 frames per second.  *See also:* [velocity](#velocity).  *Lesson:* [L6](../trackL-gamesAndGraphics/L6_bricks/README.md).
+
+### velocity
+How fast something moves, and in which direction. On a screen, it's two numbers: one for left and right, and one for up and down.
+
+*Example:* `vx = 200, vy = 0` flies to the right, 200 pixels per second.  *See also:* [frame](#frame-games), [sine and cosine](#sine-and-cosine).  *Lesson:* [L6](../trackL-gamesAndGraphics/L6_bricks/README.md).
+
+### sine and cosine
+Two functions that turn an angle into a direction. They say how much of an arrow with the length 1 goes to the side, and how much goes straight on.
+
+*Example:* at 0 degrees, nothing goes to the side (sine 0), and everything straight on (cosine 1).  *See also:* [velocity](#velocity).  *Lesson:* [L6](../trackL-gamesAndGraphics/L6_bricks/README.md).
+
+### wrap-around
+What goes out on one side comes in again on the other. In Python, `%` does it.
+
+*Example:* four hours after 22 o'clock it's 2 o'clock: `(22 + 4) % 24`.  *See also:* [cellular automaton](#cellular-automaton).  *Lesson:* [L7](../trackL-gamesAndGraphics/L7_life/README.md).
+
+### cellular automaton
+A board of cells with a rule for each cell: it looks at its neighbors, and then all cells change at the same time.
+
+*Example:* Conway's Game of Life.  *See also:* [wrap-around](#wrap-around).  *Lesson:* [L7](../trackL-gamesAndGraphics/L7_life/README.md).
+
 ## How this course works
 
 ### lesson

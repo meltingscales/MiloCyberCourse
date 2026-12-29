@@ -1,0 +1,27 @@
+# L7: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py L7
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What does this print?
+#       count = 7
+#       if count == 2 or 3:
+#           print("lives")
+#       else:
+#           print("dies")
+q1: FILLMEIN
+
+# q2. What's   (0 - 1) % 8   in Python?
+q2: FILLMEIN
+
+# q3. An empty cell has 2 living neighbors. Does it live in the next generation? (yes or no)
+q3: FILLMEIN
+
+# q4. A living cell has 3 living neighbors. Does it live in the next generation? (yes or no)
+q4: FILLMEIN
+
+# q5. Why does   next_generation   fill a new set?
+#    a) sets can't be changed   b) every cell has to count its neighbors on the old board   c) to save memory
+q5: FILLMEIN
+
+# q6. On a board with wrap-around, how many neighbors has a cell in a corner?
+q6: FILLMEIN

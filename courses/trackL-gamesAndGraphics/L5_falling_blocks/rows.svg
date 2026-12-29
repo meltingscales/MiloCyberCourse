@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" width="760" height="270" font-family="Segoe UI, Arial, sans-serif">
+  <title>Left: two places of a list lead to the same row, so a color shows up twice. Right: two rows, and the color is only in one</title>
+  <defs><marker id="blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#33506b"/></marker><marker id="red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker><marker id="green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2e7d4f"/></marker></defs>
+  <rect width="760" height="270" fill="#ffffff"/>
+  <text x="190" y="30" text-anchor="middle" fill="#b3400e" font-size="17" font-weight="bold">[row] * 2: one row, twice</text>
+  <rect x="30" y="60" width="84" height="40" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="72" y="85" text-anchor="middle" fill="#16232f" font-size="15">well[0]</text>
+  <path d="M114 80 L172 104" stroke="#33506b" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+  <rect x="30" y="130" width="84" height="40" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="72" y="155" text-anchor="middle" fill="#16232f" font-size="15">well[1]</text>
+  <path d="M114 150 L172 126" stroke="#33506b" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+  <rect x="180" y="95" width="40" height="40" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <rect x="220" y="95" width="40" height="40" rx="0" fill="#6bb7e0" stroke="#33506b" stroke-width="1.5"/>
+  <rect x="260" y="95" width="40" height="40" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <rect x="300" y="95" width="40" height="40" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="190" y="212" text-anchor="middle" fill="#16232f" font-size="15">well[0][1] = &quot;blue&quot;</text>
+  <text x="190" y="236" text-anchor="middle" fill="#b3400e" font-size="15">changes both</text>
+  <text x="570" y="30" text-anchor="middle" fill="#2e7d4f" font-size="17" font-weight="bold">two rows of their own</text>
+  <rect x="410" y="60" width="84" height="40" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="452" y="85" text-anchor="middle" fill="#16232f" font-size="15">well[0]</text>
+  <path d="M494 80 L552 80" stroke="#33506b" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+  <rect x="410" y="130" width="84" height="40" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="452" y="155" text-anchor="middle" fill="#16232f" font-size="15">well[1]</text>
+  <path d="M494 150 L552 150" stroke="#33506b" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+  <rect x="560" y="60" width="40" height="40" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <rect x="600" y="60" width="40" height="40" rx="0" fill="#6bb7e0" stroke="#33506b" stroke-width="1.5"/>
+  <rect x="640" y="60" width="40" height="40" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <rect x="680" y="60" width="40" height="40" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <rect x="560" y="130" width="40" height="40" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <rect x="600" y="130" width="40" height="40" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <rect x="640" y="130" width="40" height="40" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <rect x="680" y="130" width="40" height="40" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="570" y="212" text-anchor="middle" fill="#16232f" font-size="15">well[0][1] = &quot;blue&quot;</text>
+  <text x="570" y="236" text-anchor="middle" fill="#2e7d4f" font-size="15">changes only the first</text>
+</svg>

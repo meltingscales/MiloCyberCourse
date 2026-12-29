@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" font-family="Segoe UI, Arial, sans-serif">
+  <title>Left: an arrow with the length 1 at 40 degrees from straight up. It goes 0.64 to the right, that&#x27;s the sine, and 0.77 up, that&#x27;s the cosine. Right: the paddle with five angles</title>
+  <defs><marker id="blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#33506b"/></marker><marker id="red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker><marker id="green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2e7d4f"/></marker></defs>
+  <rect width="880" height="340" fill="#ffffff"/>
+  <path d="M70 260 L70 60" stroke="#5a6975" stroke-width="1" fill="none" stroke-dasharray="5 4"/>
+  <path d="M70 70 A190 190 0 0 1 192.1 114.5" stroke="#c4ced8" stroke-width="1.5" fill="none"/>
+  <path d="M70 200 A60 60 0 0 1 108.6 214.0" stroke="#16232f" stroke-width="1.5" fill="none"/>
+  <text x="96" y="188" text-anchor="middle" fill="#16232f" font-size="15">40°</text>
+  <path d="M70 260 L192.13 114.452" stroke="#33506b" stroke-width="3" fill="none" marker-end="url(#blue)"/>
+  <path d="M192.13 114.452 L192.13 260" stroke="#2e7d4f" stroke-width="2.5" fill="none"/>
+  <path d="M70 260 L192.13 260" stroke="#b3400e" stroke-width="2.5" fill="none"/>
+  <text x="202.13" y="192.226" text-anchor="start" fill="#2e7d4f" font-size="15">up: cos = 0.77</text>
+  <text x="151.065" y="282" text-anchor="middle" fill="#b3400e" font-size="15">to the right: sin = 0.64</text>
+  <text x="132" y="148" text-anchor="middle" fill="#33506b" font-size="15">length 1</text>
+  <text x="170" y="318" text-anchor="middle" fill="#5a6975" font-size="15">an arrow with the length 1</text>
+  <rect x="500" y="260" width="200" height="16" rx="0" fill="#33506b" stroke="none" stroke-width="1"/>
+  <path d="M500 256 L396.077 196" stroke="#2e7d4f" stroke-width="2.5" fill="none" marker-end="url(#green)"/>
+  <text x="378.756" y="185" text-anchor="middle" fill="#16232f" font-size="14">60° left</text>
+  <text x="500" y="296" text-anchor="middle" fill="#5a6975" font-size="14">-1</text>
+  <path d="M550 256 L497.5 165.067" stroke="#2e7d4f" stroke-width="2.5" fill="none" marker-end="url(#green)"/>
+  <text x="487.5" y="151.871" text-anchor="middle" fill="#16232f" font-size="14">30°</text>
+  <text x="550" y="296" text-anchor="middle" fill="#5a6975" font-size="14">-0.5</text>
+  <path d="M600 256 L600 136" stroke="#2e7d4f" stroke-width="2.5" fill="none" marker-end="url(#green)"/>
+  <text x="600" y="122" text-anchor="middle" fill="#16232f" font-size="14">0°</text>
+  <text x="600" y="296" text-anchor="middle" fill="#5a6975" font-size="14">0</text>
+  <path d="M650 256 L702.5 165.067" stroke="#2e7d4f" stroke-width="2.5" fill="none" marker-end="url(#green)"/>
+  <text x="712.5" y="151.871" text-anchor="middle" fill="#16232f" font-size="14">30°</text>
+  <text x="650" y="296" text-anchor="middle" fill="#5a6975" font-size="14">0.5</text>
+  <path d="M700 256 L803.923 196" stroke="#2e7d4f" stroke-width="2.5" fill="none" marker-end="url(#green)"/>
+  <text x="821.244" y="185" text-anchor="middle" fill="#16232f" font-size="14">60° right</text>
+  <text x="700" y="296" text-anchor="middle" fill="#5a6975" font-size="14">1</text>
+  <text x="600" y="318" text-anchor="middle" fill="#5a6975" font-size="15">the place on the paddle, from -1 to 1</text>
+</svg>

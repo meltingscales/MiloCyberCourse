@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360" font-family="Segoe UI, Arial, sans-serif">
+  <title>The board after two moves each, with a forecast in each free square: draw or you lose</title>
+  <rect width="360" height="360" fill="#14202b"/>
+  <rect x="3" y="3" width="114" height="114" fill="#223444" stroke="none"/>
+  <line x1="28" y1="28" x2="92" y2="92" stroke="#f2c14e" stroke-width="12" stroke-linecap="round"/>
+  <line x1="28" y1="92" x2="92" y2="28" stroke="#f2c14e" stroke-width="12" stroke-linecap="round"/>
+  <rect x="123" y="3" width="114" height="114" fill="#223444" stroke="none"/>
+  <line x1="148" y1="28" x2="212" y2="92" stroke="#f2c14e" stroke-width="12" stroke-linecap="round"/>
+  <line x1="148" y1="92" x2="212" y2="28" stroke="#f2c14e" stroke-width="12" stroke-linecap="round"/>
+  <rect x="243" y="3" width="114" height="114" fill="#223444" stroke="none"/>
+  <circle cx="300" cy="60" r="38" fill="#6bb7e0" stroke="none"/>
+  <circle cx="300" cy="60" r="26" fill="#223444" stroke="none"/>
+  <rect x="3" y="123" width="114" height="114" fill="#223444" stroke="none"/>
+  <rect x="123" y="123" width="114" height="114" fill="#223444" stroke="none"/>
+  <circle cx="180" cy="180" r="38" fill="#6bb7e0" stroke="none"/>
+  <circle cx="180" cy="180" r="26" fill="#223444" stroke="none"/>
+  <rect x="243" y="123" width="114" height="114" fill="#223444" stroke="none"/>
+  <rect x="3" y="243" width="114" height="114" fill="#223444" stroke="none"/>
+  <rect x="123" y="243" width="114" height="114" fill="#223444" stroke="none"/>
+  <rect x="243" y="243" width="114" height="114" fill="#223444" stroke="none"/>
+  <text x="60" y="180" font-size="18" fill="#e07a5f" text-anchor="middle" dominant-baseline="central">you lose</text>
+  <text x="300" y="180" font-size="18" fill="#e07a5f" text-anchor="middle" dominant-baseline="central">you lose</text>
+  <text x="60" y="300" font-size="18" fill="#8a99a6" text-anchor="middle" dominant-baseline="central">draw</text>
+  <text x="180" y="300" font-size="18" fill="#e07a5f" text-anchor="middle" dominant-baseline="central">you lose</text>
+  <text x="300" y="300" font-size="18" fill="#e07a5f" text-anchor="middle" dominant-baseline="central">you lose</text>
+</svg>

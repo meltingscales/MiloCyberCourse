@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 240" width="760" height="240" font-family="Segoe UI, Arial, sans-serif">
+  <title>Four small boards. A cell with 1 neighbor dies, with 2 it lives on, with 4 it dies, and an empty cell with 3 comes to life</title>
+  <defs><marker id="blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#33506b"/></marker><marker id="red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker><marker id="green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2e7d4f"/></marker></defs>
+  <rect width="760" height="240" fill="#ffffff"/>
+  <rect x="35" y="30" width="44" height="44" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <rect x="79" y="30" width="44" height="44" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <rect x="123" y="30" width="44" height="44" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <rect x="35" y="74" width="44" height="44" rx="0" fill="#7ddf9a" stroke="#5a6975" stroke-width="1"/>
+  <rect x="79" y="74" width="44" height="44" rx="0" fill="#7ddf9a" stroke="#5a6975" stroke-width="1"/>
+  <rect x="123" y="74" width="44" height="44" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <rect x="35" y="118" width="44" height="44" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <rect x="79" y="118" width="44" height="44" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <rect x="123" y="118" width="44" height="44" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <rect x="79" y="74" width="44" height="44" rx="0" fill="none" stroke="#b3400e" stroke-width="3"/>
+  <text x="101" y="190" text-anchor="middle" fill="#16232f" font-size="15">1 neighbor</text>
+  <text x="101" y="214" text-anchor="middle" fill="#b3400e" font-size="16" font-weight="bold">dies: too few</text>
+  <rect x="220" y="30" width="44" height="44" rx="0" fill="#7ddf9a" stroke="#5a6975" stroke-width="1"/>
+  <rect x="264" y="30" width="44" height="44" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <rect x="308" y="30" width="44" height="44" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <rect x="220" y="74" width="44" height="44" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <rect x="264" y="74" width="44" height="44" rx="0" fill="#7ddf9a" stroke="#5a6975" stroke-width="1"/>
+  <rect x="308" y="74" width="44" height="44" rx="0" fill="#7ddf9a" stroke="#5a6975" stroke-width="1"/>
+  <rect x="220" y="118" width="44" height="44" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <rect x="264" y="118" width="44" height="44" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <rect x="308" y="118" width="44" height="44" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <rect x="264" y="74" width="44" height="44" rx="0" fill="none" stroke="#b3400e" stroke-width="3"/>
+  <text x="286" y="190" text-anchor="middle" fill="#16232f" font-size="15">2 neighbors</text>
+  <text x="286" y="214" text-anchor="middle" fill="#2e7d4f" font-size="16" font-weight="bold">lives on</text>
+  <rect x="405" y="30" width="44" height="44" rx="0" fill="#7ddf9a" stroke="#5a6975" stroke-width="1"/>
+  <rect x="449" y="30" width="44" height="44" rx="0" fill="#7ddf9a" stroke="#5a6975" stroke-width="1"/>
+  <rect x="493" y="30" width="44" height="44" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <rect x="405" y="74" width="44" height="44" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <rect x="449" y="74" width="44" height="44" rx="0" fill="#7ddf9a" stroke="#5a6975" stroke-width="1"/>
+  <rect x="493" y="74" width="44" height="44" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <rect x="405" y="118" width="44" height="44" rx="0" fill="#7ddf9a" stroke="#5a6975" stroke-width="1"/>
+  <rect x="449" y="118" width="44" height="44" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <rect x="493" y="118" width="44" height="44" rx="0" fill="#7ddf9a" stroke="#5a6975" stroke-width="1"/>
+  <rect x="449" y="74" width="44" height="44" rx="0" fill="none" stroke="#b3400e" stroke-width="3"/>
+  <text x="471" y="190" text-anchor="middle" fill="#16232f" font-size="15">4 neighbors</text>
+  <text x="471" y="214" text-anchor="middle" fill="#b3400e" font-size="16" font-weight="bold">dies: too many</text>
+  <rect x="590" y="30" width="44" height="44" rx="0" fill="#7ddf9a" stroke="#5a6975" stroke-width="1"/>
+  <rect x="634" y="30" width="44" height="44" rx="0" fill="#7ddf9a" stroke="#5a6975" stroke-width="1"/>
+  <rect x="678" y="30" width="44" height="44" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <rect x="590" y="74" width="44" height="44" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <rect x="634" y="74" width="44" height="44" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <rect x="678" y="74" width="44" height="44" rx="0" fill="#7ddf9a" stroke="#5a6975" stroke-width="1"/>
+  <rect x="590" y="118" width="44" height="44" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <rect x="634" y="118" width="44" height="44" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <rect x="678" y="118" width="44" height="44" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <rect x="634" y="74" width="44" height="44" rx="0" fill="none" stroke="#b3400e" stroke-width="3"/>
+  <text x="656" y="190" text-anchor="middle" fill="#16232f" font-size="15">empty, 3 neighbors</text>
+  <text x="656" y="214" text-anchor="middle" fill="#2e7d4f" font-size="16" font-weight="bold">comes to life</text>
+</svg>

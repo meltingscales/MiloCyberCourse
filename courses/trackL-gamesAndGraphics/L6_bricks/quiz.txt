@@ -1,0 +1,27 @@
+# L6: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py L6
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What does this print?
+#       vx = -80
+#       for picture in range(3):
+#           vx = abs(vx)
+#       print(vx)
+q1: FILLMEIN
+
+# q2. x = 50, and vx = -120 (pixels per second). Where's the ball after 0.25 seconds? (one number)
+q2: FILLMEIN
+
+# q3. "Two pixels per picture": what goes wrong?
+#    a) it only works to the right   b) on a faster computer, the ball is faster   c) nothing
+q3: FILLMEIN
+
+# q4. A box goes from left = 20 to right = 50, another one from left = 40 to right = 90. How wide is the piece that they share?
+q4: FILLMEIN
+
+# q5. The shared piece of ball and brick is 2 wide and 9 high. What turns around?
+#    a) vx   b) vy   c) both
+q5: FILLMEIN
+
+# q6. An arrow with the length 1 points straight up, so its angle is 0. How much of it goes to the side: what's the sine of 0?
+q6: FILLMEIN

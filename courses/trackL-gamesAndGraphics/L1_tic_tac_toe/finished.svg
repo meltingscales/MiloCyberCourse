@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360" font-family="Segoe UI, Arial, sans-serif">
+  <title>Tic-tac-toe: X has the three squares of the left column, and they are green</title>
+  <rect width="360" height="360" fill="#14202b"/>
+  <rect x="3" y="3" width="114" height="114" fill="#2f6b4f" stroke="none"/>
+  <line x1="28" y1="28" x2="92" y2="92" stroke="#f2c14e" stroke-width="12" stroke-linecap="round"/>
+  <line x1="28" y1="92" x2="92" y2="28" stroke="#f2c14e" stroke-width="12" stroke-linecap="round"/>
+  <rect x="123" y="3" width="114" height="114" fill="#223444" stroke="none"/>
+  <circle cx="180" cy="60" r="38" fill="#6bb7e0" stroke="none"/>
+  <circle cx="180" cy="60" r="26" fill="#223444" stroke="none"/>
+  <rect x="243" y="3" width="114" height="114" fill="#223444" stroke="none"/>
+  <circle cx="300" cy="60" r="38" fill="#6bb7e0" stroke="none"/>
+  <circle cx="300" cy="60" r="26" fill="#223444" stroke="none"/>
+  <rect x="3" y="123" width="114" height="114" fill="#2f6b4f" stroke="none"/>
+  <line x1="28" y1="148" x2="92" y2="212" stroke="#f2c14e" stroke-width="12" stroke-linecap="round"/>
+  <line x1="28" y1="212" x2="92" y2="148" stroke="#f2c14e" stroke-width="12" stroke-linecap="round"/>
+  <rect x="123" y="123" width="114" height="114" fill="#223444" stroke="none"/>
+  <line x1="148" y1="148" x2="212" y2="212" stroke="#f2c14e" stroke-width="12" stroke-linecap="round"/>
+  <line x1="148" y1="212" x2="212" y2="148" stroke="#f2c14e" stroke-width="12" stroke-linecap="round"/>
+  <rect x="243" y="123" width="114" height="114" fill="#223444" stroke="none"/>
+  <rect x="3" y="243" width="114" height="114" fill="#2f6b4f" stroke="none"/>
+  <line x1="28" y1="268" x2="92" y2="332" stroke="#f2c14e" stroke-width="12" stroke-linecap="round"/>
+  <line x1="28" y1="332" x2="92" y2="268" stroke="#f2c14e" stroke-width="12" stroke-linecap="round"/>
+  <rect x="123" y="243" width="114" height="114" fill="#223444" stroke="none"/>
+  <rect x="243" y="243" width="114" height="114" fill="#223444" stroke="none"/>
+  <circle cx="300" cy="300" r="38" fill="#6bb7e0" stroke="none"/>
+  <circle cx="300" cy="300" r="26" fill="#223444" stroke="none"/>
+</svg>

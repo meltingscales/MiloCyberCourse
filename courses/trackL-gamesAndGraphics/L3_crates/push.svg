@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" font-family="Segoe UI, Arial, sans-serif">
+  <title>Four cases for one step to the right: free floor, a wall, a crate with free floor behind it, and a crate with a wall behind it</title>
+  <defs><marker id="blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#33506b"/></marker><marker id="red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker><marker id="green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2e7d4f"/></marker></defs>
+  <rect width="760" height="330" fill="#ffffff"/>
+  <text x="118" y="26" text-anchor="middle" fill="#5a6975" font-size="14">player</text>
+  <text x="178" y="26" text-anchor="middle" fill="#5a6975" font-size="14">front</text>
+  <text x="238" y="26" text-anchor="middle" fill="#5a6975" font-size="14">behind</text>
+  <rect x="88" y="38" width="56" height="56" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <circle cx="116" cy="66" r="16" fill="#6bb7e0" stroke="none" stroke-width="1"/>
+  <rect x="148" y="38" width="56" height="56" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="208" y="38" width="56" height="56" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <text x="300" y="62" text-anchor="start" fill="#16232f" font-size="16">free floor</text>
+  <text x="300" y="84" text-anchor="start" fill="#2e7d4f" font-size="16" font-weight="bold">yes</text>
+  <rect x="88" y="108" width="56" height="56" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <circle cx="116" cy="136" r="16" fill="#6bb7e0" stroke="none" stroke-width="1"/>
+  <rect x="148" y="108" width="56" height="56" rx="0" fill="#8a99a6" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="208" y="108" width="56" height="56" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <text x="300" y="132" text-anchor="start" fill="#16232f" font-size="16">a wall</text>
+  <text x="300" y="154" text-anchor="start" fill="#b3400e" font-size="16" font-weight="bold">no</text>
+  <rect x="88" y="178" width="56" height="56" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <circle cx="116" cy="206" r="16" fill="#6bb7e0" stroke="none" stroke-width="1"/>
+  <rect x="148" y="178" width="56" height="56" rx="0" fill="#fdf3d0" stroke="#b9803f" stroke-width="2"/>
+  <path d="M158 188 L194 224" stroke="#b9803f" stroke-width="2" fill="none"/>
+  <path d="M194 188 L158 224" stroke="#b9803f" stroke-width="2" fill="none"/>
+  <rect x="208" y="178" width="56" height="56" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <text x="300" y="202" text-anchor="start" fill="#16232f" font-size="16">a crate, and free floor behind it</text>
+  <text x="300" y="224" text-anchor="start" fill="#2e7d4f" font-size="16" font-weight="bold">yes, and the crate moves too</text>
+  <rect x="88" y="248" width="56" height="56" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <circle cx="116" cy="276" r="16" fill="#6bb7e0" stroke="none" stroke-width="1"/>
+  <rect x="148" y="248" width="56" height="56" rx="0" fill="#fdf3d0" stroke="#b9803f" stroke-width="2"/>
+  <path d="M158 258 L194 294" stroke="#b9803f" stroke-width="2" fill="none"/>
+  <path d="M194 258 L158 294" stroke="#b9803f" stroke-width="2" fill="none"/>
+  <rect x="208" y="248" width="56" height="56" rx="0" fill="#8a99a6" stroke="#c4ced8" stroke-width="1"/>
+  <text x="300" y="272" text-anchor="start" fill="#16232f" font-size="16">a crate, and a wall or another crate behind it</text>
+  <text x="300" y="294" text-anchor="start" fill="#b3400e" font-size="16" font-weight="bold">no</text>
+</svg>

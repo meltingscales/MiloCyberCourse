@@ -1,0 +1,28 @@
+# L1: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py L1
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What does this print?
+#       def find(row):
+#           for a, b in [(0, 1), (1, 2), (2, 3)]:
+#               if row[a] == row[b]:
+#                   return a
+#           return None
+#       
+#       print(find(["X", " ", " ", "O"]))
+q1: FILLMEIN
+
+# q2. The squares have the numbers 0 to 8, from the top left. Which number has the square in row 2 and column 0? (Rows and columns count from 0.)
+q2: FILLMEIN
+
+# q3. Why should   is_legal   check the number of the square BEFORE it looks into the list?
+#    a) it's faster   b) with a wrong number, the list gives an error, or another square   c) the order doesn't matter
+q3: FILLMEIN
+
+# q4. The ninth mark fills the last free square, and it makes three in a line. What is it?
+#    a) a draw   b) a win   c) both
+q4: FILLMEIN
+
+# q5. Two people play over the internet. Where must the program check if a move is allowed?
+#    a) on the player's computer is enough   b) on the server   c) nowhere, the players know the rules
+q5: FILLMEIN
