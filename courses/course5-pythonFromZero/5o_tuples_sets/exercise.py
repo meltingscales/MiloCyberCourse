@@ -4,12 +4,12 @@ Run it:  py exercise.py     The lines at the bottom try your functions. Behind e
 """
 
 
-def count_visitors(addresses):
+def count_visitors(addresses: list[str]) -> int:
     """How many DIFFERENT addresses are in the list?"""
     raise NotImplementedError("FILLMEIN")
 
 
-def blocked_visitors(addresses, blocklist):
+def blocked_visitors(addresses: list[str], blocklist: list[str]) -> list[str]:
     """Which addresses are on the blocklist? Both parameters are lists.
 
     Give back a sorted list, with each address only once.
@@ -17,7 +17,7 @@ def blocked_visitors(addresses, blocklist):
     raise NotImplementedError("FILLMEIN")
 
 
-def split_ports(services):
+def split_ports(services: list[tuple[str, bool]]) -> tuple[list[str], list[str]]:
     """services is a list of tuples (name, is_open), like [("ssh", True), ("telnet", False)].
 
     Give back two values: the list of the open names, and the list of the closed names. Keep the order.

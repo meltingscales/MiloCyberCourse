@@ -10,7 +10,7 @@ import tkinter as tk
 
 
 class YesNoApp:
-    def __init__(self, root: tk.Tk):
+    def __init__(self, root: tk.Tk) -> None:
         self.root = root
         root.title("Yes or No?")
         self.label = tk.Label(root, text="Do you like cyber security?", font=("Arial", 14))
@@ -19,11 +19,11 @@ class YesNoApp:
         # FILLMEIN: create self.yes_button: a tk.Button with text "Yes" whose command is self.on_yes, and pack() it
         # FILLMEIN: create self.no_button: a tk.Button with text "No" whose command is self.on_no, and pack() it
 
-    def on_yes(self):
+    def on_yes(self) -> None:
         # FILLMEIN hint: self.label.config(text=...)
         raise NotImplementedError("FILLMEIN")
 
-    def on_no(self):
+    def on_no(self) -> None:
         # FILLMEIN hint: windows are destroyed, not closed
         raise NotImplementedError("FILLMEIN")
 

@@ -14,6 +14,7 @@ import re
 import shutil
 import subprocess
 import sys
+from collections.abc import Callable
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -21,6 +22,9 @@ PRACTICE = Path(os.environ.get("MILO_GIT_PRACTICE") or ROOT.parent / "git-practi
 PY = "py" if os.name == "nt" else "python3"
 WORDS = ["anchor", "bridge", "copper", "dragon", "ember", "falcon", "garden", "harbor", "island", "jungle", "kettle", "ladder", "marble", "needle", "orchid", "pepper"]
 MARKERS = re.compile(r"^(<{7}|={7}|>{7})", re.M)
+Files = dict[str, str | None]       # name: text, or None to delete the file
+Step = tuple[bool, str, str]        # one line of a check: done?, what, hint
+Three = tuple[str, str, str]
 
 
 class LabError(Exception):
@@ -52,7 +56,7 @@ def git(where: Path, *args: str, who: str = "", when: str = "", ok: bool = False
     return run.stdout.replace("\r\n", "\n").strip("\n") if not run.returncode else ""
 
 
-def write(repo: Path, files: dict) -> None:
+def write(repo: Path, files: Files) -> None:
     for name, text in files.items():
         if text is None:
             (repo / name).unlink()
@@ -61,7 +65,7 @@ def write(repo: Path, files: dict) -> None:
             (repo / name).write_bytes(text.encode("utf-8"))
 
 
-def new_repo(folder: Path, name: str, *commits) -> Path:
+def new_repo(folder: Path, name: str, *commits: tuple[str, str, str, Files]) -> Path:
     repo = folder / name
     repo.mkdir(parents=True)
     git(repo, "init", "-q", "-b", "main", "--object-format=sha1")
@@ -71,7 +75,7 @@ def new_repo(folder: Path, name: str, *commits) -> Path:
     return repo
 
 
-def commit(repo: Path, when: str, who: str, message: str, files: dict) -> str:
+def commit(repo: Path, when: str, who: str, message: str, files: Files) -> str:
     write(repo, files)
     git(repo, "add", "-A", "--", *files)
     git(repo, "commit", "-q", "-m", message, who=who, when=when + " +0200")
@@ -104,12 +108,12 @@ def is_repo(repo: Path) -> bool:
     return (repo / ".git").exists() and bool(git(repo, "rev-parse", "--verify", "HEAD", ok=True))
 
 
-def clean(repo: Path):
+def clean(repo: Path) -> Step:
     left = lines(git(repo, "status", "--porcelain", ok=True, own=True))  # their setting for line endings decides what counts as changed
     return (not left, "nothing is left uncommitted", "`git status` still shows something: " + ", ".join(x[3:] for x in left[:3]))
 
 
-def on_main(repo: Path):
+def on_main(repo: Path) -> Step:
     return (git(repo, "branch", "--show-current", ok=True) == "main", "you're on the branch main", "go back with:  git switch main")
 
 
@@ -133,7 +137,7 @@ def start_6b(folder: Path) -> str:
     return "shop"
 
 
-def check_6b(folder: Path) -> list:
+def check_6b(folder: Path) -> list[Step]:
     repo = folder / "shop"
     new = lines(git(repo, "log", "--format=%H", "main", ok=True))[:-1]
     price = [c for c in new if "helmet 42" in (show(repo, "prices.txt", c) or "") and "helmet 42" not in (show(repo, "prices.txt", c + "~1") or "")]
@@ -153,7 +157,7 @@ def start_6c(folder: Path) -> str:
     return "journal"
 
 
-def check_6c(folder: Path) -> list:
+def check_6c(folder: Path) -> list[Step]:
     repo = folder / "journal"
     if not is_repo(repo):
         made = (repo / ".git").exists()
@@ -183,7 +187,7 @@ def start_6d(folder: Path) -> str:
     return "settings"
 
 
-def check_6d(folder: Path) -> list:
+def check_6d(folder: Path) -> list[Step]:
     repo = folder / "settings"
     now = show(repo, "settings.txt") or ""
     ahead = len(subjects(repo)) - 3
@@ -206,7 +210,7 @@ def start_6e(folder: Path) -> str:
     return "planning"
 
 
-def check_6e(folder: Path) -> list:
+def check_6e(folder: Path) -> list[Step]:
     repo = folder / "planning"
     log = subjects(repo)
     tracked = lines(git(repo, "ls-files"))
@@ -230,7 +234,7 @@ def start_6f(folder: Path) -> str:
     return "website"
 
 
-def check_6f(folder: Path) -> list:
+def check_6f(folder: Path) -> list[Step]:
     repo = folder / "website"
     branches = lines(git(repo, "branch", "--format=%(refname:short)"))
     sale = lines(git(repo, "log", "--format=%H", "main", "--", "banner.txt"))
@@ -246,7 +250,7 @@ def check_6f(folder: Path) -> list:
     ]
 
 
-def conflict_repo(folder: Path, name: str, file: str, base: str, branch: str, theirs: str, ours: str, dates, people, notes) -> Path:
+def conflict_repo(folder: Path, name: str, file: str, base: str, branch: str, theirs: str, ours: str, dates: Three, people: Three, notes: Three) -> Path:
     repo = new_repo(folder, name, (dates[0], people[0], notes[0], {file: base}))
     git(repo, "switch", "-q", "-c", branch)
     commit(repo, dates[1], people[1], notes[1], {file: theirs})
@@ -263,7 +267,7 @@ def start_6g(folder: Path) -> str:
     return "door-sign"
 
 
-def merged(repo: Path, file: str, wanted: list[str], unwanted: list[str], branch: str) -> list:
+def merged(repo: Path, file: str, wanted: list[str], unwanted: list[str], branch: str) -> list[Step]:
     text = show(repo, file) or ""
     return [
         (bool(git(repo, "log", "--merges", "--format=%H", "main")) and not git(repo, "log", "--format=%H", f"main..{branch}", ok=True), f"the branch {branch} is merged into main", f"on main:  git merge {branch}"),
@@ -272,7 +276,7 @@ def merged(repo: Path, file: str, wanted: list[str], unwanted: list[str], branch
     ]
 
 
-def check_6g(folder: Path) -> list:
+def check_6g(folder: Path) -> list[Step]:
     repo = folder / "door-sign"
     return [*merged(repo, "sign.txt", ["Saturday 11-15", "Phone 555-0142", "Monday-Friday 9-18", "Harbor Street 12"], ["10-16", "555-0100"], "winter"), on_main(repo), clean(repo)]
 
@@ -303,7 +307,7 @@ def colleague_6h(folder: Path) -> str:
     return "Omar just pushed a commit to the server. Your copy doesn't know about it yet."
 
 
-def check_6h(folder: Path) -> list:
+def check_6h(folder: Path) -> list[Step]:
     server, desk = folder / "server.git", folder / "desk"
     if not is_repo(desk):
         return [(False, "you have a clone called desk", "in the folder 6h, run:  git clone server.git desk")]
@@ -337,7 +341,7 @@ def start_6i(folder: Path) -> str:
     return "work"
 
 
-def check_6i(folder: Path) -> list:
+def check_6i(folder: Path) -> list[Step]:
     work, fork, original = folder / "work", folder / "fork.git", folder / "original.git"
     remote = git(work, "remote", "get-url", "upstream", ok=True).replace("\\", "/")
     return [
@@ -362,7 +366,7 @@ def start_6j(folder: Path) -> str:
     return "backup"
 
 
-def check_6j(folder: Path) -> list:
+def check_6j(folder: Path) -> list[Step]:
     repo = folder / "backup"
 
     def ignored(name: str) -> bool:
@@ -400,7 +404,7 @@ def start_6l(folder: Path) -> str:
     return "webshop"
 
 
-def check_6l(folder: Path) -> list:
+def check_6l(folder: Path) -> list[Step]:
     repo = folder / "webshop"
     pay, log = show(repo, "pay.txt") or "", subjects(repo)
     return [
@@ -414,7 +418,7 @@ def check_6l(folder: Path) -> list:
     ]
 
 
-CASES = {
+CASES: dict[str, dict] = {
     "6m-a": {"name": "stock", "file": "stock.txt", "base": "Stock list\n\nhelmets 14\nlocks 30\n\nchecked every Friday\n", "branch": "recount", "theirs": ("helmets 14", "helmets 11"), "ours": ("locks 30", "locks 26"),
              "people": ("Mia", "Tom", "Lena"), "notes": ("Start the stock list", "Count the helmets again", "Four locks were sold"), "rules": "Count twice.\nNever lend out the key of the storage.\n",
              "bad": ("Sam", "Make the rules shorter", "Count twice.\n"), "keep": "Never lend out", "secret": ("supplier-login.txt", "user = mia\npassword = (secret)\n"), "month": "11"},
@@ -436,7 +440,7 @@ def start_case(folder: Path, lab: str) -> str:
     return c["name"]
 
 
-def check_case(folder: Path, lab: str) -> list:
+def check_case(folder: Path, lab: str) -> list[Step]:
     c = CASES[lab]
     repo = folder / c["name"]
     secret = c["secret"][0]
@@ -450,7 +454,7 @@ def check_case(folder: Path, lab: str) -> list:
     ]
 
 
-LABS = {
+LABS: dict[str, tuple[Callable[[Path], str], Callable[[Path], list[Step]] | None]] = {
     "6a": (start_6a, None), "6b": (start_6b, check_6b), "6c": (start_6c, check_6c), "6d": (start_6d, check_6d), "6e": (start_6e, check_6e), "6f": (start_6f, check_6f),
     "6g": (start_6g, check_6g), "6h": (start_6h, check_6h), "6i": (start_6i, check_6i), "6j": (start_6j, check_6j), "6l": (start_6l, check_6l),
     "6m-a": (lambda f: start_case(f, "6m-a"), lambda f: check_case(f, "6m-a")), "6m-b": (lambda f: start_case(f, "6m-b"), lambda f: check_case(f, "6m-b")),

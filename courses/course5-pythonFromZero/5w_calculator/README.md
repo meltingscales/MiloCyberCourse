@@ -69,11 +69,11 @@ Optional, but a good warm-up before you write `press`. Nothing here is part of t
 
 ```python
 class Reader:
-    def __init__(self):
+    def __init__(self) -> None:
         self.last = None
         self.count = 0
 
-    def scan(self, badge):
+    def scan(self, badge: str) -> None:
         if badge == self.last:
             print(badge, "again, ignored")
             return

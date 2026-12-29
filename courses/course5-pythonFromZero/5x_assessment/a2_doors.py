@@ -15,7 +15,7 @@ Run it in this folder:  py a2_doors.py
 """
 
 
-def read_events(path):
+def read_events(path: str) -> list[dict[str, str]]:
     """Read the file. Give back a list with a dictionary for each entry:
 
         {"time": "08:05", "name": "ben", "door": "server room", "result": "denied"}
@@ -25,22 +25,22 @@ def read_events(path):
     raise NotImplementedError("FILLMEIN")
 
 
-def count_doors(events):
+def count_doors(events: list[dict[str, str]]) -> int:
     """How many DIFFERENT doors are in the list of events?"""
     raise NotImplementedError("FILLMEIN")
 
 
-def denied_per_person(events):
+def denied_per_person(events: list[dict[str, str]]) -> dict[str, int]:
     """A dictionary: how often was each person refused? People who were never refused aren't in it."""
     raise NotImplementedError("FILLMEIN")
 
 
-def to_check(counts, limit):
+def to_check(counts: dict[str, int], limit: int) -> list[str]:
     """The names with limit refusals OR MORE, as a list in alphabetical order."""
     raise NotImplementedError("FILLMEIN")
 
 
-def main():
+def main() -> None:
     events = read_events("a2_doors.txt")
     denied = denied_per_person(events)
     print("entries:", len(events))

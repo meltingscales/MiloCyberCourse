@@ -43,6 +43,8 @@ print((end - start).days)   # 5
 
 `date.fromisoformat` makes a real date from a text that's written year-month-day. You can subtract two dates, and `.days` is the number of days between them. Imports stand at the top of a file.
 
+What you import can be a type hint, too. In `def weekday(day: date) -> str:`, a date goes in, and not a text that looks like one. And `rng: random.Random` is a generator for random numbers: you'll meet it in part 2.
+
 Where does Python look? First in the folder of the program that you started. Only then in its own collection. So never call a file of yours `random.py` or `datetime.py`: Python would take yours, and wonder why nothing is in it.
 
 An import *runs* the file. That's why you only import what you trust. Python can also download packages that strangers wrote. The same question as in 0c applies: who made it, and is that really its name? In this course, you only need what comes with Python.

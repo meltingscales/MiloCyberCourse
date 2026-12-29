@@ -34,11 +34,11 @@ Most people never open a terminal. They click. Programs with windows work differ
 
 ```python
 class Lamp:
-    def __init__(self, room):
+    def __init__(self, room: str) -> None:
         self.room = room
         self.is_on = False
 
-    def switch(self):
+    def switch(self) -> None:
         self.is_on = True
 
 kitchen = Lamp("kitchen")
@@ -49,12 +49,13 @@ print(kitchen.is_on, hall.is_on)    # True False
 
 * `Lamp("kitchen")` builds an object from the plan. Python runs `__init__` for that (two underscores on each side).
 * `self` is the object itself. `self.room` is a variable that belongs to it, and stays as long as the object does.
-* A function in a class is called a **method**. `kitchen.switch()` runs `switch`, and `self` is the kitchen lamp. You don't write `self` in the call.
+* A function in a class is called a **method**. `kitchen.switch()` runs `switch`, and `self` is the kitchen lamp. You don't write `self` in the call, and it gets no type hint.
 * The two lamps are independent. Only one is on.
+* A class is a type, like `str`. So it can be a type hint: `lamp: Lamp` means that a lamp goes in.
 
 You don't have to write a class in this course. Here, you only fill in the methods of one.
 
-**2. A window waits for events.** The module `tkinter` comes with Python, and makes windows. `tk.Tk()` makes the window, usually called `root`. The things in it are *widgets*, like `tk.Label` (a text) and `tk.Button`. `.pack()` puts a widget into the window. Without it, you don't see it.
+**2. A window waits for events.** The module `tkinter` comes with Python, and makes windows. `tk.Tk()` makes the window, usually called `root` (its type hint is `root: tk.Tk`). The things in it are *widgets*, like `tk.Label` (a text) and `tk.Button`. `.pack()` puts a widget into the window. Without it, you don't see it.
 
 ![A window with the title Yes or No?, a question, and the buttons Yes and No. Arrows show the names root, self.label, self.no_button and self.yes_button](window.svg)
 
@@ -79,6 +80,8 @@ self.help_button.pack()
 
 There's no `()` behind `self.on_help`. You don't want to run it now. You hand it over, so that `mainloop` can call it later. That's a callback. With `()`, it would run right here, before anybody has clicked.
 
+A function is a value too, then, and it has a type hint: `Callable`, "something that you can call". `action: Callable[[], None]` is a function that gets nothing and gives nothing back, like `self.on_help`. With `Callable[[str], int]`, a text goes in, and a whole number comes out. You get the word with `from collections.abc import Callable`.
+
 You can change a widget later: `self.label.config(text="Thanks")`.
 
 ## Demo
@@ -100,11 +103,11 @@ Take these if classes or callbacks are still foggy. The first two don't need a w
 
 ```python
 class Ticket:
-    def __init__(self, title):
+    def __init__(self, title: str) -> None:
         self.title = title
         self.reminders = 0
 
-    def remind(self):
+    def remind(self) -> None:
         self.reminders += 1
         print(f"{self.title}: reminder {self.reminders}")
 
@@ -127,10 +130,10 @@ A normal variable in a function is gone when the function ends. `self.reminders`
 
 ```python
 class Lamp:
-    def __init__(self):
+    def __init__(self) -> None:
         self.is_on = False
 
-    def switch(self):
+    def switch(self) -> None:
         is_on = True
 
 lamp = Lamp()
@@ -150,14 +153,14 @@ False
 import tkinter as tk
 
 class Counter:
-    def __init__(self, root):
+    def __init__(self, root: tk.Tk) -> None:
         self.visitors = 0
         self.label = tk.Label(root, text="Visitors: 0")
         self.label.pack()
         self.button = tk.Button(root, text="One more", command=self.on_more)
         self.button.pack()
 
-    def on_more(self):
+    def on_more(self) -> None:
         self.visitors += 1
         self.label.config(text=f"Visitors: {self.visitors}")
 
@@ -176,11 +179,11 @@ Python ran `on_more` while it was building the button. The method has no `return
 
 ```python
 class Door:
-    def __init__(self, name):
+    def __init__(self, name: str) -> None:
         self.name = name
         self.opened = 0
 
-    def open(self):
+    def open(self) -> None:
         self.opened += 1
 
 front = Door("front")

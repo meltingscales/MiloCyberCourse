@@ -31,7 +31,7 @@ You read a line and see what you *meant*. The computer does what you *wrote*. In
 **1. A breakpoint in a loop stops in every round.** Take this program, with a breakpoint on the line with `+=`:
 
 ```python
-def add_all(numbers):
+def add_all(numbers: list[int]) -> int:
     result = 100
     for n in numbers:
         result += n
@@ -99,7 +99,7 @@ Optional. Copy a program into a new file if you'd like to walk through it with t
 **1. Predict each stop.** The breakpoint is on the line with `-=`:
 
 ```python
-def weeks_left(licences, per_week):
+def weeks_left(licences: int, per_week: int) -> int:
     weeks = 0
     while licences >= per_week:
         licences -= per_week
@@ -123,7 +123,7 @@ There's no third stop. After the second round, 5 are left, and `5 >= 6` is False
 **2. Find the first wrong value.** This function should count how often the temperature goes up. For `[18, 25]`, that's once. But:
 
 ```python
-def count_rises(values):
+def count_rises(values: list[int]) -> int:
     rises = 0
     previous = values[0]
     for value in values:
@@ -149,7 +149,7 @@ The list is as small as it can be, so there's little to look at. Say what you ex
 There's the first wrong value. The mistake is just before it: `previous` gets the new number too early, so Python compares 25 with 25. The line has to go to the end of the round:
 
 ```python
-def count_rises(values):
+def count_rises(values: list[int]) -> int:
     rises = 0
     previous = values[0]
     for value in values:
@@ -174,10 +174,10 @@ One repair, and then three tests: the small list, a longer one, and a list with 
 **3. The mistake is one floor down.** The program stops in `per_person`, with `ZeroDivisionError`. Is `per_person` wrong?
 
 ```python
-def per_person(cost, people):
+def per_person(cost: int, people: int) -> float:
     return cost / people
 
-def report(teams):
+def report(teams: list[int]) -> None:
     for size in teams:
         print(per_person(90, size))
 

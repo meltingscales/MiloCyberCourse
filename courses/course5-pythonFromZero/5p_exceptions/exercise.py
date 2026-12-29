@@ -4,7 +4,7 @@ Run it:  py exercise.py     The lines at the bottom try your functions. Behind e
 """
 
 
-def read_port(text):
+def read_port(text: str) -> int | None:
     """Turn a text into a port number. A port is a whole number from 1 to 65535.
 
     read_port("443") gives back 443. Everything that isn't a port ("web", "", "0", "70000") gives back None.
@@ -13,12 +13,12 @@ def read_port(text):
     raise NotImplementedError("FILLMEIN")
 
 
-def percent(part, total):
+def percent(part: int, total: int) -> float:
     """How many percent of total is part? percent(1, 4) gives back 25.0. If total is 0, give back 0.0."""
     raise NotImplementedError("FILLMEIN")
 
 
-def add_up(texts):
+def add_up(texts: list[str]) -> tuple[int, int]:
     """Add up all the whole numbers in a list of texts. Give back two values: the sum, and how many texts were no number.
 
     add_up(["5", "oops", "7"]) gives back (12, 1).

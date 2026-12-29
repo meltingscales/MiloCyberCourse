@@ -38,7 +38,7 @@ PAGES = {
 class Practice(BaseHTTPRequestHandler):
     server_version, sys_version = "PracticeServer/1.0", ""
 
-    def do_GET(self):
+    def do_GET(self) -> None:
         url = urlsplit(self.path)
         if url.path == "/hello":
             name = parse_qs(url.query).get("name", ["stranger"])[0]

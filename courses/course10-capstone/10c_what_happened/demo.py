@@ -16,7 +16,7 @@ CAMERA = """2026-05-04 09:54:00 a person in a red coat walks in
 TO_UTC = {"door": timedelta(0), "camera": timedelta(hours=-2, minutes=5)}
 
 
-def read(name, text):
+def read(name: str, text: str) -> list[tuple[datetime, str, str]]:
     """Every line as (time in UTC, source, what happened)."""
     lines = []
     for line in text.splitlines():
@@ -25,7 +25,7 @@ def read(name, text):
     return lines
 
 
-def main():
+def main() -> None:
     timeline = read("door", DOOR) + read("camera", CAMERA)
     timeline.sort()                              # the time comes first in every line, so this sorts by time
     for time, source, what in timeline:

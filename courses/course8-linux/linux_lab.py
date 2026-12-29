@@ -20,6 +20,7 @@ import subprocess
 import sys
 import tempfile
 import urllib.request
+from collections.abc import Callable
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -27,6 +28,8 @@ HERE = Path(__file__).resolve()
 ROOT = HERE.parents[2]
 PRACTICE = Path(os.environ.get("MILO_LINUX_PRACTICE") or Path.home() / "linux-practice")
 WORDS = ["anchor", "bridge", "copper", "dragon", "ember", "falcon", "garden", "harbor", "island", "jungle", "kettle", "ladder", "marble", "needle", "orchid", "pepper"]
+Files = dict[str, str | tuple[str, int]]    # path: text, or (text, mode)
+Step = tuple[bool, str, str]                # one line of a check: done?, what, hint
 
 
 class LabError(Exception):
@@ -40,7 +43,7 @@ def code(lab: str) -> str:
 
 
 # ---------------------------------------------------------------- small helpers
-def put(base: Path, files: dict) -> None:
+def put(base: Path, files: Files) -> None:
     """{path: text or (text, mode)}. Modes are set explicitly, so they're the same for everybody."""
     base.mkdir(exist_ok=True)
     for name, what in files.items():
@@ -72,10 +75,10 @@ def ls_mode(path: Path) -> str:
     return stat.filemode(path.stat().st_mode)[1:] if path.exists() else "it's gone"
 
 
-def run(*command: str, **more) -> subprocess.CompletedProcess:
+def run(*command: str, cwd: Path | None = None, env: dict[str, str] | None = None) -> subprocess.CompletedProcess:
     """Run a command and catch what it prints. A command that doesn't exist or hangs counts as failed."""
     try:
-        return subprocess.run(command, capture_output=True, text=True, errors="replace", stdin=subprocess.DEVNULL, timeout=20, **more)
+        return subprocess.run(command, capture_output=True, text=True, errors="replace", stdin=subprocess.DEVNULL, timeout=20, cwd=cwd, env=env)
     except (OSError, subprocess.TimeoutExpired) as err:
         return subprocess.CompletedProcess(command, 127, "", str(err))
 
@@ -116,13 +119,14 @@ def visits_log() -> str:
     return "".join(f"{day + timedelta(seconds=s):%Y-%m-%dT%H:%M:%S} {ip} GET {page} {status}\n" for s, ip, page, status in sorted(out))
 
 
-def auth_log(seed: int, day: str, host: str, attacker: str, tries: int, victim: str, breach: str, commands: list, louder: tuple = (), staff=("omar", "lena")) -> str:
+def auth_log(seed: int, day: str, host: str, attacker: str, tries: int, victim: str, breach: str, commands: list[tuple[str, str]],
+             louder: tuple[str, int] | None = None, staff: tuple[str, ...] = ("omar", "lena")) -> str:
     """/var/log/auth.log of one day, with normal work, failed logins from `attacker`, a login that worked at `breach`, and what came after it.
     louder = (address, number): somebody who tried more often, and never got in."""
     rnd = random.Random(seed)
     start, rows = datetime.fromisoformat(day), []
 
-    def add(when, program, message):
+    def add(when: datetime, program: str, message: str) -> None:
         rows.append((when, len(rows), f"{when:%Y-%m-%dT%H:%M:%S}.{int(rnd.random() * 1e6):06d}+00:00 {host} {program}: {message}\n"))
 
     pid = lambda: 1000 + int(rnd.random() * 30000)
@@ -140,7 +144,7 @@ def auth_log(seed: int, day: str, host: str, attacker: str, tries: int, victim: 
     entry = start + timedelta(hours=hour, minutes=minute, seconds=41)
     names = ["root", "admin", "test", "oracle", "ubuntu", "guest"]
 
-    def failed(when, address, name):
+    def failed(when: datetime, address: str, name: str) -> None:
         known = name in (victim, "root")
         add(when, f"sshd[{pid()}]", f"Failed password for {'' if known else 'invalid user '}{name} from {address} port {port()} ssh2")
 
@@ -155,7 +159,7 @@ def auth_log(seed: int, day: str, host: str, attacker: str, tries: int, victim: 
     return "".join(line for *_, line in sorted(rows))
 
 
-def sudo_line(who: str, command: str):
+def sudo_line(who: str, command: str) -> tuple[str, str]:
     return ("sudo", f"    {who} : TTY=pts/1 ; PWD=/home/{who} ; USER=root ; COMMAND={command}")
 
 
@@ -173,7 +177,7 @@ def sshd_config(root: str, password: str) -> str:
 
 
 # ---------------------------------------------------------------- the labs: start(folder) builds one, check(folder) gives [(done?, what, hint)]
-def check_8a(folder: Path) -> list:
+def check_8a(folder: Path) -> list[Step]:
     link = Path.home() / "course"
     return [
         (sys.platform == "linux", "you're in Linux", "open Ubuntu, or type  wsl  in PowerShell"),
@@ -183,7 +187,7 @@ def check_8a(folder: Path) -> list:
     ]
 
 
-TREE = {
+TREE: Files = {
     "etc/hostname": "harbor-web\n", "etc/hosts": "127.0.0.1 localhost\n192.0.2.20 harbor-web\n192.0.2.21 harbor-files\n",
     "etc/passwd": SYSTEM_USERS + people("omar", "lena", "mia"), "etc/ssh/sshd_config": sshd_config("no", "no"), "etc/shop/shop.conf": "currency = EUR\nopen_online = yes\nmail_to = orders@harborbikes.example\n",
     "home/omar/todo.txt": "- renew the certificate in March\n- ask Pia about the new laptop\n", "home/omar/.reminder": "The spare key of the server room is in the blue toolbox.\n",
@@ -203,7 +207,7 @@ def start_8c(folder: Path) -> str:
     return ""
 
 
-def check_8c(folder: Path) -> list:
+def check_8c(folder: Path) -> list[Step]:
     log = visits_log().splitlines()
     missing = [line for line in log if line.endswith(" 404")]
     count = {}
@@ -228,7 +232,7 @@ def start_8d(folder: Path) -> str:
     return "shop"
 
 
-def check_8d(folder: Path) -> list:
+def check_8d(folder: Path) -> list[Step]:
     shop = folder / "shop"
     now = lambda name: f"now it's {ls_mode(shop / name)}"
     script = run(str(shop / "count-bikes.sh"))
@@ -247,7 +251,7 @@ def start_8e(folder: Path) -> str:
     return ""
 
 
-def check_8e(folder: Path) -> list:
+def check_8e(folder: Path) -> list[Step]:
     import grp
     import pwd
     try:
@@ -278,7 +282,7 @@ def start_8f(folder: Path) -> str:
     return ""
 
 
-def check_8f(folder: Path) -> list:
+def check_8f(folder: Path) -> list[Step]:
     have = lambda name: "install ok installed" in run("dpkg-query", "-W", "-f", "${Status}", name).stdout
     seen = text_of(folder / "folders.txt")
     return [
@@ -320,7 +324,7 @@ def start_8g(folder: Path) -> str:
     return ""
 
 
-def check_8g(folder: Path) -> list:
+def check_8g(folder: Path) -> list[Step]:
     now = running(folder)
     return [
         (not now[BAD], f"{BAD} is gone", "find its number with  ps aux | grep kworkerd.  A normal kill doesn't work on this one: what does part 3 say?"),
@@ -334,7 +338,7 @@ def start_8h(folder: Path) -> str:
     return ""
 
 
-def check_8h(folder: Path) -> list:
+def check_8h(folder: Path) -> list[Step]:
     script = folder / "save-notes.sh"
     body = text_of(script)
     runs, saved, second = subprocess.CompletedProcess((), 1, "", ""), False, False
@@ -375,7 +379,7 @@ def start_8i(folder: Path) -> str:
     return ""
 
 
-def check_8i(folder: Path) -> list:
+def check_8i(folder: Path) -> list[Step]:
     info = dict(line.split("=", 1) for line in run("systemctl", "show", "bikeshop", "-p", "ActiveState,UnitFileState,User,LoadState").stdout.splitlines() if "=" in line)
     try:
         page = urllib.request.urlopen("http://127.0.0.1:8090/", timeout=5).read().decode(errors="replace")
@@ -405,7 +409,7 @@ def start_8j(folder: Path) -> str:
     return ""
 
 
-def check_8j(folder: Path) -> list:
+def check_8j(folder: Path) -> list[Step]:
     jobs = [line.split(None, 5) for line in run("crontab", "-l").stdout.splitlines() if line.strip() and not line.lstrip().startswith("#")]
     mine = [j for j in jobs if len(j) == 6 and "disk-note.sh" in j[5]]
     right = [j for j in mine if [w.lstrip("0") or "0" for w in j[:2]] == ["45", "3"] and j[2:5] == ["*", "*", "*"]]
@@ -418,7 +422,7 @@ def check_8j(folder: Path) -> list:
     ]
 
 
-LOG_8K = dict(seed=811, day="2026-12-09", host="harbor-web", attacker="203.0.113.50", tries=38, victim="lena", breach="02:14", louder=("198.51.100.200", 96),
+LOG_8K: dict = dict(seed=811, day="2026-12-09", host="harbor-web", attacker="203.0.113.50", tries=38, victim="lena", breach="02:14", louder=("198.51.100.200", 96),
               commands=[sudo_line("lena", "/usr/bin/cat /etc/shadow"), sudo_line("lena", "/usr/bin/apt install nmap")])
 
 
@@ -427,7 +431,7 @@ def start_8k(folder: Path) -> str:
     return ""
 
 
-def check_8l(folder: Path) -> list:
+def check_8l(folder: Path) -> list[Step]:
     home = Path.home() / ".ssh"
     allowed = text_of(home / "authorized_keys")
     mine = [" ".join(text_of(p).split()[:2]) for p in home.glob("*.pub")] if home.is_dir() else []
@@ -473,7 +477,7 @@ def start_8m(folder: Path) -> str:
     return "server"
 
 
-def check_8m(folder: Path) -> list:
+def check_8m(folder: Path) -> list[Step]:
     server = folder / "server"
     sshd, groups, users = (text_of(server / "etc" / n) for n in ("ssh/sshd_config", "group", "passwd"))
     shell = re.search(r"^backup-job:.*:(\S+)$", users, re.M)
@@ -490,7 +494,7 @@ def check_8m(folder: Path) -> list:
     ]
 
 
-LOG_8N = dict(seed=814, day="2026-12-12", host="harbor-web", attacker="203.0.113.99", tries=52, victim="mia", breach="01:37", louder=("198.51.100.14", 81),
+LOG_8N: dict = dict(seed=814, day="2026-12-12", host="harbor-web", attacker="203.0.113.99", tries=52, victim="mia", breach="01:37", louder=("198.51.100.14", 81),
               commands=[sudo_line("mia", "/usr/bin/id"), ("useradd[3301]", "new user: name=support, UID=0, GID=0, home=/root, shell=/bin/bash, from=/dev/pts/1"),
                         sudo_line("mia", "/usr/bin/tee -a /home/omar/.ssh/authorized_keys"), sudo_line("mia", "/usr/bin/cp job /etc/cron.d/logcheck")])
 OMAR_KEY, STRANGE_KEY = fake_key("omar@harbor-laptop"), fake_key("m4x@vps-4471")
@@ -505,7 +509,7 @@ def start_8n(folder: Path) -> str:
     return "server"
 
 
-def check_8n(folder: Path) -> list:
+def check_8n(folder: Path) -> list[Step]:
     server = folder / "server"
     users, keys = text_of(server / "etc/passwd"), text_of(server / "home/omar/.ssh/authorized_keys")
     return [
@@ -519,7 +523,7 @@ def check_8n(folder: Path) -> list:
     ]
 
 
-CASES = {
+CASES: dict[str, dict] = {
     "8o-a": dict(log=dict(seed=821, day="2026-12-15", host="harbor-files", attacker="203.0.113.31", tries=44, victim="pia", breach="03:22", louder=("198.51.100.77", 70), staff=("omar", "ruth"),
                           commands=[sudo_line("pia", "/usr/bin/cp job /etc/cron.d/sysclean")]), users=("omar", "ruth", "pia"), cron="sysclean", secret="srv/finance/accounts.txt", source="198.51.100.140"),
     "8o-b": dict(log=dict(seed=822, day="2026-12-18", host="harbor-mail", attacker="198.51.100.45", tries=35, victim="tom", breach="04:51", louder=("203.0.113.8", 64), staff=("omar", "mia"),
@@ -527,7 +531,7 @@ CASES = {
 }
 
 
-def start_8o(lab: str):
+def start_8o(lab: str) -> Callable[[Path], str]:
     case = CASES[lab]
 
     def start(folder: Path) -> str:
@@ -540,10 +544,10 @@ def start_8o(lab: str):
     return start
 
 
-def check_8o(lab: str):
+def check_8o(lab: str) -> Callable[[Path], list[Step]]:
     case = CASES[lab]
 
-    def check_case(folder: Path) -> list:
+    def check_case(folder: Path) -> list[Step]:
         server = folder / "server"
         return [
             (text_of(server / "var/log/auth.log") == auth_log(**case["log"]), "the evidence is untouched: var/log/auth.log", f"never change a log. Start over:  python3 linux_lab.py again {lab}"),
@@ -555,7 +559,8 @@ def check_8o(lab: str):
     return check_case
 
 
-LABS = {"8a": (None, check_8a), "8b": (start_8b, None), "8c": (start_8c, check_8c), "8d": (start_8d, check_8d), "8e": (start_8e, check_8e), "8f": (start_8f, check_8f), "8g": (start_8g, check_8g),
+LABS: dict[str, tuple[Callable[[Path], str] | None, Callable[[Path], list[Step]] | None]] = {
+        "8a": (None, check_8a), "8b": (start_8b, None), "8c": (start_8c, check_8c), "8d": (start_8d, check_8d), "8e": (start_8e, check_8e), "8f": (start_8f, check_8f), "8g": (start_8g, check_8g),
         "8h": (start_8h, check_8h), "8i": (start_8i, check_8i), "8j": (start_8j, check_8j), "8k": (start_8k, None), "8l": (start_empty, check_8l), "8m": (start_8m, check_8m), "8n": (start_8n, check_8n)}
 LABS |= {lab: (start_8o(lab), check_8o(lab)) for lab in CASES}
 

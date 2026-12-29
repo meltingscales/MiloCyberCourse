@@ -14,7 +14,7 @@ FILLMEIN: delete this line when you have repaired all three.
 """
 
 
-def count_short(passwords):
+def count_short(passwords: list[str]) -> int:
     """How many passwords have fewer than 12 characters?"""
     for password in passwords:
         count = 0
@@ -23,7 +23,7 @@ def count_short(passwords):
     return count
 
 
-def longest(passwords):
+def longest(passwords: list[str]) -> int:
     """The length of the longest password, 0 for an empty list."""
     most = 0
     for i in range(1, len(passwords)):
@@ -32,7 +32,7 @@ def longest(passwords):
     return most
 
 
-def percent(part, total):
+def percent(part: int, total: int) -> float:
     """How many percent of total is part? If total is 0, the answer is 0.0."""
     return part / total * 100
 

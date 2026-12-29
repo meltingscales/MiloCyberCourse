@@ -106,9 +106,9 @@ def read_with(mine, ref, name: str, path: Path):
     """What the learner's and the reference function `name` give back for the file at `path`."""
     text, function = path.read_text(encoding="utf-8"), getattr(mine, name, None)
     assert callable(function), f"there's no function called {name}. Did its name change?"
-    expected = getattr(ref, name)(path)
+    expected = getattr(ref, name)(str(path))
     try:
-        got = function(path)
+        got = function(str(path))
     except NotImplementedError:
         raise
     except Exception as err:
@@ -306,8 +306,8 @@ def test_5r_write(tmp_path):
             mine_path.unlink(missing_ok=True)
             if start:
                 mine_path.write_text(start, encoding="utf-8")
-            mine.write_report(mine_path, dict(counts))
-            ref.write_report(ref_path, dict(counts))
+            mine.write_report(str(mine_path), dict(counts))
+            ref.write_report(str(ref_path), dict(counts))
             assert mine_path.exists(), "write_report(path, counts) wrote no file at path. Use the parameter path, and not a fixed name"
             got = mine_path.read_text(encoding="utf-8")
             assert "old line" not in got, "the old content of the file is still there. Which mode starts a new file?"

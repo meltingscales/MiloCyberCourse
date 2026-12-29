@@ -9,6 +9,7 @@
 import hashlib
 import re
 import sys
+from collections.abc import Callable
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -91,7 +92,7 @@ def show_hashes(folder: str) -> None:
         print(f"{digest}  {name}")
 
 
-COMMANDS = {"link": (1, show_link), "guess": (2, show_guess), "hashes": (1, show_hashes)}
+COMMANDS: dict[str, tuple[int, Callable]] = {"link": (1, show_link), "guess": (2, show_guess), "hashes": (1, show_hashes)}
 
 
 def main() -> int:

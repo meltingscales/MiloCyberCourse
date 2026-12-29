@@ -25,7 +25,7 @@ UNDER_POINTS = FILLMEIN
 results = []
 
 
-def check(step, task, right, hint):
+def check(step: int, task: str, right: bool, hint: str) -> None:
     results.append(right)
     print(f"[ok]      step {step}: {task}" if right else f"[not yet] step {step}: {task}\n          hint: {hint}")
 

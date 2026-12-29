@@ -7,12 +7,12 @@ import random
 # FILLMEIN: two imports are missing. You need   date   from the module datetime, and the module   blocklist
 
 
-def password_age(changed, today):
+def password_age(changed: str, today: str) -> int:
     """How many days ago was the password changed? Both are texts: password_age("2026-01-30", "2026-02-02") gives back 3."""
     raise NotImplementedError("FILLMEIN")
 
 
-def spot_check(rng, names, count):
+def spot_check(rng: random.Random, names: list[str], count: int) -> list[str]:
     """Pick somebody from the list, count times, and give back the list of the picked names.
 
     rng is a random generator. Use rng.choice(names) for each pick. The same name may come twice.
@@ -20,7 +20,7 @@ def spot_check(rng, names, count):
     raise NotImplementedError("FILLMEIN")
 
 
-def gate(address):
+def gate(address: str) -> str:
     """Give back "blocked" if the address is in the set BLOCKED of the module blocklist, otherwise "allowed"."""
     raise NotImplementedError("FILLMEIN")
 

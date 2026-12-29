@@ -15,7 +15,7 @@ Run it in this folder:  py b2_backups.py
 """
 
 
-def read_backups(path):
+def read_backups(path: str) -> list[dict[str, str]]:
     """Read the file. Give back a list with a dictionary for each entry:
 
         {"day": "mon", "computer": "mail-01", "result": "failed"}
@@ -25,22 +25,22 @@ def read_backups(path):
     raise NotImplementedError("FILLMEIN")
 
 
-def count_days(backups):
+def count_days(backups: list[dict[str, str]]) -> int:
     """How many DIFFERENT days are in the list of backups?"""
     raise NotImplementedError("FILLMEIN")
 
 
-def failed_per_computer(backups):
+def failed_per_computer(backups: list[dict[str, str]]) -> dict[str, int]:
     """A dictionary: how many backups of each computer failed? Computers without a failed backup aren't in it."""
     raise NotImplementedError("FILLMEIN")
 
 
-def worst(counts):
+def worst(counts: dict[str, int]) -> str | None:
     """The computer with the most failed backups. If several are equal, the first one. None for an empty dictionary."""
     raise NotImplementedError("FILLMEIN")
 
 
-def main():
+def main() -> None:
     backups = read_backups("b2_backups.txt")
     failed = failed_per_computer(backups)
     print("entries:", len(backups))

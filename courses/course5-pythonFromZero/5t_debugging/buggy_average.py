@@ -4,7 +4,7 @@ average([2, 4, 6]) should be 4.0, and average([]) should be 0.0.
 """
 
 
-def average(numbers: list) -> float:
+def average(numbers: list[int]) -> float:
     # FILLMEIN: there's a bug in here. Fix it, then delete this comment.
     total = 0
     for i in range(1, len(numbers)):

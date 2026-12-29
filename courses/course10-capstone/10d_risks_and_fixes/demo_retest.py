@@ -12,7 +12,7 @@ from urllib.parse import parse_qs, urlsplit
 PARCELS = {"71": ("blue", "a lamp for Lena"), "72": ("green", "a drum for Omar")}
 
 
-def allowed(version, page, parcel, code):
+def allowed(version: str, page: str, parcel: str, code: str) -> bool:
     """May this visitor see this parcel?"""
     if version == "before":
         return True                                  # the hole: nobody checks anything
@@ -24,7 +24,7 @@ def allowed(version, page, parcel, code):
 class Website(BaseHTTPRequestHandler):
     version = "before"
 
-    def do_GET(self):
+    def do_GET(self) -> None:
         address = urlsplit(self.path)
         asked = parse_qs(address.query)
         parcel, code = asked["no"][0], asked.get("code", [""])[0]
@@ -33,11 +33,11 @@ class Website(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(PARCELS[parcel][1].encode() if ok else b"not yours")
 
-    def log_message(self, *args):
+    def log_message(self, *args: object) -> None:
         pass                                         # don't print a line for every request
 
 
-def status(port, path):
+def status(port: int, path: str) -> int:
     """Ask for a page, and give back only the status code."""
     try:
         with urllib.request.urlopen(f"http://127.0.0.1:{port}{path}", timeout=5) as answer:
@@ -53,7 +53,7 @@ TESTS = [
 ]
 
 
-def main():
+def main() -> None:
     server = HTTPServer(("127.0.0.1", 0), Website)   # port 0: any port that's free
     threading.Thread(target=server.serve_forever, daemon=True).start()
     try:

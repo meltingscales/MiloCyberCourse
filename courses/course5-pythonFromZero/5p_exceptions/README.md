@@ -69,6 +69,8 @@ If something should only happen when it worked, you can also put it under `else:
 
 And you can put any value behind an `if`, not only True and False. Python counts these as false: `0`, `0.0`, an empty text, an empty list, dictionary, tuple or set, and `None`. Everything else is true. So `if names:` means "if there's something in the list". Careful: the text `"no"` is true, because it isn't empty. `bool(value)` tells you what Python thinks.
 
+Two new type hints: `value: object` means that any kind of value may go in. And `|` means *or*, not only in front of `None`: `int | str` is a whole number or a text.
+
 ## Demo
 Read [`demo.py`](demo.py), and then run it with `py demo.py`:
 
@@ -137,7 +139,7 @@ one reading is broken
 **2. Two things can go wrong.** Then you can write two `except` blocks. Only the one that fits is run:
 
 ```python
-def share(files, people):
+def share(files: str, people: str) -> int | str:
     try:
         return int(files) // int(people)
     except ValueError:

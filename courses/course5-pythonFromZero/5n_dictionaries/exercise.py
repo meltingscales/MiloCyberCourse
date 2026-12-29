@@ -4,7 +4,7 @@ Run it:  py exercise.py     The lines at the bottom try your functions. Behind e
 """
 
 
-def count_failed(names):
+def count_failed(names: list[str]) -> dict[str, int]:
     """names is a list with one name for each failed login. Give back a dictionary: how many are there for each name?
 
     count_failed(["kim", "Admin", "admin"]) gives back {"kim": 1, "admin": 2}.
@@ -13,12 +13,12 @@ def count_failed(names):
     raise NotImplementedError("FILLMEIN")
 
 
-def over_limit(counts, limit):
+def over_limit(counts: dict[str, int], limit: int) -> list[str]:
     """Which accounts have MORE than limit failed logins? Give back a list of the names, in alphabetical order."""
     raise NotImplementedError("FILLMEIN")
 
 
-def top_account(counts):
+def top_account(counts: dict[str, int]) -> str | None:
     """The name with the most failed logins. If several have the same number, the one that comes first in the dictionary.
 
     An empty dictionary gives back None.

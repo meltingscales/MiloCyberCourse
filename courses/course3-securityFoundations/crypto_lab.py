@@ -16,6 +16,7 @@ import hashlib
 import secrets
 import sys
 import time
+from collections.abc import Callable
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -92,7 +93,7 @@ def show_guess() -> None:
         print(f"  {name:<8}{digest[:16]}...   {'password: ' + known[digest] if digest in known else 'not found'}")
 
 
-COMMANDS = {
+COMMANDS: dict[str, tuple[int, Callable]] = {
     "encode": (1, lambda text: print(encode(text))),
     "decode": (1, lambda code: print(decode(code))),
     "hash": (1, lambda text: print(fingerprint(text))),

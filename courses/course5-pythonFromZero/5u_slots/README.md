@@ -72,7 +72,7 @@ A few things in it are new:
 * `" | ".join(reels)` makes one text from a list, with ` | ` between the parts. It's the opposite of `split`.
 * `"yes" if n > 5 else "no"` is an `if` in one line: it's the first value when the condition is true, and otherwise the second. A 0 counts as false (5p).
 * `EOFError` happens when `input` can't get anything more, for example because the grader has stopped typing.
-* `rng: random.Random` and `-> list` are type hints (5m): notes for you.
+* `rng: random.Random` in the first line of `spin`: a generator goes in (5q).
 
 ## Demo
 There's no `demo.py` here, because the finished part is `main`. This is a real game with a finished version, started with the seed 11. The player typed `10`, `lots`, `5` and `q`:

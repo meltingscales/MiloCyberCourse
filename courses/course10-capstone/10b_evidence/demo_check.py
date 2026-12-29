@@ -10,12 +10,12 @@ from pathlib import Path
 FOLDER = Path(__file__).parent / "demo"
 
 
-def file_hash(path):
+def file_hash(path: Path) -> str:
     """The SHA-256 hash of a file. read_bytes takes the file exactly as it is, without changing anything."""
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def main():
+def main() -> None:
     with open(FOLDER / "list.csv", encoding="utf-8", newline="") as file:
         for row in csv.DictReader(file):
             now = file_hash(FOLDER / row["file"])

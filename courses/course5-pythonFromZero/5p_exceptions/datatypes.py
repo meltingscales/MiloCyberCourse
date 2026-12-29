@@ -5,13 +5,13 @@ Everything you need is on the lesson's page: "The idea", part 4, and the section
 """
 
 
-def type_name(value) -> str:
+def type_name(value: object) -> str:
     """Return the name of value's type: type_name(3) == "int", type_name("x") == "str"."""
     # FILLMEIN hint: type(value) gives the type; types have a __name__
     raise NotImplementedError("FILLMEIN")
 
 
-def to_number(text: str):
+def to_number(text: str) -> int | float:
     """Turn text into an int if it is a whole number, otherwise a float.
 
     to_number("42") == 42      to_number("3.5") == 3.5      to_number(" -7 ") == -7
@@ -20,23 +20,23 @@ def to_number(text: str):
     raise NotImplementedError("FILLMEIN")
 
 
-def word_counts(sentence: str) -> dict:
+def word_counts(sentence: str) -> dict[str, int]:
     """Count words, case-insensitively: word_counts("the cat The") == {"the": 2, "cat": 1}"""
     # FILLMEIN hint: str.lower(), str.split(), and a dict
     raise NotImplementedError("FILLMEIN")
 
 
-def evens(numbers: list) -> list:
+def evens(numbers: list[int]) -> list[int]:
     """Return only the even numbers, in the same order: evens([1, 2, 3, 4]) == [2, 4]"""
     raise NotImplementedError("FILLMEIN")
 
 
-def swap(pair: tuple) -> tuple:
+def swap(pair: tuple[object, object]) -> tuple[object, object]:
     """swap((1, "a")) == ("a", 1)"""
     raise NotImplementedError("FILLMEIN")
 
 
-def is_truthy(value) -> bool:
+def is_truthy(value: object) -> bool:
     """Return whether Python treats value as True in an `if`. Try 0, "", [], None, "0", [0]!"""
     raise NotImplementedError("FILLMEIN")
 

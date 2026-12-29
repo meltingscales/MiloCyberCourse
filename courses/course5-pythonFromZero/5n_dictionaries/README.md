@@ -42,6 +42,8 @@ print(len(places))              # 3
 
 In words: a list has numbers for its places, 0, 1, 2. A dictionary has names. You give the key in `[ ]`, and get its value. Each key exists only once. The way back, from a value to its key, doesn't exist.
 
+In a [type hint](../../course0-computerFoundations/GLOSSARY.md#type-hint) (5m), you say what the keys are, and then what the values are. `dict[str, int]` is a dictionary with texts as keys and whole numbers as values, like `{"chairs": 12}`. And `places` is a `dict[str, str]`.
+
 **2. What if the key isn't there?** `places["toaster"]` stops the program with a `KeyError`. There are two ways to be careful:
 
 ```python

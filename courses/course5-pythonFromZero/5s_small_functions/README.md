@@ -105,7 +105,7 @@ False True
 **2. One function that does too much.** It counts, and it prints:
 
 ```python
-def report(ages):
+def report(ages: list[int]) -> None:
     old = 0
     for age in ages:
         if age > 4:
@@ -122,14 +122,14 @@ report([2, 7, 5])
 It works. But the boss would now like the number in a mail, and also a warning from 10 on. With this function you can't do either: the number only exists on the screen. Take the two jobs apart:
 
 ```python
-def count_old(ages):
+def count_old(ages: list[int]) -> int:
     old = 0
     for age in ages:
         if age > 4:
             old += 1
     return old
 
-def sentence(number):
+def sentence(number: int) -> str:
     return f"{number} old computers"
 
 old = count_old([2, 7, 5])
@@ -151,14 +151,14 @@ Now you can try out `count_old` alone, and use its answer as often as you like.
 3. The main part goes through the list, and prints the names.
 
 ```python
-def is_too_long(line, limit):
+def is_too_long(line: str, limit: int) -> bool:
     name, days = line.split(";")
     return int(days) > limit
 
-def name_of(line):
+def name_of(line: str) -> str:
     return line.split(";")[0]
 
-def main():
+def main() -> None:
     print("try it:", is_too_long("test;30", 30), is_too_long("test;31", 30))
     for line in ["mia;12", "tom;45", "lea;31"]:
         if is_too_long(line, 30):
@@ -204,6 +204,8 @@ It says `[ok]` or `[not yet]` for each step, with a hint. At the end it says `Al
 
 ## Your turn
 Open [`exercise.py`](exercise.py) and [`tickets.txt`](tickets.txt). The functions are planned for you, in the right order. Write the first one, and run the file: the line `one line:` shows what it gives back, and then the program stops at the next function. That's fine. Go on until the report appears.
+
+A ticket is a dictionary with texts *and* a number as values, so its type hint is only `dict`. What's in it stands in the text under the first `def`. `list[dict]` is a list of tickets.
 
 ```
 py exercise.py

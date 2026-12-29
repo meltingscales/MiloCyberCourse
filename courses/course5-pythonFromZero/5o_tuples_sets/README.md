@@ -44,12 +44,14 @@ You can't change a tuple: `desk[1] = 13` stops with a `TypeError`. That's on pur
 **2. Two answers from one function.** Write them with a comma. They come back as a tuple, and you unpack it:
 
 ```python
-def split_name(full):
+def split_name(full: str) -> tuple[str, str]:
     first, last = full.split()
     return first, last
 
 first, last = split_name("Ada Example")
 ```
+
+The type hint lists what's in the tuple, in its order: `tuple[str, str]` is two texts, and `desk` is a `tuple[str, int]`. Hints can also stand in each other: `list[tuple[str, int]]` is a list of tuples like `desk`.
 
 A `for` line can unpack too: `for name, port in services:`.
 
@@ -66,7 +68,7 @@ print("blue" in colors)              # True
 print(len(set(["a", "b", "a"])))     # 2: a list becomes a set, and the double is gone
 ```
 
-A set has no order, so there's no first one, and `colors[0]` doesn't work. It may even print in another order each time. An empty set is `set()`, because `{}` is already the empty dictionary.
+A set has no order, so there's no first one, and `colors[0]` doesn't work. It may even print in another order each time. An empty set is `set()`, because `{}` is already the empty dictionary. The type hint for a set of texts is `set[str]`.
 
 A set is made for the question "is it in there?". It finds the answer at once, even with a million entries. A list has to look through them one by one.
 
