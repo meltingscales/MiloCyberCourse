@@ -106,6 +106,7 @@ In words: the block that you hit is the one that you **dig**. The free place in 
 **5. A bag has rules.** Each slot holds one kind of block, and at most 25 of it. A new block first looks for a slot with its own kind that still has room, then for an empty one, and otherwise it stays outside. If a slot runs empty, it becomes `None`, and never "0 stones". And after the last slot comes the first one again: that's the clock with `%`.
 
 **6. All or nothing.** You make a lamp out of a crystal and two boards. The program takes the crystal and the boards out of the bag, and then sees that there's no room for the lamp. Now the crystal is gone, and there's no lamp. So work on a **copy**: take out, put in, and only if everything worked, the copy becomes the new bag. If anything fails, throw the copy away. The old bag never changed.
+One hint in this file is new: `add: Callable[[Bag, str], bool]`. A `Callable` is something that you can call, so a function goes in here. The square brackets say what *that* function gets (a bag and a text), and then what it gives back (`True` or `False`).
 Banks work like this, too. If a transfer fails in the middle, the money must not be gone from one account without arriving in the other one. Databases have a word for it: *transaction*.
 
 **7. A saved file is a message from a stranger.** The file is text, so that you can read it. It holds the seed, and only the blocks that are *different* from the world at the start, because everything else can be calculated again. That's why it's so small.
@@ -208,7 +209,7 @@ It's the trap of L8 again: three rows that are really one list. That's why `copy
 **3. A message that helps.** Something is wrong deep inside, and one place outside knows the number of the line:
 
 ```python
-def age(text):
+def age(text: str) -> int:
     if not text.isdecimal():
         raise ValueError(f"{text} isn't an age")
     return int(text)

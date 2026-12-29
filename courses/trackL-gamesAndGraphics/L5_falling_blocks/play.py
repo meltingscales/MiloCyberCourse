@@ -27,41 +27,41 @@ class Play(arcade.Game):
     tick_ms = 33
     help = "Left and right: move.   Up: turn.   Down: faster.   Space: drop.   P: pause   N: new game"
 
-    def __init__(self, seed=None):
+    def __init__(self, seed: int | None = None) -> None:
         self.rng = random.Random(seed)
         self.new_game()
 
-    def new_game(self):
+    def new_game(self) -> None:
         self.well = [[""] * COLUMNS for _ in range(ROWS)]
         self.bag, self.score, self.rows, self.wait = [], 0, 0, 0
         self.over = self.paused = False
         self.next = self.from_bag()
         self.new_block()
 
-    def from_bag(self):
+    def from_bag(self) -> int:
         """All seven shapes, shuffled. Only when they're used up, seven new ones. So nobody waits forever for the long one."""
         if not self.bag:
             self.bag = list(range(len(SHAPES)))
             self.rng.shuffle(self.bag)
         return self.bag.pop()
 
-    def new_block(self):
+    def new_block(self) -> None:
         self.size, self.cells, self.color = SHAPES[self.next]
         self.next = self.from_bag()
         self.x, self.y = (COLUMNS - self.size) // 2, -1
 
     @property
-    def level(self):
+    def level(self) -> int:
         return 1 + self.rows // 10
 
-    def try_to(self, cells, dx, dy):
+    def try_to(self, cells: list[tuple[int, int]], dx: int, dy: int) -> bool:
         """The core of the game: put it there, but only if there's room."""
         room = blocks.fits(self.well, blocks.moved(cells, self.x + dx, self.y + dy))
         if room:
             self.cells, self.x, self.y = cells, self.x + dx, self.y + dy
         return room
 
-    def down(self):
+    def down(self) -> bool:
         """One row further down, or land. True if it could still fall."""
         if self.try_to(self.cells, 0, 1):
             return True
@@ -74,7 +74,7 @@ class Play(arcade.Game):
         self.new_block()
         return False
 
-    def key(self, name):
+    def key(self, name: str) -> None:
         if name == "n":
             self.new_game()
         elif name == "p":
@@ -93,7 +93,7 @@ class Play(arcade.Game):
             while self.down():
                 pass
 
-    def tick(self, seconds):
+    def tick(self, seconds: float) -> None:
         if self.over or self.paused:
             return
         self.wait += seconds
@@ -101,7 +101,7 @@ class Play(arcade.Game):
             self.wait = 0
             self.down()
 
-    def draw(self, scene):
+    def draw(self, scene: arcade.Scene) -> None:
         for y, row in enumerate(self.well):
             for x, color in enumerate(row):
                 scene.rect(x * SIZE + 1, y * SIZE + 1, SIZE - 2, SIZE - 2, color or "#1b2a37")

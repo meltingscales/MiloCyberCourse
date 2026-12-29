@@ -132,7 +132,7 @@ Speed x time works for everything that goes evenly. (Whole numbers stay whole he
 **2. Overlapping appointments.** That's part 3 with only one direction. A meeting goes from `start` to `end`:
 
 ```python
-def at_the_same_time(a, b):
+def at_the_same_time(a: tuple[int, int], b: tuple[int, int]) -> bool:
     a_start, a_end = a
     b_start, b_end = b
     return a_start < b_end and b_start < a_end

@@ -44,12 +44,12 @@ board[square] = " "         # take it back, ALWAYS, whatever the answer was
 
 There's only one board, and everybody uses it. If you forget to take the mark away, the game continues with a board full of ghosts. The same goes for a `return` *between* the first and the last line: then the last one never runs. So keep the answer in a variable, clean up, and return after that.
 
-With that, you can already write a decent player: win if you can. Otherwise block. Otherwise, any free square. It looks one move ahead, and you can beat it with a trap: two lines at the same time, where it can block only one.
+With that, you can already write a decent player: win if you can. Otherwise block. Otherwise, any free square (`rng: random.Random` in the hints is a random generator, as in 5q). It looks one move ahead, and you can beat it with a trap: two lines at the same time, where it can block only one.
 
 **2. A function that calls itself.** To look further, we need something new. Start small:
 
 ```python
-def count_down(n):
+def count_down(n: int) -> None:
     if n == 0:
         print("Go!")
         return
@@ -130,7 +130,7 @@ Recursion needs some practice with small things. Take what you need.
 **1. The answer comes back up.** How many digits does a number have? One, plus the digits of the number without its last one:
 
 ```python
-def digits(n):
+def digits(n: int) -> int:
     if n < 10:
         return 1
     return 1 + digits(n // 10)
@@ -147,7 +147,7 @@ print(digits(7), digits(83), digits(40512))
 **2. A mark that stays.** Here somebody wants to know if a word would fit into a list, and forgets to clean up:
 
 ```python
-def would_be_full(names, new):
+def would_be_full(names: list[str], new: str) -> bool:
     names.append(new)
     full = len(names) > 3
     return full
@@ -169,7 +169,7 @@ A question should never change the thing that you ask about. The second answer i
 **3. Zero isn't nothing.** A function gives back the number of a free desk, or `None`:
 
 ```python
-def free_desk(taken):
+def free_desk(taken: list[int]) -> int | None:
     for desk in range(3):
         if desk not in taken:
             return desk

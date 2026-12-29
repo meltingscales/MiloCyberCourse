@@ -127,9 +127,9 @@ def test_the_skeletons_are_the_solutions_without_bodies():
     (("m2_look", "    if side == \"x\":\n        return z % 1, 1 - y % 1", "    if side == \"x\":\n        return z[3], 1"), None),
     (("m3_move", "    x, y, z = you\n    dx, dy, dz = way", "    x, y, z = you\n    dx, dy, dz = way, 1"), "m3_move.py, line"),
     (("m1_world", "    return rows", "    rows"), "no return"),
-    (("m5_bag", "def take(bag, number):", "def take(bag, number)"), "Python can't read this line"),
-    (("m4_dig", "def dig(world, place):", "def digg(world, place):"), "no function with this name"),
-    (("m7_save", "def changes(start, now):", "import nothing_like_this\ndef changes(start, now):"), "nothing_like_this"),
+    (("m5_bag", "def take(bag: Bag, number: int) -> str | None:", "def take(bag: Bag, number: int) -> str | None"), "Python can't read this line"),
+    (("m4_dig", "def dig(world: World,", "def digg(world: World,"), "no function with this name"),
+    (("m7_save", "def changes(start: World,", "import nothing_like_this\ndef changes(start: World,"), "nothing_like_this"),
 ])
 def test_a_mistake_never_stops_the_game(tmp_path, monkeypatch, capsys, change, message):
     play, state = game(folder(tmp_path, FILES, change), monkeypatch)

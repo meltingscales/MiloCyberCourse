@@ -18,8 +18,14 @@ import sys
 import threading
 import time
 import traceback
+from collections.abc import Callable
 from html import escape
 from pathlib import Path
+from types import ModuleType
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:       # only for the type hints: tkinter itself is imported in run()
+    import tkinter
 
 DARK, LIGHT, GREY = "#14202b", "#f4f6f8", "#8a99a6"
 FONT = "Segoe UI, Arial, sans-serif"
@@ -31,25 +37,25 @@ KEYS = {"Left": "left", "Right": "right", "Up": "up", "Down": "down", "space": "
 class Scene:
     """A list of shapes. x grows to the right, y grows DOWN, (0, 0) is the corner at the top left. All numbers are pixels."""
 
-    def __init__(self, width: int, height: int, background: str = DARK):
+    def __init__(self, width: int, height: int, background: str = DARK) -> None:
         self.width, self.height, self.background = width, height, background
-        self.shapes = []
+        self.shapes: list[tuple] = []       # ("rect", x, y, ...), one for each shape
 
-    def rect(self, x, y, width, height, color, outline=""):
+    def rect(self, x: float, y: float, width: float, height: float, color: str, outline: str = "") -> None:
         self.shapes.append(("rect", x, y, width, height, color, outline))
 
-    def circle(self, x, y, radius, color, outline=""):
+    def circle(self, x: float, y: float, radius: float, color: str, outline: str = "") -> None:
         """x and y are the middle."""
         self.shapes.append(("circle", x, y, radius, color, outline))
 
-    def line(self, x1, y1, x2, y2, color, thick=2):
+    def line(self, x1: float, y1: float, x2: float, y2: float, color: str, thick: float = 2) -> None:
         self.shapes.append(("line", x1, y1, x2, y2, color, thick))
 
-    def text(self, x, y, text, size=16, color=LIGHT):
+    def text(self, x: float, y: float, text: str | int, size: int = 16, color: str = LIGHT) -> None:
         """x and y are the middle of the text."""
         self.shapes.append(("text", x, y, str(text), size, color))
 
-    def banner(self, text):
+    def banner(self, text: str) -> None:
         """A big message across the middle, for example at the end of a game."""
         size = min(26, int(self.width * 1.6 / max(len(text), 1)))
         self.rect(0, self.height / 2 - 30, self.width, 60, "#f2c14e")
@@ -79,11 +85,11 @@ class Game:
     tick_ms = 0                 # pause between two ticks of the clock, in thousandths of a second. 0: no clock
     help = ""                   # one line under the picture
 
-    def draw(self, scene: Scene): ...
-    def key(self, name: str): ...
-    def key_up(self, name: str): ...
-    def click(self, x: int, y: int, button: str): ...
-    def tick(self, seconds: float): ...
+    def draw(self, scene: Scene) -> None: ...
+    def key(self, name: str) -> None: ...
+    def key_up(self, name: str) -> None: ...
+    def click(self, x: int, y: int, button: str) -> None: ...
+    def tick(self, seconds: float) -> None: ...
     def status(self) -> str: return ""
 
 
@@ -109,7 +115,7 @@ def explain(error: BaseException) -> str:
 class Machine:
     """Runs one game. problem is the line to show, or "" if everything is fine."""
 
-    def __init__(self, game: Game):
+    def __init__(self, game: Game) -> None:
         self.game = game
         self.problems = {}      # what we were doing -> the line about it
         self.last_scene = Scene(game.width, game.height)
@@ -120,12 +126,12 @@ class Machine:
     def problem(self) -> str:
         return next(iter(self.problems.values()), "")
 
-    def _try(self, doing: str, action, *values):
+    def _try(self, doing: str, action: Callable, *values: object) -> str | None:
         """Call a part of the game. An endless loop is interrupted, as if somebody pressed Ctrl+C."""
         import _thread
         fired, lock, done = [], threading.Lock(), []
 
-        def stop():
+        def stop() -> None:
             with lock:
                 if not done:
                     fired.append(True)
@@ -151,16 +157,16 @@ class Machine:
             self._note(doing, err)
         return None
 
-    def _note(self, doing: str, error: BaseException):
+    def _note(self, doing: str, error: BaseException) -> None:
         line = explain(error)
         if self.problems.get(doing) != line:
             print(line)
         self.problems[doing] = line
 
-    def key(self, name: str): self._try("key", self.game.key, name)
-    def key_up(self, name: str): self._try("key_up", self.game.key_up, name)
-    def click(self, x: int, y: int, button: str = "left"): self._try("click", self.game.click, x, y, button)
-    def tick(self, seconds: float): self._try("tick", self.game.tick, seconds)
+    def key(self, name: str) -> None: self._try("key", self.game.key, name)
+    def key_up(self, name: str) -> None: self._try("key_up", self.game.key_up, name)
+    def click(self, x: int, y: int, button: str = "left") -> None: self._try("click", self.game.click, x, y, button)
+    def tick(self, seconds: float) -> None: self._try("tick", self.game.tick, seconds)
 
     def picture(self) -> Scene:
         scene = Scene(self.game.width, self.game.height)
@@ -173,7 +179,7 @@ class Machine:
 
 
 # ---------------------------------------------------------------- the window
-def run(game: Game):
+def run(game: Game) -> None:
     """Open a window, and play until it's closed."""
     try:
         import tkinter as tk
@@ -195,7 +201,7 @@ def run(game: Game):
     problem = tk.Label(root, font=("Segoe UI", 11), fg="#b3400e", wraplength=game.width)
     problem.pack(fill="x")
 
-    def show():
+    def show() -> None:
         scene = machine.picture()
         canvas.delete("all")
         for kind, *v in scene.shapes:
@@ -210,24 +216,24 @@ def run(game: Game):
         status.config(text=machine.status())
         problem.config(text=machine.problem)
 
-    def then_show(action):
-        def handler(event):
+    def then_show(action: Callable[["tkinter.Event"], None]) -> Callable[["tkinter.Event"], None]:
+        def handler(event: "tkinter.Event") -> None:
             action(event)
             show()
         return handler
 
-    def key_name(event):
+    def key_name(event: "tkinter.Event") -> str:
         return KEYS.get(event.keysym, event.keysym.lower())
 
     held = {}       # Linux sends "up, down, up, down" while a key is held. So a key only counts as up if no down follows at once
 
-    def down(event):
+    def down(event: "tkinter.Event") -> None:
         name = key_name(event)
         if name in held:
             root.after_cancel(held.pop(name))
         machine.key(name)
 
-    def up(event):
+    def up(event: "tkinter.Event") -> None:
         name = key_name(event)
         if name not in held:
             held[name] = root.after(30, lambda: (held.pop(name, None), machine.key_up(name)))
@@ -239,7 +245,7 @@ def run(game: Game):
 
     last = time.perf_counter()
 
-    def tick():
+    def tick() -> None:
         nonlocal last
         now = time.perf_counter()
         machine.tick(min(now - last, 0.1))      # never more than a tenth of a second, also if the computer was busy
@@ -254,7 +260,7 @@ def run(game: Game):
 
 
 # ---------------------------------------------------------------- for the tests: a game without a window
-def load_game(folder: Path, rules: Path | None = None):
+def load_game(folder: Path, rules: Path | None = None) -> ModuleType:
     """The game of one lesson. rules: the folder with the learner's functions, if it isn't the same one."""
     folder, rules = Path(folder).resolve(), Path(rules or folder).resolve()
     here = Path(__file__).resolve().parent

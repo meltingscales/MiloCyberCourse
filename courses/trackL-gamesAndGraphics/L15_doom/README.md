@@ -125,7 +125,7 @@ Skip them if you want to start.
 ```python
 desk = ["letter", ["photo 1", "photo 2", ["old photo"]], "bill"]
 
-def count(folder):
+def count(folder: list) -> int:
     files = 0
     for thing in folder:
         if isinstance(thing, list):

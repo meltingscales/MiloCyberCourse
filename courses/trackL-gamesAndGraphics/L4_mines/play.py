@@ -17,15 +17,15 @@ class Play(arcade.Game):
     width, height = COLUMNS * SIZE, ROWS * SIZE
     help = "Left button: open a cell.   Right button, or F and then the left button: put a flag, or take it away.   N: new game"
 
-    def __init__(self, seed=None):
+    def __init__(self, seed: int | None = None) -> None:
         self.rng = random.Random(seed)
         self.new_game()
 
-    def new_game(self):
+    def new_game(self) -> None:
         self.mines, self.opened, self.flags = set(), set(), set()
         self.flag_mode, self.lost, self.won = False, False, False
 
-    def click(self, x, y, button):
+    def click(self, x: int, y: int, button: str) -> None:
         cell = (x // SIZE, y // SIZE)
         if self.lost or self.won or cell in self.opened:
             return
@@ -43,13 +43,13 @@ class Play(arcade.Game):
         self.flags -= self.opened
         self.won = rules.is_won(self.mines, self.opened, COLUMNS, ROWS)
 
-    def key(self, name):
+    def key(self, name: str) -> None:
         if name == "n":
             self.new_game()
         elif name == "f":
             self.flag_mode = not self.flag_mode
 
-    def draw(self, scene):
+    def draw(self, scene: arcade.Scene) -> None:
         for y in range(ROWS):
             for x in range(COLUMNS):
                 scene.rect(x * SIZE + 1, y * SIZE + 1, SIZE - 2, SIZE - 2, "#223444" if (x, y) in self.opened else "#5b6f80")
@@ -64,7 +64,7 @@ class Play(arcade.Game):
             if number:
                 scene.text(x * SIZE + SIZE / 2, y * SIZE + SIZE / 2, number, 20, COLORS[number])
 
-    def status(self):
+    def status(self) -> str:
         if self.lost:
             return "That was a mine. N: try again"
         if self.won:

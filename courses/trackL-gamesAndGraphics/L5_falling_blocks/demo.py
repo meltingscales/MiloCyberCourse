@@ -7,7 +7,7 @@ shelf = [
 ]
 
 
-def show(shelf):
+def show(shelf: list[list[str]]) -> None:
     for row in shelf:
         line = ""
         for thing in row:

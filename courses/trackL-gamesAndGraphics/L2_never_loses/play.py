@@ -19,22 +19,22 @@ class Play(arcade.Game):
     width = height = 3 * SIZE
     help = "You are X. Click on a square.   N: new game (you take turns with the first move)   1, 2, 3: how well it plays   V: look into its head"
 
-    def __init__(self, seed=None):
+    def __init__(self, seed: int | None = None) -> None:
         self.rng = random.Random(seed)
         self.level, self.xray, self.first = "2", False, "X"
         self.new_game()
 
-    def new_game(self):
+    def new_game(self) -> None:
         self.board = [" "] * 9
         self.won, self.draw_game = None, False
         if self.first == "O":       # on an empty board, chance is good enough: every first move leads to a draw. (And it saves half a million boards)
             self.board[self.rng.randrange(9)] = "O"
 
-    def look(self):
+    def look(self) -> bool:
         self.won, self.draw_game = tictactoe.winner(self.board), tictactoe.is_draw(self.board)
         return not self.won and not self.draw_game
 
-    def click(self, x, y, button):
+    def click(self, x: int, y: int, button: str) -> None:
         square = y // SIZE * 3 + x // SIZE
         if self.won or self.draw_game or not tictactoe.is_legal(self.board, square):
             return
@@ -54,7 +54,7 @@ class Play(arcade.Game):
             self.board = board
             raise
 
-    def key(self, name):
+    def key(self, name: str) -> None:
         if name == "n":
             self.first = tictactoe.other(self.first)
             self.new_game()
@@ -63,7 +63,7 @@ class Play(arcade.Game):
         elif name == "v":
             self.xray = not self.xray
 
-    def draw(self, scene):
+    def draw(self, scene: arcade.Scene) -> None:
         for square in range(9):
             left, top = square % 3 * SIZE, square // 3 * SIZE
             scene.rect(left + 3, top + 3, SIZE - 6, SIZE - 6, "#223444")
@@ -86,7 +86,7 @@ class Play(arcade.Game):
                 text, color = XRAY[answer]
                 scene.text(square % 3 * SIZE + SIZE / 2, square // 3 * SIZE + SIZE / 2, text, 18, color)
 
-    def status(self):
+    def status(self) -> str:
         return f"Level {self.level}: {LEVELS[self.level]}"
 
 

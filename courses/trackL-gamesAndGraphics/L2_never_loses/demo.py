@@ -4,7 +4,7 @@ value(matches, my_turn) says how it ends for me, if both play as well as they ca
 """
 
 
-def value(matches, my_turn):
+def value(matches: int, my_turn: bool) -> int:
     if matches == 0:                    # it's over: the one before took the last match
         if my_turn:
             return -1
@@ -18,8 +18,8 @@ def value(matches, my_turn):
     return min(answers)                 # the other one chooses what's worst for me
 
 
-def best_take(matches):
-    best, best_value = None, -2
+def best_take(matches: int) -> int:
+    best, best_value = 0, -2
     for take in (1, 2):
         if take <= matches:
             answer = value(matches - take, False)       # after my move, it's the other one's turn

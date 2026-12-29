@@ -7,10 +7,12 @@ board   a list of rows, as in L5. board[y][x] is the name of a color, for exampl
         Row 0 is at the top. All rows have the same length.
 """
 
+Place = tuple[int, int]         # (x, y)
+Board = list[list[str]]         # rows of color names
 SIDES = [(-1, 0), (1, 0), (0, -1), (0, 1)]      # left, right, up, down
 
 
-def group(board, x, y):
+def group(board: Board, x: int, y: int) -> set[Place]:
     """All the bubbles that pop together with the one at (x, y): a set of places (x, y), and this bubble is in it.
 
     They have the same color, and you can walk from one to the next over the four SIDES. Not over a corner.
@@ -20,7 +22,7 @@ def group(board, x, y):
     raise NotImplementedError("FILLMEIN")
 
 
-def can_pop(board, x, y):
+def can_pop(board: Board, x: int, y: int) -> bool:
     """Somebody clicked at (x, y). Can the bubble there pop? True or False.
 
     No if the place isn't on the board (x and y can be any whole numbers, also below 0), no if there's no bubble,
@@ -30,7 +32,7 @@ def can_pop(board, x, y):
     raise NotImplementedError("FILLMEIN")
 
 
-def fall(board):
+def fall(board: Board) -> Board:
     """Let the bubbles fall, and give back a NEW board. The old one stays as it is.
 
     In each column, the bubbles move down until there's no gap left. Their order stays the same, and the empty places end up at the top.
@@ -40,7 +42,7 @@ def fall(board):
     raise NotImplementedError("FILLMEIN")
 
 
-def pop(board, x, y):
+def pop(board: Board, x: int, y: int) -> Board:
     """The click at (x, y): the whole group disappears, and what was above falls down. Give back a NEW board. The old one stays as it is.
 
     If the bubble there can't pop, give back the board without a change.
@@ -49,7 +51,7 @@ def pop(board, x, y):
     raise NotImplementedError("FILLMEIN")
 
 
-def is_over(board):
+def is_over(board: Board) -> bool:
     """True if no bubble on the board can pop. (So an empty board is over, too.) Otherwise False."""
     # FILLMEIN: two loops, and one of your functions
     raise NotImplementedError("FILLMEIN")

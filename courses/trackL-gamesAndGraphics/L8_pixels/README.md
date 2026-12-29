@@ -42,6 +42,8 @@ In words: that's what your four functions draw at the end of this lesson. All of
 In words: `frame[2]` opens the outer list, and gives you a row. `frame[2][5]` takes the pixel in column 5 of that row. So the **row comes first**: `frame[y][x]`. That's the opposite of how you say "x and y", and it's the most common mistake of all.
 And there's a second surprise: row 0 is at the *top*. y grows **downwards**, as when you read a page.
 
+In `pixels.py`, two lines above the functions give these kinds of values a name: `Color = tuple[int, int, int]` (a tuple with three whole numbers) and `Picture = list[list[Color]]` (a list of rows, and each row is a list of colors). So `frame: Picture` is a [type hint](../../course0-computerFoundations/GLOSSARY.md#type-hint) as in 5m, only easier to read. The other lessons do this, too: when a hint has a name that you don't know, look for it at the top of the file.
+
 Making such a list needs a loop inside a loop. The outer one makes the rows, the inner one fills a row:
 
 ```python

@@ -49,6 +49,8 @@ board[8] = "X"          # X plays at the bottom right
 
 That's the whole [game state](../../course0-computerFoundations/GLOSSARY.md#game-state), together with whose turn it is. The window only *shows* the list. It doesn't know any rules.
 
+In `tictactoe.py`, two lines above the functions give a name to a kind of value: `Board = list[str]` and `Line = tuple[int, int, int]`. So `board: Board` is the same [type hint](../../course0-computerFoundations/GLOSSARY.md#type-hint) as `board: list[str]`, only easier to read. And a `Line` is a tuple with three whole numbers in it. The other lessons do this, too: when a hint has a name that you don't know, look for it at the top of the file.
+
 **2. Ask before you act.** Somebody wants to play on a square. Two questions: is there such a square at all, and is it free? The order matters. If you look into `board[9]` first, the program stops. And `board[-1]` doesn't even complain: it's the last square (5i). So check the number first, and only then the square.
 
 This is 3e's second question again: *may* you do that? The click comes from outside, so the program checks it, and doesn't just believe it. In a game on the internet, that check has to be on the server, because players can change their own copy of the game. (trackD is about that: [D2](../../trackD-webSecurity/D2_forms/README.md).)
@@ -123,7 +125,7 @@ for square in (0, 5, 7):
 **2. The `return` that comes too early.** This function should find out if a mark is anywhere in a row:
 
 ```python
-def has_mark(row, mark):
+def has_mark(row: list[str], mark: str) -> bool:
     for square in row:
         if square == mark:
             return True
@@ -146,7 +148,7 @@ The second answer is wrong. `return False` is *in* the loop, so the function giv
 taken = [False] * 40
 taken[7] = True
 
-def may_park(place):
+def may_park(place: int) -> bool:
     if place < 0 or place > 39:
         return False
     return not taken[place]

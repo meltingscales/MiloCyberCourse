@@ -17,32 +17,32 @@ class Play(arcade.Game):
     tick_ms = 16                # about 60 pictures per second
     help = "Space: start the ball.   Left and right (or A and D): move the paddle.   N: new game"
 
-    def __init__(self):
+    def __init__(self) -> None:
         self.new_game()
 
-    def new_game(self):
+    def new_game(self) -> None:
         self.bricks = {(10 + 58 * column, 40 + 24 * row, 54, 20): COLORS[row] for row in range(5) for column in range(8)}
         self.balls, self.score = 3, 0
         self.held = set()
         self.paddle = (self.width - PADDLE_WIDTH) / 2
         self.new_ball()
 
-    def new_ball(self):
+    def new_ball(self) -> None:
         self.flying = False
         self.x, self.y = self.paddle + PADDLE_WIDTH / 2 - BALL / 2, PADDLE_TOP - BALL - 1
         self.vx, self.vy = SPEED * 0.5, -SPEED * 0.866     # 30 degrees to the right
 
-    def key(self, name):
+    def key(self, name: str) -> None:
         if name == "n":
             self.new_game()
         elif name == "space" and self.balls and self.bricks:
             self.flying = True
         self.held.add({"a": "left", "d": "right"}.get(name, name))
 
-    def key_up(self, name):
+    def key_up(self, name: str) -> None:
         self.held.discard({"a": "left", "d": "right"}.get(name, name))
 
-    def tick(self, seconds):
+    def tick(self, seconds: float) -> None:
         way = ("right" in self.held) - ("left" in self.held)        # 1, -1 or 0
         self.paddle = max(0, min(self.width - PADDLE_WIDTH, self.paddle + way * PADDLE_SPEED * seconds))
         if not self.flying:
@@ -53,7 +53,7 @@ class Play(arcade.Game):
             if self.flying:
                 self.step(seconds / steps)
 
-    def step(self, seconds):
+    def step(self, seconds: float) -> None:
         self.x, self.y = bricks.fly(self.x, self.y, self.vx, self.vy, seconds)
         ball = (self.x, self.y, BALL, BALL)
         self.vx, self.vy = bricks.bounce_walls(ball, self.vx, self.vy, self.width)
@@ -75,7 +75,7 @@ class Play(arcade.Game):
         elif not self.bricks:
             self.flying = False
 
-    def draw(self, scene):
+    def draw(self, scene: arcade.Scene) -> None:
         for (left, top, width, height), color in self.bricks.items():
             scene.rect(left, top, width, height, color)
         scene.rect(self.paddle, PADDLE_TOP, PADDLE_WIDTH, 14, "#f4f6f8")
@@ -86,7 +86,7 @@ class Play(arcade.Game):
         else:
             scene.rect(self.x, self.y, BALL, BALL, "#f4f6f8")
 
-    def status(self):
+    def status(self) -> str:
         return f"Points: {self.score}     balls: {self.balls}"
 
 
