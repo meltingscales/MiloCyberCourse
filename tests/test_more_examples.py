@@ -73,3 +73,13 @@ def test_every_example_prints_what_the_page_shows(lesson, tmp_path):
         shutil.copytree(page.parent, folder)  # a copy with the lesson's files: some examples read or write one
         printed = [line.rstrip() for line in RUNNERS[language](code, folder, typed).strip("\n").splitlines()]
         assert printed == [line.rstrip() for line in promised.strip("\n").splitlines()], f"{lesson}, example with output number {number + 1}"
+
+
+# 0a-0c wait for the first pilot (roadmap), the capstone's first and last part are about the learner's own case
+WITHOUT = {"0a_operating_system", "0b_files_and_extensions", "0c_local_and_remote", "10a_assignment", "10e_report_and_talk"}
+
+
+def test_every_lesson_has_the_section():
+    lessons = {page.parent.name for page in ROOT.glob("courses/*/*/README.md") if "\n## Remember?" in page.read_text(encoding="utf-8")}
+    missing = {name for name in lessons - set(PAGES) - WITHOUT if not name.endswith("_assessment")}
+    assert not missing, "no '## More examples' in: " + ", ".join(sorted(missing))
