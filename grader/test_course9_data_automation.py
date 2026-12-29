@@ -5,16 +5,16 @@ import pytest
 
 from helpers import both, last_line, learner, reference, run_py
 
-C = "course904-pythonExcel"
-P = "courses/course904-pythonExcel"
-STATS = f"{P}/4a_apples/stats.py"
-GRADES = f"{P}/4b_grades/grades.py"
-GRADES_CSV = f"{P}/4b_grades/grades.csv"
-APPLES_CSV = f"{P}/4a_apples/apples.csv"
+C = "course9-dataAutomation"
+P = "courses/course9-dataAutomation"
+STATS = f"{P}/9a_apples/stats.py"
+GRADES = f"{P}/9b_grades/grades.py"
+GRADES_CSV = f"{P}/9b_grades/grades.csv"
+APPLES_CSV = f"{P}/9a_apples/apples.csv"
 
 
-@pytest.mark.item(C, "p4a", "apple stats (freebie)", files=[STATS, APPLES_CSV])
-def test_p4a_stats():
+@pytest.mark.item(C, "9a", "apple stats (freebie)", files=[STATS, APPLES_CSV])
+def test_9a_stats():
     expected = run_py(reference(STATS)).stdout
     proc = run_py(learner(STATS))
     assert proc.returncode == 0, f"stats.py crashed: {proc.stderr.strip()[-200:]}"
@@ -33,8 +33,8 @@ def random_csv(path, seed):
                     w.writerow([name, f"2026-0{1 + week // 4}-{10 + week:02d}", f"a{week}", rng.choice([rng.randint(50, 100), round(rng.uniform(50, 100), 1)])])
 
 
-@pytest.mark.item(C, "p4b", "load_grades", files=[GRADES, GRADES_CSV])
-def test_p4b_load(tmp_path):
+@pytest.mark.item(C, "9b", "load_grades", files=[GRADES, GRADES_CSV])
+def test_9b_load(tmp_path):
     mine, ref = both(GRADES)
     for path in (learner(GRADES_CSV), tmp_path / "r.csv"):
         if path.name == "r.csv":
@@ -44,9 +44,9 @@ def test_p4b_load(tmp_path):
         assert got == expected, f"first row should be {expected[0]!r}, got {got[0]!r}"
 
 
-@pytest.mark.item(C, "p4b", "average + rank", files=[GRADES, GRADES_CSV])
+@pytest.mark.item(C, "9b", "average + rank", files=[GRADES, GRADES_CSV])
 @pytest.mark.parametrize("seed", [None, 1, 2, 3])
-def test_p4b_average_rank(tmp_path, seed):
+def test_9b_average_rank(tmp_path, seed):
     mine, ref = both(GRADES)
     path = learner(GRADES_CSV)
     if seed is not None:
@@ -62,21 +62,21 @@ def test_p4b_average_rank(tmp_path, seed):
         assert [tuple(p) for p in got] == expected, f"ranking should be {expected}, got {got}"
 
 
-@pytest.mark.item(C, "p4b", "grades.py output", files=[GRADES, GRADES_CSV])
-def test_p4b_main():
+@pytest.mark.item(C, "9b", "grades.py output", files=[GRADES, GRADES_CSV])
+def test_9b_main():
     expected = run_py(reference(GRADES)).stdout
     proc = run_py(learner(GRADES))
     assert proc.returncode == 0, f"grades.py crashed: {proc.stderr.strip()[-200:]}"
     assert proc.stdout == expected, f"expected:\n{expected}\ngot:\n{proc.stdout}"
 
 
-# ---------------- 4c access log ----------------
-ATTACKERS = f"{P}/4c_access_log/attackers.py"
-ACCESS_LOG = f"{P}/4c_access_log/access.log"
-SSH = f"{P}/4d_auth_log/ssh_detector.py"
-AUTH_LOG = f"{P}/4d_auth_log/auth.log"
-PANDAS = f"{P}/4g_pandas/pandas_intro.py"
-CRITTERS_CSV = f"{P}/4g_pandas/critters.csv"
+# ---------------- 9c access log ----------------
+ATTACKERS = f"{P}/9c_access_log/attackers.py"
+ACCESS_LOG = f"{P}/9c_access_log/access.log"
+SSH = f"{P}/9d_auth_log/ssh_detector.py"
+AUTH_LOG = f"{P}/9d_auth_log/auth.log"
+PANDAS = f"{P}/9g_pandas/pandas_intro.py"
+CRITTERS_CSV = f"{P}/9g_pandas/critters.csv"
 
 
 def check_main(rel):
@@ -105,8 +105,8 @@ def access_variant(tmp_path, seed):
     return path
 
 
-@pytest.mark.item(C, "p4c", "parse_line", files=[ATTACKERS])
-def test_p4c_parse():
+@pytest.mark.item(C, "9c", "parse_line", files=[ATTACKERS])
+def test_9c_parse():
     mine, ref = both(ATTACKERS)
     lines = learner(ACCESS_LOG).read_text(encoding="utf-8").splitlines()
     for line in lines + ["", "garbage", '1.2.3.4 - - [16/Dec/2026:01:0']:
@@ -114,9 +114,9 @@ def test_p4c_parse():
         assert got == expected, f"parse_line({line[:90]!r}...)\n  should be {expected}\n  got       {got}"
 
 
-@pytest.mark.item(C, "p4c", "find the attackers", files=[ATTACKERS])
+@pytest.mark.item(C, "9c", "find the attackers", files=[ATTACKERS])
 @pytest.mark.parametrize("seed", [None, 1, 2])
-def test_p4c_analysis(tmp_path, seed):
+def test_9c_analysis(tmp_path, seed):
     mine, ref = both(ATTACKERS)
     path = learner(ACCESS_LOG) if seed is None else access_variant(tmp_path, seed)
     entries = ref.load_log(path)
@@ -131,12 +131,12 @@ def test_p4c_analysis(tmp_path, seed):
         assert mine.brute_forcers(entries, limit) == expected, f"brute_forcers(entries, {limit}) should be {expected}"
 
 
-@pytest.mark.item(C, "p4c", "attackers.py output", files=[ATTACKERS])
-def test_p4c_main():
+@pytest.mark.item(C, "9c", "attackers.py output", files=[ATTACKERS])
+def test_9c_main():
     check_main(ATTACKERS)
 
 
-# ---------------- 4d auth log ----------------
+# ---------------- 9d auth log ----------------
 def auth_variant(tmp_path, seed):
     """A different night: a sample of the real log, plus a fresh break-in and some near misses."""
     from datetime import datetime, timedelta
@@ -164,17 +164,17 @@ def auth_variant(tmp_path, seed):
     return path
 
 
-@pytest.mark.item(C, "p4d", "parse_auth_line", files=[SSH])
-def test_p4d_parse():
+@pytest.mark.item(C, "9d", "parse_auth_line", files=[SSH])
+def test_9d_parse():
     mine, ref = both(SSH)
     for line in learner(AUTH_LOG).read_text(encoding="utf-8").splitlines():
         expected, got = ref.parse_auth_line(line), mine.parse_auth_line(line)
         assert got == expected, f"parse_auth_line({line!r})\n  should be {expected}\n  got       {got}"
 
 
-@pytest.mark.item(C, "p4d", "detect the break-in", files=[SSH])
+@pytest.mark.item(C, "9d", "detect the break-in", files=[SSH])
 @pytest.mark.parametrize("seed", [None, 1, 2])
-def test_p4d_analysis(tmp_path, seed):
+def test_9d_analysis(tmp_path, seed):
     mine, ref = both(SSH)
     path = learner(AUTH_LOG) if seed is None else auth_variant(tmp_path, seed)
     events = ref.load_events(path)
@@ -189,12 +189,12 @@ def test_p4d_analysis(tmp_path, seed):
         assert mine.incident_report(events, ip) == expected, f"incident_report(events, {ip!r}) should be {expected}"
 
 
-@pytest.mark.item(C, "p4d", "ssh_detector.py output", files=[SSH])
-def test_p4d_main():
+@pytest.mark.item(C, "9d", "ssh_detector.py output", files=[SSH])
+def test_9d_main():
     check_main(SSH)
 
 
-# ---------------- 4g pandas ----------------
+# ---------------- 9g pandas ----------------
 def random_critters(path, seed):
     rng = random.Random(seed)
     names = rng.sample([f"{a}{b}" for a in ("Zo", "Ka", "Mi", "Ru", "Te", "Va") for b in ("rp", "lix", "don", "mu", "sh")], 25)
@@ -206,9 +206,9 @@ def random_critters(path, seed):
                         *(rng.randint(20, 120) for _ in range(3)), rng.choice([50, 80, 99, rng.randint(20, 120)])])
 
 
-@pytest.mark.item(C, "p4g", "pandas: 4b again", files=[PANDAS])
+@pytest.mark.item(C, "9g", "pandas: 9b again", files=[PANDAS])
 @pytest.mark.parametrize("seed", [None, 1, 2])
-def test_p4g_grades(tmp_path, seed):
+def test_9g_grades(tmp_path, seed):
     mine, ref = both(PANDAS)
     path = learner(GRADES_CSV)
     if seed is not None:
@@ -220,9 +220,9 @@ def test_p4g_grades(tmp_path, seed):
     assert "pandas" in learner(PANDAS).read_text(encoding="utf-8"), "use pandas for this one"
 
 
-@pytest.mark.item(C, "p4g", "pandas: critters", files=[PANDAS, CRITTERS_CSV])
+@pytest.mark.item(C, "9g", "pandas: critters", files=[PANDAS, CRITTERS_CSV])
 @pytest.mark.parametrize("seed", [None, 1, 2])
-def test_p4g_critters(tmp_path, seed):
+def test_9g_critters(tmp_path, seed):
     mine, ref = both(PANDAS)
     path = learner(CRITTERS_CSV)
     if seed is not None:
@@ -240,24 +240,24 @@ def test_p4g_critters(tmp_path, seed):
     assert {int(k): v for k, v in mine.best_per_generation(rdf).items()} == expected, f"best_per_generation() should be {expected}"
 
 
-@pytest.mark.item(C, "p4g", "pandas_intro.py output", files=[PANDAS])
-def test_p4g_main():
+@pytest.mark.item(C, "9g", "pandas_intro.py output", files=[PANDAS])
+def test_9g_main():
     check_main(PANDAS)
 
 
-# ---------------- 4e passwords ----------------
-PASSWORDS = f"{P}/4e_passwords/passwords.py"
-BREACH_CSV = f"{P}/4e_passwords/breach.csv"
-BENFORD = f"{P}/4f_benford/benford.py"
-EXPENSES_CSV = f"{P}/4f_benford/expenses.csv"
+# ---------------- 9e passwords ----------------
+PASSWORDS = f"{P}/9e_passwords/passwords.py"
+BREACH_CSV = f"{P}/9e_passwords/breach.csv"
+BENFORD = f"{P}/9f_benford/benford.py"
+EXPENSES_CSV = f"{P}/9f_benford/expenses.csv"
 
 TRICKY_PASSWORDS = ["", "a", "Password", "password1", "Tr0ub4dor&3", "correcthorsebatterystaple", "CorrectHorse!",
                     "aaaaaaaaaaaa", "AAAAAAAAAAA1", "abcdefghijk1!", "ABCDEFGHIJKL1", "hunter2", "日本語のパスワード12",
                     "with space 12A", "!!!!!!!!!!!!", "Summer2026", "summer2026!", "1234567890ab"]
 
 
-@pytest.mark.item(C, "p4e", "password checks", files=[PASSWORDS])
-def test_p4e_checks():
+@pytest.mark.item(C, "9e", "password checks", files=[PASSWORDS])
+def test_9e_checks():
     mine, ref = both(PASSWORDS)
     for pw in TRICKY_PASSWORDS:
         assert mine.is_strong(pw) == ref.is_strong(pw), f"is_strong({pw!r}) should be {ref.is_strong(pw)}"
@@ -270,9 +270,9 @@ def test_p4e_checks():
         assert set(mine.mutations(word)) == ref.mutations(word), f"mutations({word!r}) should be {sorted(ref.mutations(word))}"
 
 
-@pytest.mark.item(C, "p4e", "breach analysis", files=[PASSWORDS, BREACH_CSV])
+@pytest.mark.item(C, "9e", "breach analysis", files=[PASSWORDS, BREACH_CSV])
 @pytest.mark.parametrize("seed", [None, 1])
-def test_p4e_analysis(tmp_path, seed):
+def test_9e_analysis(tmp_path, seed):
     mine, ref = both(PASSWORDS)
     path = learner(BREACH_CSV)
     if seed is not None:
@@ -294,14 +294,14 @@ def test_p4e_analysis(tmp_path, seed):
         assert mine.dictionary_attack(rows, words) == expected, f"dictionary_attack(rows, {words[:3]}...) cracked the wrong accounts"
 
 
-@pytest.mark.item(C, "p4e", "passwords.py output", files=[PASSWORDS])
-def test_p4e_main():
+@pytest.mark.item(C, "9e", "passwords.py output", files=[PASSWORDS])
+def test_9e_main():
     check_main(PASSWORDS)
 
 
-# ---------------- 4f Benford ----------------
-@pytest.mark.item(C, "p4f", "Benford basics", files=[BENFORD])
-def test_p4f_basics():
+# ---------------- 9f Benford ----------------
+@pytest.mark.item(C, "9f", "Benford basics", files=[BENFORD])
+def test_9f_basics():
     mine, ref = both(BENFORD)
     for amount in ["521.46", "0.07", "12", "9", "100.00", "0.000301", "7000000", "1.5"]:
         assert mine.first_digit(amount) == ref.first_digit(amount), f"first_digit({amount!r}) should be {ref.first_digit(amount)}"
@@ -327,9 +327,9 @@ def random_expenses(path, seed):
                 w.writerow(["2026-05-01", name, "Hotel", f"{amount:.2f}"])
 
 
-@pytest.mark.item(C, "p4f", "find the fraudster", files=[BENFORD, EXPENSES_CSV])
+@pytest.mark.item(C, "9f", "find the fraudster", files=[BENFORD, EXPENSES_CSV])
 @pytest.mark.parametrize("seed", [None, 1, 2])
-def test_p4f_suspects(tmp_path, seed):
+def test_9f_suspects(tmp_path, seed):
     mine, ref = both(BENFORD)
     path = learner(EXPENSES_CSV)
     if seed is not None:
@@ -344,26 +344,26 @@ def test_p4f_suspects(tmp_path, seed):
         assert [m for _, m in got] == pytest.approx([m for _, m in expected]), "the MAD scores in suspects() are wrong"
 
 
-@pytest.mark.item(C, "p4f", "benford.py output", files=[BENFORD])
-def test_p4f_main():
+@pytest.mark.item(C, "9f", "benford.py output", files=[BENFORD])
+def test_9f_main():
     check_main(BENFORD)
 
 
-# ---------------- 4h charts ----------------
-CHARTS = f"{P}/4h_charts/charts.py"
-EXCEL = f"{P}/4i_excel/excel_report.py"
-SALES_XLSX = f"{P}/4i_excel/sales.xlsx"
-CLEANUP = f"{P}/4j_cleanup/cleanup.py"
-MESSY_CSV = f"{P}/4j_cleanup/signups_messy.csv"
-MYDATA = f"{P}/4k_my_data/my_data.py"
-STREAMING_JSON = f"{P}/4k_my_data/sample_streaming_history.json"
-PHISHING = f"{P}/4l_phishing/phishing.py"
-EMAILS_CSV = f"{P}/4l_phishing/emails.csv"
+# ---------------- 9h charts ----------------
+CHARTS = f"{P}/9h_charts/charts.py"
+EXCEL = f"{P}/9i_excel/excel_report.py"
+SALES_XLSX = f"{P}/9i_excel/sales.xlsx"
+CLEANUP = f"{P}/9j_cleanup/cleanup.py"
+MESSY_CSV = f"{P}/9j_cleanup/signups_messy.csv"
+MYDATA = f"{P}/9k_my_data/my_data.py"
+STREAMING_JSON = f"{P}/9k_my_data/sample_streaming_history.json"
+PHISHING = f"{P}/9l_phishing/phishing.py"
+EMAILS_CSV = f"{P}/9l_phishing/emails.csv"
 
 
-@pytest.mark.item(C, "p4h", "chart data", files=[CHARTS])
+@pytest.mark.item(C, "9h", "chart data", files=[CHARTS])
 @pytest.mark.parametrize("seed", [None, 1])
-def test_p4h_data(tmp_path, seed):
+def test_9h_data(tmp_path, seed):
     mine, ref = both(CHARTS)
     grades, log = learner(GRADES_CSV), learner(ACCESS_LOG)
     if seed is not None:
@@ -374,8 +374,8 @@ def test_p4h_data(tmp_path, seed):
     assert list(mine.failed_logins_per_hour(log)) == ref.failed_logins_per_hour(log), "failed_logins_per_hour() is wrong"
 
 
-@pytest.mark.item(C, "p4h", "the charts", files=[CHARTS])
-def test_p4h_charts(tmp_path):
+@pytest.mark.item(C, "9h", "the charts", files=[CHARTS])
+def test_9h_charts(tmp_path):
     import matplotlib
     matplotlib.use("Agg")
     mine, ref = both(CHARTS)
@@ -398,12 +398,12 @@ def test_p4h_charts(tmp_path):
             assert heights == counts, "plot_attacks(): bar heights should be the 24 counts, in hour order"
 
 
-@pytest.mark.item(C, "p4h", "charts.py output", files=[CHARTS])
-def test_p4h_main():
+@pytest.mark.item(C, "9h", "charts.py output", files=[CHARTS])
+def test_9h_main():
     check_main(CHARTS)
 
 
-# ---------------- 4i Excel ----------------
+# ---------------- 9i Excel ----------------
 def random_sales(path, seed):
     from openpyxl import Workbook
     rng = random.Random(seed)
@@ -419,9 +419,9 @@ def random_sales(path, seed):
     wb.save(path)
 
 
-@pytest.mark.item(C, "p4i", "read the workbook", files=[EXCEL])
+@pytest.mark.item(C, "9i", "read the workbook", files=[EXCEL])
 @pytest.mark.parametrize("seed", [None, 1, 2])
-def test_p4i_read(tmp_path, seed):
+def test_9i_read(tmp_path, seed):
     mine, ref = both(EXCEL)
     path = learner(SALES_XLSX)
     if seed is not None:
@@ -436,9 +436,9 @@ def test_p4i_read(tmp_path, seed):
         assert got[rep] == pytest.approx(expected[rep]), f"revenue_table()[{rep!r}] should be {expected[rep]}"
 
 
-@pytest.mark.item(C, "p4i", "write the formatted report", files=[EXCEL])
+@pytest.mark.item(C, "9i", "write the formatted report", files=[EXCEL])
 @pytest.mark.parametrize("seed", [None, 1])
-def test_p4i_report(tmp_path, seed):
+def test_9i_report(tmp_path, seed):
     from openpyxl import load_workbook
     mine, ref = both(EXCEL)
     path = learner(SALES_XLSX)
@@ -475,14 +475,14 @@ def test_p4i_report(tmp_path, seed):
     assert (ws.column_dimensions["A"].width or 0) >= 14, "make column A wider so names fit"
 
 
-@pytest.mark.item(C, "p4i", "excel_report.py output", files=[EXCEL])
-def test_p4i_main():
+@pytest.mark.item(C, "9i", "excel_report.py output", files=[EXCEL])
+def test_9i_main():
     check_main(EXCEL)
 
 
-# ---------------- 4j cleanup ----------------
-@pytest.mark.item(C, "p4j", "the cleaners", files=[CLEANUP])
-def test_p4j_cleaners():
+# ---------------- 9j cleanup ----------------
+@pytest.mark.item(C, "9j", "the cleaners", files=[CLEANUP])
+def test_9j_cleaners():
     mine, ref = both(CLEANUP)
     with open(learner(MESSY_CSV), newline="", encoding="utf-8") as f:
         raw = list(csv.DictReader(f))
@@ -501,9 +501,9 @@ def test_p4j_cleaners():
             assert got == expected and type(got) is type(expected), f"{fname}({value!r}) should be {expected!r}, got {got!r}"
 
 
-@pytest.mark.item(C, "p4j", "clean_rows", files=[CLEANUP, MESSY_CSV])
+@pytest.mark.item(C, "9j", "clean_rows", files=[CLEANUP, MESSY_CSV])
 @pytest.mark.parametrize("seed", [None, 1, 2])
-def test_p4j_rows(seed):
+def test_9j_rows(seed):
     mine, ref = both(CLEANUP)
     with open(learner(MESSY_CSV), newline="", encoding="utf-8") as f:
         raw = list(csv.DictReader(f))
@@ -516,15 +516,15 @@ def test_p4j_rows(seed):
         assert g == e, f"row {i} should be {e}, got {g}"
 
 
-@pytest.mark.item(C, "p4j", "cleanup.py output", files=[CLEANUP])
-def test_p4j_main():
+@pytest.mark.item(C, "9j", "cleanup.py output", files=[CLEANUP])
+def test_9j_main():
     check_main(CLEANUP)
 
 
-# ---------------- 4k my data ----------------
-@pytest.mark.item(C, "p4k", "streaming history", files=[MYDATA])
+# ---------------- 9k my data ----------------
+@pytest.mark.item(C, "9k", "streaming history", files=[MYDATA])
 @pytest.mark.parametrize("seed", [None, 1, 2])
-def test_p4k_history(tmp_path, seed):
+def test_9k_history(tmp_path, seed):
     import json
     mine, ref = both(MYDATA)
     path = learner(STREAMING_JSON)
@@ -548,14 +548,14 @@ def test_p4k_history(tmp_path, seed):
     assert list(mine.minutes_by_hour(plays)) == pytest.approx(ref.minutes_by_hour(plays)), "minutes_by_hour() is wrong"
 
 
-@pytest.mark.item(C, "p4k", "my_data.py output", files=[MYDATA])
-def test_p4k_main():
+@pytest.mark.item(C, "9k", "my_data.py output", files=[MYDATA])
+def test_9k_main():
     check_main(MYDATA)
 
 
-# ---------------- 4l phishing ----------------
-@pytest.mark.item(C, "p4l", "domains", files=[PHISHING])
-def test_p4l_domains():
+# ---------------- 9l phishing ----------------
+@pytest.mark.item(C, "9l", "domains", files=[PHISHING])
+def test_9l_domains():
     mine, ref = both(PHISHING)
     for a in ["a@b.com", "A@B.COM", "nope", "x@y@evil.test", "", "no-reply@paypal.com"]:
         assert mine.domain_of(a) == ref.domain_of(a), f"domain_of({a!r}) should be {ref.domain_of(a)!r}"
@@ -580,8 +580,8 @@ def crafted_emails():
     return [dict(base, **c, id=str(i)) for i, c in enumerate(cases)]
 
 
-@pytest.mark.item(C, "p4l", "rules + scoring", files=[PHISHING])
-def test_p4l_rules():
+@pytest.mark.item(C, "9l", "rules + scoring", files=[PHISHING])
+def test_9l_rules():
     mine, ref = both(PHISHING)
     with open(learner(EMAILS_CSV), newline="", encoding="utf-8") as f:
         emails = list(csv.DictReader(f))
@@ -592,9 +592,9 @@ def test_p4l_rules():
         assert mine.score(e) == ref.score(e), f"score() should be {ref.score(e)}"
 
 
-@pytest.mark.item(C, "p4l", "precision + recall", files=[PHISHING, EMAILS_CSV])
+@pytest.mark.item(C, "9l", "precision + recall", files=[PHISHING, EMAILS_CSV])
 @pytest.mark.parametrize("seed", [None, 1])
-def test_p4l_evaluate(seed):
+def test_9l_evaluate(seed):
     mine, ref = both(PHISHING)
     with open(learner(EMAILS_CSV), newline="", encoding="utf-8") as f:
         emails = list(csv.DictReader(f))
@@ -608,6 +608,6 @@ def test_p4l_evaluate(seed):
     assert mine.evaluate(hams, 99) == pytest.approx(ref.evaluate(hams, 99)), "evaluate() with no phish and nothing flagged: ratios should be 0.0"
 
 
-@pytest.mark.item(C, "p4l", "phishing.py output", files=[PHISHING])
-def test_p4l_main():
+@pytest.mark.item(C, "9l", "phishing.py output", files=[PHISHING])
+def test_9l_main():
     check_main(PHISHING)

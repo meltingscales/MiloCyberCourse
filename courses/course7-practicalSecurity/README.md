@@ -44,8 +44,8 @@ In words: first the things that come in from outside, then passwords and certifi
 * **[course3](../course3-securityFoundations/README.md):** the ideas behind everything here. 3f's hashes are a tool in 7e, 3e's two questions are in 7f, and 3k's six steps in 7k.
 * **[course2](../course2-networks/README.md):** names (2d) in 7a and 7h, HTTP (2f) in 7h, certificates (2g) in 7d.
 * **[trackF (PowerShell)](../trackF-powershell/README.md)** and **[trackG (SQL)](../trackG-sql/README.md):** F6 and G10 find 7g's patterns with a script and with queries. G11 is 7i, in a database.
-* **[course904](../course904-pythonExcel/README.md):** p4d reads a login log, p4e compares passwords, and p4l sorts phishing mails, all in Python.
+* **[course9](../course9-dataAutomation/README.md):** 9d reads a login log, 9e compares passwords, 9l sorts phishing mails, 9m builds a timeline and 9n writes the report, all in Python.
 * **[trackE (cryptography)](../trackE-crypto/README.md):** 7c's counting is back in E9.
 * **[course6](../course6-git/README.md):** 6l is the crime of 7k again, but with a history that remembers everything.
-* **[course8](../course8-linux/README.md)** does 7f and 7g on a Linux server, and **course9** (🚧) lets a program write 7k's report.
+* **[course8](../course8-linux/README.md)** does 7f and 7g on a Linux server.
 * The [concept map](../../docs/CONCEPT-MAP.md) shows every link between courses.

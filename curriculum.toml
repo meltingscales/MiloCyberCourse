@@ -1086,66 +1086,6 @@ requires = []
   title = "GUI calculator (tkinter)"
   optional = true
 
-[[course]]
-id = "course904"
-folder = "course904-pythonExcel"
-title = "Python and Excel (old course4; becomes most of course9)"
-group = "parked"
-status = "ready"
-requires = []
-
-  [[course.item]]
-  id = "p4a"
-  title = "Apple harvest CSV stats (freebie)"
-  xp = 0                        # a free example: it passes untouched
-
-  [[course.item]]
-  id = "p4b"
-  title = "Student grades: average and rank"
-
-  [[course.item]]
-  id = "p4c"
-  title = "Who's attacking my server? (web access log)"
-
-  [[course.item]]
-  id = "p4d"
-  title = "SSH brute-force detector (auth.log)"
-
-  [[course.item]]
-  id = "p4e"
-  title = "Leaked password analysis"
-
-  [[course.item]]
-  id = "p4f"
-  title = "Spot the fraud with Benford's law"
-
-  [[course.item]]
-  id = "p4g"
-  title = "Pandas: redo 4b, explore a game stats table"
-  requires = ["p4b"]
-
-  [[course.item]]
-  id = "p4h"
-  title = "Charts with matplotlib"
-  requires = ["p4b", "p4c"]
-
-  [[course.item]]
-  id = "p4i"
-  title = "Real Excel with openpyxl"
-
-  [[course.item]]
-  id = "p4j"
-  title = "Messy data cleanup"
-
-  [[course.item]]
-  id = "p4k"
-  title = "Your own data export"
-  optional = true
-
-  [[course.item]]
-  id = "p4l"
-  title = "Phishing triage"
-
 # ---------------------------------------------------------------- later tracks (optional)
 
 [[course]]

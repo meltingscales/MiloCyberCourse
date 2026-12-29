@@ -58,7 +58,7 @@ Column names don't matter, and the order of the rows only matters if the task as
 ## Connects to
 
 * **[trackF (PowerShell)](../trackF-powershell/README.md):** F4 filters a spreadsheet and F5 groups one. `WHERE` and `GROUP BY` are the same ideas. F6 hunts for guessed passwords in a text log, G10 in a table.
-* **course9 (data automation)** and the parked [course904](../course904-pythonExcel/README.md): grouping and joining tables in Python.
+* **[course9 (data automation)](../course9-dataAutomation/README.md):** grouping and joining tables in Python.
 * **[course7 (practical security)](../course7-practicalSecurity/README.md):** security tools search their logs with SQL, or with a language very much like it.
 * **trackD (web security):** SQL *injection* is an attack that sneaks extra SQL into someone else's query. It makes sense once you can write SQL yourself.
 * The [concept map](../../docs/CONCEPT-MAP.md) shows every link between courses.

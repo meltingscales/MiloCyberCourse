@@ -35,8 +35,11 @@ def test_lessons_give_xp_and_badges_and_unknown_ids_give_nothing():
     assert "solid-ground" in titles(game.standing(lessons("course0"), {}))
 
 
-def test_free_examples_give_nothing():
-    assert (game.standing({"p4a"}, {}).xp, titles(game.standing({"p4a"}, {}))) == (0, set())
+def test_free_examples_give_nothing(monkeypatch):
+    curriculum = {"course": [{"id": "x", "item": [{"id": "x1", "xp": 0}, {"id": "x2"}]}]}  # a lesson with xp = 0 passes untouched
+    real = game._toml
+    monkeypatch.setattr(game, "_toml", lambda name: curriculum if name == "curriculum.toml" else real(name))
+    assert (game.standing({"x1"}, {}).xp, titles(game.standing({"x1"}, {}))) == (0, set())
 
 
 def test_reviews_add_xp_by_the_best_step_ever_reached():
