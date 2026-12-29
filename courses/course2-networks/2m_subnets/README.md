@@ -76,6 +76,36 @@ In words: the three pieces only meet at the router. There, firewall rules (2h) d
 
 The cut makes a door, and the *rules* keep it closed. A router without rules passes everything on, and then the cut hardly helps. Inside one piece there's no door at all: devices there reach each other directly.
 
+## More examples
+
+Keep your list of starting numbers at hand: 0, 64, 128, 192 for a /26, and 0, 128 for a /25. Skip this if the picture was enough.
+
+**1. Step by step.** In which /26 is `10.8.3.77`?
+
+```text
+the last number                 77
+0 fits, 64 fits, 128 is too big
+so the piece starts at          64    ->  10.8.3.64/26
+the next piece starts at        128
+so this one ends at             127   ->  broadcast address 10.8.3.127
+places for devices              65 to 126
+```
+
+You never have to calculate the end: it's one less than the next start.
+
+**2. Neighbors that aren't.** `10.8.3.127` and `10.8.3.128` differ by one. In a /24 they're on the same network. In a /25 and in a /26, the border runs exactly between them: 127 is the *last* number of one piece, and 128 is the *first* of the next.
+Neither of the two may be given to a device then. One is a broadcast address, and the other is the name of a network.
+
+**3. It nearly fits.** An office wants 62 devices in one piece. A /26 has 64 addresses, minus two, so 62. Perfect? No: the router needs a place as well, so that makes 63. Take a /25. And next year there will be more devices anyway.
+
+**4. Now you.** A firewall rule says: from `192.168.30.128/25`, port 22, allow. Which of these two PCs may use port 22 because of this rule: `192.168.30.140` or `192.168.30.90`?
+
+<details><summary>Answer</summary>
+
+`192.168.30.140`. This /25 starts at 128 and goes to 255, so 140 is in it. 90 is in the other half, 0 to 127, and the rule doesn't fit. Without the `/25` you couldn't have known where the group ends.
+
+</details>
+
 ## Try it
 
 Do it with paper. Cut a long strip, and write 0 on the left end and 255 on the right end. That's your /24.

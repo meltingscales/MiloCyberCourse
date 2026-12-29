@@ -56,6 +56,41 @@ Two mistakes happen again and again:
 
 **3. A timeline** is the heart of the report: one line per event, with the time and only what you know for sure. You'll make one in the project (3m).
 
+## More examples
+
+Not every incident is a hacked PC. Four short ones, for who wants to practice the order. All made up.
+
+**1. A lost tablet.** On Thursday at 17:40, a colleague calls: the tablet with customer data is still on the train.
+
+| Step | Here |
+|---|---|
+| detect | the call at 17:40: which tablet, what's on it, does it have a code? |
+| contain | end its access: block its account and its mail |
+| remove the cause | nothing to clean, but change the passwords that were stored on it |
+| recover | a new tablet, with the files from the backup |
+| learn | does all that data have to be on a tablet? |
+
+The same steps fit, also without any malware.
+
+**2. From notes to a timeline.** Somebody wrote on a sheet of paper: *"Around ten Kim panicked and pulled the plug on the wrong PC, typical."* In the timeline, that becomes:
+
+```text
+10:05  Kim unplugs the network cable of PC 4   (told by Kim)
+10:12  Kim plugs it in again, and unplugs PC 14 (told by Kim)
+```
+
+A time, a fact, and where you know it from. "Panicked" and "typical" are opinions, and they don't help the next reader. The mistake itself *does* belong in it: seven minutes in which PC 14 was still connected.
+
+**3. Who decides?** On a busy Saturday, the cash register shows strange windows. You want to unplug it. But then nobody can pay by card. Is that your decision? Probably not. What you *can* do is call the owner and give a clear choice: "Offline now, and we take only cash for an hour. Or we leave it on, and it may spread to the other registers. I'd take it offline." A good plan already says who that owner is, and has the number.
+
+**4. Now you.** Friday, 16:50. A colleague says in the corridor: "This morning I typed my password on a strange page. But nothing happened, so it's fine. I'll look at it on Monday." What do you say, and what do you do?
+
+<details><summary>Answer</summary>
+
+"Thanks for telling me!" That comes first, so they'll tell you next time as well. Then report it *now*: "nothing happened" only means that nobody noticed anything. The account has to be protected today, not after a whole weekend. Write down both times: when it happened (ask), and when you heard it, 16:50.
+
+</details>
+
 ## Try it
 
 Read **[`incident.txt`](incident.txt)**: one morning at a company where things went *well*. Put a finger on each line, and say which of the six steps it is.

@@ -65,6 +65,50 @@ PowerShell borrowed `ls`, `cat`, `pwd`, `cp`, `mv` and `rm` from Linux on purpos
 **Which to use?** PowerShell for this course on Windows. Git Bash or WSL when a tutorial gives Linux commands. Command Prompt
 only when old instructions insist.
 
+## More examples
+
+Some practice in translating, if you want it. Otherwise, the tables above are all that you need.
+
+**1. Read a whole prompt.** A prompt tells more than which shell it is:
+
+```text
+kim@frontdesk MINGW64 /d/club/posters $
+```
+
+`kim` is the user, `frontdesk` is the computer, `MINGW64` means Git Bash, and `/d/club/posters` is the current folder: `D:\club\posters` in Windows' way. When somebody sends you a screenshot, those four things are worth reading first.
+
+**2. One small job, three shells.** Old instructions for cmd say: go to `D:\club`, see what's there, and read `list.txt`.
+
+| cmd | PowerShell | Git Bash |
+|---|---|---|
+| `cd /d D:\club` | `cd D:\club` | `cd /d/club` |
+| `dir` | `ls` | `ls` |
+| `type list.txt` | `cat list.txt` | `cat list.txt` |
+
+(cmd needs that extra `/d` to change to another drive. The others don't.)
+
+**3. Git Bash and WSL look the same, and aren't.** This works in Git Bash, and fails in WSL:
+
+```text
+cd /d/club
+```
+
+WSL is a real Linux. There, your Windows drives are under `/mnt`, so it's `cd /mnt/d/club`. When a path "doesn't exist" although you can see the folder in File Explorer, check the prompt first.
+
+**4. Now you.** A web page says:
+
+```text
+$ ./check.sh notes.txt
+```
+
+For which shells is this? What exactly do you type? And will it work in PowerShell?
+
+<details><summary>Answer</summary>
+
+The `$` and the `/` point to Git Bash, Linux or macOS. Type `./check.sh notes.txt`, without the `$`. Not in PowerShell: a `.sh` file is a script for those other shells. So open Git Bash, and go to the folder with the file.
+
+</details>
+
 ## Your turn
 
 Open [`answers.txt`](answers.txt), answer every question using the tables above, save, then check: `py check.py 1g`

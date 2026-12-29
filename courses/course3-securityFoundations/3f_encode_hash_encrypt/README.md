@@ -62,6 +62,39 @@ So if two files have the same hash, they are the same. That's how you check a do
 **3. Encryption needs a key.** With the key, you get everything back. Without it, you get nothing. This protects **confidentiality**. HTTPS (2g) does it with everything your browser sends.
 And it moves the problem: whoever has the key has the data. Lose the key, and the data is gone. That's how ransomware works: it encrypts *your* files with *its* key.
 
+## More examples
+
+Four more codes to look at. Optional. You can repeat them with `crypto_lab.py`, as shown in "Try it" below.
+
+**1. Three times the same text.** This is `meet at noon`, treated in three ways:
+
+```text
+encode     bWVldCBhdCBub29u
+hash       50a8d1d0939b05a7fb60b34d4fb18805a1ced867736de235c7095a03bd7d1c25
+encrypt    c074860c0df9920c769e7ee39206372e        (with the key  pepper)
+```
+
+You can't be sure from the look alone. But a code of exactly 64 characters, with only 0-9 and a-f, is often a SHA-256 hash. The better question is always: *who can turn this back?* Everybody, nobody, or whoever has `pepper`.
+
+**2. The change that you can't see.** Two texts look equal on the screen, and have different hashes:
+
+```text
+"pay 100"      00ee27a7cebbb049a3bb5d56a1812eb859fc1a239e35dd583dde3485e0a7ac30
+"pay 100 "     37ffe591a232e44003486f1b1506e75e258edfe630d387ba148a5a8e2a52c023
+```
+
+The second one has a space at the end. For a hash, that's a change like any other. So "the hash is different" means *something* is different. It doesn't say what, or how much, or whether it was on purpose.
+
+**3. The key in the same envelope.** A colleague sends an encrypted file, and writes in the same mail: "the key is `pepper`". Is it encrypted? Yes. Is it still secret? Not for anybody who can read that mail. Send the key another way, by phone for example. And `Pepper` with a capital wouldn't work: the lab then says *Wrong key*.
+
+**4. Now you.** After you pay, a shop's website shows you the page `/receipt?id=aW52b2ljZT0yMDQx`. The shop says: "Customers can't do anything with that, it's encrypted." What do you think? Decode it in the lab.
+
+<details><summary>Answer</summary>
+
+`py crypto_lab.py decode aW52b2ljZT0yMDQx` prints `invoice=2041`. No key was needed, so it's Base64: encoding, not encryption. Anybody could write `invoice=2042` and encode that. So the shop has to check whether the invoice is *yours* (3e). (In the lab, this is fine. Don't try it on a real shop.)
+
+</details>
+
 ## Try it
 
 This course has a small lab to play with all three. In the terminal, go to this course's folder first:

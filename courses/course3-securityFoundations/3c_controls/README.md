@@ -60,6 +60,40 @@ Removing something is the best control there is: what isn't there can't be hacke
 
 **3. When you can't fix it.** Sometimes there's no update for an old machine, and nobody can do without it. Then you put something *around* it: its own network (2c), a stricter firewall (2h), or somebody who watches its log.
 
+## More examples
+
+Optional practice in sorting controls, before you look at the small office below.
+
+**1. One risk, three moments.** A company keeps old contracts in a cellar that sometimes floods.
+
+| Moment | Control |
+|---|---|
+| prevent | put the shelves half a meter up |
+| detect | a sensor on the floor that sends a text message |
+| recover | scans of all the contracts, in another place |
+
+Each one helps when the one before it fails. The water rises too high: the sensor warns. Nobody reads the message: the scans are still there.
+
+**2. What is a camera?** People buy it as if it were a lock. But a camera doesn't stop anybody. It *shows* something, so its main job is to detect, and only if somebody looks. Without that, it's good for one thing: finding out afterwards what happened. (Some thieves stay away when they see one, so it prevents a little too. Name the main job first.)
+
+**3. Which doors can go?** A small medical practice makes a list:
+
+| Door | Who needs it | What to do |
+|---|---|---|
+| page to book an appointment | all patients | keep it, and keep it updated |
+| a test page from when the site was built | nobody | remove it |
+| access for the company that repairs the X-ray machine | one technician, twice a year | switch it on for the visit, and off again |
+
+The third one is the interesting one. "They need it" is true, but not on the other 363 days.
+
+**4. Now you.** A sports club has a good lock, a firewall, strong passwords, and automatic updates. The board says: "We've done everything." What's missing?
+
+<details><summary>Answer</summary>
+
+All four *prevent*. Nothing detects: how would they notice that somebody got in? And nothing recovers: how do they get the list of members back? For example, somebody could look at the logins once a week, and there should be a copy of the files that they've tried out.
+
+</details>
+
 ## Try it
 
 Look at your own attack surface. On your PC, open **Settings → Apps → Installed apps**, and sort by date. How many programs didn't you use this year? Each of them can have a weak spot.

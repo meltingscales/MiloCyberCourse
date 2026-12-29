@@ -79,6 +79,49 @@ In words: with **TCP**, both sides first agree to talk (the "three-way handshake
 **UDP** skips all that: it sends and doesn't look back. That's faster, and it's right when late data is useless: calls, games, live video, and short questions like DNS.
 TCP is a registered letter, UDP is a postcard. The web, mail and file downloads mostly use TCP. (The newest version of HTTP runs on UDP, and does its own checking.)
 
+## More examples
+
+A few more doors to look at, if you like. The output is made up.
+
+**1. Read a line from left to right.**
+
+```text
+  TCP    192.168.20.7:51544     198.51.100.30:22       ESTABLISHED     7720
+```
+
+This PC (`192.168.20.7`) has a connection with `198.51.100.30`, at port 22. That's SSH, so somebody is probably logged in to that other computer. The program that does it has PID 7720, and Task Manager can tell you its name (0d).
+The 51544 is only a number that Windows picked for its own end of this conversation. The *known* port, here 22, tells you what it's about.
+
+**2. Who can knock?**
+
+```text
+  TCP    127.0.0.1:8000         0.0.0.0:0              LISTENING       5204
+  TCP    0.0.0.0:22             0.0.0.0:0              LISTENING       3380
+```
+
+Both are waiting. The first listens on `127.0.0.1`, so only programs on this PC can reach it. The second listens on `0.0.0.0`: everybody on the network can knock. Look at that one first, and ask whether it's needed.
+
+**3. TCP or UDP?** Ask: is a missing piece worth waiting for?
+
+| What | Missing piece? | So |
+|---|---|---|
+| sending a contract by mail | a missing page is a disaster | TCP |
+| a baby monitor, live | the next second is already here | UDP |
+| "which address has this name?" | one small question: just ask again | UDP |
+
+**4. Now you.** You test one server twice. Is it switched off? What do you know now?
+
+```text
+files.example.org   port 443   TcpTestSucceeded : True
+files.example.org   port 22    TcpTestSucceeded : False
+```
+
+<details><summary>Answer</summary>
+
+It's on: something answered at door 443. At door 22 nobody answered *you*. Either no program listens there, or something on the way, like a firewall, stops you. For a server on the internet, that second door may well be closed on purpose.
+
+</details>
+
 ## Try it
 
 **1. Start a server of your own.** From the main course folder:

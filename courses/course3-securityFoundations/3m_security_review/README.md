@@ -39,6 +39,43 @@ For the weak spots, go through the lessons as a checklist: open doors (3c), too 
 
 **Say it in the owner's language.** Not "RDP is exposed to 0.0.0.0/0", but "anybody in the world can try to log in to your webshop computer". And give *one* first step. A list of thirty problems gets put in a drawer.
 
+## More examples
+
+Before you visit Harbor Bikes, here's the whole method once, in small, for a dog hairdresser with three people. (Made up, and optional.)
+
+**1. From what you see to a weak spot.**
+
+| You see | Lesson | Weak spot? |
+|---|---|---|
+| the tablet with all appointments has no code | 3e | yes: whoever picks it up can read everything |
+| customers use the same Wi-Fi as the cash register | 2l, 3d | yes: nothing is between them |
+| the bookkeeping program updates itself | 3i | no. Write it down as a **good** point |
+
+Not everything that you see is a problem. A review that only complains isn't believed.
+
+**2. From weak spots to an order.**
+
+```text
+somebody reads or takes the tablet             4 x 3 = 12
+somebody on the Wi-Fi reaches the register     2 x 5 = 10
+```
+
+They're close. So look at the work as well: a code on the tablet takes five minutes, and a guest network perhaps an hour. Do the tablet today, and the Wi-Fi this week. Both, in that order, and with a date.
+
+**3. From your words to theirs.** Your notes say: "No network segmentation between guests and point of sale." The owner reads:
+
+> Your customers' phones and your cash register are on the same Wi-Fi. A customer with bad intentions could try to get into the register. Your router can make a second Wi-Fi for guests. That takes about an hour.
+
+What can happen, to what, and what does it cost to repair? No difficult word is left.
+
+**4. Now you.** Do the same with this note: "Mobile endpoint lacks screen lock; PII exposure." (PII is personal data, like names and addresses.)
+
+<details><summary>Answer</summary>
+
+For example: "Anybody who picks up your tablet can read the names, addresses and phone numbers of all your customers. Set a code on it. That takes five minutes, and you can do it today." If somebody in your family understands it, it's good.
+
+</details>
+
 ## Your turn
 
 **Part 1: the review.** Read **[`company.txt`](company.txt)**, about a bicycle shop called Harbor Bikes. Answer p1 to p7 in [`answers.txt`](answers.txt).

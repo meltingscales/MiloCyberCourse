@@ -80,6 +80,40 @@ What the attacker gets then depends on you. HTTPS keeps working: they see *which
 * For something important, use your phone's own connection instead.
 * Afterwards, let your device **forget** the network. Otherwise it joins by itself, next time it hears that name.
 
+## More examples
+
+Four more homes and offices, for who wants to compare. All made up.
+
+**1. The old printer.** Everything in Kim's house can do WPA3, except one printer from 2012, which only knows WPA2. Kim chooses "WPA2/WPA3": the new devices use the new one, and the printer still works.
+And if the printer only knew WEP? Then you don't pull the whole house down to WEP for it. Connect it with a cable, or replace it.
+
+**2. An open Wi-Fi, and two websites.** You're at a station, on a network without a password. Who can read along?
+
+| You open | Somebody on the bench next to you | Why |
+|---|---|---|
+| `http://timetable.example` | everything | nothing is encrypted anywhere |
+| `https://mail.example` | only that you visit mail.example | HTTPS covers the whole way |
+
+The Wi-Fi is equally bad in both rows. The difference comes from the website.
+
+**3. Who goes where?** You sort the devices of a home over two networks:
+
+| Device | Network | Why |
+|---|---|---|
+| your laptop, and a disk with the family photos | your own | they need each other |
+| the tablet of a visitor | guest | it only needs the internet |
+| a cheap smart lamp | guest | it's rarely updated, and shouldn't be next to the photos |
+
+It has a price: from your laptop, you may not reach the lamp directly anymore. That's a choice between ease and safety, so tell the people who use the lamp.
+
+**4. Now you.** Your phone shows that it's connected to `HotelSunrise`. You slept there last summer. But you're on a train, 200 kilometers away. What's going on, and what do you do?
+
+<details><summary>Answer</summary>
+
+Your phone still knows the name, and joins any network that uses it. Somebody near you is sending out that name. It may be an evil twin, or a traveler's own router with the same name. You can't tell. So disconnect, let the phone **forget** `HotelSunrise`, and use its own connection.
+
+</details>
+
 ## Try it
 
 See how your own Wi-Fi is protected. On Windows: **Settings → Network & internet → Wi-Fi**, then the properties of the network you're on. Look for **Security type**. It should say WPA2 or WPA3. (In Windows 10 the menu looks a little different, and the same line is there. On a cable today? Then look on your phone.)

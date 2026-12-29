@@ -58,6 +58,32 @@ In words: ask all three questions about every event. One event can break more th
 
 **4. The three pull against each other.** A file in a safe at the bottom of the sea is very confidential, and not at all available. Good security finds the balance that fits the asset: a hospital's emergency system must *work*, and a diary must stay *private*.
 
+## More examples
+
+Optional. Four events, each with the three questions of CIA.
+
+**1. The list in the café.** Somebody from a gym prints the list of members, and leaves the paper in a café.
+
+| Question | Answer |
+|---|---|
+| Could somebody read it who shouldn't? | yes: every guest |
+| Was it changed? | no |
+| Can't the gym use it? | it can: the file is still on the PC |
+
+So only **confidentiality** is broken. No computer was attacked, and it's still a security problem.
+
+**2. Half a calendar.** By accident, a colleague deletes half of the appointments at a hairdresser's. Availability is broken: the appointments aren't there when somebody needs them. But look again. The calendar now shows *free* time at 11:00, and that's wrong. People will trust it and book a second customer. So **integrity** is broken as well, and that part does its damage more quietly.
+
+**3. Too safe.** A clinic locks all its files so well that only one person can open them. She's ill on Monday. Confidentiality is perfect, and nobody can treat a patient. More protection for one letter took away another one. The repair isn't "no lock", but a second person with a key.
+
+**4. Now you.** A bakery's price list is on its public website. (a) A competitor copies the whole list. (b) Somebody changes the price of a cake from 40 to 4. Which part of CIA is broken in each?
+
+<details><summary>Answer</summary>
+
+(a) None. The list was public, so everybody was allowed to read it. It may be annoying, but nothing that needed to be secret got out. (b) Integrity: the price isn't right anymore. Before you choose a letter, ask what the asset was supposed to be.
+
+</details>
+
 ## Try it
 
 Take five things you used today: your phone, your email, your bank app, a shared document, the front door. For each one, say which of the three matters most to you, and what would be the worst thing to happen.

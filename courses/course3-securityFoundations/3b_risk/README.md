@@ -66,6 +66,49 @@ The numbers are estimates, not science. Their use is that you can *compare*, and
 
 Ignoring a risk isn't on the list. Accepting is a decision; ignoring is hoping.
 
+## More examples
+
+More risks to take apart and to calculate. Skip what you don't need.
+
+**1. The four words, once more.** A dentist's phone, with all the appointments in it, stays behind in a taxi.
+
+| Word | Here |
+|---|---|
+| asset | the appointments, with names and phone numbers |
+| threat | a dishonest finder |
+| vulnerability | the phone has no code |
+| exploit | picking it up and looking |
+
+An exploit doesn't have to be clever. If the weak spot is big enough, looking is enough.
+
+**2. Two scores are equal.** (Likelihood × impact.)
+
+| Risk | L | I | Score |
+|---|---|---|---|
+| the printer at the counter breaks | 4 | 2 | 8 |
+| water gets into the cellar with the paper archive | 2 | 4 | 8 |
+| the whole staff shares one password | 4 | 4 | 16 |
+
+The password comes first. After that, the numbers can't decide, so *people* do. What does each repair cost? Can you live with the worst case? Moving the archive one floor up costs an afternoon, and lost paper never comes back. That's a good reason to do it before the printer.
+
+**3. What does a repair change?** Laptops are stolen from cars: likelihood 3, impact 5, so 15.
+
+| What you do | L | I | Score |
+|---|---|---|---|
+| never leave them in the car | 1 | 5 | 5 |
+| encrypt the disks, so a thief can't read them | 3 | 2 | 6 |
+| both | 1 | 2 | 2 |
+
+The first makes it less *likely*. The second makes it less *bad*. Ask of every idea which of the two it does.
+
+**4. Now you.** Reduce, avoid, transfer or accept? (a) A shop stops asking for customers' dates of birth. (b) The owner writes: "The radio in the kitchen may break. We'll live with that. Signed, 3 May." (c) Everybody knows that the roof leaks, and nobody talks about it.
+
+<details><summary>Answer</summary>
+
+(a) Avoid: what you don't have can't be stolen. (b) Accept: somebody decided it, on purpose, and wrote it down. (c) None of the four. That's ignoring.
+
+</details>
+
 ## Try it
 
 You know spreadsheets, and this is a real job for one. Open [`risks.csv`](risks.csv) in Excel (or another spreadsheet program): right-click it in File Explorer, then **Open with**.

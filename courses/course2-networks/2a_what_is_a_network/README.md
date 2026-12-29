@@ -67,6 +67,32 @@ A **switch** connects devices *inside* one network with cables. A **router** con
 
 **3. Wi-Fi isn't the internet.** Wi-Fi is only the first few meters, from your laptop to the router. If the Wi-Fi symbol looks fine and no website opens, the problem may be *behind* the router.
 
+## More examples
+
+Optional. Four situations where the roles aren't what you'd expect at first.
+
+**1. Who asks?** Don't look at who *gets* the data, but at who starts:
+
+| What happens | Client | Server |
+|---|---|---|
+| the train app shows when your train leaves | the app | the train company's computer |
+| your phone sends its photos to the cloud | the phone | the cloud service |
+| the TV plays a film that's stored on your PC | the TV | your PC |
+
+In the second row the phone *gives* data. It's still the client, because it began the conversation.
+
+**2. One computer, two roles.** Eva's PC has a shared folder, and a colleague opens a file from it. At that moment, Eva's PC is the server. In the same minute Eva reads the news, and for that her browser is a client. So "is this PC a client or a server?" has no answer until you say *for what*.
+
+**3. One of twelve.** At an office, twelve PCs are connected to a switch with cables. One of them has no network at all, and the other eleven are fine. Then it isn't the provider, the router or the switch as a whole. What does only *this* PC use? Its own cable, and its own socket on the switch. Try another cable first.
+
+**4. Now you.** The internet is down. Sam is at home, and so is Sam's video doorbell, on the same Wi-Fi. Printing works. But the doorbell's app on Sam's phone shows no picture. How is that possible, when both are on the local network?
+
+<details><summary>Answer</summary>
+
+Many of these devices don't talk to each other directly. The doorbell sends its picture to a server of its maker, on the internet, and the app is a client of that same server. Without internet, neither of them reaches it. The printer doesn't need anybody outside.
+
+</details>
+
 ## Try it
 
 Ask another computer if it's there. `ping` sends a small message and waits for the answer:

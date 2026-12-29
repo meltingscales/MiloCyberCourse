@@ -66,6 +66,54 @@ flowchart TD
 In words: start at the last line and ask what it's telling you. A missing tool is a setup problem, a missing file is a folder problem,
 code it can't understand is a typo, and "not allowed" is a permission problem.
 
+## More examples
+
+A few more messages to read, if you like. You don't need to understand the code in them, only to find *where* and *what*.
+
+**1. Two places in one message.** Which one is it?
+
+```text
+Traceback (most recent call last):
+  File "C:\Users\sam\welcome.py", line 8, in <module>
+    show("Kim")
+  File "C:\Users\sam\welcome.py", line 4, in show
+    prnt(text)
+NameError: name 'prnt' is not defined. Did you mean: 'print'?
+```
+
+Read from the bottom. **What:** the name `prnt` doesn't exist, and Python even guesses the right one. **Where:** the `File` line *closest to the bottom*, so line 4. Line 8 is only how the program got there. **Kind:** typo.
+
+**2. The line before.** Sometimes the message names two lines:
+
+```text
+  File "C:\Users\sam\stock.py", line 4
+    print("Order more")
+    ^^^^^
+IndentationError: expected an indented block after 'if' statement on line 3
+```
+
+Python noticed it at line 4, and it tells you that this has to do with line 3. So look at both. Again a typo: line 4 should start with some spaces.
+
+**3. It isn't only Python.** The terminal says:
+
+```text
+Cannot find path 'C:\Users\sam\Documnets' because it does not exist.
+```
+
+You mistyped "Documents", so is it a typo? In our table it's a **folder** problem: the computer understood the command, and couldn't find the place. The kind says where to look: at the name and place of the folder.
+
+**4. Now you.** You copy a file into `C:\Program Files\Tools`, and see this. Which kind is it? And would starting everything as administrator be a good repair?
+
+```text
+Access to the path 'C:\Program Files\Tools\list.txt' is denied.
+```
+
+<details><summary>Answer</summary>
+
+**Permission.** That folder belongs to everybody on the PC (0e). First ask whether the file has to be there at all: in your own Documents folder it works without extra rights. Becoming administrator "so that it stops complaining" gives away far more than this one file needs.
+
+</details>
+
 ## Your turn
 
 1. Open [`errors.txt`](errors.txt) in this folder: six real-looking error messages.

@@ -68,6 +68,50 @@ In words: `paypal.com.account-check.example` has nothing to do with PayPal. The 
 So with a link: find the first single `/` after `https://`, and look at what's just *before* it.
 (With some endings, like `.co.uk`, the registered name has three parts: `example.co.uk`.)
 
+## More examples
+
+Three more names and one more lookup, for who wants them.
+
+**1. More than one answer.** (Made up.)
+
+```text
+PS C:\Users\sam> nslookup files.example.org
+Server:  dns.office.example
+Address:  10.8.0.2
+
+Non-authoritative answer:
+Name:    files.example.org
+Addresses:  198.51.100.61
+          198.51.100.62
+```
+
+The first block is still *who you asked*, 10.8.0.2. The name has two addresses, and both are right: two servers share the work. If one of them fails, the other still answers.
+
+**2. Only a dot cuts a name.** Read from the right, and cut at the dots:
+
+| Name | Registered part | Whose is it? |
+|---|---|---|
+| `harbor.bank.example` | `bank.example` | the owner of bank.example made "harbor" |
+| `harbor-bank.example` | `harbor-bank.example` | somebody else, perhaps a stranger |
+
+A hyphen is just a character in the name. So these two have nothing to do with each other.
+
+**3. Behind the slash doesn't count.** Who owns this?
+
+```text
+https://travel.example/bank.example/login
+```
+
+Find the first single `/` after `https://`. Just before it stands `travel.example`, and that's the owner. The `bank.example` behind the slash is only the name of a page, and an owner can call a page anything.
+
+**4. Now you.** "DNS is broken again", says a colleague, "the page of `rooms.example.net` doesn't open." You run `nslookup rooms.example.net`, and it answers `Address:  203.0.113.71`. Is your colleague right?
+
+<details><summary>Answer</summary>
+
+No. DNS had one job, to find the address, and it did it. The problem comes after that: the way to 203.0.113.71, or the server there. You've already ruled out one step, with one command.
+
+</details>
+
 ## Try it
 
 ```powershell

@@ -88,6 +88,49 @@ pwd                           # ...\MiloCyberCourse\guide
 cd ..                         # back to the main course folder
 ```
 
+## More examples
+
+Paths get easier with every one you do. Skip these if they're easy already. Another made-up disk:
+
+```text
+D:\
+└── club\
+    ├── members\
+    │   └── list.xlsx
+    └── posters\
+        ├── logo.png
+        └── summer\
+            └── front.png
+```
+
+**1. One file, four starting points.** The absolute path of the logo is always `D:\club\posters\logo.png`. The relative one depends on where you stand:
+
+| You're in | Relative path to the logo | Read it as |
+|---|---|---|
+| `D:\club` | `posters\logo.png` | down |
+| `D:\club\posters` | `logo.png` | it's right here |
+| `D:\club\posters\summer` | `..\logo.png` | up one |
+| `D:\club\members` | `..\posters\logo.png` | up one, then down |
+
+**2. One `..` too few.** From `summer`, somebody tries `..\members\list.xlsx`. Do it step by step: start in `D:\club\posters\summer`, up one is `D:\club\posters`, and then down into `members`. But there's no `members` in `posters`.
+It needs one more step up: `..\..\members\list.xlsx`.
+
+**3. `..` in the middle.** In a log you find this path:
+
+```text
+D:\club\posters\..\members\list.xlsx
+```
+
+Walk it from left to right: into `club`, into `posters`, *back up*, into `members`. So `posters\..` cancels itself out, and the file is `D:\club\members\list.xlsx`. Always tidy up such a path before you report which file somebody opened.
+
+**4. Now you.** You're in `D:\club\members`. What's the relative path to `front.png`? And is `.\list.xlsx` relative or absolute?
+
+<details><summary>Answer</summary>
+
+`..\posters\summer\front.png`: up to `club`, then down twice. `.\list.xlsx` is relative: it starts at `.`, this folder, and not at a drive.
+
+</details>
+
 ## Your turn
 
 Open [`answers.txt`](answers.txt). The questions use the folder diagram above. Answer, save, then check: `py check.py 1c`

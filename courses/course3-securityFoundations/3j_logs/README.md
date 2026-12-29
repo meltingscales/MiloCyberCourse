@@ -64,6 +64,49 @@ To see what's strange, you have to know what's normal. That's why people who rea
 
 **4. Some things don't belong in a log:** passwords, card numbers, private messages. Many people can read a log, so it would become a leak by itself.
 
+## More examples
+
+Some more lines to read, all made up. Office PCs here have addresses that start with 10.7.2. Optional.
+
+**1. What a line doesn't say.**
+
+```text
+2026-09-14 13:22:50  file deleted  user=eva    from=10.7.2.18   file=draft-v1.docx
+```
+
+When, what, who, from where: it's all there. But it doesn't say *why*. And it doesn't say that Eva did it, only her account, at one PC in the office. Write "the account eva deleted draft-v1.docx", and ask her about the rest.
+
+**2. Many failures, no attack.**
+
+```text
+2026-09-15 01:00:00  login failed  user=copyjob  from=10.7.2.5
+2026-09-15 01:15:00  login failed  user=copyjob  from=10.7.2.5
+2026-09-15 01:30:00  login failed  user=copyjob  from=10.7.2.5
+2026-09-15 01:45:00  login failed  user=copyjob  from=10.7.2.5
+```
+
+Exactly every 15 minutes, always the same account, from inside. A guesser is faster than that. This looks like a *program* that still has an old password, because somebody changed it yesterday. It isn't an attack, but it still needs a repair: that program copies nothing right now.
+
+**3. Two clocks.** The door says that Eva came in at 08:02. The PC says:
+
+```text
+2026-09-16 09:06:10  login ok      user=eva    from=10.7.2.18
+```
+
+A whole hour between the door and the desk? Then you find out that the PC's clock is one hour fast. So the login was really at 08:06, four minutes after the door. Check the clocks before you invent a story.
+
+**4. Now you.** It's Monday. You find this line of yesterday, a Sunday. No failed logins before it. Is it an attack? What do you look up?
+
+```text
+2026-09-20 07:55:02  login ok      user=ravi   from=10.7.2.33
+```
+
+<details><summary>Answer</summary>
+
+You can't tell yet. It's from an office PC, so somebody was inside, or a program logged in by itself. Look at earlier Sundays: if this line is there every week, it's normal. Look at the door's log, look at what the account did next, and ask Ravi. "Strange" always means "different from normal", so first find out what normal is.
+
+</details>
+
 ## Try it
 
 Windows keeps logs too. Press the Windows key, type **Event Viewer** and open it. Go to **Windows Logs → System**, and click on a few lines. Can you find when, what, and which program?

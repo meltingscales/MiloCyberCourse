@@ -62,6 +62,40 @@ So a firewall is one layer of several, never the only one. You'll meet that idea
 
 When Windows asks "allow this app to communicate on these networks?", a program wants to accept *inbound* connections. If you don't know why, say no. You can always allow it later.
 
+## More examples
+
+Rules get clearer when you walk through them. Here's another small list, with some connections to try. (Optional.)
+
+```text
+rule  from              to port   what to do
+1     10.0.5.0/24       22        allow
+2     anywhere          22        block
+3     anywhere          80        allow
+4     anywhere          any       block
+```
+
+**1. Three connections.**
+
+| From, to port | Rule by rule | Result |
+|---|---|---|
+| `10.0.5.77`, 22 | rule 1: address fits, port fits | allow |
+| `203.0.113.9`, 22 | rule 1: wrong address. Rule 2 fits | block |
+| `203.0.113.9`, 25 | 1, 2 and 3: no. Rule 4 fits everything | block |
+
+The *from* **and** the *port* both have to fit. In the second row, the right port alone wasn't enough for rule 1.
+
+**2. Two rules in the wrong order.** Somebody swaps rules 1 and 2. Now `10.0.5.77` calls port 22, and the first rule says "anywhere, 22: block". Finished. The people in 10.0.5 are locked out, although their rule is still in the list. So put the exception *above* the general rule.
+
+**3. The way out.** The rule for outbound traffic says: "to anywhere, port 443: allow". A browser uses it. So does a bad program that somebody opened by accident, when it sends files to `198.51.100.200`, port 443. For the firewall, the two look the same: right port, so allowed. That's why the firewall is only one layer.
+
+**4. Now you.** A supplier at `198.51.100.40` has to reach port 8443. A colleague adds this as rule 5, at the bottom, and it doesn't work. Why? And where should it go?
+
+<details><summary>Answer</summary>
+
+Rule 4 matches everything, so rule 5 is never read. Put it anywhere above "block everything else". And write the supplier's address in *from*, not "anywhere": only they need that door.
+
+</details>
+
 ## Try it
 
 See your own firewall: open the Start menu, type **Windows Security**, and choose **Firewall & network protection**. It should be on for all three kinds of network. Only look, and don't change anything.

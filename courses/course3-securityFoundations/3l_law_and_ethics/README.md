@@ -62,6 +62,46 @@ Practicing is easy without breaking any rule: your own machines, this course, an
 **4. Can isn't may.** In a security job you'll be *able* to read a lot: mail, files, logs, salaries. You only look when the job needs it, only as far as needed, and you don't talk about it at dinner. People's data belongs to people.
 And when you make a mistake, say so. Being trusted *is* the job.
 
+## More examples
+
+Four more situations, with the diagram above next to you. Optional.
+
+**1. Read a permission.** A library (made up) allows you a test:
+
+```text
+In scope:   catalog.library.example
+When:       weekdays, 08:00 to 10:00
+Method:     looking for old software. No guessing of passwords
+```
+
+| You'd like to | Allowed? | Why |
+|---|---|---|
+| look at the catalog's version on Tuesday at 09:00 | yes | system, time and method all fit |
+| finish the last bit at 10:20 | no | the time is over, also when you're "nearly done" |
+| try the password `library` once | no | right system, right time, wrong method |
+
+All three have to fit. If you need more time, ask for it, and get it in writing.
+
+**2. "It's my laptop."** You use a laptop from work every day, also at home. May you try out attack tools on it? You use it, but the *owner* is your employer. So it's not "mine" in the sense of the diagram. Ask first, or practice on a machine that you bought yourself.
+
+**3. A good message.** As a customer, you click on "my invoices", and the site shows a list with the names of other customers too. You close the page, and write:
+
+```text
+On 3 December at 14:10 I opened "my invoices" on your website.
+I saw a list with names of other customers. I didn't open any of their invoices.
+I can explain how I got there. Please tell me when it's fixed.
+```
+
+It says what you saw, when, and where you *stopped*. No threat, no price, and no copy of the list.
+
+**4. Now you.** You're repairing a colleague's PC. On the screen is a letter from the colleague's doctor, and you've already read the first line. What do you do now? What do you say in the canteen?
+
+<details><summary>Answer</summary>
+
+Don't read on. Minimize the letter, or better: ask your colleague to save and close their things before you begin. Next time, ask that first. In the canteen you say nothing, not even "I'm not allowed to talk about it". Your job needed the PC, not the letter.
+
+</details>
+
 ## Try it
 
 Many companies tell you whom to write to when you find a problem. This only reads a public page, as any visitor would:

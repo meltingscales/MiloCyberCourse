@@ -57,6 +57,56 @@ ls practice                    # a.txt, c.txt
 **You should see** `a.txt` and `c.txt`, and no `b.txt`. (To start over, or when you're done, delete the folder with `rm practice -Recurse` in PowerShell, or `rm -r practice` in Git Bash.
 **Be careful with `rm`: it doesn't use the Recycle Bin.**)
 
+## More examples
+
+A few cases that surprise people. They're optional, and you can try them in a `practice` folder like the one from the demo.
+
+**1. A copy with another name.** You want to change a list, and keep the old one to be safe:
+
+```text
+cp list.txt list-old.txt
+```
+
+The *to* isn't a folder here, but a new file name. So you now have two files next to each other. Change `list.txt`, and `list-old.txt` stays as it was.
+
+**2. The folder that wasn't there.** You type `cp list.txt archive`, but you never made a folder called `archive`. There's no error! `ls` shows:
+
+```text
+archive
+list.txt
+```
+
+`archive` is now a *file*, a copy of the list with a strange name. The shell couldn't know that you meant a folder. The repair:
+
+```text
+rm archive
+mkdir archive
+cp list.txt archive\
+```
+
+This is why it helps to write the `\` at the end: with `archive\`, PowerShell gives an error if the folder doesn't exist.
+
+**3. Two files, one name.** At work, Kim and Sam each made a `report.txt`. You collect them in the folder `all`:
+
+```text
+cp kim\report.txt all\
+cp sam\report.txt all\
+```
+
+Now `all` has *one* `report.txt`, and it's Sam's. The second copy took the place of the first, without asking. Give them names while you copy: `cp kim\report.txt all\report-kim.txt`, and the same for Sam.
+
+**4. Now you.** There's a folder `done`. What does this do, and what's still in the current folder?
+
+```text
+mv photo1.jpg done\beach.jpg
+```
+
+<details><summary>Answer</summary>
+
+Two things at once: the file moves into `done`, *and* gets the name `beach.jpg`. In the current folder, `photo1.jpg` is gone. It's still one file, not two.
+
+</details>
+
 ## Your turn: tidy the inbox
 
 In this lesson's folder (`1d_build`) there's an `inbox` folder with three files: `report.txt`, `photo.jpg` and `todo.txt`.

@@ -58,6 +58,33 @@ In words: the mail filter stops most of it. If it misses one, the person may not
 
 **3. The layers have to be different.** Two locks that open with the same key are really one lock. Good layers fail for *different* reasons: a program, a person, a network, a copy.
 
+## More examples
+
+Four short cases around "just enough" and "one more layer". Read them if you want to warm up for the access review.
+
+**1. A screen in the hall.** A screen shows today's appointments. Its program has an account that can read *and change* the calendar. What does a screen need? Reading. So take "change" away. If somebody breaks into that screen one day, they can see what every visitor sees, and nothing more.
+
+**2. Too little isn't good either.** A nurse can't open the emergency file, and asks for access. "Least privilege!" says somebody, and refuses. So the nurse borrows a doctor's password, every day.
+*Least* means what the job needs, not less. If the job needs the emergency file, the nurse should have it, with an account of her own. Then the log shows the truth, too.
+
+**3. Do these layers fail together?**
+
+| Layers | One event that breaks all of them? |
+|---|---|
+| the papers, and a photocopy in the same cabinet | yes: a fire |
+| a lock on the laptop bag, a code on the screen, an encrypted disk | not easily: a thief needs to beat three different things |
+| three websites, all with the same password | yes: one leak |
+
+For each row, the question is the same: what's the *one* thing that all of them depend on?
+
+**4. Now you.** The list of salaries opens without a login for every computer in the building. "That's fine," says the owner, "strangers can't get into the building's network." Name two ways in which that goes wrong. What would zero trust ask for instead?
+
+<details><summary>Answer</summary>
+
+A PC inside can have malware, and a visitor or a temp can be inside with a laptop. Every colleague can read the list, too, although hardly anybody needs it. Zero trust: being inside proves nothing. Everybody logs in, and only the people who do the salaries get the list.
+
+</details>
+
 ## Try it
 
 See which rights your own account has. In the terminal:
