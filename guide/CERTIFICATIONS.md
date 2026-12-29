@@ -73,4 +73,4 @@ No exam in sight? That's fine. What you can do counts more than a certificate, a
 
 ---
 
-Back to the [README](../README.md) · [Start here](START-HERE.md) · [the course list](../courses/README.md)
+Next to a certificate, or in place of one: [your portfolio](PORTFOLIO.md). Back to the [README](../README.md) · [Start here](START-HERE.md) · [the course list](../courses/README.md)

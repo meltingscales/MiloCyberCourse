@@ -23,6 +23,7 @@ One exception: course7-practicalSecurity can be started any time after course3.
 - ✅ **[course7-practicalSecurity](course7-practicalSecurity/README.md)** (can start right after course3): a security desk with tickets: links, email headers, passwords, certificates, changed files, permissions, login logs, DNS, updates, timelines, and a whole case
 - ✅ **[course8-linux](course8-linux/README.md)** (after course6 and course7): Ubuntu on your own PC (WSL): files, pipes, permissions, users and sudo, packages, processes, a first script, services, scheduled tasks, logs, an SSH server, hardening, and a break-in to investigate
 - 🚧 **course9-dataAutomation**: logs, CSVs, Excel reports and charts with Python (the old course4)
+- ✅ **[course10-capstone](course10-capstone/README.md)** (after course9): a whole case at a made-up clinic: the scope, checking evidence, what happened, risks and proof, a report and a talk
 
 ## Parked: being reorganised
 
@@ -161,22 +162,52 @@ Asking questions of a database with SQL. No Python needed, and nothing extra to 
 - ✅ G11 [Project: the patch inventory](trackG-sql/G11_patches/README.md): `CROSS JOIN`, what should be there but isn't
 - ✅ G12 [The assessment](trackG-sql/G12_assessment/README.md): 6 queries and 20 questions on a new database
 
-### 🚧 ideas for future tracks
-- android button toggle app (simple, shows/hides a picture of a cat)
-- basic android text editor app (simple to moderate)
-- basic android "todo list" app (actually moderately complex)
+## Ideas for later
+
+Nothing is written yet, and maybe not all of it will be. Each idea has a place, so that it isn't forgotten. They aren't in the skill tree or in the website's menu until the first lesson exists.
+
+### 🚧 trackH-containersAndVMs
+
+Computers inside your computer: throw them away, and make them again. Would open after course8.
+
 - docker
 - docker-compose
 - virtualbox
 - vagrant
-- packer(and why we avoid it like the plague)
-- htb labs
-- ARTEX
-- ollama/localAI
+- packer (and why we avoid it like the plague)
+
+### 🚧 trackI-android
+
+Small apps for a phone. Would open after course5 (the last idea also needs trackH's docker).
+
+- android button toggle app (simple, shows/hides a picture of a cat)
+- basic android text editor app (simple to moderate)
+- basic android "todo list" app (actually moderately complex)
 - dockerized jenkins to assemble a simple android apk and publish a release on jenkins
   - apk code is used from a previous lesson
+
+### 🚧 trackJ-codeWeaknesses
+
+Reading code to find the hole in it, and practicing on computers that are made for it. Would open after course9.
+
 - walkthrough of MITRE CWE
   - task: classify 20 different code snippets as either SQL injection, command injection, buffer overflow, or XML XXE
-- a TLS handshake with a web server, in C (the basics are in trackE's E20)
-- Basic game rendering code- texture mapping to triangles on a cube
-- Basic DOOM engine - small parts that render or control movement
+- htb labs
+
+### 🚧 trackK-localAI
+
+A language model that runs on your own computer. Would open after course8.
+
+- ollama/localAI
+
+### 🚧 trackL-graphics
+
+What a game does sixty times a second. Would open after course5.
+
+- Basic game rendering code: texture mapping to triangles on a cube
+- Basic DOOM engine: small parts that render or control movement
+
+### Ideas without a track of their own
+
+- ARTEX (to be decided: what it's about, and where it fits)
+- a TLS handshake with a web server, in C (the basics are in trackE's E20; needs trackB too)

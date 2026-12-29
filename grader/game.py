@@ -129,9 +129,14 @@ def finished_courses(passed: set[str]) -> set[str]:
     return {c["id"] for c in _toml("curriculum.toml")["course"] if c.get("item") and passed.issuperset(required_items(c, passed))}
 
 
+def is_idea(course: dict) -> bool:
+    """A track that's planned and has no lessons yet. It's in courses/README.md, but not in the skill tree or the website's sidebar."""
+    return course["group"] == "track" and course["status"] == "planned" and not course.get("item")
+
+
 def skill_tree(passed: set[str]) -> list[Branch]:
-    """The beginner path in order; each optional track hangs under the course it opens after. Parked courses aren't part of it."""
-    courses = [c for c in _toml("curriculum.toml")["course"] if c["group"] != "parked"]
+    """The beginner path in order; each optional track hangs under the course it opens after. Parked courses aren't part of it, and neither are ideas."""
+    courses = [c for c in _toml("curriculum.toml")["course"] if c["group"] != "parked" and not is_idea(c)]
     required = {c["id"]: required_items(c, passed) for c in courses}
     done = {cid for cid, ids in required.items() if ids and passed.issuperset(ids)}
     tracks = [c for c in courses if c["group"] == "track"]

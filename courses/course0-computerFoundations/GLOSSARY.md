@@ -1530,6 +1530,37 @@ A [tree](#tree) is balanced when no side is much deeper than the other. Only the
 A search [tree](#tree) with many keys in each node, so it stays very flat. Databases use it, because each level can mean a slow read from the disk.
 
 *Example:* with 199 keys in each node, more than a billion keys fit into 4 levels.  *See also:* [binary search tree](#binary-search-tree), [balanced](#balanced).  *Lesson:* [C6f](../trackC-dataStructures/6f_btree/README.md).
+## A whole case
+
+### assumption
+Something that you treat as true, although nobody has checked it. Write it down, so that you can check it later.
+
+*Example:* "The clock was just as wrong on the night of the incident as today."  *See also:* [event](#event).  *Lesson:* [10a](../course10-capstone/10a_assignment/README.md).
+
+### manifest
+A list of what should be in a package or folder, often with a [hash](#hash) for each file, so that the receiver can check it.
+
+*Example:* `web-access.log, 6b86b273...`  *See also:* [baseline](#baseline), [hash](#hash).  *Lesson:* [10b](../course10-capstone/10b_evidence/README.md).
+
+### jump server
+A computer that people log in to first, to go on to others from there. The computers behind it can't be reached directly from outside.
+
+*Example:* From home to REMOTE01, and from there to the program with the records.  *See also:* [SSH](#ssh).  *Lesson:* [10c](../course10-capstone/10c_what_happened/README.md).
+
+### remediation
+Repairing the weak spots that somebody found, step by step, until it's proven that they're gone.
+
+*Example:* Switch off the old account, try to log in with it, and write down that it was refused.  *See also:* [retest](#retest), [patch](#patch).  *Lesson:* [10d](../course10-capstone/10d_risks_and_fixes/README.md).
+
+### retest
+Trying the bad thing again after the fix, to see that it doesn't work any more.
+
+*Example:* The page is closed now. Is the page for printing closed too?  *See also:* [remediation](#remediation).  *Lesson:* [10d](../course10-capstone/10d_risks_and_fixes/README.md).
+
+### finding
+One thing that a review found, with its evidence, how bad it is, and what to do about it.
+
+*Example:* "The door of the archive doesn't lock. Seen on 4 May. Score 12. Repair the lock this week."  *See also:* [risk](#risk), [remediation](#remediation).  *Lesson:* [10e](../course10-capstone/10e_report_and_talk/README.md).
 
 ## How this course works
 

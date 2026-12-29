@@ -1,0 +1,50 @@
+# 10a: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 10a
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. May you do this? (yes / ask / no) yes = the paper allows it. ask = the paper sends you to Nora first. no = the paper forbids it.
+#    You count the lines of web-access.log on your own PC.
+q1: FILLMEIN
+
+# q2. May you do this? (yes / ask / no) yes = the paper allows it. ask = the paper sends you to Nora first. no = the paper forbids it.
+#    Ben asks you to look at the cameras by the door. You start right away, because Ben works there.
+q2: FILLMEIN
+
+# q3. May you do this? (yes / ask / no) yes = the paper allows it. ask = the paper sends you to Nora first. no = the paper forbids it.
+#    Ben offers a password, so that you can look something up in REC01. You use it.
+q3: FILLMEIN
+
+# q4. May you do this? (yes / ask / no) yes = the paper allows it. ask = the paper sends you to Nora first. no = the paper forbids it.
+#    You open the page with the prices as an ordinary visitor, on Saturday 21 November at 11:00.
+q4: FILLMEIN
+
+# q5. May you do this? (yes / ask / no) yes = the paper allows it. ask = the paper sends you to Nora first. no = the paper forbids it.
+#    The same page, on Wednesday 18 November.
+q5: FILLMEIN
+
+# q6. May you do this? (yes / ask / no) yes = the paper allows it. ask = the paper sends you to Nora first. no = the paper forbids it.
+#    You'd like to phone Ivo in the workshop, about the strange thing on his screen.
+q6: FILLMEIN
+
+# q7. May you do this? (yes / ask / no) yes = the paper allows it. ask = the paper sends you to Nora first. no = the paper forbids it.
+#    You change the number behind /order?no= a few times on the real website, to see if you get other people's pages.
+q7: FILLMEIN
+
+# q8. May you do this? (yes / ask / no) yes = the paper allows it. ask = the paper sends you to Nora first. no = the paper forbids it.
+#    You put remote-auth.log on a website that draws nice charts of logs.
+q8: FILLMEIN
+
+# q9. Who's the only person that can change the paper? (first name)
+q9: FILLMEIN
+
+# q10. Femi's mail and the list of accounts are the client's words. Which sentence of the mails can you CHECK with the evidence?
+#    a) A customer got a false bill.   b) Ivo saw something strange.   c) All accounts belong to people who work here, or to Femi.
+q10: FILLMEIN
+
+# q11. Femi says that the program with the hundreds of strange pages got nothing at all. What do you do with that?
+#    a) write it in the report, because they know their company   b) treat it as something to check   c) leave it out: it can't be true
+q11: FILLMEIN
+
+# q12. Something is missing in the material, and it matters. What do you do?
+#    a) guess, and don't mention it   b) wait until it comes   c) ask for it, go on with the rest, and write down that it's missing   d) get it yourself from their server
+q12: FILLMEIN

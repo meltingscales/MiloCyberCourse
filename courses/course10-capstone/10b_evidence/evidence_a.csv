@@ -1,0 +1,11 @@
+file,status
+accounts.csv,FILLMEIN
+firewall.log,FILLMEIN
+nightly-copy.sh,FILLMEIN
+notes-front-desk.txt,FILLMEIN
+records-app.csv,FILLMEIN
+remote-auth.log,FILLMEIN
+sshd_config.txt,FILLMEIN
+web-access.log,FILLMEIN
+website-baseline.csv,FILLMEIN
+website-today.csv,FILLMEIN

@@ -1,0 +1,45 @@
+# 10c: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 10c
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Which address got the most answers with status 404 on the website?
+q1: FILLMEIN
+
+# q2. How many of that address's requests were answered with status 200?
+q2: FILLMEIN
+
+# q3. How often was the file orders-2025.zip really given to somebody (status 200)?
+q3: FILLMEIN
+
+# q4. How many failed logins are there in remote-auth.log, all together?
+q4: FILLMEIN
+
+# q5. One login on REMOTE01 worked in another way than all the others. Which account was it?
+q5: FILLMEIN
+
+# q6. From which address?
+q6: FILLMEIN
+
+# q7. How many failed logins did that account have before it?
+q7: FILLMEIN
+
+# q8. So how did they get in, most likely?
+#    a) they guessed fast: hundreds of tries in minutes   b) they guessed slowly: one try every half hour or so   c) they already knew the password
+q8: FILLMEIN
+
+# q9. How many clients or customers were in the file that this account exported from REC01? (one row each)
+q9: FILLMEIN
+
+# q10. How many DIFFERENT orders did that address really get from the website? (status 200, every number once)
+q10: FILLMEIN
+
+# q11. What's the highest number of those orders?
+q11: FILLMEIN
+
+# q12. The account copyjob is in records-app.csv every night. What do you make of it?
+#    a) an attack on REC01   b) a program with a wrong password: there's no copy   c) everything is fine   d) the job runs, but copies nothing
+q12: FILLMEIN
+
+# q13. Which sentence is a FACT?
+#    a) The attacker is a former customer.   b) The attacker sent the false bill.   c) The account scan exported a list of customers.
+q13: FILLMEIN

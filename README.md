@@ -45,11 +45,12 @@ All courses, with every lesson listed: **[courses/README.md](courses/README.md)*
 * **[Hints](guide/CHECKING-YOUR-WORK.md#hints-one-step-at-a-time)**: `py check.py 0b --hint`, one small step at a time, when you're stuck on a question
 * **[Lesson feedback](guide/CHECKING-YOUR-WORK.md#tell-us-how-the-lesson-went-1-minute)**: `py feedback.py 0a`, 1 minute after a lesson to say what was clear and where you got stuck
 * **[Certificates](guide/CERTIFICATIONS.md)**: which exams this course touches, what it leaves out, and what to do before you book one
+* **[Your portfolio](guide/PORTFOLIO.md)**: which of your work you can show to others, and how
 * **[Glossary](courses/course0-computerFoundations/GLOSSARY.md)**: plain meanings for every technical word in the course
 
 ### For mentors and maintainers
 
-* [Mentor guide](docs/MENTOR-GUIDE.md): what to ask at each checkpoint, and signing off with `py mentor.py`
+* [Mentor guide](docs/MENTOR-GUIDE.md): what to ask at each checkpoint, and signing off with `py mentor.py`; [marking the capstone](docs/CAPSTONE-MARKING.md)
 * [Revamp roadmap 2026](docs/REVAMP-ROADMAP-2026.md): the plan for rebuilding the course into a beginner path
 * [Milo's curriculum feedback](docs/Milo_Cyber_Course_Curriculum_Feedback.md): what the roadmap responds to
 * [Lesson template](docs/LESSON-TEMPLATE.md): the structure every new lesson follows

@@ -125,6 +125,11 @@ def pytest_addoption(parser):
     )
 
 
+def _numbered(text: str) -> str:
+    """A sort key that knows numbers: course2 comes before course10, and E2 before E10."""
+    return re.sub(r"\d+", lambda n: n.group().zfill(4), text)
+
+
 def _course_short(course: str) -> str:
     """course0-computerFoundations -> course0, trackA-architecture -> tracka"""
     return course.split("-", 1)[0].lower()
@@ -379,7 +384,7 @@ def pytest_terminal_summary(terminalreporter):
     if sys.version_info < (3, 12):
         WARNINGS["Python"] = (f"SETUP: this is Python {sys.version_info.major}.{sys.version_info.minor}; the course needs 3.12 "
                               f"or newer, so some results above may be wrong. Run: {_CHECK_SETUP}")
-    entries = sorted(RESULTS.values(), key=lambda e: (e["course"], e["id"], e["test"]))
+    entries = sorted(RESULTS.values(), key=lambda e: (_numbered(e["course"]), _numbered(e["id"]), e["test"]))
     too_early_tips(entries)
     progress = progress_lines(entries)
     game_lines, passed, standing, ideas = _update_learner(entries, terminalreporter.config)

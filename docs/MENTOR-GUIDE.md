@@ -121,6 +121,14 @@ There are no lessons yet, so there's nothing to review. Follow [Setup](../guide/
 * **Try it:** give them ten lines of the log from 7g that they haven't talked about. What's normal, what isn't, and what would they check next?
 * **Look for:** evidence before repair, times in one time zone, "we don't know yet" where that's the truth, and links written so that nobody can click them.
 
+### The capstone (`10e`)
+
+The last piece of the beginner path: a whole case, a report of one page, and a talk of ten minutes in which you play the client. It isn't a checkpoint with a review before it. You sign off the lesson itself, with `py mentor.py 10e`.
+
+* Everything you need is in **[Marking the capstone](CAPSTONE-MARKING.md)**: what to read before, what to ask as the client, what a good report has, and the rubric for this work.
+* Questions of 10a and 10b that need a client ("may I phone Karl?"): you're Dana for those too. Answer in writing, and not faster than a real client would.
+* **Look for:** staying within the paper when somebody friendly offers more, and an honest "we don't know".
+
 ## Logging a blocker
 
 Whenever you had to explain something that the lesson should have explained, add a row to the [pilot log](revamp/PILOT-LOG.md): the lesson, what blocked, and what kind it was (concept, setup, wording, too big, missing visual, needs practice or grader).
