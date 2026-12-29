@@ -143,6 +143,8 @@ In words: each step changes one small thing, and moves the program counter on. T
 
 **What you take with you** to a real processor: programs and data are both numbers in memory, registers are few and fast, a jump only changes the program counter, and the operating system does what a program can't do alone. When you look into malware, or read about an attack on a program, you meet these four things again and again. The names of the instructions are different, and you can look them up.
 
+**Want to read more?** The [LC-3 Assembly Lab Manual](https://people.cs.georgetown.edu/~squier/Teaching/HardwareFundamentals/LC3-trunk/docs/LC3-AssemblyManualAndExamples.pdf) (PDF, 56 pages) by George Georgiou and Brian Strader has a quick reference of all instructions, and more programs to try. It's written for university students, so it's easier after A2i. You don't need it for this track.
+
 ## Part 2: numbers (2f)
 
 | # | Lesson | You'll learn | Time |
