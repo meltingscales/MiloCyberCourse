@@ -149,6 +149,7 @@ Then check: `py check.py F4`.
 | You see | It means | Fix |
 |---|---|---|
 | a computer with 6 days listed above one with 44 | sorted as text | sort by `{ [int]$_.days_since_patch }` |
+| a yellow warning that `NoTypeInformation` is obsolete | you have a newer PowerShell 7, which doesn't need it any more | nothing: the file is right. Keep it, because Windows PowerShell 5.1 still needs it |
 | a first line `#TYPE System.Management.Automation.PSCustomObject` | Windows PowerShell's extra line | add `-NoTypeInformation` to `Export-Csv` |
 | the columns are in a different order, or `os` is still there | `Select-Object` decides the columns | `Select-Object computer, owner, days_since_patch, disk_free_gb` |
 | `Export-Csv : The process cannot access the file` | the CSV is open in Excel | close it in Excel, run again |
