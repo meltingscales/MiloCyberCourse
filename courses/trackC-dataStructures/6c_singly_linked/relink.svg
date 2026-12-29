@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" width="720" height="390" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">Putting a node in, and taking one out</title>
+  <desc id="d">Above: a new node 7 goes between 12 and 5. First the new node&#x27;s next leads to 5, then 12&#x27;s next leads to the new node. Below: to take out 5, the next of the node before it leads to the node behind it.</desc>
+  <defs><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#33506b"/></marker><marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker><marker id="grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5a6975"/></marker></defs>
+  <rect width="720" height="390" rx="8" fill="#ffffff"/>
+  <text x="20" y="30" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">Putting 7 in, behind 12</text>
+  <rect x="60" y="50" width="60" height="40" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="90.0" y="76" text-anchor="middle" fill="#16232f" font-size="16">12</text>
+  <rect x="120" y="50" width="26" height="40" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <rect x="360" y="50" width="60" height="40" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="390.0" y="76" text-anchor="middle" fill="#16232f" font-size="16">5</text>
+  <rect x="420" y="50" width="26" height="40" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <rect x="540" y="50" width="60" height="40" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="570.0" y="76" text-anchor="middle" fill="#16232f" font-size="16">8</text>
+  <rect x="600" y="50" width="26" height="40" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <rect x="210" y="120" width="60" height="40" rx="0" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="240.0" y="146" text-anchor="middle" fill="#16232f" font-size="16">7</text>
+  <rect x="270" y="120" width="26" height="40" rx="0" fill="#ffffff" stroke="#b3400e" stroke-width="1.5"/>
+  <path d="M133 70 L356 70" stroke="#5a6975" stroke-width="2" fill="none" marker-end="url(#grey)" stroke-dasharray="6 4"/>
+  <path d="M433 70 L536 70" stroke="#33506b" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+  <path d="M283 140 L385 94" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#red)"/>
+  <text x="350" y="132" text-anchor="start" fill="#b3400e" font-size="14" font-family="Segoe UI, Arial, sans-serif">1. new.next = the old next</text>
+  <path d="M133 80 L208 130" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#red)"/>
+  <text x="30" y="142" text-anchor="start" fill="#b3400e" font-size="14" font-family="Segoe UI, Arial, sans-serif">2. then 12&#x27;s next</text>
+  <text x="30" y="160" text-anchor="start" fill="#b3400e" font-size="14" font-family="Segoe UI, Arial, sans-serif">= new</text>
+  <path d="M20 195 L700 195" stroke="#5a6975" stroke-width="1" fill="none"/>
+  <text x="20" y="232" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">Taking 5 out</text>
+  <rect x="60" y="285" width="60" height="40" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="90.0" y="311" text-anchor="middle" fill="#16232f" font-size="16">12</text>
+  <rect x="120" y="285" width="26" height="40" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <rect x="270" y="285" width="60" height="40" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="300.0" y="311" text-anchor="middle" fill="#16232f" font-size="16">5</text>
+  <rect x="330" y="285" width="26" height="40" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <rect x="480" y="285" width="60" height="40" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="510.0" y="311" text-anchor="middle" fill="#16232f" font-size="16">8</text>
+  <rect x="540" y="285" width="26" height="40" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <path d="M133 305 L266 305" stroke="#5a6975" stroke-width="2" fill="none" marker-end="url(#grey)" stroke-dasharray="6 4"/>
+  <path d="M343 305 L476 305" stroke="#5a6975" stroke-width="2" fill="none" marker-end="url(#grey)" stroke-dasharray="6 4"/>
+  <path d="M133 295 C190 240 430 240 495 282" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#red)"/>
+  <text x="330" y="240" text-anchor="middle" fill="#b3400e" font-size="14" font-family="Segoe UI, Arial, sans-serif">previous.next = node.next</text>
+  <text x="90" y="350" text-anchor="middle" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">previous</text>
+  <text x="300" y="350" text-anchor="middle" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">node</text>
+  <text x="20" y="378" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">Nothing leads to 5 any more, so Python throws it away by itself.</text>
+</svg>

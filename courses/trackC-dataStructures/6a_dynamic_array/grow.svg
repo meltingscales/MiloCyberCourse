@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">A full array moves into a bigger one</title>
+  <desc id="d">A block with 4 full places. A new block with 8 places is made, the 4 values are copied, and the new value goes to index 4. Size 5, capacity 8.</desc>
+  <defs><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#33506b"/></marker><marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker><marker id="grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5a6975"/></marker></defs>
+  <rect width="720" height="300" rx="8" fill="#ffffff"/>
+  <text x="40" y="30" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">full: size 4, capacity 4</text>
+  <rect x="40" y="42" width="70" height="40" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="75.0" y="68" text-anchor="middle" fill="#16232f" font-size="16">12</text>
+  <path d="M75 86 L75 150" stroke="#5a6975" stroke-width="2" fill="none" marker-end="url(#grey)"/>
+  <rect x="110" y="42" width="70" height="40" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="145.0" y="68" text-anchor="middle" fill="#16232f" font-size="16">7</text>
+  <path d="M145 86 L145 150" stroke="#5a6975" stroke-width="2" fill="none" marker-end="url(#grey)"/>
+  <rect x="180" y="42" width="70" height="40" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="215.0" y="68" text-anchor="middle" fill="#16232f" font-size="16">30</text>
+  <path d="M215 86 L215 150" stroke="#5a6975" stroke-width="2" fill="none" marker-end="url(#grey)"/>
+  <rect x="250" y="42" width="70" height="40" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="285.0" y="68" text-anchor="middle" fill="#16232f" font-size="16">9</text>
+  <path d="M285 86 L285 150" stroke="#5a6975" stroke-width="2" fill="none" marker-end="url(#grey)"/>
+  <rect x="380" y="42" width="70" height="40" rx="0" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="415.0" y="68" text-anchor="middle" fill="#16232f" font-size="16">25</text>
+  <text x="462" y="68" text-anchor="start" fill="#b3400e" font-size="14" font-family="Segoe UI, Arial, sans-serif">one more has to go in</text>
+  <path d="M400 86 L362 150" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#red)"/>
+  <text x="335" y="124" text-anchor="end" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">copy</text>
+  <rect x="40" y="154" width="70" height="40" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="75.0" y="180" text-anchor="middle" fill="#16232f" font-size="16">12</text>
+  <text x="75" y="213" text-anchor="middle" fill="#5a6975" font-size="14">0</text>
+  <rect x="110" y="154" width="70" height="40" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="145.0" y="180" text-anchor="middle" fill="#16232f" font-size="16">7</text>
+  <text x="145" y="213" text-anchor="middle" fill="#5a6975" font-size="14">1</text>
+  <rect x="180" y="154" width="70" height="40" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="215.0" y="180" text-anchor="middle" fill="#16232f" font-size="16">30</text>
+  <text x="215" y="213" text-anchor="middle" fill="#5a6975" font-size="14">2</text>
+  <rect x="250" y="154" width="70" height="40" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="285.0" y="180" text-anchor="middle" fill="#16232f" font-size="16">9</text>
+  <text x="285" y="213" text-anchor="middle" fill="#5a6975" font-size="14">3</text>
+  <rect x="320" y="154" width="70" height="40" rx="0" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="355.0" y="180" text-anchor="middle" fill="#16232f" font-size="16">25</text>
+  <text x="355" y="213" text-anchor="middle" fill="#5a6975" font-size="14">4</text>
+  <rect x="390" y="154" width="70" height="40" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="425" y="213" text-anchor="middle" fill="#5a6975" font-size="14">5</text>
+  <rect x="460" y="154" width="70" height="40" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="495" y="213" text-anchor="middle" fill="#5a6975" font-size="14">6</text>
+  <rect x="530" y="154" width="70" height="40" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="565" y="213" text-anchor="middle" fill="#5a6975" font-size="14">7</text>
+  <text x="40" y="246" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">after that: size 5, capacity 8</text>
+  <text x="40" y="275" text-anchor="start" fill="#5a6975" font-size="15" font-family="Segoe UI, Arial, sans-serif">The next three values go straight into the empty places. Nothing has to be copied.</text>
+</svg>

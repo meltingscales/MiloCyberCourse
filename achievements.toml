@@ -240,6 +240,18 @@ title = "Halfway up the staircase"
 text = "Pass 25 lessons, in any course"
 lessons = 25
 
+[[achievement]]
+id = "architect"
+title = "Built from scratch"
+text = "Build a list, a deque and a search tree yourself (C6a, C6d, C6e)"
+needs = ["C6a", "C6d", "C6e"]
+
+[[achievement]]
+id = "snake"
+title = "Snake charmer"
+text = "Get your own Snake running (C6g)"
+needs = ["C6g"]
+
 [[quest]]
 id = "tell-us"
 title = "Tell us"

@@ -1,0 +1,37 @@
+"""C1c: functions that call themselves: how big is a folder?
+
+Here a folder is a dictionary. Each name in it leads to a number (a file, and its size), or to another dictionary (a folder):
+
+    PC = {"notes.txt": 10, "logs": {"mail.log": 25, "old": {"web.log": 40}}}
+
+A folder can hold a folder that holds a folder ... and nobody knows how deep it goes. That's a job for recursion.
+Is `thing` a folder?   isinstance(thing, dict)   answers True or False.
+
+Try it:  py folders.py
+"""
+
+
+def total_size(folder):
+    """The sizes of all files together, also those in the folders inside. An empty folder has 0. (PC: 75)"""
+    # FILLMEIN
+    raise NotImplementedError("FILLMEIN")
+
+
+def depth(folder):
+    """How many levels of folders? 1 if there are no folders inside (also when it's empty).
+    Otherwise 1 more than the deepest folder inside. (PC: 3, because of PC, logs and old)"""
+    # FILLMEIN
+    raise NotImplementedError("FILLMEIN")
+
+
+def find_files(folder, ending, path=""):
+    """Return a list with the path of every file (not folder) whose name ends with `ending`, in the order in which they stand.
+    find_files(PC, ".log") gives ["logs/mail.log", "logs/old/web.log"].
+    `path` is what's in front of the names here: "" at the start, "logs/" one level down."""
+    # FILLMEIN hint: name.endswith(ending). And extend() puts all values of one list behind another
+    raise NotImplementedError("FILLMEIN")
+
+
+if __name__ == "__main__":
+    PC = {"notes.txt": 10, "logs": {"mail.log": 25, "old": {"web.log": 40}}}
+    print(total_size(PC), depth(PC), find_files(PC, ".log"))   # 75 3 ['logs/mail.log', 'logs/old/web.log']

@@ -1,0 +1,36 @@
+# C1c: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py C1c
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Here is a function:
+#    def f(n):
+#        if n == 0:
+#            return 0
+#        return 2 + f(n - 1)
+#  What is f(4)?
+q1: FILLMEIN
+
+# q2. What do you call the case that returns without calling the function again? (two words)
+q2: FILLMEIN
+
+# q3. Here is a function:
+#    def g(n):
+#        return 1 + g(n - 1)
+#  What happens when you call g(3)?
+#    a) it returns 3   b) it stops with a RecursionError   c) it returns 0
+q3: FILLMEIN
+
+# q4. f(2) calls f(1), and f(1) calls f(0). Which of the three is the first to finish? Write it like f(2).
+q4: FILLMEIN
+
+# q5. Here is a function:
+#    def count(x):
+#        if not isinstance(x, list):
+#            return 1
+#        total = 0
+#        for part in x:
+#            count(part)
+#        return total
+#  Why is the answer 0 for every list?
+#    a) the base case is missing   b) lists can't hold lists   c) nobody adds up what the calls return
+q5: FILLMEIN

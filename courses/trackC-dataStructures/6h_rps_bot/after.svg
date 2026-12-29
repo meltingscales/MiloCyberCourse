@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" width="720" height="270" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">What came after sun?</title>
+  <desc id="d">A row of weather: rain, sun, sun, wind, rain, sun, wind, sun. After sun came: sun once, wind twice. So after the last sun, wind is the best guess.</desc>
+  <defs><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#33506b"/></marker><marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker><marker id="grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5a6975"/></marker></defs>
+  <rect width="720" height="270" rx="8" fill="#ffffff"/>
+  <text x="20" y="28" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">What usually came after sun?</text>
+  <rect x="20" y="55" width="76" height="40" rx="0" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="58.0" y="81" text-anchor="middle" fill="#16232f" font-size="16">rain</text>
+  <rect x="96" y="55" width="76" height="40" rx="0" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="134.0" y="81" text-anchor="middle" fill="#16232f" font-size="16">sun</text>
+  <rect x="172" y="55" width="76" height="40" rx="0" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="210.0" y="81" text-anchor="middle" fill="#16232f" font-size="16">sun</text>
+  <rect x="248" y="55" width="76" height="40" rx="0" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="286.0" y="81" text-anchor="middle" fill="#16232f" font-size="16">wind</text>
+  <rect x="324" y="55" width="76" height="40" rx="0" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="362.0" y="81" text-anchor="middle" fill="#16232f" font-size="16">rain</text>
+  <rect x="400" y="55" width="76" height="40" rx="0" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="438.0" y="81" text-anchor="middle" fill="#16232f" font-size="16">sun</text>
+  <rect x="476" y="55" width="76" height="40" rx="0" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="514.0" y="81" text-anchor="middle" fill="#16232f" font-size="16">wind</text>
+  <rect x="552" y="55" width="76" height="40" rx="0" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="590.0" y="81" text-anchor="middle" fill="#16232f" font-size="16">sun</text>
+  <rect x="628" y="55" width="76" height="40" rx="0" fill="#ffffff" stroke="#b3400e" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="666.0" y="81" text-anchor="middle" fill="#16232f" font-size="16" font-weight="bold">?</text>
+  <path d="M134 98 C146 130 196 130 210 99" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#red)"/>
+  <path d="M210 98 C222 130 272 130 286 99" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#red)"/>
+  <path d="M438 98 C450 130 500 130 514 99" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#red)"/>
+  <text x="20" y="175" text-anchor="start" fill="#16232f" font-size="15">after[&quot;sun&quot;] = {&quot;sun&quot;: 1, &quot;wind&quot;: 2}</text>
+  <text x="20" y="212" text-anchor="start" fill="#5a6975" font-size="15" font-family="Segoe UI, Arial, sans-serif">wind is ahead, so wind is the guess. The more history there is, the better it gets.</text>
+  <text x="20" y="240" text-anchor="start" fill="#5a6975" font-size="15" font-family="Segoe UI, Arial, sans-serif">If the weather were pure chance, counting wouldn&#x27;t help at all.</text>
+</svg>

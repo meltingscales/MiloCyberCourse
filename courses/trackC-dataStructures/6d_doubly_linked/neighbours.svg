@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" width="720" height="390" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">A doubly linked list, and taking out a node</title>
+  <desc id="d">Above: four stations, each with a link to the next one and one to the previous one. Below: Museum is taken out, so Harbour&#x27;s next leads to Market, and Market&#x27;s prev leads to Harbour.</desc>
+  <defs><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#33506b"/></marker><marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker><marker id="grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5a6975"/></marker></defs>
+  <rect width="720" height="390" rx="8" fill="#ffffff"/>
+  <text x="20" y="30" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">Each node knows both neighbours</text>
+  <rect x="30" y="64" width="110" height="42" rx="5" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="85.0" y="90" text-anchor="middle" fill="#16232f" font-size="15">Harbour</text>
+  <rect x="215" y="64" width="110" height="42" rx="5" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="270.0" y="90" text-anchor="middle" fill="#16232f" font-size="15">Museum</text>
+  <rect x="400" y="64" width="110" height="42" rx="5" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="455.0" y="90" text-anchor="middle" fill="#16232f" font-size="15">Market</text>
+  <rect x="585" y="64" width="110" height="42" rx="5" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="640.0" y="90" text-anchor="middle" fill="#16232f" font-size="15">Airport</text>
+  <path d="M142 76 L211 76" stroke="#33506b" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+  <path d="M213 96 L144 96" stroke="#5a6975" stroke-width="2" fill="none" marker-end="url(#grey)"/>
+  <path d="M327 76 L396 76" stroke="#33506b" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+  <path d="M398 96 L329 96" stroke="#5a6975" stroke-width="2" fill="none" marker-end="url(#grey)"/>
+  <path d="M512 76 L581 76" stroke="#33506b" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+  <path d="M583 96 L514 96" stroke="#5a6975" stroke-width="2" fill="none" marker-end="url(#grey)"/>
+  <text x="177" y="66" text-anchor="middle" fill="#33506b" font-size="14" font-family="Segoe UI, Arial, sans-serif">next</text>
+  <text x="177" y="118" text-anchor="middle" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">prev</text>
+  <text x="85" y="138" text-anchor="middle" fill="#b3400e" font-size="15" font-weight="bold">head</text>
+  <text x="640" y="138" text-anchor="middle" fill="#b3400e" font-size="15" font-weight="bold">tail</text>
+  <path d="M20 165 L700 165" stroke="#5a6975" stroke-width="1" fill="none"/>
+  <text x="20" y="198" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">Museum closes: two links change</text>
+  <rect x="30" y="264" width="110" height="42" rx="5" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="85.0" y="290" text-anchor="middle" fill="#16232f" font-size="15">Harbour</text>
+  <rect x="215" y="264" width="110" height="42" rx="5" fill="#ffffff" stroke="#5a6975" stroke-width="1.5"/>
+  <text x="270.0" y="290" text-anchor="middle" fill="#16232f" font-size="15">Museum</text>
+  <rect x="400" y="264" width="110" height="42" rx="5" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="455.0" y="290" text-anchor="middle" fill="#16232f" font-size="15">Market</text>
+  <rect x="585" y="264" width="110" height="42" rx="5" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="640.0" y="290" text-anchor="middle" fill="#16232f" font-size="15">Airport</text>
+  <path d="M120 262 C190 212 350 212 420 260" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#red)"/>
+  <text x="420" y="205" text-anchor="middle" fill="#b3400e" font-size="14" font-family="Segoe UI, Arial, sans-serif">museum.prev.next = museum.next</text>
+  <path d="M420 308 C350 358 190 358 120 310" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#red)"/>
+  <text x="270" y="366" text-anchor="middle" fill="#b3400e" font-size="14" font-family="Segoe UI, Arial, sans-serif">museum.next.prev = museum.prev</text>
+  <path d="M512 276 L581 276" stroke="#33506b" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+  <path d="M583 296 L514 296" stroke="#5a6975" stroke-width="2" fill="none" marker-end="url(#grey)"/>
+</svg>

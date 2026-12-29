@@ -97,7 +97,7 @@ VS Code's terminal is then an Ubuntu terminal, and you can debug C the same way 
 
 ## Connects to
 
-* B3b (`malloc`) and B3e (buffer overflow) explain how the dynamic array in [trackC](../trackC-dataStructures/) works underneath, and what goes wrong.
+* B3b (`malloc`) and B3e (buffer overflow) explain how the dynamic array in [trackC](../trackC-dataStructures/README.md) works underneath, and what goes wrong.
 * [trackA](../trackA-architecture/README.md) shows the same ideas one level down: pointers (A2k), the 0 at the end of a string (A2j), and overflow (A2e).
 * B3e's command injection runs with the program's rights: course0's [0e (least privilege)](../course0-computerFoundations/0e_users_and_admin/README.md) explains why that matters.
 * The [concept map](../../docs/CONCEPT-MAP.md) shows every link between courses.

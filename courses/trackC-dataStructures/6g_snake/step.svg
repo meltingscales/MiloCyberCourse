@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">One step of the snake</title>
+  <desc id="d">The body is (3, 1), (2, 1), (1, 1), (1, 2). After one step down, the new head is (3, 2) and the tail (1, 2) is gone. The cells in between didn&#x27;t move.</desc>
+  <defs><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#33506b"/></marker><marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker><marker id="grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5a6975"/></marker></defs>
+  <rect width="720" height="300" rx="8" fill="#ffffff"/>
+  <text x="140" y="30" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">before, going down</text>
+  <text x="62" y="58" text-anchor="middle" fill="#5a6975" font-size="14">0</text>
+  <rect x="40" y="66" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="40" y="110" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="40" y="154" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="40" y="198" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <text x="106" y="58" text-anchor="middle" fill="#5a6975" font-size="14">1</text>
+  <rect x="84" y="66" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="84" y="110" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="84" y="154" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="84" y="198" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <text x="150" y="58" text-anchor="middle" fill="#5a6975" font-size="14">2</text>
+  <rect x="128" y="66" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="128" y="110" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="128" y="154" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="128" y="198" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <text x="194" y="58" text-anchor="middle" fill="#5a6975" font-size="14">3</text>
+  <rect x="172" y="66" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="172" y="110" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="172" y="154" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="172" y="198" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <text x="238" y="58" text-anchor="middle" fill="#5a6975" font-size="14">4</text>
+  <rect x="216" y="66" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="216" y="110" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="216" y="154" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="216" y="198" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <text x="28" y="93" text-anchor="middle" fill="#5a6975" font-size="14">0</text>
+  <text x="28" y="137" text-anchor="middle" fill="#5a6975" font-size="14">1</text>
+  <text x="28" y="181" text-anchor="middle" fill="#5a6975" font-size="14">2</text>
+  <text x="28" y="225" text-anchor="middle" fill="#5a6975" font-size="14">3</text>
+  <rect x="174" y="112" width="40" height="40" rx="0" fill="#ddf0e2" stroke="#33506b" stroke-width="1.5"/>
+  <text x="194.0" y="137" text-anchor="middle" fill="#16232f" font-size="14">head</text>
+  <rect x="130" y="112" width="40" height="40" rx="0" fill="#ddf0e2" stroke="#33506b" stroke-width="1.5"/>
+  <rect x="86" y="112" width="40" height="40" rx="0" fill="#ddf0e2" stroke="#33506b" stroke-width="1.5"/>
+  <rect x="86" y="156" width="40" height="40" rx="0" fill="#ddf0e2" stroke="#33506b" stroke-width="1.5"/>
+  <path d="M194 156 L194 180" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#red)"/>
+  <text x="480" y="30" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">after one step</text>
+  <text x="392" y="58" text-anchor="middle" fill="#5a6975" font-size="14">0</text>
+  <rect x="370" y="66" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="370" y="110" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="370" y="154" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="370" y="198" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <text x="436" y="58" text-anchor="middle" fill="#5a6975" font-size="14">1</text>
+  <rect x="414" y="66" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="414" y="110" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="414" y="154" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="414" y="198" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <text x="480" y="58" text-anchor="middle" fill="#5a6975" font-size="14">2</text>
+  <rect x="458" y="66" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="458" y="110" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="458" y="154" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="458" y="198" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <text x="524" y="58" text-anchor="middle" fill="#5a6975" font-size="14">3</text>
+  <rect x="502" y="66" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="502" y="110" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="502" y="154" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="502" y="198" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <text x="568" y="58" text-anchor="middle" fill="#5a6975" font-size="14">4</text>
+  <rect x="546" y="66" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="546" y="110" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="546" y="154" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <rect x="546" y="198" width="44" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1"/>
+  <text x="358" y="93" text-anchor="middle" fill="#5a6975" font-size="14">0</text>
+  <text x="358" y="137" text-anchor="middle" fill="#5a6975" font-size="14">1</text>
+  <text x="358" y="181" text-anchor="middle" fill="#5a6975" font-size="14">2</text>
+  <text x="358" y="225" text-anchor="middle" fill="#5a6975" font-size="14">3</text>
+  <rect x="504" y="156" width="40" height="40" rx="0" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="524.0" y="181" text-anchor="middle" fill="#16232f" font-size="14">head</text>
+  <rect x="504" y="112" width="40" height="40" rx="0" fill="#ddf0e2" stroke="#33506b" stroke-width="1.5"/>
+  <rect x="460" y="112" width="40" height="40" rx="0" fill="#ddf0e2" stroke="#33506b" stroke-width="1.5"/>
+  <rect x="416" y="112" width="40" height="40" rx="0" fill="#ddf0e2" stroke="#33506b" stroke-width="1.5"/>
+  <rect x="417" y="157" width="38" height="38" rx="0" fill="#ffffff" stroke="#b3400e" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <path d="M285 155 L335 155" stroke="#33506b" stroke-width="3" fill="none" marker-end="url(#blue)"/>
+  <text x="610" y="150" text-anchor="start" fill="#b3400e" font-size="14" font-family="Segoe UI, Arial, sans-serif">appendleft</text>
+  <text x="610" y="168" text-anchor="start" fill="#b3400e" font-size="14" font-family="Segoe UI, Arial, sans-serif">the new head</text>
+  <text x="610" y="208" text-anchor="start" fill="#b3400e" font-size="14" font-family="Segoe UI, Arial, sans-serif">pop the tail</text>
+  <text x="610" y="226" text-anchor="start" fill="#b3400e" font-size="14" font-family="Segoe UI, Arial, sans-serif">(dashed)</text>
+  <text x="360" y="282" text-anchor="middle" fill="#5a6975" font-size="15" font-family="Segoe UI, Arial, sans-serif">Only the two ends change, no matter how long the snake is.</text>
+</svg>

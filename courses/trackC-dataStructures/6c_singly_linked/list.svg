@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 210" width="720" height="210" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">A linked list with three nodes</title>
+  <desc id="d">head leads to the node 12, its next leads to 5, that one&#x27;s next leads to 8, and its next is None. tail leads to the node 8.</desc>
+  <defs><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#33506b"/></marker><marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker><marker id="grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5a6975"/></marker></defs>
+  <rect width="720" height="210" rx="8" fill="#ffffff"/>
+  <rect x="130" y="80" width="60" height="40" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="160.0" y="106" text-anchor="middle" fill="#16232f" font-size="16">12</text>
+  <rect x="190" y="80" width="26" height="40" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <rect x="300" y="80" width="60" height="40" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="330.0" y="106" text-anchor="middle" fill="#16232f" font-size="16">5</text>
+  <rect x="360" y="80" width="26" height="40" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <rect x="470" y="80" width="60" height="40" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="500.0" y="106" text-anchor="middle" fill="#16232f" font-size="16">8</text>
+  <rect x="530" y="80" width="26" height="40" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <path d="M203 100 L297 100" stroke="#33506b" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+  <path d="M373 100 L467 100" stroke="#33506b" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+  <path d="M543 100 L622 100" stroke="#33506b" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+  <text x="630" y="105" text-anchor="start" fill="#5a6975" font-size="15">None</text>
+  <text x="40" y="105" text-anchor="start" fill="#b3400e" font-size="15" font-weight="bold">head</text>
+  <path d="M82 100 L126 100" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#red)"/>
+  <text x="500" y="40" text-anchor="middle" fill="#b3400e" font-size="15" font-weight="bold">tail</text>
+  <path d="M500 48 L500 76" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#red)"/>
+  <text x="160" y="142" text-anchor="middle" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">value</text>
+  <text x="203" y="142" text-anchor="middle" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">next</text>
+  <text x="300" y="40" text-anchor="middle" fill="#5a6975" font-size="15">_size = 3</text>
+  <text x="40" y="185" text-anchor="start" fill="#5a6975" font-size="15" font-family="Segoe UI, Arial, sans-serif">The nodes can lie anywhere in memory. Only the links keep them in order.</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" width="720" height="280" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">Turning the links around</title>
+  <desc id="d">Three names walk along the list: previous, node and after. The nodes up to previous already point backwards, the rest still points forwards.</desc>
+  <defs><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#33506b"/></marker><marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker><marker id="grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5a6975"/></marker></defs>
+  <rect width="720" height="280" rx="8" fill="#ffffff"/>
+  <text x="20" y="30" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">In the middle of the work: 12 and 5 are turned around, now it&#x27;s 8&#x27;s turn</text>
+  <rect x="110" y="100" width="70" height="42" rx="0" fill="#ddf0e2" stroke="#33506b" stroke-width="1.5"/>
+  <text x="145.0" y="127" text-anchor="middle" fill="#16232f" font-size="16">12</text>
+  <rect x="260" y="100" width="70" height="42" rx="0" fill="#ddf0e2" stroke="#33506b" stroke-width="1.5"/>
+  <text x="295.0" y="127" text-anchor="middle" fill="#16232f" font-size="16">5</text>
+  <rect x="410" y="100" width="70" height="42" rx="0" fill="#fde8dc" stroke="#33506b" stroke-width="1.5"/>
+  <text x="445.0" y="127" text-anchor="middle" fill="#16232f" font-size="16">8</text>
+  <rect x="560" y="100" width="70" height="42" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="595.0" y="127" text-anchor="middle" fill="#16232f" font-size="16">3</text>
+  <path d="M108 121 L70 121" stroke="#33506b" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+  <text x="20" y="126" text-anchor="start" fill="#5a6975" font-size="15">None</text>
+  <path d="M258 121 L184 121" stroke="#33506b" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+  <path d="M482 121 L556 121" stroke="#5a6975" stroke-width="2" fill="none" marker-end="url(#grey)" stroke-dasharray="6 4"/>
+  <path d="M632 121 L668 121" stroke="#33506b" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+  <text x="674" y="126" text-anchor="start" fill="#5a6975" font-size="14">None</text>
+  <path d="M408 121 L334 121" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#red)"/>
+  <text x="295" y="64" text-anchor="middle" fill="#b3400e" font-size="15" font-weight="bold">previous</text>
+  <path d="M295 72 L295 96" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#red)"/>
+  <text x="445" y="64" text-anchor="middle" fill="#b3400e" font-size="15" font-weight="bold">node</text>
+  <path d="M445 72 L445 96" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#red)"/>
+  <text x="595" y="64" text-anchor="middle" fill="#b3400e" font-size="15" font-weight="bold">after</text>
+  <path d="M595 72 L595 96" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#red)"/>
+  <text x="20" y="190" text-anchor="start" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif">red arrow: node.next = previous</text>
+  <text x="20" y="216" text-anchor="start" fill="#5a6975" font-size="15" font-family="Segoe UI, Arial, sans-serif">Before that, the name after has to remember the rest of the list. Otherwise 3 would be lost.</text>
+  <text x="20" y="242" text-anchor="start" fill="#5a6975" font-size="15" font-family="Segoe UI, Arial, sans-serif">Then all three names move one node to the right.</text>
+</svg>

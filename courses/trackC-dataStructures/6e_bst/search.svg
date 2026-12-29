@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">Looking for 45 in a search tree</title>
+  <desc id="d">The root is 40. 45 is bigger, so go right to 60. 45 is smaller, so go left to 50. Smaller again, so go left to 45. Four nodes read out of nine.</desc>
+  <defs><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#33506b"/></marker><marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker><marker id="grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5a6975"/></marker></defs>
+  <rect width="720" height="320" rx="8" fill="#ffffff"/>
+  <path d="M279 61 L174 113" stroke="#5a6975" stroke-width="2" fill="none" marker-end="url(#grey)"/>
+  <path d="M321 61 L426 113" stroke="#b3400e" stroke-width="3" fill="none" marker-end="url(#red)"/>
+  <path d="M133 142 L94 181" stroke="#5a6975" stroke-width="2" fill="none" marker-end="url(#grey)"/>
+  <path d="M167 142 L206 181" stroke="#5a6975" stroke-width="2" fill="none" marker-end="url(#grey)"/>
+  <path d="M433 142 L394 181" stroke="#b3400e" stroke-width="3" fill="none" marker-end="url(#red)"/>
+  <path d="M467 142 L506 181" stroke="#5a6975" stroke-width="2" fill="none" marker-end="url(#grey)"/>
+  <path d="M364 221 L349 251" stroke="#b3400e" stroke-width="3" fill="none" marker-end="url(#red)"/>
+  <path d="M536 222 L550 251" stroke="#5a6975" stroke-width="2" fill="none" marker-end="url(#grey)"/>
+  <circle cx="300" cy="50" r="24" fill="#fde8dc" stroke="#b3400e" stroke-width="1.8"/>
+  <text x="300" y="56" text-anchor="middle" fill="#16232f" font-size="16" font-weight="bold">40</text>
+  <circle cx="150" cy="125" r="24" fill="#eef3f8" stroke="#33506b" stroke-width="1.8"/>
+  <text x="150" y="131" text-anchor="middle" fill="#16232f" font-size="16">20</text>
+  <circle cx="450" cy="125" r="24" fill="#fde8dc" stroke="#b3400e" stroke-width="1.8"/>
+  <text x="450" y="131" text-anchor="middle" fill="#16232f" font-size="16" font-weight="bold">60</text>
+  <circle cx="75" cy="200" r="24" fill="#eef3f8" stroke="#33506b" stroke-width="1.8"/>
+  <text x="75" y="206" text-anchor="middle" fill="#16232f" font-size="16">10</text>
+  <circle cx="225" cy="200" r="24" fill="#eef3f8" stroke="#33506b" stroke-width="1.8"/>
+  <text x="225" y="206" text-anchor="middle" fill="#16232f" font-size="16">30</text>
+  <circle cx="375" cy="200" r="24" fill="#fde8dc" stroke="#b3400e" stroke-width="1.8"/>
+  <text x="375" y="206" text-anchor="middle" fill="#16232f" font-size="16" font-weight="bold">50</text>
+  <circle cx="525" cy="200" r="24" fill="#eef3f8" stroke="#33506b" stroke-width="1.8"/>
+  <text x="525" y="206" text-anchor="middle" fill="#16232f" font-size="16">70</text>
+  <circle cx="337" cy="275" r="24" fill="#fde8dc" stroke="#b3400e" stroke-width="1.8"/>
+  <text x="337" y="281" text-anchor="middle" fill="#16232f" font-size="16" font-weight="bold">45</text>
+  <circle cx="562" cy="275" r="24" fill="#eef3f8" stroke="#33506b" stroke-width="1.8"/>
+  <text x="562" y="281" text-anchor="middle" fill="#16232f" font-size="16">80</text>
+  <text x="335" y="46" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">the root</text>
+  <text x="388" y="82" text-anchor="start" fill="#b3400e" font-size="14" font-family="Segoe UI, Arial, sans-serif">45 is bigger</text>
+  <text x="300" y="165" text-anchor="start" fill="#b3400e" font-size="14" font-family="Segoe UI, Arial, sans-serif">smaller</text>
+  <text x="372" y="252" text-anchor="start" fill="#b3400e" font-size="14" font-family="Segoe UI, Arial, sans-serif">smaller</text>
+  <text x="75" y="248" text-anchor="middle" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">a leaf</text>
+  <text x="630" y="55" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">level 1</text>
+  <text x="630" y="130" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">level 2</text>
+  <text x="630" y="205" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">level 3</text>
+  <text x="630" y="280" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">level 4</text>
+  <text x="20" y="285" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">Everything on the left side</text>
+  <text x="20" y="304" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">was never looked at.</text>
+</svg>

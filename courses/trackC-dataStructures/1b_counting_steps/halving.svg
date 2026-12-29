@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" font-family="Consolas, Menlo, monospace" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">Searching by halving</title>
+  <desc id="d">Eleven sorted names. First low is 0, high is 10 and the middle is 5, gus. kim comes later, so low becomes 6. The middle is 8, leo. kim comes before, so high becomes 7. The middle is 6, ida, then 7, kim.</desc>
+  <defs><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#33506b"/></marker><marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker><marker id="grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5a6975"/></marker></defs>
+  <rect width="720" height="320" rx="8" fill="#ffffff"/>
+  <text x="20" y="28" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">Looking for kim in 11 sorted names</text>
+  <text x="102" y="54" text-anchor="middle" fill="#5a6975" font-size="14">0</text>
+  <text x="156" y="54" text-anchor="middle" fill="#5a6975" font-size="14">1</text>
+  <text x="210" y="54" text-anchor="middle" fill="#5a6975" font-size="14">2</text>
+  <text x="264" y="54" text-anchor="middle" fill="#5a6975" font-size="14">3</text>
+  <text x="318" y="54" text-anchor="middle" fill="#5a6975" font-size="14">4</text>
+  <text x="372" y="54" text-anchor="middle" fill="#5a6975" font-size="14">5</text>
+  <text x="426" y="54" text-anchor="middle" fill="#5a6975" font-size="14">6</text>
+  <text x="480" y="54" text-anchor="middle" fill="#5a6975" font-size="14">7</text>
+  <text x="534" y="54" text-anchor="middle" fill="#5a6975" font-size="14">8</text>
+  <text x="588" y="54" text-anchor="middle" fill="#5a6975" font-size="14">9</text>
+  <text x="642" y="54" text-anchor="middle" fill="#5a6975" font-size="14">10</text>
+  <text x="14" y="86" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">look 1</text>
+  <rect x="75" y="64" width="54" height="34" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="102" y="86" text-anchor="middle" fill="#16232f" font-size="14">ada</text>
+  <rect x="129" y="64" width="54" height="34" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="156" y="86" text-anchor="middle" fill="#16232f" font-size="14">ben</text>
+  <rect x="183" y="64" width="54" height="34" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="210" y="86" text-anchor="middle" fill="#16232f" font-size="14">cleo</text>
+  <rect x="237" y="64" width="54" height="34" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="264" y="86" text-anchor="middle" fill="#16232f" font-size="14">dan</text>
+  <rect x="291" y="64" width="54" height="34" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="318" y="86" text-anchor="middle" fill="#16232f" font-size="14">eve</text>
+  <rect x="345" y="64" width="54" height="34" rx="0" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="372" y="86" text-anchor="middle" fill="#16232f" font-size="14" font-weight="bold">gus</text>
+  <rect x="399" y="64" width="54" height="34" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="426" y="86" text-anchor="middle" fill="#16232f" font-size="14">ida</text>
+  <rect x="453" y="64" width="54" height="34" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="480" y="86" text-anchor="middle" fill="#16232f" font-size="14">kim</text>
+  <rect x="507" y="64" width="54" height="34" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="534" y="86" text-anchor="middle" fill="#16232f" font-size="14">leo</text>
+  <rect x="561" y="64" width="54" height="34" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="588" y="86" text-anchor="middle" fill="#16232f" font-size="14">mia</text>
+  <rect x="615" y="64" width="54" height="34" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="642" y="86" text-anchor="middle" fill="#16232f" font-size="14">zoe</text>
+  <text x="14" y="140" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">look 2</text>
+  <rect x="75" y="118" width="54" height="34" rx="0" fill="#ffffff" stroke="#d9dfe5" stroke-width="1.5"/>
+  <text x="102" y="140" text-anchor="middle" fill="#7d8a96" font-size="14">ada</text>
+  <rect x="129" y="118" width="54" height="34" rx="0" fill="#ffffff" stroke="#d9dfe5" stroke-width="1.5"/>
+  <text x="156" y="140" text-anchor="middle" fill="#7d8a96" font-size="14">ben</text>
+  <rect x="183" y="118" width="54" height="34" rx="0" fill="#ffffff" stroke="#d9dfe5" stroke-width="1.5"/>
+  <text x="210" y="140" text-anchor="middle" fill="#7d8a96" font-size="14">cleo</text>
+  <rect x="237" y="118" width="54" height="34" rx="0" fill="#ffffff" stroke="#d9dfe5" stroke-width="1.5"/>
+  <text x="264" y="140" text-anchor="middle" fill="#7d8a96" font-size="14">dan</text>
+  <rect x="291" y="118" width="54" height="34" rx="0" fill="#ffffff" stroke="#d9dfe5" stroke-width="1.5"/>
+  <text x="318" y="140" text-anchor="middle" fill="#7d8a96" font-size="14">eve</text>
+  <rect x="345" y="118" width="54" height="34" rx="0" fill="#ffffff" stroke="#d9dfe5" stroke-width="1.5"/>
+  <text x="372" y="140" text-anchor="middle" fill="#7d8a96" font-size="14">gus</text>
+  <rect x="399" y="118" width="54" height="34" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="426" y="140" text-anchor="middle" fill="#16232f" font-size="14">ida</text>
+  <rect x="453" y="118" width="54" height="34" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="480" y="140" text-anchor="middle" fill="#16232f" font-size="14">kim</text>
+  <rect x="507" y="118" width="54" height="34" rx="0" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="534" y="140" text-anchor="middle" fill="#16232f" font-size="14" font-weight="bold">leo</text>
+  <rect x="561" y="118" width="54" height="34" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="588" y="140" text-anchor="middle" fill="#16232f" font-size="14">mia</text>
+  <rect x="615" y="118" width="54" height="34" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="642" y="140" text-anchor="middle" fill="#16232f" font-size="14">zoe</text>
+  <text x="14" y="194" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">look 3</text>
+  <rect x="75" y="172" width="54" height="34" rx="0" fill="#ffffff" stroke="#d9dfe5" stroke-width="1.5"/>
+  <text x="102" y="194" text-anchor="middle" fill="#7d8a96" font-size="14">ada</text>
+  <rect x="129" y="172" width="54" height="34" rx="0" fill="#ffffff" stroke="#d9dfe5" stroke-width="1.5"/>
+  <text x="156" y="194" text-anchor="middle" fill="#7d8a96" font-size="14">ben</text>
+  <rect x="183" y="172" width="54" height="34" rx="0" fill="#ffffff" stroke="#d9dfe5" stroke-width="1.5"/>
+  <text x="210" y="194" text-anchor="middle" fill="#7d8a96" font-size="14">cleo</text>
+  <rect x="237" y="172" width="54" height="34" rx="0" fill="#ffffff" stroke="#d9dfe5" stroke-width="1.5"/>
+  <text x="264" y="194" text-anchor="middle" fill="#7d8a96" font-size="14">dan</text>
+  <rect x="291" y="172" width="54" height="34" rx="0" fill="#ffffff" stroke="#d9dfe5" stroke-width="1.5"/>
+  <text x="318" y="194" text-anchor="middle" fill="#7d8a96" font-size="14">eve</text>
+  <rect x="345" y="172" width="54" height="34" rx="0" fill="#ffffff" stroke="#d9dfe5" stroke-width="1.5"/>
+  <text x="372" y="194" text-anchor="middle" fill="#7d8a96" font-size="14">gus</text>
+  <rect x="399" y="172" width="54" height="34" rx="0" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="426" y="194" text-anchor="middle" fill="#16232f" font-size="14" font-weight="bold">ida</text>
+  <rect x="453" y="172" width="54" height="34" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="480" y="194" text-anchor="middle" fill="#16232f" font-size="14">kim</text>
+  <rect x="507" y="172" width="54" height="34" rx="0" fill="#ffffff" stroke="#d9dfe5" stroke-width="1.5"/>
+  <text x="534" y="194" text-anchor="middle" fill="#7d8a96" font-size="14">leo</text>
+  <rect x="561" y="172" width="54" height="34" rx="0" fill="#ffffff" stroke="#d9dfe5" stroke-width="1.5"/>
+  <text x="588" y="194" text-anchor="middle" fill="#7d8a96" font-size="14">mia</text>
+  <rect x="615" y="172" width="54" height="34" rx="0" fill="#ffffff" stroke="#d9dfe5" stroke-width="1.5"/>
+  <text x="642" y="194" text-anchor="middle" fill="#7d8a96" font-size="14">zoe</text>
+  <text x="14" y="248" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">look 4</text>
+  <rect x="75" y="226" width="54" height="34" rx="0" fill="#ffffff" stroke="#d9dfe5" stroke-width="1.5"/>
+  <text x="102" y="248" text-anchor="middle" fill="#7d8a96" font-size="14">ada</text>
+  <rect x="129" y="226" width="54" height="34" rx="0" fill="#ffffff" stroke="#d9dfe5" stroke-width="1.5"/>
+  <text x="156" y="248" text-anchor="middle" fill="#7d8a96" font-size="14">ben</text>
+  <rect x="183" y="226" width="54" height="34" rx="0" fill="#ffffff" stroke="#d9dfe5" stroke-width="1.5"/>
+  <text x="210" y="248" text-anchor="middle" fill="#7d8a96" font-size="14">cleo</text>
+  <rect x="237" y="226" width="54" height="34" rx="0" fill="#ffffff" stroke="#d9dfe5" stroke-width="1.5"/>
+  <text x="264" y="248" text-anchor="middle" fill="#7d8a96" font-size="14">dan</text>
+  <rect x="291" y="226" width="54" height="34" rx="0" fill="#ffffff" stroke="#d9dfe5" stroke-width="1.5"/>
+  <text x="318" y="248" text-anchor="middle" fill="#7d8a96" font-size="14">eve</text>
+  <rect x="345" y="226" width="54" height="34" rx="0" fill="#ffffff" stroke="#d9dfe5" stroke-width="1.5"/>
+  <text x="372" y="248" text-anchor="middle" fill="#7d8a96" font-size="14">gus</text>
+  <rect x="399" y="226" width="54" height="34" rx="0" fill="#ffffff" stroke="#d9dfe5" stroke-width="1.5"/>
+  <text x="426" y="248" text-anchor="middle" fill="#7d8a96" font-size="14">ida</text>
+  <rect x="453" y="226" width="54" height="34" rx="0" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="480" y="248" text-anchor="middle" fill="#16232f" font-size="14" font-weight="bold">kim</text>
+  <rect x="507" y="226" width="54" height="34" rx="0" fill="#ffffff" stroke="#d9dfe5" stroke-width="1.5"/>
+  <text x="534" y="248" text-anchor="middle" fill="#7d8a96" font-size="14">leo</text>
+  <rect x="561" y="226" width="54" height="34" rx="0" fill="#ffffff" stroke="#d9dfe5" stroke-width="1.5"/>
+  <text x="588" y="248" text-anchor="middle" fill="#7d8a96" font-size="14">mia</text>
+  <rect x="615" y="226" width="54" height="34" rx="0" fill="#ffffff" stroke="#d9dfe5" stroke-width="1.5"/>
+  <text x="642" y="248" text-anchor="middle" fill="#7d8a96" font-size="14">zoe</text>
+  <rect x="75" y="287" width="16" height="16" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="99" y="300" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">it can still be here</text>
+  <rect x="270" y="287" width="16" height="16" rx="0" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="294" y="300" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">the middle: we read it</text>
+  <rect x="480" y="287" width="16" height="16" rx="0" fill="#ffffff" stroke="#d9dfe5" stroke-width="1.5"/>
+  <text x="504" y="300" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif">ruled out</text>
+</svg>
