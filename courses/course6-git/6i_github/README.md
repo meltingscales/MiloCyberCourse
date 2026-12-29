@@ -60,6 +60,39 @@ Companies use it inside their own team too. Nobody pushes straight to main; a se
 
 **4. GitHub Actions** is a computer at GitHub that does something at every push. In your fork, it runs this course's grader: that's the tab **Actions**. At a company, it tests the program and looks for known holes.
 
+## More examples
+
+These extra cases are for you if you mix up origin, upstream and "who has what".
+
+**1. Two dots, both directions.** You have a fork of a guide. After `git fetch upstream`:
+
+```
+git log --oneline main..upstream/main
+b1cb510 Add a page about badges
+6dd3dd7 Explain the printer
+```
+
+They have two commits that you don't. Now turn it round:
+
+```
+git log --oneline upstream/main..main
+6ac54b3 My own checklist
+```
+
+You have one that they don't. Read `A..B` as "what does B have that A doesn't?"
+
+**2. It shows nothing, but the website shows new pages.** Just before that fetch, the first command printed nothing at all. `upstream/main` on your PC is a *memory* of the original, and only `git fetch upstream` refreshes it (6h). Nothing there? Fetch, and ask again.
+
+**3. Pushed to the wrong place.** Tom fixes a mistake in the guide and types `git push upstream main`. GitHub refuses, with a message about permission. Nothing is broken, and he doesn't need a password for it. He may read the original, and not write in it. `git push origin main` goes to his own fork, and from there he can open a pull request.
+
+**4. Now you.** You're the owner of a project. A stranger opens a pull request with the title *Fix two typos in the readme*. The diff changes three files: `readme.txt`, `install.txt`, and `start.py`, where a new line downloads something from `files.example.net`. What do you do?
+
+<details><summary>Answer</summary>
+
+Don't merge it. The title talks about typos, and the diff does more: `start.py` runs on the PC of everybody who uses your project. Judge the diff and not the title. You can ask what the download is for, and ask for a pull request with only the typos. If there's no good answer, close it. This is what the second reader is for.
+
+</details>
+
 ## Try it
 
 On github.com, open your fork, and look for these:

@@ -59,6 +59,34 @@ In words: make the baseline on a good day and keep it on another computer. Compa
 
 Companies let a program do this every hour. It's called *file integrity monitoring*, and it's exactly what you're about to do by hand.
 
+## More examples
+
+Optional: comparing is easy, and thinking about the result takes practice. The files are made up, and the hashes are real ones of small test files, cut to 8 characters.
+
+**1. Gone and new at the same time.**
+
+| | Baseline | Today |
+|---|---|---|
+| `index.html` | `87428fc5` | `87428fc5` |
+| `old-menu.html` | `18ac3e73` | |
+| `menu.html` | | `18ac3e73` |
+| `prices.html` | `791774ac` | `c41dccd9` |
+| `style.css` | `a3a5e715` | `a3a5e715` |
+
+By the names, one file is gone and one is new. But look at their hashes: they're **the same**. So it's the same content with another name, and somebody renamed `old-menu.html`. The hash doesn't care about the name.
+
+**2. How big is the change in `prices.html`?** You can't tell from the hash. In our test, only one number in it changed, from 9 to 11, and the hashes have nothing in common. A tiny change and a completely new file look the same in this list. To find out, open the file and compare the text.
+
+**3. Then ask the calendar.** The people at the museum keep a short note of their work: *"9 March, Nora: new prices, and I renamed the menu page."* Now both lines have an owner, a day and a reason. Case closed in five minutes, and nobody had to be frightened. That's why it pays to write down planned changes.
+
+**4. Now you.** The next week, the list says: `prices.html` changed, `contact.html` changed. Nora's note says: "16 March: prices again." What do you do about each of the two?
+
+<details><summary>Answer</summary>
+
+`prices.html`: planned. Have a quick look whether really only the prices are different, because an attacker could use the same day. `contact.html`: nobody has explained it yet. Ask Nora first, she may have forgotten to write it down. If she hasn't touched it, compare it with a good copy, keep the changed one as evidence, and report it (3k). A wrong phone number on that page would send customers to a stranger.
+
+</details>
+
 ## Try it
 
 ```powershell

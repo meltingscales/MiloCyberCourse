@@ -74,6 +74,49 @@ In words: a fail means that the sender's address may be false. After a pass, che
 * **Boxes that hide one of these:** `.zip`, `.iso`.
 * A `.pdf` or a `.jpg` can't normally run anything, if your programs are up to date (3i). A PDF can contain a bad *link*, though.
 
+## More examples
+
+More envelopes to practise with, shortened to the lines that matter. All of them are made up.
+
+**1. A normal newsletter.** Compare it with the one in the picture above:
+
+```
+Return-Path: <bounce@mail-house.example>
+Authentication-Results: mail.yourcompany.example; spf=pass; dkim=pass; dmarc=pass
+From: City Museum <news@citymuseum.example>
+Reply-To: news@citymuseum.example
+Subject: Our summer program
+```
+
+Another domain in Return-Path, and still fine: the museum lets a mailing company send its newsletter. dmarc says that this really comes from `citymuseum.example`, your answer goes there too, and nobody wants anything urgent.
+
+**2. Can it run something?** Look at the *last* ending only:
+
+| Attachment | Can it run? | Why |
+|---|---|---|
+| `summer-program.pdf` | normally no | but look at links in it before you click |
+| `photo.jpg.scr` | yes | the last ending counts (0b). `.jpg` is only a part of the name |
+| `minutes.docx` | no macro in it | with an **m** at the end, it could have one |
+| `scans.zip` | you can't tell yet | it's a box. What counts is what's inside |
+
+**3. Everything passes, and it's still false.** The mail is from `jonas@citymuseum.example`, a colleague that you know. dmarc=pass, and the name is right letter by letter. The text: "Are you at your desk? I need five gift cards for a surprise. Send me photos of the codes, it's urgent."
+The checks tell you that it came from Jonas's mailbox. They can't tell you who's sitting in it. The request is strange and urgent, so you call Jonas on the number that you already have. If he knows nothing about it, his mailbox is stolen, and that's an incident.
+
+**4. Now you.** What's odd here, and what do you do?
+
+```
+Authentication-Results: mail.yourcompany.example; spf=pass; dkim=pass; dmarc=pass
+From: Ticket office <office@citymuseum.example>
+Reply-To: office@citymuseum-desk.example
+Subject: Please send us your bank details for the refund
+```
+
+<details><summary>Answer</summary>
+
+The sender's address is genuine, but your answer would go to another domain. There can be a harmless reason, like a service company that answers the mail. Or somebody is in the museum's mailbox and wants to get the answers out of it. You can't see which one it is. It asks for bank details, so you don't reply. You ask the museum in another way, with a number from its own website.
+
+</details>
+
 ## Try it
 
 Look at the headers of a real mail in your own mailbox:

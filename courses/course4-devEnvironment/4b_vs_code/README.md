@@ -65,6 +65,37 @@ The tab **Debug Console** belongs to 4h.
 
 **4. The command palette knows everything.** **Ctrl+Shift+P** opens a search box at the top. Type a part of what you want, in English: `zoom`, `terminal`, `save all`. The list shows the commands that fit, and their shortcut on the right, if they have one. So you don't have to learn shortcuts. This is the one to remember.
 
+## More examples
+
+Four small cases with the window. Skip them if you feel at home in it already.
+
+**1. Which tab do I look at?**
+
+| What you want to know | Tab | Why |
+|---|---|---|
+| "Did my program say something?" | Terminal | programs print there |
+| "There's a red wavy line in my text. What's wrong with it?" | Problems | the editor explains it there, and you don't have to run anything |
+| "The Python extension doesn't start. Is there a message?" | Output | extensions write there |
+
+**2. A command without a shortcut in your head.** The lines of a long text run out of the window on the right. You don't know what the cure is called, but you'd guess "wrap".
+**Ctrl+Shift+P**, then type `word wrap`. The list shows **View: Toggle Word Wrap**, with **Alt+Z** next to it. *Toggle* means "on if it's off, off if it's on". So the same command also undoes it.
+
+**3. The right name, and still the wrong folder.** Mia changed her answers, and GitHub Desktop sees no change. Her explorer says `MILOCYBERCOURSE`, but her prompt says
+
+```
+PS C:\Users\mia\Downloads\old\MiloCyberCourse>
+```
+
+She has two copies, and opened an old one in `Downloads`. The top of the explorer only shows the *name* of the folder. The prompt shows the whole path. When something is strange although the name is right, read the path.
+
+**4. Now you.** The explorer says `MILOCYBERCOURSE`, the right one. The grader worked a minute ago. Then Theo typed `cd guide` to look at something, and now `check.py` can't be found. Does he have to open a folder again?
+
+<details><summary>Answer</summary>
+
+No. The *open folder* is still right. `cd` only moved the *terminal*. `cd ..` brings it back, and so does a new terminal, because it starts in the open folder. The open folder decides where a terminal starts, not where it goes after that.
+
+</details>
+
 ## Try it
 
 **Where:** VS Code, with the course folder open.

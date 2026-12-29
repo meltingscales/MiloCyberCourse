@@ -60,6 +60,65 @@ git config --global user.email "the-noreply-address"
 
 Git believes whatever you type there. Remember that: it becomes important in 6l.
 
+## More examples
+
+These are optional. They show what Git really answers, so that you recognize it in your own terminal.
+
+**1. All three headings at once.** A canteen. `git status` says:
+
+```
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   menu.txt
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   drinks.txt
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	staff.txt
+```
+
+If you commit now, only `menu.txt` goes in. `drinks.txt` is changed, but it isn't in the box. `staff.txt` is new to Git.
+
+**2. The message without quotes.** You type `git commit -m Add the cake`, and get:
+
+```
+error: pathspec 'the' did not match any file(s) known to git
+error: pathspec 'cake' did not match any file(s) known to git
+```
+
+The shell splits at spaces (1e). So Git took `Add` as the whole message, and thinks that `the` and `cake` are files. Nothing was committed. With quotes it works:
+
+```
+[main bcf93f0] Add the cake
+ 1 file changed, 1 insertion(+)
+```
+
+That's what success looks like: the branch, the new id, your message, and how much changed.
+
+**3. `git add .` takes really everything.** Go on in example 1 after that commit, and type `git add .`. Now `git status` says:
+
+```
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   drinks.txt
+	new file:   staff.txt
+```
+
+`staff.txt` is a list of private phone numbers, and it's in the box. You noticed because you asked for the status *before* the commit. The line in brackets even tells you how to take it out: `git restore --staged staff.txt`. (More about that in 6e.)
+
+**4. Now you.** You changed `a.txt` and `b.txt`. You type `git add a.txt`, then `git commit -m "Correct both lists"`. What's in the commit, and what does `git status` show afterwards?
+
+<details><summary>Answer</summary>
+
+Only `a.txt`, whatever the message says. Afterwards, `b.txt` is still there under *Changes not staged for commit*. Git commits what's in the box and doesn't read your message.
+
+</details>
+
 ## Try it
 
 First, look at a repository that you know. In the main course folder:

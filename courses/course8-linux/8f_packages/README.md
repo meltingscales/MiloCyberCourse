@@ -59,6 +59,51 @@ In the list of upgradable packages, `-security` marks an update that closes a ho
 
 **3. Other places.** Many websites say: `curl https://.../install.sh | sudo bash`. You can read that now: get a text from the internet, and let bash run it as root, unseen. Sometimes it's the official way. Then get the file first, read it, and check that you're on the right website (2d). Everything that comes from outside the repository, *you* have to update.
 
+## More examples
+
+A few optional cases about lists and sources. The package lines are made up, in the real format.
+
+**1. One line, taken apart.** From `apt list --upgradable`:
+
+```
+curl/noble-updates,noble-security 8.5.0-2ubuntu10.9 amd64 [upgradable from: 8.5.0-2ubuntu10.6]
+```
+
+| Piece | Means |
+|---|---|
+| `curl` | the package |
+| `noble-updates,noble-security` | where it comes from. `noble` is the name of this Ubuntu. `-security`: it closes a hole |
+| `8.5.0-2ubuntu10.9` | the new version |
+| `amd64` | the kind of processor |
+| `upgradable from: ...10.6` | what you have now |
+
+The program itself stays at 8.5.0. Only the part behind the `-` goes up: Ubuntu repairs the hole, and leaves the rest as it was. So "8.5.0 is old, it must have the hole" can be wrong. Look at the whole version.
+
+**2. "Everything is up to date", and it wasn't.** Tim types only `sudo apt upgrade`, and there's nothing to do. Rosa types `sudo apt update` first, and then there are 14 packages. On both servers the same ones were missing. Tim's list was three weeks old, and compared with an old list, everything looks new. First the list, then the upgrade.
+
+**3. Who takes care of it?** Two programs on one server:
+
+| Installed | A hole is found. What happens? |
+|---|---|
+| `nginx`, with apt | the next `apt upgrade` brings the repaired version |
+| a chat program, from a file on the maker's website | nothing. apt doesn't know it. Somebody has to read the news of that maker |
+
+So write down everything that didn't come from the repository. That's the inventory from 7i again.
+
+**4. Now you.** A guide says that this line installs a font. (Made up.) Read it from left to right, and say what you'd do instead.
+
+```
+curl https://fonts.example.net/get.sh | sudo bash
+```
+
+<details><summary>Answer</summary>
+
+It gets a text from that website, and bash runs it at once, as root. Nobody has seen what's in it, and root may do everything. A font doesn't need that.
+
+First look if Ubuntu has the font: `apt search` and its name. If not, get the file without running it, read it with `less`, and then decide. If you don't understand what it does, don't run it with `sudo`.
+
+</details>
+
 ## Try it
 
 ```bash

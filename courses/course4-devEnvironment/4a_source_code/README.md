@@ -88,6 +88,66 @@ Oh, you moved! Now it's number 30
 
 Three lines, because the line with the `#` is skipped. Now change `"Sam"` to your own name, save with **Ctrl+S**, and run it again. (To start over: in GitHub Desktop, right-click `demo.py` and choose **Discard changes**.)
 
+## More examples
+
+These are optional. If you could say what the demo prints before you ran it, go on to "Your turn".
+
+**1. With quotes, or without.** Quotes mean "show this, exactly as it is". Without them, Python works it out first.
+
+```python
+print("7 + 2")
+print(7 + 2)
+```
+
+```text
+7 + 2
+9
+```
+
+**2. A value is copied, not tied.** What happens to a name when the one it came from changes?
+
+```python
+monday = 5
+tuesday = monday
+monday = 9
+print("Tuesday:", tuesday)
+```
+
+```text
+Tuesday: 5
+```
+
+Line 2 was done while `monday` was 5. Python doesn't go back to it. Only a new line `tuesday = ...` could change `tuesday`.
+
+**3. The comment is wrong.** Python skips comments, so nobody checks whether they're true.
+
+```python
+# Prints the extension of the front desk, 6100.
+extension = 6700
+print("Front desk:", extension)
+```
+
+```text
+Front desk: 6700
+```
+
+Somebody changed the number and forgot the comment. In a script from a stranger, a comment can also be wrong *on purpose*: `# only counts your photos`. So read what the lines do, not what the comments promise.
+
+**4. Now you.** What does this print, and how many lines is it?
+
+```python
+guest = "Priya"
+print("guest:", guest)
+guest = "Tom"
+# print("guest:", guest)
+```
+
+<details><summary>Answer</summary>
+
+One line: `guest: Priya`. The first `guest` stands in quotes, so it's shown as it is. The second one is the name, and its value is still `Priya` on that line. The last line is a comment, so nobody ever sees `Tom`.
+
+</details>
+
 ## Your turn
 
 [`card.py`](card.py) prints the sign for the door of an IT helpdesk. Change the two texts and the two numbers, so that it prints exactly this:

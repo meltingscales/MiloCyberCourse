@@ -76,6 +76,39 @@ Two things can happen:
 * Main has nothing new. Then Git only moves the name `main` forward: a **fast-forward**. There's no extra commit.
 * Both sides have new commits. Then Git makes a **merge commit** with *two* parents. For its message it opens an editor; `git merge --no-edit new-colors` skips that.
 
+## More examples
+
+Some optional pictures from a practice repository, with what Git really printed.
+
+**1. A file that comes and goes.** On the branch `map`, you commit a new file `map.txt`. Then you type `git switch main` and look in the folder: `map.txt` isn't there. `git switch map`: there it is again. Nobody deleted anything. The folder shows the branch that you're on, and main has never heard of this file.
+
+**2. Read the picture.** Later, `git log --oneline --graph --all` shows:
+
+```
+* 4d48a9a Correct the address
+| * 6f33d46 Add a map
+|/
+* 6b81d48 Start
+```
+
+Read it from the bottom. Both lines start at `6b81d48`. On the right, somebody added a map. On the left, somebody corrected the address. Each `*` is one commit, and it belongs to the line in which it stands.
+
+**3. Git protects a branch that isn't merged.** You think that you're done, and type `git branch -d map`:
+
+```
+error: the branch 'map' is not fully merged
+```
+
+Main doesn't have "Add a map" yet. If the name `map` were gone, nobody would find that commit easily. So this isn't a problem to get around: it's a reminder. Merge first (or decide that you really don't want that work). After the merge, the same command answers `Deleted branch map (was 6f33d46).`
+
+**4. Now you.** Look at the picture in example 2 again. You're on main, and main is the left line. You type `git merge map`. Will it be a fast-forward? And how would the picture have to look for the other answer?
+
+<details><summary>Answer</summary>
+
+No. Main has a commit of its own ("Correct the address"), so both sides have something new, and Git makes a merge commit with two parents. It would be a fast-forward if "Correct the address" weren't there: then main would still be at "Start", and Git could just move the name forward to "Add a map".
+
+</details>
+
 ## Try it
 
 Make the practice folder. From the main course folder:

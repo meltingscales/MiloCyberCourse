@@ -66,6 +66,37 @@ If it's your own company's site, get it repaired. Don't tell people to click it 
 
 One useful hint: a false site is often only a few days old, and so is its certificate.
 
+## More examples
+
+A few extra passports to check, if you like. All made up. Today is **10 March 2026** in these examples.
+
+**1. What does the star cover?** A certificate was issued to `*.citymuseum.example`, and nothing else is on it.
+
+| Address | Good? | Why |
+|---|---|---|
+| `tickets.citymuseum.example` | yes | one word in place of the star |
+| `citymuseum.example` | no | there's no word where the star is |
+| `old.tickets.citymuseum.example` | no | two words, and the star is only one |
+| `tickets.citymuseum.example.net` | no | it ends in another name |
+
+That's why most companies put both on their list: `*.citymuseum.example` and `citymuseum.example`.
+
+**2. All the sites are "not valid yet".** Karl's old laptop was in a drawer for two years, and its battery was empty. Today every website gives a warning. One certificate says *Valid from: 2 February 2026*, and the clock on the laptop says 1 January 2020. For the laptop, that certificate comes from the future. Karl sets the clock right, and all the warnings are gone. Nothing was wrong with the websites.
+
+**3. The wrong name, and a harmless reason.** You type `https://www.citymuseum.example`. The certificate is only for `citymuseum.example`, without `www`. The browser warns: wrong name. The owner is the same, and somebody forgot one line when they ordered it. You found that out by *reading* the two names. If the certificate were for `cheap-hosting.example`, you'd have no such explanation. In both cases you don't click it away. In the first one, you tell the museum.
+
+**4. Now you.** Two self-signed certificates, both with "Issued by" the same as "Issued to". Which one worries you?
+* **A:** This morning you plugged in a new printer. You open its settings page, `https://192.168.1.44`, from your own desk.
+* **B:** You're in a hotel, and open your web mail. Yesterday it had a certificate from a well-known issuer.
+
+<details><summary>Answer</summary>
+
+B. Your mail's certificate was fine yesterday, and now nobody vouches for it. Something in between may be answering in its place, so don't log in. Use your phone's own connection, and compare.
+
+A is normal: a printer makes its own certificate, you know the device, and you're in your own network.
+
+</details>
+
 ## Try it
 
 Look at a real one:

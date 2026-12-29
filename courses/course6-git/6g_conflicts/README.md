@@ -53,6 +53,52 @@ In words: edit the file until it's right and the three signs are gone. `git add`
 
 `git status` helps here too: it lists the files under *Unmerged paths*, and names the next step.
 
+## More examples
+
+Read these if you're nervous about your first conflict. In two of the four there's more to think about than the signs.
+
+**1. The same file, and no conflict.** On main, somebody changed the *first* line of `trip.txt`, on the branch `rain` somebody changed the *last* one. `git merge --no-edit rain` answers:
+
+```
+Auto-merging trip.txt
+Merge made by the 'ort' strategy.
+```
+
+Now both changes are in the file. Two people in one file is fine. Only the same *place* is a conflict.
+
+**2. Both added something at the end.** Nobody changed an old line, and it's a conflict all the same:
+
+```
+gloves
+tape
+<<<<<<< HEAD
+coffee
+=======
+drill bits
+>>>>>>> workshop
+```
+
+Both new lines want to be the third one, and Git doesn't know the order. Here both sides are right, so keep both: remove only the three lines with signs. The file then has `gloves`, `tape`, `coffee`, `drill bits`.
+
+**3. No conflict, and still wrong.** Ann changes the first line of a page: `The meeting is in room 5.` Bo changes the last one: `Take the stairs next to room 2, it's right there.` Git merges it without a word. But the way at the bottom no longer leads to the room at the top. Git compares lines, and doesn't understand them. After each merge, read the result once.
+
+**4. Now you.** You merge the branch `cleanup` into main. It's a list of open doors in the firewall (2h). What do you do?
+
+```
+port 443: open
+<<<<<<< HEAD
+port 8443: open only for 192.0.2.40
+=======
+port 8443: closed
+>>>>>>> cleanup
+```
+
+<details><summary>Answer</summary>
+
+You ask. "Take both" makes no sense here, because a port can't be open and closed. And you can't see in the file who's right: perhaps 192.0.2.40 is still needed, perhaps it was switched off last week. Look at who made the two commits and why (`git log`), and ask both of them. Until you know, `git merge --abort` puts everything back. If you have to choose at once, *closed* is safer, but somebody may not be able to work then.
+
+</details>
+
 ## Try it
 
 A conflict without a computer. Two people edit this line in their own copy: `Lunch is at 12:00 in the garden.`

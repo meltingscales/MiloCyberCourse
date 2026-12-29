@@ -86,6 +86,64 @@ From the bottom: there's no name `seats`. It's in line 4 of `demo.py`. And right
 
 Repair it: add a line `seats = 20` below `floor = 3`, save, and run it again.
 
+## More examples
+
+Read these if you'd like to see a few more errors before you repair some yourself. All messages are real ones.
+
+**1. A text without quotes.** Line 2 of `desk.py` is `print(Lobby)`:
+
+```
+Desks:
+Traceback (most recent call last):
+  File "C:\work\desk.py", line 2, in <module>
+    print(Lobby)
+          ^^^^^
+NameError: name 'Lobby' is not defined
+```
+
+There's no spelling mistake to find. Python thinks that `Lobby` is a name, because it has no quotes. `print("Lobby")` is right.
+
+**2. Something is missing between two things.**
+
+```
+  File "C:\work\comma.py", line 3
+    print("Where:" printer)
+          ^^^^^^^^^^^^^^^^
+SyntaxError: invalid syntax. Perhaps you forgot a comma?
+```
+
+The guess is right: `print("Where:", printer)`. Lines 1 and 2 printed nothing, although they're fine. That's normal for a `SyntaxError`: Python hasn't started yet.
+
+**3. An error that isn't in the table.** You'll meet new ones all the time, and you read them in the same way:
+
+```
+Pages: 90
+Traceback (most recent call last):
+  File "C:\work\pages.py", line 4, in <module>
+    print("Each:", pages / people)
+                   ~~~~~~^~~~~~~~
+ZeroDivisionError: division by zero
+```
+
+*What:* something was divided by zero. *Where:* line 4, and the `^` points at the `/`. So `people` must be 0. *Until when:* the first output came. Now look for the line that gives `people` its value. The mistake can be there, and not in line 4.
+
+**4. Now you.** What, where, and until when? And what would you ask first?
+
+```
+Reading the visitor list...
+Traceback (most recent call last):
+  File "C:\work\visitors.py", line 6, in <module>
+    names = open("visitors.txt", encoding="utf-8").read()
+            ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'visitors.txt'
+```
+
+<details><summary>Answer</summary>
+
+*What:* permission denied for `visitors.txt`. *Where:* line 6 of `visitors.py`. *Until when:* it printed its first line. The program and the file's name are fine: Python found the file, or it would say `FileNotFoundError`. So the question isn't "what's wrong with the program?", but "may I read this file?" You'd ask the person who owns it, and not start the program as administrator to get around it.
+
+</details>
+
 ## Your turn
 
 Seven programs are broken. At the top of each stands what it should print.

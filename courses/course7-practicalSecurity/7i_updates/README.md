@@ -56,6 +56,41 @@ It's 3b's risk again: the score is the *impact*, and "used now" and "reachable" 
 
 **4. If you can't update yet**, close the door in the meantime (3c): turn the service off, take it off the internet, or let only known addresses in. And write down that it's temporary.
 
+## More examples
+
+Optional warnings from another office, all made up, with the numbers EX-90 to EX-93.
+
+**1. "All versions before 5.2.10".** Are these three affected?
+
+| Installed | Compare | Affected? |
+|---|---|---|
+| 5.2.9 | 5 = 5, 2 = 2, 9 is less than 10 | yes |
+| 5.10.0 | 5 = 5, 10 is more than 2 | no. The last part doesn't count any more |
+| 5.2.10 | the same | no: "before" doesn't include it, and it's the repaired version |
+
+**2. One hole, two computers.** EX-90 is a hole in a print server program, score 8.1, and attackers are using it now. The office has it twice:
+
+| Computer | Reachable from the internet? | When? |
+|---|---|---|
+| `PRINT-HALL` | yes, somebody opened a port for a supplier years ago | now |
+| `PRINT-2` | no | today or tomorrow |
+
+The same score, the same program, and two different answers. The score belongs to the hole. *When* belongs to the computer. And a new question comes up: does that supplier still need the open port? Closing it takes one minute.
+
+**3. "Not for us", really?** EX-91 is about the program *QuickScan*. You search the inventory for it: no result. But the inventory is from last summer. Ask before you cross it off: when was the list last checked, and who may install programs? A short question to the ticket office, and it turns out that they installed QuickScan in autumn. An old inventory answers with confidence, and it's wrong.
+
+**4. Now you.** You have all three programs, in versions that are affected. Which order, and why?
+
+* **EX-91** QuickScan: score 9.4. No attacks known. On one PC that nobody can reach from outside.
+* **EX-92** the museum's web shop: score 7.0. Attackers are using it now. On the internet.
+* **EX-93** a drawing program: score 4.1. No attacks known. On five PCs.
+
+<details><summary>Answer</summary>
+
+EX-92, EX-91, EX-93. The web shop comes first, and now, although its score is lower: it's used *and* reachable. QuickScan has the highest score, but there's no attack yet and no way in from outside, so it's planned for this week. The drawing program can wait for this month's round.
+
+</details>
+
 ## Try it
 
 See what's waiting on your own PC:

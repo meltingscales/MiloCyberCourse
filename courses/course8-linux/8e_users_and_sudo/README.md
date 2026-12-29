@@ -65,6 +65,46 @@ sudo usermod -aG sales alex      # put alex in it. -a is "add": never forget it
 sudo chgrp sales /srv/sales      # give a folder to the group
 ```
 
+## More examples
+
+Extra examples, from a made-up office. You only have to read here, and not to type anything.
+
+**1. Read what `id` says.**
+
+```
+uid=1006(rosa) gid=1006(rosa) groups=1006(rosa),1102(kitchen)
+```
+
+Rosa has the number 1006. Every person on Ubuntu gets a group with their own name, that's the second one. And she's in `kitchen`. The group `sudo` isn't in the list, so `sudo apt update` will refuse, although her password is right.
+
+**2. Folder and group, together.** Can Rosa put a file into this folder?
+
+```
+drwxrwx--- 2 root kitchen 4096 Mar 10 09:12 /srv/recipes
+```
+
+1. Is she the owner? No, that's root.
+2. Is she in the group? Yes: `kitchen` is in her list.
+3. So the middle three letters count: `rwx`. She may go in, look, and make files.
+
+Her colleague Tim isn't in the group. For him the last three count: `---`. He can't even look.
+
+**3. A number in place of a name.** Tim leaves, and his account is deleted. A month later, `ls -l` shows this:
+
+```
+-rw-r--r-- 1 1009 kitchen 812 Feb 2 16:40 order-list.txt
+```
+
+Linux only ever saved the *number* 1009 with the file. The name came from `/etc/passwd`, and that line is gone. The file isn't damaged. But somebody should decide who gets it: if a new account is given the number 1009 one day, that person owns Tim's old files.
+
+**4. Now you.** Rosa should also get into the group `events`. A colleague types `sudo usermod -G events rosa`. In the afternoon, she can't open `/srv/recipes` any more. What will `id rosa` show, and which command repairs it?
+
+<details><summary>Answer</summary>
+
+`groups=1006(rosa),1103(events)`, or another number for `events`. `kitchen` is gone: without `-a`, the new list replaced the old one. `sudo usermod -aG kitchen rosa` puts it back, and `events` stays. Then Rosa has to log in again. Always `-aG`, and look with `id` afterwards.
+
+</details>
+
 ## Try it
 
 ```bash

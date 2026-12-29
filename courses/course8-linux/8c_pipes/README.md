@@ -59,6 +59,64 @@ Build such a line **step by step**: first only the `cut`, look, then add the nex
 
 **3. Keep the result.** `>` writes the output to a file. **If the file exists, the old text is gone**, without a question. `>>` adds at the end. So never write to the file that you're reading from.
 
+## More examples
+
+Would you like to see a pipe grow, step by step? This small log is made up: the time, a person, and the door that they opened. The outputs are real.
+
+```
+07:58 ines front
+08:01 karl front
+08:03 ines cellar
+08:15 omid front
+09:40 ines cellar
+12:02 karl garden
+12:31 karl front
+13:05 ines cellar
+17:10 omid front
+18:22 karl cellar
+```
+
+**1. With, and without.** `grep cellar doors.log` gives the four lines with that word. `grep -v front doors.log | wc -l` gives `5`: all lines *without* "front", counted. That's the cellar and the garden together.
+
+**2. What happens without `sort`?** Which door is used most?
+
+```
+$ cut -d" " -f3 doors.log | uniq -c
+      2 front
+      1 cellar
+      1 front
+      1 cellar
+      1 garden
+      ...
+```
+
+"front" comes again and again. `uniq` only saw the first two together. Now with both sorts:
+
+```
+$ cut -d" " -f3 doors.log | sort | uniq -c | sort -nr
+      5 front
+      4 cellar
+      1 garden
+```
+
+If a name is in your result twice, you forgot the first `sort`.
+
+**3. Why `-n`?** A file has the numbers 9, 120 and 30. `sort` gives `120`, `30`, `9`: it compares letter by letter, and 1 comes before 3. `sort -n` gives `9`, `30`, `120`: it compares them as numbers. That's the same trap as with versions (4e).
+
+**4. Now you.** "Who goes into the cellar most often?" Build the line in your head, one piece after the other. What does each piece do?
+
+<details><summary>Answer</summary>
+
+```
+$ grep cellar doors.log | cut -d" " -f2 | sort | uniq -c | sort -nr
+      3 ines
+      1 karl
+```
+
+First only the lines about the cellar, then only the second column (the person), then sort, count, and put the biggest first. The filter comes first: after the `cut`, the door isn't in the line any more, so you couldn't search for it.
+
+</details>
+
 ## Try it
 
 Make the practice folder. In Ubuntu:

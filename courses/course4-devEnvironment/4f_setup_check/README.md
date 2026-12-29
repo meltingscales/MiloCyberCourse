@@ -96,6 +96,38 @@ When a program says `ModuleNotFoundError: No module named 'pandas'`, it has one 
 
 (Some projects have a **[virtual environment](../../course0-computerFoundations/GLOSSARY.md#virtual-environment)**, a folder `.venv` with packages for that project only. On Linux, this course uses one. On Windows, you don't need it here.)
 
+## More examples
+
+A few more messages to read, if you want the practice.
+
+**1. One entry, taken apart.** Lea's check shows this:
+
+```
+[ FIX  ] Reference solutions, next to the course: looked in C:\work\MiloCyberCourse\.solutions, C:\work\MiloCyberCourse-solutions
+         what it's for: the grader compares your results with them (don't open them!)
+         next step: clone meltingscales/MiloCyberCourse-solutions into C:\work (guide/SETUP.md, step 3)
+```
+
+After the name stands *where it looked*. Lea has the solutions, but in `C:\Users\lea\Documents`. So they aren't missing, they're in another place. She moves the folder to `C:\work`, and the mark becomes `OK`. Reading the detail saved her a download.
+
+**2. Is my version enough?** `>=` compares versions as in 4e, not as decimal numbers:
+
+| The list says | You have | Enough? |
+|---|---|---|
+| `pandas>=2.2` | 2.10.0 | yes: 10 is more than 2 |
+| `openpyxl>=3.1` | 3.0.10 | no: 0 is less than 1. The 10 doesn't count any more |
+| `matplotlib>=3.8` | 4.0.1 | yes: 4 is more than 3 |
+
+**3. A tip from a forum.** "Just run `py -m pip install colour-prnt`, it fixes everything." Go through it slowly. Who wrote the package? You don't know. Is the name spelled right? It looks as if a letter is missing. What may it do on your PC? Everything that you may. And do you need it? Your problem was a red `FIX`, and the check already told you the next step. So: don't run it.
+
+**4. Now you.** The check says "All set." In the terminal, `py chart.py` draws a chart. With the Run button, the same file stops with `No module named 'matplotlib'`. Is something wrong with the setup check?
+
+<details><summary>Answer</summary>
+
+No. The check was run with `py`, so it looked at the Python that `py` starts, and that one has matplotlib. The Run button uses the Python that VS Code has selected (4e), and that's another one, without the package. Compare the version at the bottom right with `py --version`, and select the same one.
+
+</details>
+
 ## Try it
 
 **Where:** the main course folder.

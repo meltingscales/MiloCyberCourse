@@ -57,6 +57,44 @@ That's: the account `kim`, on the computer `laptop`, in the folder `~`. The `~` 
 
 When Linux asks for your password, **nothing appears while you type**. No dots either. That's on purpose. Type it, and press Enter.
 
+## More examples
+
+Optional: some more prompts and paths, until the two systems don't confuse you any more.
+
+**1. Windows paths, as Ubuntu sees them.**
+
+| In Windows | In Ubuntu (WSL) |
+|---|---|
+| `C:\Tools\list.txt` | `/mnt/c/Tools/list.txt` |
+| `D:\photos` | `/mnt/d/photos`. The letter of the disk becomes a small letter |
+| `C:\Users\Nina\my plan.txt` | `"/mnt/c/Users/Nina/my plan.txt"`. The space needs quotes, as always (1c) |
+
+Three steps: the letter goes behind `/mnt/`, the colon goes away, and every `\` becomes `/`.
+
+**2. Who am I, and where?** Four prompts:
+
+| Prompt | It says |
+|---|---|
+| `nina@laptop:~$` | normal user, in her Linux home |
+| `nina@laptop:/mnt/c/Tools$` | normal user, in a folder of **Windows** |
+| `root@laptop:/etc#` | root, in `/etc`. Careful: here, a typing mistake counts |
+| `PS C:\Tools>` | not Linux at all: that's PowerShell |
+
+**3. The right command in the wrong window.** You type `py check.py 8a` in Ubuntu, and it answers that there's no command `py`. Nothing is broken: `py` belongs to Windows. The other way round, `sudo` is a Linux command. So when a command that always worked is suddenly unknown, look at the prompt first. `exit` or `wsl` brings you to the other side.
+
+**4. Now you.** Nina wants to clean up, and types these two lines in Ubuntu. (`rm -r` deletes a folder with everything in it.) Which of them touches her Windows files?
+
+```bash
+rm -r ~/old
+rm -r /mnt/c/Users/Nina/old
+```
+
+<details><summary>Answer</summary>
+
+Only the second one. `~/old` is `/home/nina/old`, inside Ubuntu. `/mnt/c/...` is the bridge: that's really `C:\Users\Nina\old`, and it's gone, without the Recycle Bin. Before you delete something under `/mnt/c`, read the path twice.
+
+</details>
+
 ## Try it
 
 **Setting up, once.** (You use Linux already, or a Mac? See below.)

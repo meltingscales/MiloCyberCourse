@@ -42,6 +42,37 @@ Three habits of a good investigator:
 * **Look for what does *not* fit.** An address that isn't from the office. A file that changed at a strange moment.
 * **Ask "and then?"** after every step, until the log ends.
 
+## More examples
+
+A much smaller case, to see the way of working once before you start. It's made up, and it has another kind of beginning and end than Tom's.
+
+> 🎫 **From the City Museum, 10 March, 09:00:** "On our website it says that we're closed all week. We aren't!"
+
+**1. Facts, one by one, each with its source.** All times are UTC, and the museum's own addresses start with `10.8.1.`.
+
+| Time | Fact | Source |
+|---|---|---|
+| 9 March 20:14:02 | login ok, account `eva`, from 198.51.100.9 | log of the website |
+| 9 March 20:16:45 | the page `hours.html` changed, by `eva` | log of the website |
+| 9 March 20:17:30 | logout, `eva` | log of the website |
+| 10 March 09:00 | the museum calls | the ticket |
+
+**2. What does not fit?** The address isn't one of the museum's. No failed logins before it, so nobody was guessing: whoever it was *knew* the password. And one question to the office changes everything: Eva was a volunteer, and she left in January. Her account still works.
+
+**3. "And then?"** After the change there's only a logout. No other page changed, no file was read. That's a result too, and it belongs in the report: "In this log, there are no other actions by this account on 9 March." It's better than "nothing else happened", because you only know this one log.
+
+**4. Now you.** A colleague writes in the report: "Eva took revenge, because she had to leave." Rewrite the sentence so that it's a fact. Then write one line for *what we don't know*, and one for *what has to change*.
+
+<details><summary>Answer</summary>
+
+Fact: "On 9 March at 20:16:45 UTC, the account `eva` changed `hours.html`, from the address 198.51.100.9 (source: log of the website)."
+
+Don't know: "Whether it was Eva herself, or somebody else who has her password. Why the page was changed."
+
+Has to change: "When somebody leaves, their account is turned off on the same day, and one person is responsible for that." The system allowed it, whoever it was.
+
+</details>
+
 ## Your turn
 
 **Part 1: the way in.** Pia remembers a mail from yesterday: [`mail.txt`](mail.txt). A colleague saved the certificate of the page behind the link: [`certificate.txt`](certificate.txt). Questions q1 to q3 in [`answers.txt`](answers.txt).

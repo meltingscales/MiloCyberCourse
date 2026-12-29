@@ -65,6 +65,37 @@ flowchart LR
 
 In words: collect the sources, turn all times into UTC, sort them, and write one line per fact with its source. Then write down separately what you think and what you still don't know.
 
+## More examples
+
+Three more clocks to correct, if you want some practice before Sam's case. All made up.
+
+**1. West of UTC.** A shop in another country has local time = UTC **− 5** hours. Its till writes `09:30:00`. There, the clock is *behind* UTC, so you **add** 5 hours: 14:30:00 UTC. A check that always works: the sentence "local = UTC − 5" must be true at the end. 14:30 − 5 = 09:30. Right.
+
+**2. Another day.** A door in a town with UTC + 2 (summer time) writes `2026-06-04 00:20:00`. Take 2 hours away, and you're at 22:20 on the evening **before**: `2026-06-03 22:20:00` UTC. If you change only the hour and forget the date, this event ends up almost a day too late in your timeline.
+
+**3. Two corrections for one clock.** A camera writes local time (UTC + 1), and you found out that it's also 2 minutes slow. It says `14:10:00`:
+
+| Step | Time |
+|---|---|
+| as written | 14:10:00 |
+| 2 minutes slow: add 2 minutes | 14:12:00 |
+| UTC + 1: take 1 hour away | 13:12:00 UTC |
+
+The order of the two steps doesn't matter. Forgetting one of them does.
+
+**4. Now you.** In which order did these happen? And is the sentence "The person at the door switched off the alarm" a fact?
+
+* The door (UTC + 1, right to the second): `18:05:30  opened with card 31`
+* The alarm system (UTC, but 3 minutes fast): `17:09:10  switched off with a code`
+
+<details><summary>Answer</summary>
+
+Door: 18:05:30 − 1 hour = 17:05:30 UTC. Alarm: 17:09:10 − 3 minutes = 17:06:10 UTC. So first the door, and 40 seconds later the alarm.
+
+It isn't a fact. The order and the short time make it likely, but one source knows a card, and the other one a code. Neither of them knows a person. Write the two facts in the timeline, and your sentence under *what we think*.
+
+</details>
+
 ## Try it
 
 What's the time in UTC at this moment, and what does your own clock say?

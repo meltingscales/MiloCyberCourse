@@ -104,6 +104,45 @@ GOOD FIX
 
 Now open the program, and find the function `allowed`. In the bad fix, one page was forgotten. Whoever only tests the first line would have written "fixed" in the report. (In your exercise, this second result would be called `failed`.)
 
+## More examples
+
+Optional: the Larch Library again (made up). It rates its risks with the same guide as your client.
+
+**1. Two findings.** *"The printer in the hall can be reached from the internet. Strangers could waste paper."* And: *"The list of all 3,000 readers lies on paper in an office that isn't locked."*
+
+| | Likelihood | Impact | Score |
+|---|---|---|---|
+| printer | 4: anybody on the internet, without an account | 2: annoying, but the work goes on | 8 |
+| list on paper | 2: only people inside the building | 5: data of many clients | 10 |
+
+"From the internet" sounds worse, and the paper still comes first. That's why you multiply, and don't go by the sound.
+
+**2. New evidence, new number.** On Tuesday morning, 40 strange pages lie in the printer. Now the first line of the guide is true: the harm has already been done. The printer gets 5 x 2 = 10. The list has 10 too. The same score? The guide says: then the higher impact comes first. So the list stays on place 1. You didn't have to argue about it, because somebody wrote the rule down before.
+
+**3. A step that nobody will do.** From a first draft: *"The printer should be secured soon."* What's missing? Who, by when, and what exactly. The better line:
+
+| What | Who | By when | We know that it's done when |
+|---|---|---|---|
+| Block the way from the internet to the printer in the router | Ravi | 8 May | a phone *without* the library's Wi-Fi gets no answer from it |
+
+The last column is the retest, planned before the work starts. And look at the words "without the library's Wi-Fi". Ravi's own PC is inside. If he tests from there, he tests another way in, and not the one that the strangers used.
+
+**4. Now you.** A week later. `proven`, `failed` or `not proven`?
+
+* A: "The office with the list is locked now." *The new lock is ordered, and comes on Monday.*
+* B: "Strangers can't print any more." *Tried with a phone, without the Wi-Fi: no answer, on both of the printer's addresses. Printing from the front desk works.*
+* C: "The old door code doesn't work any more." *Tried at the front: refused. Tried at the back: the door opens.*
+
+<details><summary>Answer</summary>
+
+A: **not proven**. Nobody tried the door, and there's nothing to try yet. An order isn't a lock.
+
+B: **proven**. The bad thing was tried from where the strangers are, the second way too, and the good thing goes on working.
+
+C: **failed**. It was tried, and the old code still opens a door. That's not Ravi's shame, that's what the test is for.
+
+</details>
+
 ## Your turn
 
 **Part 1: the risks.** Fill in [`risks_a.csv`](risks_a.csv): `likelihood`, `impact`, `score`, and `place` (1 is the first one to do). For every line, first look at the evidence that it names, then at [`rating-guide.txt`](../case-a/rating-guide.txt). Your answers of 10c help. Leave the column `finding` as it is.

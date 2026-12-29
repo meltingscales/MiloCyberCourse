@@ -51,6 +51,44 @@ The log often gives you the names. But an attacker with root can also *change* l
 
 **On a real server** you'd do one more thing: install it again. Somebody was root there. You found the ways back that you know. Can you be sure that there isn't another one? What you find out here is still worth a lot: it tells you which backup is clean, and which hole to close before the new server goes online.
 
+## More examples
+
+A small case with another ending, before you do your own. It's from a made-up printing house, and the facts are different from Omar's. Skip it if you'd rather start fresh.
+
+**1. A list of places, and a result for each.** Somebody got into the server at night. A colleague goes through the table from above, and writes down *every* place, also the harmless ones:
+
+| Place | Looked with | Result |
+|---|---|---|
+| accounts | `cat etc/passwd` | all known |
+| sudo | `grep sudo etc/group` | as it should be |
+| keys | `cat` for each `authorized_keys` | all known |
+| tasks | `ls -l etc/cron.d` | as it should be |
+| services | `ls -l etc/systemd/system` | `font-cache.service`: nobody knows it |
+
+"Looked, and found nothing" is a result. Without that line, the next person has to do it again.
+
+**2. Look closer at what you don't know.** The unit file says:
+
+```
+[Service]
+ExecStart=/var/tmp/.fonts/cache
+User=root
+```
+
+The name sounds harmless. The path doesn't: a hidden folder, in a place for temporary files. And it runs as root. `ls -l` gives the time when the unit file was made: 02:51. The strange login was at 02:44. That fits.
+
+**3. Close it completely.** What has to go isn't only the program. If only `/var/tmp/.fonts/cache` is deleted, the service is still there, and waits for a new file. If only the service is switched off, the program still lies on the disk. So: a copy of both as evidence, with their hashes (7e). Then the service, then the program. And then the question that people forget: how did the attacker get *in* at 02:44? As long as that's open, the next one can do it as well.
+
+**4. Now you.** The backups of this server are made every night at 01:00. The first strange login was in the night to 5 March, at 02:44. Which is the newest backup that you'd use for a new installation? And what could make you choose an older one?
+
+<details><summary>Answer</summary>
+
+The one of 5 March, 01:00. It was made one hour and 44 minutes *before* the login. The one of 6 March already has the false service in it.
+
+But 02:44 is only the first login that you *found*. If the log of the days before is missing, or there's a sign that somebody was there earlier (an older strange file, for example), take one from before that. And the backup has the old hole in it too: close it before the server goes online.
+
+</details>
+
 ## Try it
 
 In Ubuntu: `cd ~/course/courses/course8-linux`, `python3 linux_lab.py start 8n`, and go there with the `cd` line that you see.

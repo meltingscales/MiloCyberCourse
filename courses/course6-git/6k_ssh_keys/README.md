@@ -64,6 +64,37 @@ In words: GitHub sends something random, your PC signs it with the private key, 
 
 Look at the signs: `git@`, then the server, then a **colon**, then owner and name. `git remote set-url origin <address>` changes which one a repository uses.
 
+## More examples
+
+Optional practice around keys. The fingerprints are from two keys made for this page.
+
+**1. Compare a fingerprint.** The server's website says the first line, and SSH shows you the second:
+
+```
+SHA256:8+7Bi9j7J7BMcVbTLxbiwKyLe5mECmsJEVUrJg/4cFI
+SHA256:CdBxb9w8UGPtwnC86cmABppW6tCQyLejH8IHpElME84
+```
+
+Completely different, so you type `no`. Usually it's as clear as that: a fingerprint is a hash (3f), and another key gives another hash. Still, compare more than the first two characters. An attacker with time can make a key whose fingerprint *begins* like the right one.
+
+**2. From HTTPS to SSH, step by step.** A company has its own Git server: `https://git.example.com/lab/tools.git`.
+
+1. Take away `https://`: `git.example.com/lab/tools.git`
+2. Put `git@` in front: `git@git.example.com/lab/tools.git`
+3. Turn the **first** `/` into a colon: `git@git.example.com:lab/tools.git`
+
+The most common mistake is a forgotten step 3. The second `/`, between owner and name, stays.
+
+**3. Two PCs, two pairs.** Maya has a laptop and a desktop PC. She made a pair on each, and hung both locks on GitHub, called `laptop` and `desktop`. The laptop is stolen in a café. She deletes the key called `laptop` on GitHub, and her desktop goes on working. If she had copied one private key to both, she'd have to replace it everywhere. And with good names she knows at once which one to delete.
+
+**4. Now you.** You get a mail: *"Hello, this is IT support. We're moving to a new server. Please send us your file `id_ed25519` so that you can still log in tomorrow."* What do you do, and what would an honest request look like?
+
+<details><summary>Answer</summary>
+
+Don't send it. That's the private key, and nobody else ever needs it, not even a real IT department. To let you in, a server only needs the lock: `id_ed25519.pub`. So an honest mail asks for the file with `.pub`. Report this one, like any phishing mail (3h), and don't answer it.
+
+</details>
+
 ## Try it
 
 **With your mentor, or slowly.** You'll make a real key, for your real GitHub account. In a PowerShell window:

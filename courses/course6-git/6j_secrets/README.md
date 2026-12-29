@@ -67,6 +67,42 @@ It only works for files that Git doesn't follow **yet**. For one that's already 
 
 **4. Where does a secret go, then?** Not in the program. The program asks for it, or reads it from a file that's in `.gitignore`. A password manager (3g) keeps the original.
 
+## More examples
+
+A few optional cases about what a secret is, and what a pattern catches.
+
+**1. Is this a secret?** Ask: *what can somebody do who finds it?*
+
+| Found in a repository | Secret? | Because |
+|---|---|---|
+| `wifi_code = ...` | yes | it lets you into the network |
+| a link that ends in `?key=...` and opens a shared folder | yes | whoever has the link is in. It's a password in the shape of an address |
+| `printer = 192.0.2.61` | no | it says where something is, and it doesn't open it |
+| a list of who's ill this week | it gives no access, but it's private | it doesn't belong there either |
+
+**2. What do two patterns catch?** The folder has `notes.txt`, `notes.txt.bak`, `plan.bak`, `backup.txt` and `scans\id-card.pdf`. The `.gitignore` says:
+
+```
+*.bak
+scans/
+```
+
+`git status` now shows only three files: `.gitignore`, `backup.txt` and `notes.txt`. The name `backup.txt` has "ba" and "k" in it, but it doesn't *end* in `.bak`. And if you wonder why a file is missing in the list, ask: `git check-ignore -v plan.bak` answers with the line that did it:
+
+```
+.gitignore:1:*.bak	plan.bak
+```
+
+**3. Changed, but only in one place.** The password of the mail account was in a commit. Ines changes it at once: good. Two hours later the scanner can't send mails, and somebody finds out that the shop used the *same* password for its server. That one is still the leaked one! "Change it" means: everywhere it's used. Another reason to have a different one for each thing (3g).
+
+**4. Now you.** Leo is about to make his first commit, and nothing has been pushed yet. In his folder are `report.txt`, `draft.tmp`, `other.tmp` and `api-key.txt`. He writes a `.gitignore` with the line `*.txt`, "because of the key". What's wrong with it, and what's better?
+
+<details><summary>Answer</summary>
+
+It hides too much and too little. `report.txt` is ignored too, so it never gets into the repository, and nobody warns him. And the two `.tmp` files still show up. Better are two lines: `api-key.txt` and `*.tmp`. Then `git status` shows `.gitignore` and `report.txt`, which is right. The key was in no commit and never left his PC, so he doesn't have to change it.
+
+</details>
+
 ## Try it
 
 Your course has a `.gitignore` too. In the main course folder:

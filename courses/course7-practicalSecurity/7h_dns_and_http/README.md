@@ -62,6 +62,41 @@ Two signs together make it suspicious: an exact rhythm, *and* names with random 
 
 **4. A sign isn't proof.** Updates, clocks and chat programs also have a rhythm. So you don't say "it's a virus". You say "this computer asks for this name in an exact rhythm, and I can't explain it", and then you look at the computer (0d): which program is doing it?
 
+## More examples
+
+More rhythms and names, all made up. They're optional.
+
+**1. Calculate the gaps.** One computer asks for the same name at these times. Is that a clock or a person?
+
+| Asked at | Seconds since the last one |
+|---|---|
+| 14:00:05 | |
+| 14:05:05 | 300 |
+| 14:10:06 | 301 |
+| 14:15:05 | 299 |
+
+A clock: every five minutes, and one second more or less changes nothing. Real programs are never perfect to the second. Some beacons even vary their pause on purpose, so look for "nearly the same", too.
+
+**2. The same rhythm, and harmless.** The name in example 1 is `time.office-clock.example`. You look at the computer: it's the display with the clock in the entrance hall, and it fetches the exact time every five minutes. The name is always the same, readable, and it fits the device. Rhythm alone was a reason to look. The look explained it.
+
+**3. Strange letters, and harmless.** Another computer asks once for `d41k9xq.pictures.news.example`. Random letters in front! But compare:
+
+| | This one | The bad sign from part 3 |
+|---|---|---|
+| how often? | once, at the moment when somebody opened a news page | again and again |
+| the letters | the same ones for everybody who opens that page | different every time |
+| who owns it? | `news.example`, which was just visited | a name that nobody knows |
+
+Big websites give their picture servers such names. You need both signs together.
+
+**4. Now you.** A PC in the ticket office asks for `mail.citymuseum.example` at 09:00:12, 09:03:40, 09:03:55, 09:20:07, 10:41:30 and 10:41:58. Clock or person? And what would you say if it did that at 03:00 in the night, too?
+
+<details><summary>Answer</summary>
+
+A person. The gaps are 208, 15, 972, 4883 and 28 seconds: no rhythm at all, and it's their own mail server in working hours. At three in the night, there's nobody in the ticket office. That's a reason to look, and not proof: the PC may just be switched on, with a mail program that's open. A mail program would have a rhythm, though. So you'd look at the times again, and then at which program asks.
+
+</details>
+
 ## Try it
 
 **In your browser:** press `F12`, click **Network** (in Firefox too), and then load a news site again with `F5`. How many lines are there? Click on **Domain** to sort them (if you don't see that column, right-click on the header of the table to add it). How many different companies are there? Close it with `F12`.

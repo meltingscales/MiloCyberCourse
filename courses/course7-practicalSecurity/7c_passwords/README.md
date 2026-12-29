@@ -59,6 +59,41 @@ In words: one leak at a small website can open your mailbox, and with your mailb
 * change it when there's a **reason**, like a leak, not because the month is over
 * a password manager, and MFA (3g)
 
+## More examples
+
+Optional, with some more numbers to calculate. No real passwords, please.
+
+**1. A PIN of six digits.** Each place has 10 possibilities: `py desk.py guess 6 10` gives 1,000,000. On a website that allows 100 guesses an hour, trying them all takes 10,000 hours, more than a year. On stolen hashes, it takes less than two minutes. So a short PIN is only good where somebody counts the wrong tries: your phone or your bank card, which lock themselves.
+
+**2. "But I replaced some letters!"** Look at `P@ssw0rd-Berlin`. 15 characters, four kinds. How was it made?
+
+| Piece | What an attacker's list has |
+|---|---|
+| `P@ssw0rd` | the most common password there is, and `@` for a and `0` for o are the first swaps that a program tries |
+| `-` | a sign between two words |
+| `Berlin` | every big city |
+
+The possibilities per place don't matter here, because nobody guesses it place by place. They guess it piece by piece, and there are only three.
+
+**3. A forum was broken into. What does Nadia change?** Her password there was `Tulip-forum-88`.
+
+| Account | Password | Change it? |
+|---|---|---|
+| the forum | `Tulip-forum-88` | yes, it leaked |
+| online shop | `Tulip-forum-88` | yes, at once: it's the same one |
+| mail | `Tulip-mail-88` | yes! Whoever sees the first one can guess this one |
+| bank | made by her password manager, and only used there | no: there's no reason |
+
+The third row is the one that people forget. A pattern is nearly as bad as the same password.
+
+**4. Now you.** What has more possibilities: four random words from a list of 7776, or 14 random small letters? Guess first, then ask the tool. And which one would you rather type every morning?
+
+<details><summary>Answer</summary>
+
+`py desk.py guess 4 7776` gives a number with 16 digits, and `py desk.py guess 14 26` one with 20 digits. So the 14 letters win, by about 18,000 times. But `qzvkwtmxuhbnra` is hard to remember and to type. That's why passphrases have five or more words: each extra word makes it 7776 times harder. For everything that you don't type yourself, let the password manager make something long.
+
+</details>
+
 ## Try it
 
 ```powershell
