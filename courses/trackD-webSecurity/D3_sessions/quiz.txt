@@ -1,0 +1,24 @@
+# D3: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py D3
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Which header does the SERVER use to give a cookie to the browser?
+q1: FILLMEIN
+
+# q2. What is in a good session cookie?
+#    a) the name and the role   b) the password   c) a long random id
+q2: FILLMEIN
+
+# q3. Which module of Python makes ids that nobody can guess? (random or secrets)
+q3: FILLMEIN
+
+# q4. Somebody copied your session cookie. Then you log out. When does the copy stop working?
+#    a) as soon as your browser forgets the cookie   b) when the server forgets the session   c) never
+q4: FILLMEIN
+
+# q5. Which word in a cookie keeps scripts of the page away from it?
+q5: FILLMEIN
+
+# q6. An id from   secrets.token_hex(16)   has 32 characters, and each one is one of 16. How many different ids are there?
+#    a) 16 x 32   b) 32 to the power of 16   c) 16 to the power of 32
+q6: FILLMEIN

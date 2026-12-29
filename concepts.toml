@@ -6,7 +6,7 @@
 id = "files"
 idea = "Files, extensions and real file types"
 taught = ["0b"]
-returns = ["1d", "F3", "F7", "9i", "7b", "8b", "4a", "4c"]
+returns = ["1d", "F3", "F7", "9i", "7b", "8b", "4a", "4c", "D8"]
 
 [[concept]]
 id = "disguise"
@@ -24,13 +24,13 @@ returns = ["1e", "B3e", "8g", "8i", "C1a", "4e"]
 id = "privilege"
 idea = "Users and privilege"
 taught = ["0e"]
-returns = ["F1", "F6", "6k", "B3e", "3d", "3e", "8e", "8d", "4e", "2l"]
+returns = ["F1", "F6", "6k", "B3e", "3d", "3e", "8e", "8d", "4e", "2l", "D4"]
 
 [[concept]]
 id = "paths"
 idea = "The current folder and paths"
 taught = ["1b", "1c", "1e"]
-returns = ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "9a", "6c", "6i", "8b", "8j", "C1c", "4b", "4d", "4g", "5r"]
+returns = ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "9a", "6c", "6i", "8b", "8j", "C1c", "4b", "4d", "4g", "5r", "D8"]
 
 [[concept]]
 id = "path-variable"
@@ -42,7 +42,7 @@ returns = ["F1", "8h", "4f"]
 id = "errors"
 idea = "Reading errors; kinds of problem"
 taught = ["0f"]
-returns = ["1f", "F1", "4d", "4g", "5p", "5t", "6c", "6d", "6e", "6f", "6g", "6h"]
+returns = ["1f", "F1", "4d", "4g", "5p", "5t", "6c", "6d", "6e", "6f", "6g", "6h", "D9"]
 
 [[concept]]
 id = "shells"
@@ -96,13 +96,13 @@ returns = ["F6", "9c", "9d", "9g", "G3", "G8", "G9", "8c", "5n", "5r", "5s", "9b
 id = "data-types"
 idea = "Text vs numbers (data types)"
 taught = ["F4"]
-returns = ["5b", "5e", "5f", "5g", "5p", "5w", "A2f", "A2j", "B3c", "G7"]
+returns = ["5b", "5e", "5f", "5g", "5p", "5w", "A2f", "A2j", "B3c", "G7", "D1", "D2"]
 
 [[concept]]
 id = "missing-values"
 idea = "Missing values"
 taught = ["G2"]
-returns = ["G5", "G8", "G9", "G11", "9j", "5m", "5n", "5p", "9k"]
+returns = ["G5", "G8", "G9", "G11", "9j", "5m", "5n", "5p", "9k", "D7", "D9"]
 
 [[concept]]
 id = "missing-rows"
@@ -114,19 +114,19 @@ returns = ["G9", "G11", "7e", "8m"]
 id = "ids"
 idea = "Ids that point at things"
 taught = ["0d"]
-returns = ["G4", "B3a", "B3b", "B3c", "B3d", "B3e", "B3f", "B3g", "C6c", "7i"]
+returns = ["G4", "B3a", "B3b", "B3c", "B3d", "B3e", "B3f", "B3g", "C6c", "7i", "D3", "D4"]
 
 [[concept]]
 id = "logs"
 idea = "Logs and detection"
 taught = ["0f", "F6"]
-returns = ["3j", "G10", "9c", "9d", "7g", "7k", "8c", "8k", "8n", "C6h", "5c", "5h", "5j", "5n", "5r", "5x", "10b", "10c", "9m", "9n"]
+returns = ["3j", "G10", "9c", "9d", "7g", "7k", "8c", "8k", "8n", "C6h", "5c", "5h", "5j", "5n", "5r", "5x", "10b", "10c", "9m", "9n", "D9"]
 
 [[concept]]
 id = "passwords"
 idea = "Passwords and authentication"
 taught = ["0e", "F6"]
-returns = ["G10", "9e", "6k", "3g", "E9", "7c", "7f", "8l", "2l", "5g", "5k", "5q"]
+returns = ["G10", "9e", "6k", "3g", "E9", "7c", "7f", "8l", "2l", "5g", "5k", "5q", "D3", "D9"]
 
 [[concept]]
 id = "encodings"
@@ -162,13 +162,13 @@ returns = ["2h", "2j", "6k", "8i", "8m", "5i"]
 id = "http"
 idea = "HTTP: requests, headers, status codes"
 taught = ["2f"]
-returns = ["2i", "9c", "7h", "7f", "10c"]
+returns = ["2i", "9c", "7h", "7f", "10c", "D1", "D3", "D4", "D6", "D9"]
 
 [[concept]]
 id = "layers"
 idea = "Layers: no single control is enough"
 taught = ["2h", "2c"]
-returns = ["2g", "3c", "3d", "6i", "8m", "2l", "2m"]
+returns = ["2g", "3c", "3d", "6i", "8m", "2l", "2m", "D6", "D7"]
 
 [[concept]]
 id = "diagnosis"
@@ -186,7 +186,7 @@ returns = ["3f", "3i", "3m", "7e", "6d", "8m"]
 id = "risk"
 idea = "Risk: how likely, how bad"
 taught = ["3b"]
-returns = ["3i", "3m", "G11", "7i", "8m", "3o", "10d"]
+returns = ["3i", "3m", "G11", "7i", "8m", "3o", "10d", "D10"]
 
 [[concept]]
 id = "least-privilege"
@@ -198,7 +198,7 @@ returns = ["3c", "3d", "3m", "7f", "8d", "8e", "8m", "4e", "2m", "3o"]
 id = "hashes"
 idea = "Hashes and keys"
 taught = ["3f"]
-returns = ["3g", "2g", "6k", "9e", "E4", "E5", "E6", "7e", "6a", "8f", "8l", "C6b", "E19", "E20", "10b"]
+returns = ["3g", "2g", "6k", "9e", "E4", "E5", "E6", "7e", "6a", "8f", "8l", "C6b", "E19", "E20", "10b", "D9"]
 
 [[concept]]
 id = "incidents"
@@ -228,7 +228,7 @@ returns = ["E6", "E10", "E14", "E15", "E16", "E18"]
 id = "guessing"
 idea = "Few possibilities = quickly guessed"
 taught = ["F6", "3g"]
-returns = ["E2", "E6", "E9", "7c", "2l", "5q", "E14", "9e"]
+returns = ["E2", "E6", "E9", "7c", "2l", "5q", "E14", "9e", "D3", "D9"]
 
 [[concept]]
 id = "bits"
@@ -252,7 +252,7 @@ returns = ["B1b", "B3c", "B3e", "C6a"]
 id = "edge-cases"
 idea = "Test the edges: 0, one, the biggest"
 taught = ["A2i"]
-returns = ["B1b", "B3g", "A2k", "A2l", "C1b", "C6c", "C6d", "C6i", "5g", "5k", "5m", "5s", "5t"]
+returns = ["B1b", "B3g", "A2k", "A2l", "C1b", "C6c", "C6d", "C6i", "5g", "5k", "5m", "5s", "5t", "D2"]
 
 [[concept]]
 id = "building-blocks"
@@ -276,7 +276,7 @@ returns = ["7k", "8k", "8n", "10b", "10c", "9m", "9o"]
 id = "history"
 idea = "A history that remembers: who, when, why"
 taught = ["6a"]
-returns = ["6e", "6j", "6l", "8m", "9k", "9n"]
+returns = ["6e", "6j", "6l", "8m", "9k", "9n", "D9"]
 
 [[concept]]
 id = "sandbox"
@@ -300,7 +300,7 @@ returns = ["8j", "8n"]
 id = "scope"
 idea = "Permission and scope"
 taught = ["2e", "3l"]
-returns = ["B3e", "3m", "7h", "10a"]
+returns = ["B3e", "3m", "7h", "10a", "D10"]
 
 [[concept]]
 id = "what-happens-with"
@@ -367,3 +367,21 @@ id = "one-number-for"
 idea = "One number for many: what does it hide?"
 taught = ["9a"]
 returns = ["9e", "9f", "9h", "9l"]
+
+[[concept]]
+id = "data-that-turns"
+idea = "Data that turns into a command"
+taught = ["D5"]
+returns = ["B3e", "D6", "D8", "D10", "9n"]
+
+[[concept]]
+id = "the-visitors-side"
+idea = "The visitor's side can't be trusted"
+taught = ["2f"]
+returns = ["D2", "D3", "D4", "D7", "D10"]
+
+[[concept]]
+id = "say-whats-allowed"
+idea = "Say what's allowed, not what's forbidden"
+taught = ["2h"]
+returns = ["B3e", "D2", "D5", "D6", "D8"]

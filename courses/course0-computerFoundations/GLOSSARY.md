@@ -1732,6 +1732,107 @@ When there are so many false alarms that nobody looks any more. Then the real on
 A text from a stranger that starts with an equals sign, and becomes a formula when somebody opens the table in a spreadsheet program.
 
 *Example:* an account called `=cmd()` in a list of logins.  *See also:* [formula](#formula), [command injection](#command-injection).  *Lesson:* [9n](../course9-dataAutomation/9n_monthly_report/README.md).
+## Web applications
+
+### route
+The rule in a web app that says which function answers which address.
+
+*Example:* `GET /notice` belongs to the function `notice`.  *See also:* [HTTP](#http), [URL](#url).  *Lesson:* [D1](../trackD-webSecurity/D1_first_app/README.md).
+
+### HTML
+The language of web pages: text with marks around it, such as `<h1>` for a heading. The browser turns it into the page you see.
+
+*Example:* `<p>Hello</p>` is a paragraph.  *See also:* [route](#route), [escaping](#escaping).  *Lesson:* [D1](../trackD-webSecurity/D1_first_app/README.md).
+
+### query string
+The part of a web address after the `?`. It holds names and values, with `&` between them.
+
+*Example:* in `/search?text=lamp&page=2`, the text is `lamp` and the page is `2`.  *See also:* [URL](#url), [form](#form).  *Lesson:* [D1](../trackD-webSecurity/D1_first_app/README.md).
+
+### form
+Fields on a web page that a visitor fills in and sends to the server, such as a login or an order.
+
+*Example:* a name, a password and a button.  *See also:* [input validation](#input-validation), [HTML](#html).  *Lesson:* [D2](../trackD-webSecurity/D2_forms/README.md).
+
+### input validation
+Checking on the server whether something that came in makes sense, before the program uses it.
+
+*Example:* a number of tickets has to be a whole number from 1 to 5.  *See also:* [allowlist](#allowlist), [form](#form).  *Lesson:* [D2](../trackD-webSecurity/D2_forms/README.md).
+
+### cookie
+A short text that a website gives your browser. The browser sends it back with every later request to that website, so the website can recognize you.
+
+*Example:* `session=7f3c...` after you log in.  *See also:* [session](#session), [SameSite](#samesite), [header](#header).  *Lesson:* [D3](../trackD-webSecurity/D3_sessions/README.md).
+
+### session
+What a server remembers about one visitor, usually from logging in to logging out. The visitor's cookie only holds its number (the session id).
+
+*Example:* the server's list says that `7f3c...` is Ada.  *See also:* [cookie](#cookie), [authentication](#authentication).  *Lesson:* [D3](../trackD-webSecurity/D3_sessions/README.md).
+
+### access control
+Deciding, for each request, whether this person may see or change this thing. When the check is missing, people talk about broken access control.
+
+*Example:* you can open your own order, but not your neighbor's.  *See also:* [authorization](#authorization), [session](#session).  *Lesson:* [D4](../trackD-webSecurity/D4_access/README.md).
+
+### OWASP
+The Open Worldwide Application Security Project: a group that writes free guides about secure software. Its list of the biggest risks for web apps is the OWASP Top 10.
+
+*Example:* number 1 in 2025 is broken access control.  *See also:* [risk](#risk), [vulnerability](#vulnerability).  *Lesson:* [D4](../trackD-webSecurity/D4_access/README.md).
+
+### SQL injection
+An attack where somebody's input becomes a part of an SQL command, and changes what the command does.
+
+*Example:* a "team name" like `x' OR secret = 1 --` shows rows that should stay hidden.  *See also:* [query parameter](#query-parameter), [command injection](#command-injection).  *Lesson:* [D5](../trackD-webSecurity/D5_sql_injection/README.md).
+
+### query parameter
+A `?` in an SQL command that stands for a value. The value travels to the database separately, so it can never become a part of the command.
+
+*Example:* `WHERE team = ?`, with the list `["sales"]`.  *See also:* [SQL injection](#sql-injection).  *Lesson:* [D5](../trackD-webSecurity/D5_sql_injection/README.md).
+
+### cross-site scripting (XSS)
+An attack where somebody's text gets into a web page and runs as a script in the browsers of other visitors.
+
+*Example:* a message in a guest book that contains `<script>`.  *See also:* [escaping](#escaping), [Content Security Policy (CSP)](#content-security-policy-csp).  *Lesson:* [D6](../trackD-webSecurity/D6_scripts/README.md).
+
+### escaping
+Writing signs that have a special meaning in another way, so that they're shown and don't do anything.
+
+*Example:* in a web page, `<` is written as `&lt;`.  *See also:* [HTML](#html), [cross-site scripting (XSS)](#cross-site-scripting-xss).  *Lesson:* [D6](../trackD-webSecurity/D6_scripts/README.md).
+
+### Content Security Policy (CSP)
+A header that tells the browser which scripts a page may run. It's a second layer, for the case that a script gets into the page anyway.
+
+*Example:* `Content-Security-Policy: default-src 'self'`.  *See also:* [header](#header), [defense in depth](#defense-in-depth).  *Lesson:* [D6](../trackD-webSecurity/D6_scripts/README.md).
+
+### CSRF
+Cross-site request forgery: another website makes your browser send a request to a website where you're logged in, without you wanting it.
+
+*Example:* a page with cats that sends a hidden form to your bank.  *See also:* [CSRF token](#csrf-token), [SameSite](#samesite), [cookie](#cookie).  *Lesson:* [D7](../trackD-webSecurity/D7_csrf/README.md).
+
+### CSRF token
+A random secret that a website puts into its own forms. Other websites can't read it, so a form without the right token is refused.
+
+*Example:* a hidden field `token` that belongs to your session.  *See also:* [CSRF](#csrf), [session](#session).  *Lesson:* [D7](../trackD-webSecurity/D7_csrf/README.md).
+
+### SameSite
+A word in a cookie that says whether the browser sends it along when the request begins at another website.
+
+*Example:* `SameSite=Lax`: with links, but not with forms.  *See also:* [cookie](#cookie), [CSRF](#csrf).  *Lesson:* [D7](../trackD-webSecurity/D7_csrf/README.md).
+
+### path traversal
+An attack where a file name contains `..`, and so leaves the folder that the program meant.
+
+*Example:* `../office/alarm.txt` in place of `concert.txt`.  *See also:* [path](#path), [allowlist](#allowlist).  *Lesson:* [D8](../trackD-webSecurity/D8_files/README.md).
+
+### stack trace
+The long error message of a program, with the files and lines it went through before the error. Useful for programmers, and for attackers too.
+
+*Example:* the text that begins with `Traceback` in Python.  *See also:* [log file](#log-file).  *Lesson:* [D9](../trackD-webSecurity/D9_secrets_and_errors/README.md).
+
+### slow hash
+A way of hashing that needs time and memory on purpose. It's used to store passwords, because it makes every single guess expensive.
+
+*Example:* scrypt, bcrypt and Argon2.  *See also:* [hash](#hash), [salt](#salt), [brute-force attack](#brute-force-attack).  *Lesson:* [D9](../trackD-webSecurity/D9_secrets_and_errors/README.md).
 
 ## How this course works
 

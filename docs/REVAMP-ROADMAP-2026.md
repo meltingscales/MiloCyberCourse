@@ -6,7 +6,7 @@
 [Development Addendum 02](MiloCyberCourse_Development_Addendum_02.docx.md) ("the addendum" below). Read both first. This file turns them into work.
 **Status:** started 2026-12-17. Tick the checkboxes as phases land, and record decisions in the [decision log](#decision-log).
 
-**Where we are (2026-12-28):** the whole core path is written: course0 to course9, and the capstone (course10). Tracks A, B, C, E, F and G are ready, and trackD is being built.
+**Where we are (2026-12-28):** the whole core path is written: course0 to course9, and the capstone (course10). Tracks A to G are ready.
 The certification map, mentor sign-offs, mixed labs, side quests and the portfolio page exist too. **Nothing has been piloted yet**: Milo has been asked to try 0a–0c.
 
 **Next, in this order:**
@@ -98,7 +98,7 @@ them after `course0`–`course9`.
 | `trackA-architecture`         | `course2-LC3-and-logisim`  | ✅ A2a–A2m, rewritten to the lesson template (2026-12-28) |
 | `trackB-C`                    | `course3-C`                | ✅ B1a–B3g, rewritten to the lesson template (2026-12-28) |
 | `trackC-dataStructures`       | `course6-dataStructures`   | ✅ C1a–C6i, rewritten to the lesson template (2026-12-28) |
-| `trackD-webSecurity`          | README ideas: DjangoGirls, bWAPP | 🚧 stub                                   |
+| `trackD-webSecurity`          | README ideas: DjangoGirls, bWAPP | ✅ 11 lessons (D1–D11), opens after course5 |
 | `trackE-crypto`               | Owner idea 2026-12-28 (by hand); README ideas: cryptopals, TLS/SSL basics | ✅ by-hand part (E1–E11), opens after course3. 🚧 Python part, after course5 |
 | `trackF-powershell`           | new (owner request 2026-12-19)  | ✅ F1–F9. Opens after course1, not course5: it needs no Python |
 | `trackG-sql`                  | new (owner request 2026-12-27)  | ✅ ready (G1–G12): see [Phase 6b](#phase-6b-trackg-sql). Opens after course1: it needs no Python |
@@ -188,7 +188,7 @@ These answer "the autograder can't tell me which kind of problem I have" and the
       Parked/track `requires`, reviewed 2026-12-17:
       *certain*, from the course text or code: 2c→2d→2e, 2g→2h→2k, 4b→4g, 4b+4c→4h (charts.py reads their data), 0a→0b (0b's check reads whoami.txt);
       *concept order*, nothing in the code depends on it: A2a→A2b/A2c, A2f→A2g/A2j, A2g→A2i, A2h+A2j→A2l, B3a→B3b/B3d/B3f, B3b→B3c→B3e, C6c→C6d, C6e→C6f.
-      Course-level track `requires`: trackA/B/C←course5 (trackB with a one-time WSL setup in its README; owner decision), trackD/E←course9 (judgment call; revisit in Phase 6).
+      Course-level track `requires`: trackA/B/C←course5 (trackB with a one-time WSL setup in its README; owner decision), trackD/E←course9 (judgment call; since 2026-12-28 trackD←course5, and trackE←course3 for its by-hand part).
       These matter once the grader reads `requires` ("TOO EARLY"): a wrong one blocks Milo, while a missing one only loses a hint.
 - [x] (checked by `scripts/check_lists.py`, 2026-12-28) The README course list is generated from `curriculum.toml`, or checked against it (today `courses/README.md` is hand-written).
 - [x] **Progress map** (`grader/progress.py`, done 2026-12-17): `pytest` (and the CI step summary) ends with "You are here: 5d. Done: ... Next: 5e. Unlocks: ... Next mentor checkpoint: after 5h".
@@ -288,7 +288,7 @@ Ordered by Milo's priority list. Each phase ends with a pilot (below) before the
 - [x] In **both** repos, in one commit each: park old course0, course1 and course4 as `course9NN-*`, and move old course2, course3 and course6 to `trackA/B/C-*` (rules above); solutions CI green.
       Each moved course's README now opens with a "Parked" or "Later track" banner. (`trackC-dataStructures` got its README on 2026-12-28.)
 - [x] Rewrite the README "courses" section: the new path (✅/🚧), then "Parked: being reorganised", then "Later tracks". Remove the "Stuck? Skip it / any order" paragraph, and the course5-TBD AI TODO (this roadmap replaces it).
-      The DjangoGirls / bWAPP ideas are now `trackD-webSecurity`, and cryptopals / TLS are `trackE-crypto` (both 🚧).
+      The DjangoGirls / bWAPP ideas are now `trackD-webSecurity`, and cryptopals / TLS are `trackE-crypto` (both written since, 2026-12-28).
 - [x] Add `curriculum.toml` with the empty new courses, and the lesson template as `docs/LESSON-TEMPLATE.md` (moved out of this file).
 - [x] Glossary started: `courses/course0-computerFoundations/GLOSSARY.md` (about 60 terms the guide pages and early courses use).
 - [x] Learner-facing docs split up so they read sensibly for Milo (see [Learner-facing docs](#learner-facing-docs)): a short README with a
@@ -443,7 +443,7 @@ Skill levels, used by the review, the skill tree and the coverage report:
 
 - [x] **Quiz at the end of every lesson** (owner request 2026-12-27, done 2026-12-28 for every lesson so far; new lessons bring their own): 3–5 questions on that lesson's ideas, `quiz.txt`, graded with `check_answers`. In course0 and course1 most lessons' `answers.txt`
       already is one (course2 and trackG have them everywhere); 1e's covers every main idea, and 1d and F1–F8 have a `quiz.txt`.
-- [x] (2026-12-28, trackD's comes with the track) **Assessment at the end of every course** (owner request 2026-12-27), its own item in `curriculum.toml`, written with the course: 15–25 questions covering every lesson plus a few from earlier courses,
+- [x] (2026-12-28) **Assessment at the end of every course** (owner request 2026-12-27), its own item in `curriculum.toml`, written with the course: 15–25 questions covering every lesson plus a few from earlier courses,
       and an independent hands-on task. Two or more versions, so a retake has fresh questions. The result names the lessons to reread, not only a score. The mentor talk about blockers comes after it.
       Done for course0 (0g), course1 (1h), course2 (2k), course3 (3n), course6 (6m), course7 (7l), course8 (8o), trackE (E11), trackA (A2m), trackB (B3g), trackC (C6i), trackF (F9) and trackG (G12), with shared helpers (`either`, `check_assessment`). Still to do: each new course. This is also Phase 7's "boss battle".
 - [x] (2026-12-28) **Mentor sign-offs** recorded in the state file against a short written rubric: reasoning, accuracy, safety, communication.
@@ -510,6 +510,7 @@ It's Milo's **highest-priority learning feature**, so it is part of Phase 1b.
 
 | Date       | Decision | By |
 |------------|----------|----|
+| 2026-12-28 | trackD-webSecurity is a full track, D1–D11. It opens after course5: nothing in it needs data work or Git. D5 also needs G2; D6–D9 don't need D5. Standard library only, and the only targets are practice apps on 127.0.0.1. Django Girls, bWAPP, Juice Shop and PortSwigger's academy are optional links at the end. | Agent |
 | 2026-12-28 | `course9` built (9a–9o). The old exercises and data are unchanged, and course904 is gone. Long pages are split into sittings, and an ungraded `guided.py` warms up for ideas that course5 doesn't teach. Regex patterns are always given. 9n is a portfolio project: the grader checks the report's headings and numbers, and the words are the learner's own. | Agent |
 | 2026-12-28 | `course10-capstone` (10a–10e): two made-up cases, A (a clinic) and B (a shop, smaller) for a retake. The grader checks counts, tables and the form of the report; the mentor judges the report and the talk (`docs/CAPSTONE-MARKING.md`). `--item=course1` never matches course10 (tested). | Agent |
 | 2026-12-28 | The remaining ideas are planned tracks: H containers and VMs, I Android, J weaknesses in code, K local AI, L graphics. A planned track without lessons isn't in the skill tree or the website's sidebar. | Agent |

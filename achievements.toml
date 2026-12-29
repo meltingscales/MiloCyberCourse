@@ -288,6 +288,12 @@ title = "Signal, not noise"
 text = "Find a real attack between the false alarms, and write the report (9m and 9n)"
 needs = ["9m", "9n"]
 
+[[achievement]]
+id = "bug-hunter"
+title = "Seven holes"
+text = "Find, prove and repair the seven holes of the shop, and write the report (D10)"
+needs = ["D10"]
+
 [[quest]]
 id = "tell-us"
 title = "Tell us"

@@ -1,0 +1,21 @@
+# D6: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py D6
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Which text does   html.escape("<i>")   give?
+q1: FILLMEIN
+
+# q2. Somebody writes a script into a comment, and you open the page. Where does the script run?
+#    a) on the server   b) in your browser   c) on the computer of whoever wrote it
+q2: FILLMEIN
+
+# q3. An app removes every   <script>   from comments. Is it safe now? (yes or no)
+q3: FILLMEIN
+
+# q4. Where do you escape?
+#    a) where the text goes into a page   b) in the visitor's browser   c) nowhere, if the visitor is logged in
+q4: FILLMEIN
+
+# q5. The header   Content-Security-Policy: default-src 'self'   is there, and one escape was forgotten. What happens to the script in the page?
+#    a) it runs   b) the browser refuses to run it   c) the server deletes it
+q5: FILLMEIN

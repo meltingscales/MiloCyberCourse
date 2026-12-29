@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" width="800" height="320" font-family="Segoe UI, Arial, sans-serif" font-size="15" role="img" aria-labelledby="t d">
+  <title id="t">Two ways to the server</title>
+  <desc id="d">An honest visitor uses the form, where the browser checks min and max. Somebody else sends a request without the form, and no browser checks anything. Both arrive at the server, which only sees names and texts.</desc>
+  <defs>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#33506b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1f6b45"/></marker>
+  </defs>
+  <rect width="800" height="320" rx="8" fill="#ffffff"/>
+  <line x1="530" y1="20" x2="530" y2="300" stroke="#5a6975" stroke-width="1.5" stroke-dasharray="3 5"/>
+  <text x="275" y="34" text-anchor="middle" fill="#5a6975" font-size="14" xml:space="preserve">the visitor&#x27;s side: they decide what happens here</text>
+  <text x="665" y="34" text-anchor="middle" fill="#5a6975" font-size="14" xml:space="preserve">your side</text>
+  <rect x="20" y="60" width="170" height="80" rx="6" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="105.0" y="94.75" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" xml:space="preserve">the form</text>
+  <text x="105.0" y="115.75" text-anchor="middle" fill="#16232f" font-size="15" xml:space="preserve">days: 1 to 7</text>
+  <rect x="260" y="60" width="200" height="80" rx="6" fill="#e8f5ee" stroke="#1f6b45" stroke-width="1.5"/>
+  <text x="360.0" y="94.75" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" xml:space="preserve">the browser checks</text>
+  <text x="360.0" y="115.75" text-anchor="middle" fill="#16232f" font-size="15" xml:space="preserve">min and max</text>
+  <line x1="192" y1="100" x2="256" y2="100" stroke="#33506b" stroke-width="2" marker-end="url(#b)"/>
+  <line x1="462" y1="105" x2="576" y2="150" stroke="#33506b" stroke-width="2" marker-end="url(#b)"/>
+  <text x="470" y="88" text-anchor="start" fill="#33506b" font-size="14" font-family="Consolas, Menlo, monospace" xml:space="preserve">days=3</text>
+  <rect x="20" y="210" width="170" height="80" rx="6" fill="#fdeee6" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="105.0" y="244.75" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" xml:space="preserve">no form at all</text>
+  <text x="105.0" y="265.75" text-anchor="middle" fill="#16232f" font-size="15" xml:space="preserve">a small program</text>
+  <line x1="192" y1="250" x2="576" y2="195" stroke="#b3400e" stroke-width="2" marker-end="url(#r)"/>
+  <text x="300" y="265" text-anchor="start" fill="#b3400e" font-size="14" font-family="Consolas, Menlo, monospace" xml:space="preserve">days=90, or days=banana</text>
+  <rect x="580" y="110" width="200" height="130" rx="6" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="680.0" y="148.75" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" xml:space="preserve">book(request)</text>
+  <text x="680.0" y="169.75" text-anchor="middle" fill="#16232f" font-size="15" xml:space="preserve">sees only names</text>
+  <text x="680.0" y="190.75" text-anchor="middle" fill="#16232f" font-size="15" xml:space="preserve">and texts. So it has</text>
+  <text x="680.0" y="211.75" text-anchor="middle" fill="#16232f" font-size="15" xml:space="preserve">to check by itself</text>
+</svg>

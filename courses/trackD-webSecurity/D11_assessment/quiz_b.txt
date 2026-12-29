@@ -1,0 +1,75 @@
+# D11: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py D11
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Somebody opens   http://localhost:8080/menu?day=friday   . What is the path?
+q1: FILLMEIN
+
+# q2. ROUTES has   "GET /news"   , and somebody asks for   /old   . Which status code comes back?
+q2: FILLMEIN
+
+# q3. Why does a shop still use max="5" in its form, if anybody can get around it?
+#    a) it helps honest visitors   b) it protects the server   c) the law wants it
+q3: FILLMEIN
+
+# q4. A form has   <input type="hidden" name="price" value="40">   . What should the server do with the price that arrives?
+#    a) use it, it's hidden   b) check that it's a number   c) ignore it, and look the price up
+q4: FILLMEIN
+
+# q5. Where are the name and the rights of a visitor kept, when the app uses sessions?
+#    a) in the cookie   b) on the server   c) in the address
+q5: FILLMEIN
+
+# q6. Which one makes a good session id?
+#    a) random.randint(1, 1000000)   b) the time in seconds   c) secrets.token_hex(16)
+q6: FILLMEIN
+
+# q7. "Who are you?" is authentication. What is the word for "May you do this?"
+q7: FILLMEIN
+
+# q8. Kim adds the cookie   role=admin   by hand. When does that help Kim?
+#    a) always   b) if the app reads the role from the cookie   c) never
+q8: FILLMEIN
+
+# q9. The app glues the name into the command:   name = '{name}' AND pin = '{pin}'   . Somebody logs in as   zoe' --   . Which check disappears?
+#    a) the name   b) the pin   c) both
+q9: FILLMEIN
+
+# q10. Why does   WHERE name = ?   also work for the name   O'Brien   ?
+#    a) the database ignores quotes   b) the name is never a part of the command   c) Python removes the quote
+q10: FILLMEIN
+
+# q11. What does the visitor see, if the page has   &amp;lt;   in it by mistake, because somebody escaped twice?
+#    a) <   b) &lt;   c) nothing
+q11: FILLMEIN
+
+# q12. Which one can start a script without the word script?
+#    a) <img src=x onerror=...>   b) <b>...</b>   c) <p>...</p>
+q12: FILLMEIN
+
+# q13. /account/close   closes your account, with a GET request. What can an attacker do?
+#    a) nothing without your password   b) put the address into a link or a picture   c) read your account
+q13: FILLMEIN
+
+# q14. An app uses the same token for all its visitors. Why is that a problem?
+#    a) an attacker gets it by logging in as themselves   b) it's too short   c) it isn't a problem
+q14: FILLMEIN
+
+# q15. The folder is   /srv/docs   . An app allows every path that starts with this text. Which one gets through, but isn't in the folder?
+#    a) /srv/docs/a.txt   b) /srv/docs-old/a.txt   c) /etc/a.txt
+q15: FILLMEIN
+
+# q16. Somebody uploads   ../index.html   as a picture. What protects the app best?
+#    a) a new name, made by the app   b) a message that asks people to be nice   c) a bigger disk
+q16: FILLMEIN
+
+# q17. Where does a secret code belong?
+#    a) in the program, as a constant   b) in a comment   c) outside the program, for example in an environment variable
+q17: FILLMEIN
+
+# q18. One guess takes 0.0005 milliseconds with SHA-256, and 50 milliseconds with a slow hash. How many times longer does an attacker need?
+q18: FILLMEIN
+
+# q19. You found a hole in a real website by accident. What do you do?
+#    a) look what else you can get   b) stop, and tell the owner   c) post it, so that everybody knows
+q19: FILLMEIN

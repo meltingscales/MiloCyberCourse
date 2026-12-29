@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 270" width="800" height="270" font-family="Segoe UI, Arial, sans-serif" font-size="15" role="img" aria-labelledby="t d">
+  <title id="t">How a request finds your function</title>
+  <desc id="d">The browser asks for GET /notice?about=soup. The table ROUTES says that GET /notice belongs to the function notice. The function makes a text in HTML, and the browser gets it with the status 200.</desc>
+  <defs>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#33506b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1f6b45"/></marker>
+  </defs>
+  <rect width="800" height="270" rx="8" fill="#ffffff"/>
+  <rect x="20" y="70" width="150" height="110" rx="6" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="95.0" y="130.25" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" xml:space="preserve">your browser</text>
+  <rect x="300" y="70" width="190" height="110" rx="6" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="395.0" y="109.25" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" xml:space="preserve">ROUTES</text>
+  <text x="395.0" y="130.25" text-anchor="middle" fill="#16232f" font-size="15" xml:space="preserve">GET /  -&gt;  home</text>
+  <text x="395.0" y="151.25" text-anchor="middle" fill="#16232f" font-size="15" xml:space="preserve">GET /notice  -&gt;  notice</text>
+  <rect x="600" y="70" width="180" height="110" rx="6" fill="#e8f5ee" stroke="#1f6b45" stroke-width="1.5"/>
+  <text x="690.0" y="119.75" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" xml:space="preserve">notice(request)</text>
+  <text x="690.0" y="140.75" text-anchor="middle" fill="#16232f" font-size="15" xml:space="preserve">your function</text>
+  <line x1="172" y1="95" x2="296" y2="95" stroke="#33506b" stroke-width="2" marker-end="url(#b)"/>
+  <text x="234" y="60" text-anchor="middle" fill="#33506b" font-size="14" font-family="Consolas, Menlo, monospace" xml:space="preserve">GET /notice?about=soup</text>
+  <line x1="492" y1="95" x2="596" y2="95" stroke="#33506b" stroke-width="2" marker-end="url(#b)"/>
+  <text x="544" y="83" text-anchor="middle" fill="#33506b" font-size="14" xml:space="preserve">calls</text>
+  <path d="M690 182 L690 225 L95 225 L95 184" fill="none" stroke="#1f6b45" stroke-width="2" marker-end="url(#g)"/>
+  <text x="392" y="216" text-anchor="middle" fill="#1f6b45" font-size="14" font-family="Consolas, Menlo, monospace" xml:space="preserve">200  and the page:  &lt;h1&gt;soup&lt;/h1&gt; ...</text>
+  <text x="392" y="250" text-anchor="middle" fill="#5a6975" font-size="14" xml:space="preserve">This part runs on the server. The browser only ever gets the finished text.</text>
+</svg>

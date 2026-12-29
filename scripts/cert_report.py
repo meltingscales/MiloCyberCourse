@@ -24,7 +24,7 @@ REACHED = {"I": "introduced", "P": "practiced", "R": "recalled", "A": "assessed"
 STATUSES = ["missing", "planned", *REACHED.values(), "outside study"]
 
 # Courses whose lessons may still lack a `certs` field. Delete an id when its course has markers; when none is left, set this to set().
-PENDING = {"trackD"}
+PENDING: set[str] = set()
 
 _MARKER = re.compile(r"(\S+) (\S+) (\S+)")
 
