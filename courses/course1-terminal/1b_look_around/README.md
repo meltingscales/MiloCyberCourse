@@ -72,6 +72,49 @@ pwd                         # ...\MiloCyberCourse again
 
 **You should see** the prompt change after each `cd`. Lost? Close the terminal and open a new one: VS Code starts it in the main course folder again.
 
+## More examples
+
+For those who like to see it once more. These use a made-up folder, so read along and don't type them:
+
+```text
+C:\shop\
+├── readme.txt
+├── orders\
+└── photos\
+    └── 2025\
+```
+
+**1. Which of these is a folder?** In PowerShell, `ls` prints more than names. Look at the *first* letter of each line:
+
+```text
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----        12/01/2026     09:14                orders
+d-----        12/01/2026     09:16                photos
+-a----        12/01/2026     09:20            412 readme.txt
+```
+
+`d` stands for directory, so you can `cd` into `orders` and `photos`. `readme.txt` starts with `-`: it's a file, so use `cat`. Only a file has a number under Length, its size.
+
+**2. No going sideways.** You're in `orders` and want to go to `photos`:
+
+```text
+PS C:\shop\orders> cd photos
+Cannot find path 'C:\shop\orders\photos' because it does not exist.
+```
+
+The message shows where the shell looked: *inside* `orders`. The folder `photos` is next to it, not in it. First go up with `cd ..`, and then `cd photos`.
+
+**3. A name with a space.** `cd Old letters` gives an error, because the shell sees two arguments (1a). Put quotes around the name: `cd "Old letters"`. Or type `cd Old` and press **Tab**: PowerShell adds the quotes for you.
+
+**4. Now you.** You're in `C:\shop\photos\2025`, and want to read `readme.txt`, using only `cd ..` and `cat`. What do you type?
+
+<details><summary>Answer</summary>
+
+`cd ..` (now in `photos`), `cd ..` again (now in `shop`), and then `cat readme.txt`. `pwd` shows in between where you are.
+
+</details>
+
 ## Your turn: find the treasure
 
 There's a small maze of folders in this lesson: `1b_look_around\maze`. Somewhere inside it is a file called `treasure.txt`.

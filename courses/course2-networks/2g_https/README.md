@@ -72,6 +72,48 @@ A scammer who owns `paypa1-login.example` can get a real certificate for that na
 
 And if the browser warns you, stop. It's often something innocent, like an expired certificate, but you can't tell from the outside. Never log in on such a page.
 
+## More examples
+
+Four more certificates and locks. Optional, but the third one is something you'll meet at work.
+
+**1. Do the three checks.** You open `https://mail.example.net`. Today is 2026-10-15. (Made up.)
+
+```text
+Issued to:    www.example.net
+Issued by:    Example Trust CA
+Valid from:   2026-09-01
+Valid to:     2026-11-30
+Also valid for these names:  example.net, www.example.net
+```
+
+| Check | Result |
+|---|---|
+| this exact name? | **no**: `mail.example.net` isn't in the list |
+| valid today? | yes |
+| issuer trusted? | yes |
+
+One no, so you get a warning. Probably nobody is attacking: somebody forgot to put the new name on the certificate. But from the outside you can't tell, so you report it and don't log in.
+
+**2. What a neighbor on the Wi-Fi sees** when you open `https://clinic.example/results?name=kim`:
+
+```text
+with http     clinic.example/results?name=kim, and the whole page
+with https    a connection with clinic.example. Not the path, not the query, not the page
+```
+
+That's better, and not invisible. The name of the site alone can already say something about you.
+
+**3. The printer that warns.** The settings page of the office printer gives a certificate warning. The printer made its own certificate, and no CA signed it. So the third check fails. The connection *is* encrypted, but your browser can't confirm that it's really the printer.
+Ask the person who looks after it whether this is known. What you don't want is a team that has learned to click warnings away, because one day it won't be the printer.
+
+**4. Now you.** You're on the right website, the name is right, and so is the lock. You download `manual.pdf.exe`. The connection was safe, so is the file?
+
+<details><summary>Answer</summary>
+
+HTTPS only says that the file arrived exactly as that website sent it. It says nothing about what's *in* it. And this one is a program that pretends to be a document (0b). Perhaps somebody broke into the site. Don't open it.
+
+</details>
+
 ## Try it
 
 Open <https://example.com> in your browser. Click the symbol to the left of the address, then **Connection is secure**, and open the certificate. Find who it's issued to, who issued it, and its two dates.

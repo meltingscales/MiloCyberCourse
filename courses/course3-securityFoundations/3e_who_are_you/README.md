@@ -55,6 +55,39 @@ In words: first the system makes sure that it's really Kim. Only then does it ch
 **4. The forgotten check.** You're logged in at a webshop, and you look at your order: `/order/1001`. You change the number to 1002, and you see a stranger's address. The website knew who you were. It never asked whether order 1002 was *yours*.
 This is one of the most common mistakes on the web. You'll look for it, on practice sites, in the web security track.
 
+## More examples
+
+A few more doors to test the two words on. Optional.
+
+**1. The lock that doesn't know you.** The bicycle shed at work opens with a key. There are nine keys. Did the lock check who you are? No: it opens for whoever holds a key. So there *is* a kind of authorization ("holders of a key may enter"), without authentication.
+That's why companies change keys for personal badges. When a bicycle disappears, a key tells you nothing. A badge has a name.
+
+**2. Two roles at once.** In a clinic (made up):
+
+```text
+role         appointments      patient files
+----------   ---------------   ---------------
+Reception    read and change   nothing
+Nurse        read              read and change
+```
+
+Eva works at the reception, and two days a week as a nurse, so she has both roles. What may she do? Rights add up: appointments *read and change* (from Reception), and files *read and change* (from Nurse). To know what somebody may do, look at **all** their roles. When Eva stops nursing, only that role goes away.
+
+**3. Which question failed?** Two calls to the helpdesk:
+
+| The person sees | Which one? | You do |
+|---|---|---|
+| "wrong user name or password" | authentication | help them log in, after checking who's calling |
+| "you don't have permission to open Budget" | authorization | ask the owner of the folder. A new password won't help |
+
+**4. Now you.** On a school's website, teachers see a button "Change grade". Parents log in too, and don't see the button. One parent types the address of that page by hand, and can change a grade. What was forgotten?
+
+<details><summary>Answer</summary>
+
+Authorization. The site knew that this was a parent, and it never checked whether a parent *may* do this. It only hid the button, and hidden isn't protected (2f). The check has to happen on the server, for each request.
+
+</details>
+
 ## Try it
 
 Look at both on your own PC. In File Explorer, right-click a file in your Documents folder, choose **Properties**, then the tab **Security**. You see who may read or change that file: that's authorization. Logging in to Windows this morning was the authentication.

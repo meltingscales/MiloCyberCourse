@@ -68,6 +68,39 @@ Three ways in which a "backup" turns out not to be one:
 * **It's only a sync.** OneDrive, Google Drive and Dropbox copy your *mistakes* too. Many keep old versions for some weeks. That helps, but you have to know how long.
 * **Nobody ever tested it.** You only have a backup when you've put a file back from it, and opened it.
 
+## More examples
+
+Four short cases about races and copies, for who wants to try the rules first. Optional.
+
+**1. Not on the internet, and still first.** Two updates with security fixes:
+
+| For | Used by attackers? | Who can reach it? |
+|---|---|---|
+| the video doorbell | not seen yet | the whole internet |
+| the PDF reader on all PCs | yes, since last week | nobody directly |
+
+The doorbell looks more urgent, because it's on the internet. But follow the diagram: "do attackers use it already?" comes *before* "can the internet reach it?" So the PDF reader goes first. Nobody has to reach that PC: a mail with a bad PDF comes in by itself.
+
+**2. Count again.** Somebody says: "I have three copies of my photos: on my laptop, in a second folder on my laptop, and on a USB disk in the drawer."
+
+| Rule | Here |
+|---|---|
+| 3 copies | yes, but two of them die with the same laptop |
+| 2 kinds of storage | yes: the laptop and the USB disk |
+| 1 somewhere else | **no**: everything is in one house |
+
+The second folder adds nearly nothing. Take the disk to somebody else's house, or add a copy in the cloud.
+
+**3. Thirty days.** A synced folder keeps old versions for 30 days. On 1 March, somebody overwrites the price list with a wrong one. On 15 April, somebody notices. That's 45 days later, so the good version is gone. "It keeps old versions" is only half an answer. Ask: for how long? And how fast do we notice?
+
+**4. Now you.** Every night at 02:00, a program copies all files over the copy of the night before, to a computer in another building. On Tuesday at 18:00, ransomware encrypts the files. On Wednesday at 09:00, the first person comes in. What's in the backup?
+
+<details><summary>Answer</summary>
+
+The encrypted files. At 02:00 the program did its job, and wrote them over the last good copy. "In another building" was fine. What's missing is *several* versions: Tuesday's copy shouldn't replace Monday's.
+
+</details>
+
 ## Try it
 
 See which programs on your PC have an update waiting. This only shows a list, and installs nothing:

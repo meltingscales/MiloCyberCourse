@@ -64,6 +64,40 @@ but can't install itself as a system service, so IT wipes Sam's profile and rest
 admin account for everything: the malware installs itself system-wide, turns off antivirus, and spreads. Same mistake, very
 different damage.
 
+## More examples
+
+Want more practice with that "Yes or No" moment? Read on. Otherwise, go straight to "Your turn".
+
+**1. Only yours, or everybody's?** That one question sorts most cases:
+
+| You want to... | Who notices it? | Admin rights? |
+|---|---|---|
+| rename a file in your own Pictures folder | only you | no |
+| make the letters in your browser bigger | only you | no |
+| remove a program that all users have | everybody on this PC | yes |
+| make a new user account on the PC | everybody on this PC | yes |
+
+**2. A prompt out of nowhere.** You're typing a mail. The screen goes dim: "Do you want to allow this app to make changes? *Updater*. Publisher: Unknown".
+Maybe it's a real update. But you didn't start anything, so click **No**. You lose nothing: open the program yourself and start the update from its own menu. Then you know what's asking.
+
+**3. "Just make him admin."** A temp comes for two weeks, to scan old letters. The scanner's program needs to be installed, and somebody suggests giving the temp an admin account.
+
+| The job needs | The smallest thing that works |
+|---|---|
+| the scanner's program | an administrator installs it, once |
+| a place for the scans | the temp may write to one folder |
+| two weeks | the account is switched off after that |
+
+The *installation* needed admin rights for five minutes. The temp never did. That's least privilege.
+
+**4. Now you.** You want a free drawing program. You click an advertisement, download the installer and start it. Windows asks whether it may make changes. You *did* start it yourself. Yes or No?
+
+<details><summary>Answer</summary>
+
+No. The first question in the diagram is a yes: you started something that changes the whole PC. The second one isn't: the file came from an advertisement, not from the maker's website or an app store. Click No, delete the installer, and get it from the maker.
+
+</details>
+
 ## Your turn
 
 Open [`answers.txt`](answers.txt), answer every question, save, then check: `py check.py 0e`

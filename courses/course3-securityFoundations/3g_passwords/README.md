@@ -66,6 +66,45 @@ And changing a good password every month doesn't help: people just make `Winter1
 
 It isn't magic. A code can be stolen by a fake website that asks for it. And some attackers send one login request after another, until somebody taps "approve" to make it stop. So: **never approve a login that you didn't start, and never read a code to anybody.** Security keys and **passkeys** are the strongest, because they only work on the real website.
 
+## More examples
+
+Some numbers and some choices. Optional.
+
+**1. Count the guesses.** All of these are chosen at random. How long does it take to try *every* possibility?
+
+| Password | Possibilities | A million guesses per second | Ten per second (a slow hash) |
+|---|---|---|---|
+| 4 digits | 10,000 | less than a second | 17 minutes |
+| 8 small letters | about 209 billion | 2.4 days | about 660 years |
+| 4 words, from a list of 7,776 | about 3,700 trillion | about 116 years | millions of years |
+
+Look at both directions. Down the table, *you* made it harder, with length. To the right, the *website* did, with a slow hash. You only control the first one. (Attackers can have many fast computers, so real times are shorter. The differences stay.)
+
+**2. One leak, four doors.** A small forum loses its passwords. Kim used the same one there, for her mail, for a webshop and for the forum of a club. Which does she change first? The **mail**: whoever can read it can click "forgot password" everywhere else. After that the others, each with a password of its own.
+
+**3. Two proofs, or one proof twice?**
+
+| You need | Kinds | MFA? |
+|---|---|---|
+| bank card and PIN, at the cash machine | have + know | yes |
+| fingerprint and face | are + are | no |
+| badge and fingerprint | have + are | yes |
+| badge and door key | have + have | no: they're often in the same bag |
+
+**4. Now you.** Which one does a guesser find first, and which one last? They're made up, so don't use them.
+
+```text
+Dolphin1!
+q7#R
+copper-violin-window-tent
+```
+
+<details><summary>Answer</summary>
+
+First `Dolphin1!` or `q7#R`: both fall within minutes, for different reasons. The first is a known word with a well-known ending. The second is random but far too short: four characters give about 78 million possibilities, a bit more than a minute at a million per second. Last: the four random words, as long as somebody really chose them at random.
+
+</details>
+
 ## Try it
 
 Go to this course's folder and see what a careful website stores (use a made-up password, never your own):

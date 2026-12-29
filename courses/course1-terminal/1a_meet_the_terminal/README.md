@@ -94,6 +94,52 @@ whoami                    # prints your computer name and user name
 
 Press **↑** a few times to see them again. Lines starting with `#` are comments for you; you don't type those.
 
+## More examples
+
+Four small ones, if you want to see more before the questions. You can type them all: they change nothing.
+
+**1. Cut it at the spaces.** `Get-Date -Format yyyy` has one command and two arguments:
+
+```text
+Get-Date      the command
+-Format       first argument: an option, "I want it in a certain form"
+yyyy          second argument: the form, a year with four digits
+```
+
+It prints only the year. The same command without arguments printed the whole date.
+
+**2. Quotes keep words together.** Without quotes, each word is an argument of its own, and `echo` prints each on its own line:
+
+```text
+PS C:\Users\sam> echo good morning
+good
+morning
+PS C:\Users\sam> echo "good morning"
+good morning
+```
+
+So quotes mean: "this is *one* thing, spaces included". You'll need that for files with a space in their name.
+
+**3. One space too many.** On the phone, a colleague reads a command to you, and you type `Get -Date`. The shell answers:
+
+```text
+The term 'Get' is not recognized ...
+```
+
+Look at the word between the quotes: `Get`. The shell cut your line at the space, so it looked for a command called `Get`, with the argument `-Date`. Press **↑**, take the space out, and press Enter. A message like this tells you *how the shell read your line*, and that's often the whole answer.
+
+**4. Now you.** How many arguments does this command have, and how many lines does it print?
+
+```text
+echo "blue bike" helmet
+```
+
+<details><summary>Answer</summary>
+
+Two arguments: `blue bike` and `helmet`. So it prints two lines. (Not three: the quotes hold the first two words together.)
+
+</details>
+
 ## Your turn
 
 Open [`answers.txt`](answers.txt), answer every question (try each command yourself first), save, then check:

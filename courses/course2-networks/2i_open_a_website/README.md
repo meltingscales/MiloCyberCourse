@@ -68,6 +68,40 @@ In words:
 | 3. TLS | "your connection is not private" |
 | 4–5. HTTP | a page with 403, 404 or 500 |
 
+## More examples
+
+Want to use the story a few more times? Here are four short cases, all made up.
+
+**1. Where did the time go?**
+
+```text
+DNS        310 ms
+connect     14 ms
+secure      28 ms
+wait        60 ms
+```
+
+The web server is quick: 60 ms. Nearly all the time went into finding the address. So making the *website* faster wouldn't help. Look at the DNS server. And the second visit will feel fine, because the address is then in the cache.
+
+**2. An error also says what worked.** The steps come in order, so the step that fails proves the ones before it:
+
+| The browser shows | Worked | Stopped at |
+|---|---|---|
+| "can't find the address" | nothing yet | 1, DNS |
+| "refused to connect" | DNS | 2, connect |
+| "your connection is not private" | DNS, connect | 3, TLS |
+| a page with "404" | DNS, connect, TLS | 5, the server's answer |
+
+**3. Two people, two websites.** A company moves its site to a new server. An hour later, Kim sees the new site, and Sam still sees the old one. Nobody did anything wrong. Sam's PC looked up the address this morning, and still has the *old* answer in its cache. After a while it asks again, and gets the new one.
+
+**4. Now you.** Instead of a name, you type `https://203.0.113.15` into your browser. Which step is skipped? And at which step will it probably go wrong?
+
+<details><summary>Answer</summary>
+
+Step 1: there's no name, so there's nothing to ask DNS. Connecting works. Then comes step 3: a certificate is nearly always for a *name*, like www.example.com, and you typed a number. The names don't match, so the browser warns.
+
+</details>
+
 ## Try it
 
 Watch it happen. Open a new tab in your browser, press **F12**, choose the **Network** tab, and go to <https://example.com>. Click on the first request and find **Timing**: DNS lookup, connection, SSL (that's TLS), and waiting for the server.

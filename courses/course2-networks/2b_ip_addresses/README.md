@@ -58,6 +58,34 @@ This is called **NAT**. It works like an office with one phone number and a rece
 
 **3. `127.0.0.1` is always "this computer".** Its name is **localhost**. Data sent there never leaves your PC. You'll use it in 2e to talk to a server of your own.
 
+## More examples
+
+Some more addresses to practice on. Skip them if you can sort private from public in your sleep.
+
+**1. Sort a list.** These four are in a log:
+
+| Address | Look at | So it's |
+|---|---|---|
+| `10.44.0.9` | starts with `10.` | private |
+| `172.18.3.3` | second number: 16 to 31? Yes | private |
+| `192.0.2.17` | starts with `192.`, but not with `192.168.` | public |
+| `203.0.113.200` | in none of the three ranges | public |
+
+The third one is the trap: 192 alone isn't enough.
+
+**2. The same number in two houses.** Kim's printer has the address `192.168.0.15`. Kim sends it to Sam: "just print on mine!" Sam types it in, and reaches Sam's *own* TV, or nothing at all. Private addresses are like "room 15": useful inside the hotel, useless in a letter to another city.
+
+**3. One address, thirty people.** A webshop sees a hundred false orders from `203.0.113.88` and blocks that address. The next morning, a whole office of thirty people can't open the shop. They all share the router's public address (NAT), so the shop blocked thirty people because of one.
+That's why "block this address" always comes with the question: who else is behind it?
+
+**4. Now you.** A colleague is proud of a first web page, and writes: "Have a look! It's running on my laptop. Just open `127.0.0.1` in your browser." You see nothing. Why?
+
+<details><summary>Answer</summary>
+
+`127.0.0.1` means "this computer" for whoever uses it. On your PC it's *your* PC, and the page isn't there. To reach the laptop, you'd need the laptop's own address on the network.
+
+</details>
+
 ## Try it
 
 ```powershell

@@ -64,6 +64,44 @@ If nobody answers, Windows makes up an address that starts with **`169.254.`**. 
 
 **4. Why split a network?** Devices on different networks only reach each other through a router or firewall, and that's a place where you can say no. So companies keep guests, cameras and office PCs apart. If one is broken into, the damage stays there. This is called **segmentation**.
 
+## More examples
+
+Comparing addresses is a matter of practice, so here are four more. Optional, as always.
+
+**1. Step by step.** A PC has `10.0.8.15` with mask `255.255.255.0`. The mask covers the first three numbers:
+
+| Other device | Its network part | Same as 10.0.8? | How the data goes |
+|---|---|---|---|
+| `10.0.8.240` | 10.0.8 | yes | straight there |
+| `10.0.9.15` | 10.0.9 | no | through the gateway |
+
+The second one ends in 15 too. That means nothing: house number 15 exists in every street.
+
+**2. The mask decides.** Are `172.16.4.10` and `172.16.90.10` on the same network? You can't say yet!
+
+* With `/16`, compare two numbers: 172.16 and 172.16. Yes.
+* With `/24`, compare three: 172.16.4 and 172.16.90. No.
+
+So an address without its mask is only half of the information.
+
+**3. Typed in by hand.** Somebody set up a PC without DHCP, and typed this:
+
+```text
+IPv4 Address . . . : 192.168.10.50
+Subnet Mask  . . . : 255.255.255.0
+Default Gateway  . : 192.168.11.1
+```
+
+The PC reaches its neighbors, but no website. The gateway has the network part 192.168.11, and the PC has 192.168.10. The way out is in a street that the PC can't get to without... the way out. One wrong digit. Here the gateway should be `192.168.10.1`, or whatever address the router really has in that network.
+
+**4. Now you.** In a shop, the cash register is `10.60.1.5` and visitors' phones get `10.60.2.` addresses, all with `/24`. A visitor's phone tries to reach the cash register. Does it go straight there? And what would you want to happen?
+
+<details><summary>Answer</summary>
+
+Not straight: 10.60.2 and 10.60.1 are different networks, so the phone sends it to the gateway. That's the good part: there, the router or firewall can say no. With both in one network, nobody would have been in between to say it.
+
+</details>
+
 ## Try it
 
 ```powershell

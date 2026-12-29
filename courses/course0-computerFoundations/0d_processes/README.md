@@ -67,6 +67,49 @@ notepad.exe                   7344 Console                    1     14,020 K
 Read it as: a process of the program `explorer.exe`, with PID 4120, is using about 98 MB of memory (`K` means kilobytes:
 98,304 K is roughly 98 MB).
 
+## More examples
+
+Optional: skip these if the example was clear. All lists here are made up.
+
+**1. Close one window, lose one process.** Paint is open twice. Somebody closes one of the two windows:
+
+```text
+before                      after
+mspaint.exe     5528        mspaint.exe     8412
+mspaint.exe     8412
+```
+
+Only the process with PID 5528 is gone. The other window, and the program file on the disk, didn't notice anything. Open Paint again and it gets a *new* number.
+
+**2. The biggest process isn't always the biggest program.**
+
+```text
+Teams.exe                     2932 Console                    1    240,110 K
+msedge.exe                    7016 Console                    1    150,220 K
+msedge.exe                    7188 Console                    1     98,400 K
+msedge.exe                    7204 Console                    1     61,380 K
+```
+
+Read the last column as whole numbers: 98,400 is less than 240,110, also when the 9 looks bigger than the 2. The biggest *process* is Teams.
+But Edge has three processes: 150,220 + 98,400 + 61,380 = 310,000 K together. So if this PC is slow, closing Edge frees more than closing Teams.
+
+**3. Now you.** You help a colleague, and see these names. Which one do you look at again, and what do you write down?
+
+```text
+WINWORD.EXE                   4460
+spoolsv.exe                   3104
+explorer.exe                  4892
+spoo1sv.exe                   9020
+mspaint.exe                   6236
+```
+
+<details><summary>Answer</summary>
+
+`spoo1sv.exe`: it has the digit 1 where the real `spoolsv.exe` (Windows' print service) has the letter l. `WINWORD.EXE` is Word. Capital letters mean nothing here.
+Write down the exact name *and* the PID, 9020, and show it to whoever looks after the computers. Ending it only stops this copy, and the file is still on the disk.
+
+</details>
+
 ## Your turn
 
 1. Open Task Manager (**Ctrl+Shift+Esc**) and look around the **Processes** and **Details** tabs. (Not graded; just explore.)

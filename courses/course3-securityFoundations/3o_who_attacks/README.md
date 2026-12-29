@@ -78,6 +78,46 @@ In words: first ask whether existing access was used, and then what the attacker
 
 So write down what you saw, and say how sure you are. "The files were locked at 02:14, and the message asks for money" is a fact. "It was country X" is a big claim, and usually nobody needs it to repair things.
 
+## More examples
+
+Four more stories, if the table still feels abstract. All made up.
+
+**1. One event, two stories.** At 03:00, the account of Eva, a bookkeeper, opened the customer database.
+
+| | It was Eva | It was somebody with Eva's password |
+|---|---|---|
+| Fits with | she's allowed in there | the strange time |
+| You'd like to know | does she sometimes work at night? | from which address was it? |
+
+With only that one line, both are possible. So ask Eva in a friendly way, and look for more facts, before anybody writes the word "insider".
+
+**2. Aimed or not?** Two emails reach the same office.
+
+| Mail | Clue | So |
+|---|---|---|
+| "Dear customer, your package is waiting" | could be sent to anybody, and the office ordered nothing | sent to everybody |
+| "Hi Ravi, about the Lisbon project: here's the new contract for Eva" | knows two names and a project | aimed at this office |
+
+The second one is rarer, and needs a call to somebody right away: this attacker did some reading, and will probably try again.
+
+**3. Use it in a score.** The shoe shop fills in 3b's table (likelihood × impact):
+
+```text
+criminals lock all files         4 x 5 = 20
+a colleague mails a wrong list   4 x 2 =  8
+a state wants its secrets        1 x 5 =  5
+```
+
+The state would be the most *impressive* enemy, and it comes last. The tested backup comes first.
+
+**4. Now you.** The heating of an office jumps to 30 degrees every night. It turns out that somebody uses the account of a technician whose company lost the contract a year ago. Which kind of attacker is this, most likely? How sure are you? And what would have stopped it?
+
+<details><summary>Answer</summary>
+
+It looks like an insider, on purpose: somebody with access that they once got for their work. But you're not sure, because another person may have that old password. The defense is the same either way: close an account on the day that the work ends. You don't need to know who it was to do that.
+
+</details>
+
 ## Try it
 
 Think of a place you know: a school, a dentist, a sports club. For each of the five kinds, finish this sentence: "They could want ... from us."

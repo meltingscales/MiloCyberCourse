@@ -66,6 +66,44 @@ In words: if a message pushes you, or if the sender or the link doesn't fit, che
 
 **4. If you clicked, say so.** It happens to security people too. Report it *right away*, and change the password. A company that shouts at people who report gets silence next time, and silence is what attackers need.
 
+## More examples
+
+Four more messages, taken apart. Skip them if you'd like to test yourself on the inbox right away. All names are made up.
+
+**1. Ugly, and real.** From Kim, `kim@lindenclinic.example`, your own company's domain:
+
+```text
+cant make 3pm, 4 ok? K
+```
+
+No greeting, a typo, no signature. But the address fits, it doesn't ask for money, a password or a click, and nobody is in a panic. That's a normal colleague on a phone. Bad spelling isn't proof of phishing, just as good spelling isn't proof of the opposite.
+
+**2. Beautiful, and false.** Same company:
+
+```text
+From:     HR Team <hr@lindenclinic-staff.example>
+Subject:  New salary table
+Dear colleague, please sign in to see your new salary. The page closes today at 12:00.
+```
+
+| Piece | What you see |
+|---|---|
+| `lindenclinic-staff.example` | not `lindenclinic.example`. A hyphen makes it another name |
+| "new salary" | curiosity: nearly everybody wants to know |
+| "closes today at 12:00" | hurry |
+| "sign in" | they want your password |
+
+**3. The right address, and still wrong.** A supplier that you know, `billing@paperhouse.example`, writes: "We changed banks. Please pay the next invoice to this new account." You check the address, letter by letter. It's really theirs!
+But somebody may be *in* their mailbox. For a new account number, always call, using the number from an old invoice. This trick costs companies a lot of money, because the usual checks say "fine".
+
+**4. Now you.** A text message from an unknown number: "Hi, it's me! My phone fell in the water, this is my new number. Can you pay something for me today? I'll explain tonight." Which feelings does it use? How do you check it?
+
+<details><summary>Answer</summary>
+
+Helpfulness (somebody close to you is in trouble) and hurry ("today"). Notice that it gives no name: *you* fill that in. Call the *old* number, or ask somebody in the family. Don't ask in the same chat, because there the attacker answers.
+
+</details>
+
 ## Try it
 
 Practice reading senders. Open your own mailbox and take three real messages, from a shop, a bank or a service you use. For each one, look at the full address of the sender (click on the name to see it), and put your mouse on a link without clicking it. Which registered name do you see?
