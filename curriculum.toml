@@ -410,9 +410,8 @@ requires = ["course3"]
 
   [[course.item]]
   id = "4h"
-  title = "The debugger"
+  title = "A first look at the debugger"
   requires = ["4g"]
-  was = ["p1d"]
 
   [[course.item]]
   id = "4i"
@@ -456,7 +455,7 @@ checkpoint_after = "first-programming"
 
   [[course.item]]
   id = "5f"
-  title = "Text into numbers (milestone: the addition program)"
+  title = "Text into numbers"
   requires = ["5e"]
 
   [[course.item]]
@@ -506,7 +505,7 @@ checkpoint_after = "first-programming"
 
   [[course.item]]
   id = "5p"
-  title = "Errors and exceptions (milestone: data types)"
+  title = "Errors and exceptions (milestones: data types, addition)"
   requires = ["5o"]
   was = ["p1b", "p1e"]
 
@@ -529,6 +528,7 @@ checkpoint_after = "first-programming"
   id = "5t"
   title = "Debugging a small program"
   requires = ["5s"]
+  was = ["p1d"]
 
   [[course.item]]
   id = "5u"
