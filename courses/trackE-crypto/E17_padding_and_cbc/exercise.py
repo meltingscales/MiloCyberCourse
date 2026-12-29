@@ -11,7 +11,7 @@ from aes_block import decrypt_block
 from toolbox import xor
 
 
-def pad(data):
+def pad(data: bytes) -> bytes:
     """Fill up the last block, so that the length is a multiple of 16. Each new byte is the number of bytes that you add.
 
         pad(b"yellow taxi")        ->  b"yellow taxi", and behind it 5 bytes with the value 5
@@ -21,7 +21,7 @@ def pad(data):
     raise NotImplementedError("FILLMEIN")
 
 
-def unpad(data):
+def unpad(data: bytes) -> bytes:
     """Take the padding away again. raise ValueError("wrong padding") if data can't be the result of pad:
 
         * its length is 0, or no multiple of 16
@@ -32,7 +32,7 @@ def unpad(data):
     raise NotImplementedError("FILLMEIN")
 
 
-def cbc_decrypt(data, key, start):
+def cbc_decrypt(data: bytes, key: bytes, start: bytes) -> bytes:
     """Decrypt data (its length is a multiple of 16), and take the padding away.
 
     start is the start value: 16 bytes that take the place of "the encrypted block before the first one".
@@ -41,7 +41,7 @@ def cbc_decrypt(data, key, start):
     raise NotImplementedError("FILLMEIN")
 
 
-def main():
+def main() -> None:
     print(pad(b"yellow taxi"))
     print(unpad(pad(b"yellow taxi")))
     with open("report.hex", encoding="utf-8") as file:

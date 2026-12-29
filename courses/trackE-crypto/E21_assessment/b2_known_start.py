@@ -13,7 +13,7 @@ sys.path.append(str(Path(__file__).resolve().parents[1]))   # toolbox.py is in t
 from toolbox import xor
 
 
-def read_with_start(data, known_start):
+def read_with_start(data: bytes, known_start: bytes) -> tuple[bytes, bytes]:
     """Give back two values: the shortest key that fits, and the text (both bytes).
 
     Try the lengths 1, 2, 3 ... up to the length of known_start. For each length, calculate what the key would be.

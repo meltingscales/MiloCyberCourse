@@ -10,7 +10,7 @@ sys.path.append(str(Path(__file__).resolve().parents[1]))   # aes_block.py is in
 from aes_block import decrypt_block
 
 
-def ecb_decrypt(data, key):
+def ecb_decrypt(data: bytes, key: bytes) -> bytes:
     """Decrypt every block of 16 bytes by itself, and put the results together.
 
     key has 16 bytes, and the length of data is a multiple of 16 (it can be 0).
@@ -19,7 +19,7 @@ def ecb_decrypt(data, key):
     raise NotImplementedError("FILLMEIN")
 
 
-def count_repeats(data):
+def count_repeats(data: bytes) -> int:
     """Cut data into blocks of 16 bytes. How many blocks have been there before?
 
         The blocks  A B A C A   ->  2
@@ -29,7 +29,7 @@ def count_repeats(data):
     raise NotImplementedError("FILLMEIN")
 
 
-def find_ecb(messages):
+def find_ecb(messages: list[bytes]) -> int | None:
     """messages is a list of bytes. Give back the number of the first message with a repeated block (the first message is 1).
 
     If there is none, give back None.
@@ -37,7 +37,7 @@ def find_ecb(messages):
     raise NotImplementedError("FILLMEIN")
 
 
-def main():
+def main() -> None:
     with open("letter.hex", encoding="utf-8") as file:
         letter = bytes.fromhex(file.read())
     print(ecb_decrypt(letter, b"tulips in spring"))

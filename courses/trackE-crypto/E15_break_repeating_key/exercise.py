@@ -11,7 +11,7 @@ sys.path.append(str(Path(__file__).resolve().parents[1]))   # toolbox.py is in t
 from toolbox import break_one_byte, xor
 
 
-def count_equal(a, b):
+def count_equal(a: bytes, b: bytes) -> int:
     """a and b are bytes with the same length. At how many places do they have the same byte?
 
         count_equal(b"banana", b"bandit")   ->  3
@@ -20,7 +20,7 @@ def count_equal(a, b):
     raise NotImplementedError("FILLMEIN")
 
 
-def guess_length(data, longest):
+def guess_length(data: bytes, longest: int) -> int:
     """How long is the key? Try each length from 2 to longest: lay data over itself, moved by that many places,
     and calculate the share of places that are equal (equal places / compared places).
     Give back the length with the biggest share (the smaller length, if two are equal).
@@ -31,14 +31,14 @@ def guess_length(data, longest):
     raise NotImplementedError("FILLMEIN")
 
 
-def break_repeating_key(data, longest):
+def break_repeating_key(data: bytes, longest: int) -> tuple[bytes, bytes]:
     """Give back two values: the key and the text (both bytes)."""
     # FILLMEIN hint: 1. guess the length   2. for each place of the key: take its column, data[place::length],
     # and break it as in E14   3. the numbers that you found are the key
     raise NotImplementedError("FILLMEIN")
 
 
-def main():
+def main() -> None:
     print(count_equal(b"banana", b"bandit"))
     with open("secret.txt", encoding="utf-8") as file:
         data = base64.b64decode(file.read())

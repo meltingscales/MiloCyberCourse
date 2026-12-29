@@ -7,7 +7,7 @@
 
 Try it:  py web_lab.py D3 fixed --show      And your attack on it:  py web_lab.py D3 attack fixed
 """
-from web_lab import answer, error, redirect
+from web_lab import Answer, Request, answer, error, redirect
 
 # (Real apps never store passwords like this. D9 repairs that.)
 USERS = {
@@ -18,7 +18,7 @@ USERS = {
 SESSIONS = {}       # session id -> name
 
 
-def new_session(name):
+def new_session(name: str) -> str:
     """Make a session for this person, and give back its id."""
     # FILLMEIN 1: an id that nobody can guess
     session_id = str(1001 + len(SESSIONS))
@@ -26,7 +26,7 @@ def new_session(name):
     return session_id
 
 
-def home(request):
+def home(request: Request) -> str:
     name = SESSIONS.get(request["cookies"].get("session", ""))
     if name is None:
         return '<h1>Intranet</h1>\n<p><a href="/login">Log in</a></p>\n'
@@ -36,7 +36,7 @@ def home(request):
     return page + '<form method="post" action="/logout"><button>Log out</button></form>\n'
 
 
-def login_form(request):
+def login_form(request: Request) -> str:
     return """<h1>Log in</h1>
 <form method="post" action="/login">
 <p>Name: <input name="name"></p>
@@ -46,7 +46,7 @@ def login_form(request):
 """
 
 
-def login(request):
+def login(request: Request) -> Answer:
     name = request["form"].get("name", "")
     password = request["form"].get("password", "")
     if name not in USERS or USERS[name]["password"] != password:
@@ -56,7 +56,7 @@ def login(request):
     return redirect("/", cookies=[f"session={session_id}"])
 
 
-def logout(request):
+def logout(request: Request) -> Answer:
     # FILLMEIN 3: remove the session from SESSIONS too
     return redirect("/", cookies=["session=; Max-Age=0"])      # tells the browser to throw its cookie away
 

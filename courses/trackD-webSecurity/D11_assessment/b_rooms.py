@@ -15,20 +15,20 @@ Start it in the folder trackD-webSecurity:  py web_lab.py D11 b_rooms      Accou
 # FILLMEIN: repair the four holes. Delete this line when you're done
 import html
 
-from web_lab import error, log_in, log_out, open_database, query, redirect
+from web_lab import Answer, Request, error, log_in, log_out, open_database, query, redirect
 
 DB = open_database("""
 CREATE TABLE users (name TEXT, password TEXT, role TEXT);
 INSERT INTO users VALUES ('kim', 'tulip-7', 'guest'), ('vera', '9-owls-on-a-roof', 'manager'), ('o''hara', 'green-door-4', 'guest');
 """)
 ROOMS = {"blue": 60, "green": 75, "attic": 40}      # the room, and its price for a night
-BOOKINGS = [
+BOOKINGS: list[dict] = [
     {"guest": "o'hara", "room": "green", "nights": 3, "total": 225},
     {"guest": "kim", "room": "attic", "nights": 2, "total": 80},
 ]
 
 
-def home(request):
+def home(request: Request) -> str:
     name = request["session"].get("user")
     page = "<h1>Guest house</h1>\n"
     if name is None:
@@ -41,7 +41,7 @@ def home(request):
     return page + '<form action="/rooms"><p>Room: <input name="text"> <button>Search</button></p></form>\n'
 
 
-def login(request):
+def login(request: Request) -> Answer:
     name, password = request["form"].get("name", ""), request["form"].get("password", "")
     rows = query(DB, f"SELECT name FROM users WHERE name = '{name}' AND password = '{password}'")
     if rows == []:
@@ -49,7 +49,7 @@ def login(request):
     return log_in(rows[0]["name"])
 
 
-def rooms(request):
+def rooms(request: Request) -> str:
     """The rooms with this text in their name, each with a form to book it."""
     text = request["query"].get("text", "")
     page = f"""<h1>Rooms</h1>
@@ -65,7 +65,7 @@ def rooms(request):
     return page
 
 
-def book(request):
+def book(request: Request) -> Answer:
     name = request["session"].get("user")
     if name is None:
         return error(401, "Log in first")
@@ -78,7 +78,7 @@ def book(request):
     return redirect("/bookings")
 
 
-def bookings(request):
+def bookings(request: Request) -> str | Answer:
     """The bookings of the guest who is logged in."""
     name = request["session"].get("user")
     if name is None:
@@ -90,7 +90,7 @@ def bookings(request):
     return page + "</ul>\n"
 
 
-def guests(request):
+def guests(request: Request) -> str | Answer:
     """Everybody who booked a room."""
     if request["session"].get("user") is None:
         return error(401, "Log in first")

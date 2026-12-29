@@ -48,6 +48,8 @@ text = data.decode("utf-8")      # bytes -> text
 
 A `b` in front of the quotes makes bytes directly: `b"Tr"`. When Python shows bytes, it writes a letter where it can, and `\x` with two hex digits where it can't. So `b'T\xc3'` is two bytes, not five.
 
+`bytes` is a type hint, too. `def open_it(data: bytes) -> str:` wants bytes and gives back a text. From here on, look at the hints before you call a function: `str` is a text, `bytes` is a row of bytes, and `int` can be one single byte. If you have one and need another, the table shows how to change it.
+
 **2. Hex: two digits for each byte.** In [hex](../../course0-computerFoundations/GLOSSARY.md#hexadecimal-hex), one digit goes up to 15: after 9 come a (10), b, c, d, e and f (15). The first digit counts 16 times, and the second one once: `54` is 5 × 16 + 4 = 84, the T. Every byte has exactly two digits, so nobody needs a comma in between.
 
 ```python

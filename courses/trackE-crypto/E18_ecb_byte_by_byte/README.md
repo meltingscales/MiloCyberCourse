@@ -64,11 +64,13 @@ There are 95 readable characters. So a secret with 20 letters needs at most 20 Ã
 **5. A function as a value.** One new thing in Python: the exercise gives your functions the printer itself, as a parameter.
 
 ```python
-def next_byte(make_badge, known):
+def next_byte(make_badge: Callable[[bytes], bytes], known: bytes) -> bytes:
     target = make_badge(b"AAA")
 ```
 
 A function without brackets is a value, like a number or a list. You can hand it over, and the other function calls it. So the grader can give your functions another printer, with another secret.
+
+The type hint for a function is `Callable`. In its brackets stands first what goes in, and then what comes out: `Callable[[bytes], bytes]` is a function that gets bytes and gives back bytes.
 
 ## Demo
 **Where:** this lesson's folder (`E18_ecb_byte_by_byte`). **Goal:** find the first letter of KIWI-77 without reading it. Run `py demo.py`. **You should see** something like this. The key is new every time, so your blocks look different:
@@ -93,7 +95,7 @@ The attack once more in small, with blocks of 4 letters that you can follow by e
 book = {}
 
 
-def encrypt(text):
+def encrypt(text: str) -> list[int]:
     numbers = []
     for start in range(0, len(text), 4):
         block = text[start:start + 4]

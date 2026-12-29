@@ -15,7 +15,7 @@ import html
 import os
 import secrets
 
-from web_lab import error, log_in
+from web_lab import Answer, Request, error, log_in
 
 # FILLMEIN: not in here
 ADMIN_CODE = "winter-2291"      # opens the page of the treasurer
@@ -24,12 +24,12 @@ PASSWORDS = {}                  # name -> salt$hash
 LOG = []                        # the lines of the log. A real app writes them to a file
 
 
-def write_log(line):
+def write_log(line: str) -> None:
     print("LOG:", line)
     LOG.append(line)
 
 
-def hash_password(password):
+def hash_password(password: str) -> str:
     """Give back one text with two parts:  salt$hash  . Both parts are in hex.
 
     The salt is new every time: secrets.token_bytes(16). The hash comes from hashlib.scrypt, with n=2**14, r=8, p=1, like in demo.py.
@@ -37,19 +37,19 @@ def hash_password(password):
     raise NotImplementedError("FILLMEIN")
 
 
-def check_password(password, stored):
+def check_password(password: str, stored: str) -> bool:
     """stored is a text from hash_password(). Give back True if this is the right password for it, otherwise False."""
     # FILLMEIN hint: stored.split("$") gives you the two parts, and bytes.fromhex(...) turns the salt back into bytes
     raise NotImplementedError("FILLMEIN")
 
 
-def on_error(request, details):
+def on_error(request: Request, details: str) -> Answer:
     """The app calls this after a crash. details has the whole error message, with the lines of the program."""
     # FILLMEIN: tell the visitor less, and the log everything
     return error(500, f"Error in {request['path']}. Settings: ADMIN_CODE={ADMIN_CODE}\n{details}")
 
 
-def home(request):
+def home(request: Request) -> str:
     name = request["session"].get("user")
     page = "<h1>Boat club</h1>\n"
     if name is not None:
@@ -61,19 +61,19 @@ def home(request):
 """
 
 
-def news(request):
+def news(request: Request) -> str:
     number = int(request["query"].get("number", "1"))
     return f"<h1>News</h1>\n<p>{NEWS[str(number)]}</p>\n"
 
 
-def treasurer(request):
+def treasurer(request: Request) -> str | Answer:
     # FILLMEIN: what if ADMIN_CODE is None?
     if request["form"].get("code") != ADMIN_CODE:
         return error(403, "Wrong code")
     return "<h1>Treasurer</h1>\n<p>In the cash box: 312 euros</p>\n"
 
 
-def register(request):
+def register(request: Request) -> Answer:
     name, password = request["form"].get("name", ""), request["form"].get("password", "")
     if name == "" or name in PASSWORDS or len(password) < 8:
         return error(400, "Take another name, and a password with 8 characters or more")
@@ -83,7 +83,7 @@ def register(request):
     return log_in(name)
 
 
-def login(request):
+def login(request: Request) -> Answer:
     name, password = request["form"].get("name", ""), request["form"].get("password", "")
     # FILLMEIN: check_password(), and a line for the log without the password
     if name not in PASSWORDS or PASSWORDS[name] != password:

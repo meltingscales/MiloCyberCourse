@@ -50,6 +50,8 @@ In our apps, the table is a dictionary called `ROUTES`. Everything that you know
 
 The values are always texts, even when they look like numbers. Use `.get()` with a second value, so that a missing name doesn't stop your program.
 
+The type hint of a page function is `request: Request`. What's in a `Request` stands near the top of [`web_lab.py`](../web_lab.py). For example `query: dict[str, str]`: a dictionary where the names are texts, and the values too. That's no promise that the name you want is in there.
+
 **3. The answer has a status and a page.** If your function gives back a text, that's the page, with the status 200. If something is wrong, it gives back `error(...)`:
 
 | Your function returns | When |
@@ -57,6 +59,8 @@ The values are always texts, even when they look like numbers. Use `.get()` with
 | `"<h1>Hello</h1>"` | it worked: 200 |
 | `error(400, "days must be a number")` | the request makes no sense |
 | `error(404, "No such notice")` | there's nothing with this name |
+
+So after the arrow `->`, you'll often see `str | Answer`: a page, or a complete answer like the one that `error(...)` makes. `Answer` is described next to `Request`.
 
 If your function crashes, the visitor gets a 500: the server's own problem.
 
@@ -89,7 +93,7 @@ You can skip these. The programs don't need a server: paste one into a new file,
 **1. A function without a browser.** A page function gets a dictionary and gives back a text. So you can call it yourself, with a request that you made up:
 
 ```python
-def bus(request):
+def bus(request: dict) -> str:
     """The page /bus?line=12"""
     line = request["query"].get("line", "")
     return f"<h1>Bus {line}</h1>"
@@ -136,7 +140,7 @@ The first 404 comes from the table, and the second one from your own code. The 5
 **4. Now you.** This app doesn't even start. Python says `TypeError: bus() missing 1 required positional argument: 'request'`, and it points to the last line. What's wrong?
 
 ```python
-def bus(request):
+def bus(request: dict) -> str:
     return "<h1>Buses</h1>"
 
 
