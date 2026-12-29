@@ -78,6 +78,49 @@ py by_hand.py xor 01111101 00110101
 py by_hand.py practice xor
 ```
 
+## More examples
+
+A few more rows of bits, for whoever wants them. If XOR is clear already, go on to your turn.
+
+**1. From a number to bits, and to a letter.** Take 83:
+
+| 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
+|---|---|---|---|---|---|---|---|
+| no | 64, 19 left | no | 16, 3 left | no | no | 2, 1 left | 1, 0 left |
+| 0 | 1 | 0 | 1 | 0 | 0 | 1 | 1 |
+
+So 83 is 01010011. And because A is 65, 83 is 18 letters later: **S**.
+
+**2. XOR isn't adding.** A typical mistake is to carry a 1 to the next column, as you do with normal numbers:
+
+```
+ adding: 0111 + 0101 = 1100     (7 + 5 = 12)
+ XOR:    0111 XOR 0101 = 0010
+```
+
+In XOR, every column is on its own. 1 and 1 are the same, so that column gives 0, and nothing is carried.
+
+**3. XOR without any secret: saving a disk.** A small office has two disks, and a third one that holds the first XOR the second. Here's one byte of each:
+
+| disk 1 | 10110010 |
+|---|---|
+| disk 2 | 01100111 |
+| disk 3 = disk 1 XOR disk 2 | 11010101 |
+
+Disk 1 breaks. Now calculate disk 2 XOR disk 3: 01100111 XOR 11010101 = 10110010. That's disk 1 again! Any two of the three give the third. Real storage systems work like this.
+
+```powershell
+py by_hand.py xor 01100111 11010101
+```
+
+**4. Now you.** The letter S (01010011) is encrypted with the key 10011010. The reader makes one small mistake: the last bit of their key is wrong, so they use 10011011. Which letter do they read? Is the whole letter garbage?
+
+<details><summary>Answer</summary>
+
+Encrypted, it's 11001001. With the wrong key, that becomes 01010010, which is 82: the letter <strong>R</strong>. One wrong bit in the key makes exactly one wrong bit in the result. The other seven are fine. (Keep this in mind: other ciphers behave very differently.)
+
+</details>
+
 ## Your turn
 
 Open [`answers.txt`](answers.txt) and answer every question. Use paper first, and the workbench to find a mistake. Save, then check from the main course folder: `py check.py E3`.

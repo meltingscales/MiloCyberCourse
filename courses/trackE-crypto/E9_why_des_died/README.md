@@ -68,6 +68,28 @@ py by_hand.py sdes-break 10011100 11111101
 
 More than one key fits! There are 1,024 keys, and only 256 different blocks, so about four keys fit by accident. A second pair tells you which one is real. (E8's key was 1010001000. Is it in the list?)
 
+## More examples
+
+Not needed for the questions, but a good feeling for big numbers helps you at work.
+
+**1. How many bits is a PIN?** A PIN with 4 digits has 10,000 possibilities. 13 bits give 8,192, and 14 bits give 16,384. So a PIN is worth a bit more than 13 bits. It's safe in a bank machine only because the machine takes your card after three wrong tries. A stolen file doesn't count tries.
+
+**2. "20 hours" is the worst case.** The table in part 2 of the idea says how long it takes to try *all* DES keys. But the right key can come early or late. On average, you find it after half of them, so after about 10 hours. For safety, always think about the average, or even about luck.
+
+**3. A long key made from a short password.** A program boasts: "AES with 128 bits!" The key is calculated from the password, and somebody chose 6 small letters. An attacker doesn't try keys. They try passwords:
+
+> 26 × 26 × 26 × 26 × 26 × 26 = 308,915,776
+
+With a million tries per second, that takes about 5 minutes. The lock is excellent, and the key lies under the doormat. That's 3g again: a long passphrase, and a slow hash.
+
+**4. Now you.** An old office program protects its files with a key of 40 bits. That's 1,099,511,627,776 keys. Take the computer from part 2 again: a million million tries per second. How long does it need for all of them? The next version has 48 bits. Is that enough?
+
+<details><summary>Answer</summary>
+
+40 bits: a bit more than <strong>one second</strong> (1.1). 48 bits are 8 bits more, so the work doubles 8 times: 2, 4, 8, 16, 32, 64, 128, 256. That's 256 × 1.1 seconds, a bit less than 5 minutes. Much more work, and still nothing. Such files are a real find in old archives: protect them again with a new program.
+
+</details>
+
 ## Your turn
 
 Open [`answers.txt`](answers.txt) and answer every question. Use paper first, and the workbench to find a mistake. Save, then check from the main course folder: `py check.py E9`.

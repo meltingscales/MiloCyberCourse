@@ -85,6 +85,42 @@ py by_hand.py factor 100000980001501
 
 Look at the number of tries each time.
 
+## More examples
+
+One key for all four: e = 5, n = 57. You see it on somebody's website, and you don't know anything else. (Not needed for the exercise.)
+
+**1. Attack and check.** You intercept the number 22.
+
+* Factor: 2 doesn't divide 57, but 3 does. 57 = 3 × 19.
+* phi = 2 × 18 = 36.
+* d: 37, 73, 109, 145. And 145 = 5 × 29, so d = 29.
+* Decrypt: 22^29 mod 57 = **10**.
+
+29 steps by hand are a lot. But you can check the result with the short way forward: 10^5 mod 57 is 10, 43, 31, 25, **22**. It fits.
+
+```powershell
+py by_hand.py power 22 29 57
+py by_hand.py power 10 5 57
+```
+
+**2. A message that's too big.** Somebody encrypts the number 60: 60^5 mod 57 = 15. The owner decrypts it: 15^29 mod 57 = **3**. The message is lost, because on a clock with 57 hours, 60 and 3 are the same place. Nobody gets an error message. The repair: cut the message into pieces that are smaller than n.
+
+**3. No need to break the key.** An alarm system sends the number of the floor, from 1 to 9, encrypted with this public key. The attacker makes a table, with the public key only:
+
+| Floor | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|
+| Encrypted | 1 | 32 | 15 | 55 | 47 | 24 | 49 | 50 | 54 |
+
+Then the system sends 47, and the attacker reads: floor 5. That would also work with a key of 617 digits. Few possible messages and no random padding: that's the whole problem.
+
+**4. Now you.** On the same line, you see the encrypted number 1. Without calculating anything: what was the message? Does it depend on the key?
+
+<details><summary>Answer</summary>
+
+It was 1. 1 × 1 × 1 × 1 × 1 is always 1, on every clock and with every e. The same goes for 0. That's another reason why real RSA mixes in random padding: a message must never stay as it was.
+
+</details>
+
 ## Your turn
 
 Open [`answers.txt`](answers.txt) and answer every question. Use paper first, and the workbench to find a mistake. Save, then check from the main course folder: `py check.py E6`.

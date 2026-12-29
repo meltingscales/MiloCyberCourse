@@ -70,6 +70,60 @@ Key 65 wins, but not by much: the nonsense behind it has 8 points. With a longer
 
 The demo keeps all results in a list and sorts it. In the exercise you only need to remember the best one.
 
+## More examples
+
+Skip them if the points are clear. They show where the score is strong, and where it's weak.
+
+**1. Points with a pencil.** The text is `Send 3 pens`:
+
+| S | e | n | d | space | 3 | space | p | e | n | s | sum |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 1 | 1 | 1 | 1 | 0 | 1 | 0 | 1 | 1 | 1 | **8** |
+
+The big S gets nothing: the list has only small letters. That's fine, because a normal text has few big ones.
+
+**2. The key that's almost right.** A small letter and its big one differ by exactly 32. So a key that's wrong by 32 gives a text that you can still read:
+
+```python
+almost = []
+for byte in b"meet me at six":
+    almost.append(byte ^ 32)
+print(bytes(almost))
+```
+
+```text
+b'MEET\x00ME\x00AT\x00SIX'
+```
+
+For you, that looks nearly solved. For the score, it's a clear no. The big letters give no points, and each space became the byte 0, which costs 10. The space is the best friend of this attack.
+
+**3. If you know a word, look for it.** Malware often hides the address of its server with one byte. An analyst doesn't need points here, because an address starts with `http`:
+
+```python
+hidden = bytes.fromhex("322e2e2a6075753c33363f29743f223b372a363f752f2a3e3b2e3f")
+
+for key in range(256):
+    text = []
+    for byte in hidden:
+        text.append(byte ^ key)
+    if b"http" in bytes(text):
+        print("key", key, "->", bytes(text))
+```
+
+```text
+key 90 -> b'http://files.example/update'
+```
+
+Exactly one key gives a text with `http` in it. A known word is a better judge than a score. The score is for the case that you know nothing.
+
+**4. Now you.** The hidden message is a list of numbers: `4711 0815 2291`. How many points does the *right* key get? Do you trust the attack from this lesson to find it?
+
+<details><summary>Answer</summary>
+
+Two points, one for each space. The digits are allowed, but they give nothing. A wrong key can turn many digits into common letters, and wins easily. We tried it: the winner is <code>ijll}melh}oodl</code>, with 10 points. The score was made for English <em>sentences</em>. For a list of numbers, you'd write another one that gives points for digits.
+
+</details>
+
 ## Your turn
 Fill in the three functions in [`exercise.py`](exercise.py), one after the other. `xor_one` is already there.
 

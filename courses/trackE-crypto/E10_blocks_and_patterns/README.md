@@ -70,6 +70,38 @@ py by_hand.py picture
 
 It prints the padlock three times: the original, each block by itself, and chained. Above each one is the number of different blocks.
 
+## More examples
+
+Skip them if the padlock told you everything. All numbers here come from simplified DES, with E8's key 1010001000.
+
+**1. Answers in a survey.** A form asks "Would you like to change your job?" and stores Y or N as one encrypted block for each person. Y is 01011001, and N is 01001110:
+
+| Ada | Ben | Cleo | Dan |
+|---|---|---|---|
+| 00101000 | 00101000 | 01000000 | 00101000 |
+
+The boss doesn't have the key. But Ada told him that she said yes. So now he knows what Ben and Dan said, and Cleo's answer too. ECB gave equal answers equal blocks.
+
+**2. The same answers in a chain.** The start value is 10010110. Each block is first mixed with the encrypted one before it:
+
+| | Ada: Y | Ben: Y | Cleo: N | Dan: Y |
+|---|---|---|---|---|
+| mixed with | 10010110 | 00110111 | 11101100 | 10110101 |
+| after XOR | 11001111 | 01101110 | 10100010 | 11101100 |
+| encrypted | 00110111 | 11101100 | 10110101 | 00101001 |
+
+Three times Y, and three different blocks. Ada's answer now tells nothing about the others.
+
+**3. The start value that never changes.** A lazy program uses 10010110 every day. On Tuesday the answers are Y, Y, Y. The first two blocks are 00110111 and 11101100 again, exactly as on Monday. So everybody sees: these two messages begin the same way, and the first difference is in block 3. The repair costs nothing: a new random start value each time, sent along in front.
+
+**4. Now you.** Our small blocks have 8 bits, so there are only 256 different ones. You send 20 blocks in a chain. How many *pairs* of blocks is that? Is a collision still unlikely?
+
+<details><summary>Answer</summary>
+
+The first block has 19 partners, and so has every other one. Each pair is counted twice, so it's 20 × 19 ÷ 2 = <strong>190</strong> pairs. With 256 possible values, a collision is quite likely: about 53%. With 8 bits you're in trouble after 20 blocks, with 64 bits after some gigabytes, and with AES's 128 bits not in your lifetime.
+
+</details>
+
 ## Your turn
 
 Open [`answers.txt`](answers.txt) and answer every question. Use paper first, and the workbench to find a mistake. Save, then check from the main course folder: `py check.py E10`.

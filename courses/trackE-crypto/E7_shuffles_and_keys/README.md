@@ -79,6 +79,37 @@ py by_hand.py practice sdes
 
 For now, only look at the first three lines of the first command: the key, K1 and K2. The rest is E8.
 
+## More examples
+
+Optional. Take squared paper: these are about the places where a pencil usually slips.
+
+**1. There and back.** The table 4 1 5 2 3 on the word LEMON: the 4th letter is O, the 1st is L, the 5th is N, then E and M. So **OLNEM**.
+
+Which table brings it back? Ask for each old place where it went. The L (place 1) is now at place 2, the E (2) at 4, the M (3) at 5, the O (4) at 1, and the N (5) at 3. So the table is 2 4 5 1 3, and OLNEM becomes LEMON. A shuffle can always be undone. That's exactly what IP and IP-1 do in E8.
+
+**2. Two halves, not one row.** After P10, you have 11010 00111. Turn 1 to the left:
+
+| | Result |
+|---|---|
+| right: each half by itself | 10101 01110 |
+| wrong: all ten as one row | 10100 01111 |
+
+In the wrong row, the first bit wandered over into the other half. Draw a thick line in the middle, and no bit may cross it.
+
+**3. A weak key.** Take the key 1111111111. Shuffle it, turn it, shuffle it: it stays the same. K1 = 11111111, and K2 = 11111111. All the work of making round keys was for nothing, because both rounds do the same. Real DES has a few of these *weak keys* too, and programs that make DES keys should leave them out.
+
+**4. Now you.** The key is 0000000001: a single 1, at place 10. Follow it through the steps. Where is it in K1, and where in K2?
+
+<details><summary>Answer</summary>
+
+P10 brings place 10 to place 6: 00000 10000. Turned by 1, it goes from the start of its half to the end: 00000 00001, so place 10. P8 has the 10 in its 7th place: K1 = <strong>00000010</strong>. Turned by 2 more: 00000 00100, so place 8. P8 has the 8 in its 5th place: K2 = <strong>00001000</strong>. It's one bit of the key, and it sits somewhere else in each round. To compare, look at the first three lines of:
+
+```powershell
+py by_hand.py sdes encrypt 00000000 0000000001
+```
+
+</details>
+
 ## Your turn
 
 Open [`answers.txt`](answers.txt) and answer every question. Use paper first, and the workbench to find a mistake. Save, then check from the main course folder: `py check.py E7`.

@@ -72,6 +72,80 @@ Open <http://localhost:8080>, and click on the first link ("without a check"). T
 
 Do the same with the second link. **You should see** `No such poster`.
 
+## More examples
+
+Optional. These programs use the posters of the demo. Save one in the folder `D8_files`, and start it there.
+
+**1. Three names, one file.**
+
+```python
+from pathlib import Path
+
+POSTERS = Path("demo_site/posters").resolve()
+
+for name in ("concert.txt", "./concert.txt", "old/../concert.txt"):
+    path = (POSTERS / name).resolve()
+    print(name, "->", path.relative_to(POSTERS))
+```
+
+```text
+concert.txt -> concert.txt
+./concert.txt -> concert.txt
+old/../concert.txt -> concert.txt
+```
+
+`relative_to()` shows the way from the folder to the file. There isn't even a folder `old`, and it still works. So the *text* of a name tells you little. Only the place where it ends up counts.
+
+**2. The right question, too early.** Here somebody forgot `resolve()`:
+
+```python
+from pathlib import Path
+
+POSTERS = Path("demo_site/posters").resolve()
+
+path = POSTERS / "../office/alarm.txt"
+print(path.is_relative_to(POSTERS))
+print(path.resolve().is_relative_to(POSTERS))
+```
+
+```text
+True
+False
+```
+
+The first line says "yes, it's inside", and that's wrong. `is_relative_to()` only compares the parts of the path, and this path does begin with the folder of the posters. The `..` comes later. First walk the way, then ask.
+
+**3. Three job applications.** A company takes PDF files, up to 5 MB. A real PDF begins with the bytes `%PDF`. Judge each upload:
+
+| Name | Size | First bytes | Verdict |
+|---|---|---|---|
+| `cv-ada.PDF` | 0.3 MB | `%PDF-1.7` | fine. Compare the ending in small letters |
+| `letter.pdf` | 0.1 MB | `<html><b` | refuse: it's a web page with another name |
+| `cv.pdf` | 700 MB | `%PDF-1.4` | refuse: too big, and nobody has to look any further |
+
+And the first one is saved as something like `9c41f0.pdf`. If the next applicant also sends `cv-ada.PDF`, nothing is lost.
+
+**4. Now you.** What does this print? Guess all three lines before you run it.
+
+```python
+from pathlib import Path
+
+for name in ("backup.tar.gz", "README", "report.pdf "):
+    print(repr(Path(name).suffix))
+```
+
+<details><summary>Answer</summary>
+
+```text
+'.gz'
+''
+'.pdf '
+```
+
+Only the last ending counts, a name without a dot has none, and in the third one there's a space at the end. That's not <code>.pdf</code>, so an allowlist refuses it. A list of forbidden endings would have let <code>.exe</code> with a space through, and Windows drops such a space when it saves a file. That's one more reason to name what's allowed.
+
+</details>
+
 ## Your turn
 
 [`vulnerable.py`](vulnerable.py) is the handbook of a company, and people can send pictures. The app works in a copy of the folder [`site`](site/handbook/welcome.txt), so you can't break anything.

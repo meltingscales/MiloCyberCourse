@@ -76,6 +76,48 @@ py by_hand.py sdes decrypt 11111101 1010001000
 
 The last line of the second command should be 10011100, where you started. All the tables are in [`tables.txt`](tables.txt), so you can print them or keep them next to you.
 
+## More examples
+
+Optional. Each of these is one small piece of the machine, with other numbers. Pick the piece that you're unsure about.
+
+**1. The outside pair, and the inside pair.** Look up 1101 in S0, and 0101 in S1:
+
+| | Row: bits 1 and 4 | Column: bits 2 and 3 | The box says |
+|---|---|---|---|
+| S0 with **1**10**1** | 11 | 10 | 11 |
+| S1 with **0**10**1** | 01 | 10 | 01 |
+
+The typical mistake is to take the first two bits as the row. With 1101 in S0, that's row 11 and column 01, and the box says 01: wrong, and everything after it is wrong too.
+
+**2. XOR takes off what it put on.** This is why decrypting works. The left half is 0011, and the round made the 4 bits 0110:
+
+> encrypt: 0011 XOR 0110 = 0101
+>
+> decrypt: 0101 XOR 0110 = 0011
+
+For this, the reader needs the same 4 bits again. They come from the right half and the round key, and the reader has both. Nobody has to go backwards through a box.
+
+**3. One bit changes a lot.** We take the block from part 4 with the same key, and change only its last bit:
+
+| Block | Encrypted |
+|---|---|
+| 10011100 | 11111101 |
+| 1001110**1** | 00111111 |
+
+One bit is new at the top, and three of the eight are new in the result. With XOR alone (E3), it would be exactly one. The boxes and the rounds spread every change. With the 16 rounds of real DES, about half of all bits change, wherever you begin.
+
+```powershell
+py by_hand.py sdes encrypt 10011101 1010001000
+```
+
+**4. Now you: one round.** The left half is 0011, the right half is 0011 too, and the round key is 10100101. Do EP, XOR, the boxes, P4, and the last XOR.
+
+<details><summary>Answer</summary>
+
+EP: 10010110. XOR with the round key: 00110011. S0 with 0011 is row 01, column 01: 10. S1 with 0011 is row 01, column 01: 00. P4 of 1000 is 0001. And 0011 XOR 0001 = <strong>0010</strong>, the new left half. The right half stays 0011.
+
+</details>
+
 ## Your turn
 
 Now your own block, with the round keys you made in E7. Write every step in [`worksheet.txt`](worksheet.txt). You can stop halfway and come back: the grader checks each step by itself.

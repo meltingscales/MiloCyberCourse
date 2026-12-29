@@ -82,6 +82,72 @@ the first column: b'tels o ps, ew.yrtahaolto swbhigbyf tivhtstep'
 
 The first column isn't a sentence, because it's every fifth letter. But it has the right *mix* of letters, and that's all your score looks at.
 
+## More examples
+
+A bit more about distances and columns, before you program them. Leave it out if you feel ready.
+
+**1. A slice with a jump.**
+
+```python
+data = b"PIN CODE"
+
+print(data[0::2])
+print(data[1::2])
+```
+
+```text
+b'PNCD'
+b'I OE'
+```
+
+The first one takes the places 0, 2, 4, 6, and the second one 1, 3, 5, 7. Together they have every byte exactly once. With a key of 2 letters, these are your two columns.
+
+**2. What if the length is wrong?** The key is `fox`. These are the key letters that end up in the *first* column, for three guesses:
+
+```python
+key = "fox"
+for length in (3, 4, 6):
+    letters = ""
+    for place in range(0, 24, length):
+        letters = letters + key[place % 3]
+    print(length, letters)
+```
+
+```text
+3 ffffffff
+4 foxfox
+6 ffff
+```
+
+With 3, the whole column has one key letter, so E14 can solve it. With 4, the key letters are mixed, and no single key fits: the scores stay low. With 6 it works again, only with shorter columns than necessary, and you'd find the key `foxfox`.
+
+**3. How long does the message have to be?** You found a note with 60 letters. Is that enough? Each column has 60 ÷ (length of the key) letters. In E14, the right key won 96 of 100 times with 20 letters, and 51 of 100 times with 5 letters:
+
+```python
+print("key of 3: ", 60 // 3, "letters, chance", round(0.96 ** 3, 2))
+print("key of 12:", 60 // 12, "letters, chance", round(0.51 ** 12, 4))
+```
+
+```text
+key of 3:  20 letters, chance 0.88
+key of 12: 5 letters, chance 0.0003
+```
+
+*All* columns have to be right, so the chances are multiplied. (That's only a rough estimate.) With a short key, you'll most likely read the note. With a long one, most of the key letters are right and some are wrong, and you repair those by eye.
+
+**4. Now you, with a pencil.** Move `MISSISSIPPI` over itself by 3 places, and count the equal letters. Then do the same with 2 places. Which one has the bigger share?
+
+```
+MISSISSIPPI
+   MISSISSIPPI
+```
+
+<details><summary>Answer</summary>
+
+By 3: 8 pairs, and 5 of them are equal, so about 63 percent. By 2: 9 pairs, and only 1 is equal, about 11 percent. "ISS" comes back after 3 places, and the count shows it. Your program finds the length of a key in the same way.
+
+</details>
+
 ## Your turn
 Fill in the three functions in [`exercise.py`](exercise.py):
 

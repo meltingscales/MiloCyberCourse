@@ -82,6 +82,73 @@ Now change `soup` to `cake` in the address, and press Enter. **You should see** 
 
 (`web_lab.py` is the workbench of this track. It starts your app, and only your own computer can reach it. It's like `practice_server.py` from 2f, but the pages come from your functions.)
 
+## More examples
+
+You can skip these. The programs don't need a server: paste one into a new file, and run it with `py`.
+
+**1. A function without a browser.** A page function gets a dictionary and gives back a text. So you can call it yourself, with a request that you made up:
+
+```python
+def bus(request):
+    """The page /bus?line=12"""
+    line = request["query"].get("line", "")
+    return f"<h1>Bus {line}</h1>"
+
+
+print(bus({"query": {"line": "12", "stop": "harbor"}}))     # /bus?line=12&stop=harbor
+print(bus({"query": {}}))                                   # /bus
+```
+
+```text
+<h1>Bus 12</h1>
+<h1>Bus </h1>
+```
+
+In the address, `&` separates two values. The function takes what it needs, and doesn't mind the rest. Without a line, there's a page with nothing behind `Bus`. That's a hint that a check is missing.
+
+**2. A 9 that's bigger than 18.** The values are always texts, and texts are compared letter by letter:
+
+```python
+query = {"age": "9"}
+
+print(query["age"] >= "18")
+print(int(query["age"]) >= 18)
+```
+
+```text
+True
+False
+```
+
+`"9"` comes after `"1"`, so the first line lets a child in. Make a number of it before you compare.
+
+**3. Read the log.** The bus company's app has the routes `GET /` and `GET /bus`, and it knows the lines 12 and 14. These lines are made up:
+
+| Request | Status | What happened |
+|---|---|---|
+| `GET /bus?line=12` | 200 | fine |
+| `GET /bsu?line=12` | 404 | a typo in the *path*: no route, so no function was called |
+| `GET /bus?line=99` | 404 | the route is there, and the *function* said "no such line" |
+| `GET /bus` | 500 | the function crashed: it used `request["query"]["line"]`, without `.get()` |
+
+The first 404 comes from the table, and the second one from your own code. The 500 is a job for the programmer, not for the visitor.
+
+**4. Now you.** This app doesn't even start. Python says `TypeError: bus() missing 1 required positional argument: 'request'`, and it points to the last line. What's wrong?
+
+```python
+def bus(request):
+    return "<h1>Buses</h1>"
+
+
+ROUTES = {"GET /bus": bus()}
+```
+
+<details><summary>Answer</summary>
+
+The brackets. <code>bus()</code> calls the function right now, while there's no visitor and no request. The table needs the function itself: <code>{"GET /bus": bus}</code>. The app calls it later, once for each request.
+
+</details>
+
 ## Your turn
 
 An office wants a page for its meeting rooms. In [`app.py`](app.py), the descriptions of the pages are at the top of each function.

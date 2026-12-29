@@ -95,6 +95,77 @@ So scrypt makes guessing about 141,374 times slower
 
 What takes an attacker one day with SHA-256 would take centuries with scrypt, on the same computer.
 
+## More examples
+
+Four short stories about things that say too much. None of them is needed for the exercise.
+
+**1. An error page, read by a stranger.** This one is made up. It comes from the website of a library:
+
+```
+File "C:\Users\petra\Desktop\library-new\loans.py", line 48, in search
+    rows = db.execute("SELECT titel, reader FROM loans_2026 WHERE ...
+sqlite3.OperationalError: no such column: titel
+```
+
+There's no password in it, and it still helps an attacker:
+
+| They read | They learn |
+|---|---|
+| `C:\Users\petra\Desktop` | the server is somebody's own Windows computer, and there's an account `petra` |
+| `loans_2026`, `reader` | the names of a table and a column, for an SQL injection |
+| `sqlite3` | which database it is, so which tricks work |
+
+In the log, the same three lines help Petra to find her typo in a minute.
+
+**2. "False" is true.** An environment variable is always a text. Somebody wants to switch the details off:
+
+```python
+import os
+
+os.environ["SHOW_DETAILS"] = "False"        # as if you had set it in the terminal
+
+if os.environ.get("SHOW_DETAILS"):
+    print("details for everybody!")
+
+if os.environ.get("SHOW_DETAILS") == "yes":
+    print("this line isn't printed")
+```
+
+```text
+details for everybody!
+```
+
+Every text that isn't empty counts as true, also the text `False`. Compare with one exact word. Then a typo, or nothing at all, means *off*, and that's the safe side.
+
+**3. What the salt costs an attacker.** Somebody stole the list of a club with 1,000 members, and tries the 10,000 most common passwords. One scrypt takes 0.03 seconds:
+
+```python
+one_list = 10_000 * 0.03
+print("without salt:", round(one_list / 60), "minutes")
+print("with a salt: ", round(one_list * 1_000 / 60 / 60), "hours")
+```
+
+```text
+without salt: 5 minutes
+with a salt:  83 hours
+```
+
+Without a salt, each guess is calculated once and compared with all 1,000 hashes. With a salt, it has to be calculated again for each member. The salt isn't secret, and it still makes the work 1,000 times bigger.
+
+**4. Now you.** Three lines from a log. One of them is a secret in disguise. Which one?
+
+```
+a)  login ok: 'ben' from 192.0.2.8
+b)  reset mail sent to 'ben': https://club.example/reset?key=91be07d4
+c)  error 7c11a0f2 in /events: ZeroDivisionError
+```
+
+<details><summary>Answer</summary>
+
+<strong>b</strong>. Whoever opens this address may choose a new password for Ben, so the key in it is worth as much as his password. And many people can read a log: administrators, a backup, a company that stores logs. Write "reset mail sent to 'ben'", and leave out the address. Session ids and tokens don't belong there either.
+
+</details>
+
 ## Your turn
 
 [`vulnerable.py`](vulnerable.py) is the members' page of a boat club.

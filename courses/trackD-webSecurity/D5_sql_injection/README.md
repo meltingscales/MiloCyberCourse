@@ -92,6 +92,76 @@ SELECT name, phone FROM people WHERE secret = 0 AND team = 'x' OR secret = 1 --'
 
 Paste the same text into the second field ("with ?"). **You should see** no result: there's no team with that strange name. The command has only a `?` in it.
 
+## More examples
+
+Optional. The programs use `sqlite3`, the database that comes with Python. `web_lab.py` uses it as well, behind `query()`. Each one starts with a new, tiny database in memory.
+
+**1. No attacker, and still a crash.** A bar is called `Bar d'Or`:
+
+```python
+import sqlite3
+
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE places (name TEXT, seats INTEGER)")
+db.execute("INSERT INTO places VALUES (?, ?)", ["Bar d'Or", 24])
+
+name = "Bar d'Or"
+glued = f"SELECT seats FROM places WHERE name = '{name}'"
+print(glued)
+try:
+    print(db.execute(glued).fetchall())
+except sqlite3.OperationalError as error:
+    print("error:", error)
+
+print(db.execute("SELECT seats FROM places WHERE name = ?", [name]).fetchall())
+```
+
+```text
+SELECT seats FROM places WHERE name = 'Bar d'Or'
+error: unrecognized token: "'"
+[(24,)]
+```
+
+(`fetchall()` gives all rows, as a list.) The glued text ends after `Bar d`. What's left, `Or'`, makes no sense: its quote begins a new text that never ends. With the `?`, the quote is an ordinary letter. An error like this one in a log is worth a look, even if nobody meant any harm.
+
+**2. Quotes around the `?`.** An old command had quotes, and somebody put the `?` between them:
+
+```python
+import sqlite3
+
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE places (name TEXT, seats INTEGER)")
+db.execute("INSERT INTO places VALUES ('Lido', 60), ('Roma', 8), ('Mira', 24)")
+
+try:
+    print(db.execute("SELECT seats FROM places WHERE name = '?'", ["Roma"]).fetchall())
+except sqlite3.ProgrammingError as error:
+    print("error:", error)
+
+print(db.execute("SELECT seats FROM places WHERE name = ?", ["Roma"]).fetchall())
+```
+
+```text
+error: Incorrect number of bindings supplied. The current statement uses 0, and there are 1 supplied.
+[(8,)]
+```
+
+Between quotes, a `?` is only a question mark: the command looks for a place with the name `?`. So it has room for 0 values, and you gave it 1. That's what the error says. Take the quotes away. With `?`, you never have to think about quotes again, and that's the point of it.
+
+**3. Now you.** Three lines from three apps. Which one can be attacked?
+
+```
+a)  query(DB, "SELECT * FROM bills WHERE year = 2026")
+b)  query(DB, f"SELECT * FROM bills WHERE team = '{team}' AND year = ?", [year])
+c)  query(DB, "SELECT * FROM bills WHERE team = ? AND year = ?", [team, year])
+```
+
+<details><summary>Answer</summary>
+
+<strong>b</strong>. It has a <code>?</code>, so it looks modern. But that protects only the year. The team is still glued in, and one place is enough. In a), nothing comes from a visitor at all. When you read code, don't look for a question mark. Look for an <code>f"</code> or a <code>+</code> in the command, and ask where that value comes from.
+
+</details>
+
 ## Your turn
 
 [`vulnerable.py`](vulnerable.py) is a help desk. The terminal shows every SQL command that it makes.

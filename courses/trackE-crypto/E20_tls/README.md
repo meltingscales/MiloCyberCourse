@@ -104,6 +104,45 @@ The first visit has no TLS, and the password is there for everybody to read. In 
 
 **About the certificates.** They're in the folder `certs`, together with their *private* key, for everybody on the internet to see. That's fine for five websites that only exist inside this program, and it's exactly what you must never do with a real one ([6j](../../course6-git/6j_secrets/README.md)). They're valid until 2126, so that the lesson keeps working. Real ones last less than a year. Don't add `practice-ca.pem` to the certificates that your computer trusts.
 
+## More examples
+
+Four cases from a help desk. They're optional, and there's nothing to run.
+
+**1. Which names does a certificate cover?** Companies often buy one for `*.shop.example`. The star stands for exactly one piece of the name:
+
+| You visit | Does it fit? |
+|---|---|
+| `www.shop.example` | yes |
+| `mail.shop.example` | yes |
+| `shop.example` | no: there's nothing in place of the star |
+| `news.mail.shop.example` | no: that's two pieces |
+
+"It works with www, and without www I get a warning" is a typical call. The website needs a certificate with both names in it.
+
+**2. Suddenly, all websites are broken.** A colleague says: "Every page tells me that the certificate isn't valid. Mail, news, even the search engine." Can they all be broken on the same morning? No. Look for what they have in common: this one computer. Check its **clock**. If the computer thinks it's 2019, no certificate is valid yet. If the date is right, the next suspect is a program in the middle, such as a virus scanner that shows its own certificates.
+
+**3. One line of the listener.** This one is made up. Somebody in the Wi-Fi of a café writes down:
+
+```
+10:02:11  192.0.2.15 -> 203.0.113.7:443   name=clinic.example   sent 2 KB, received 640 KB
+```
+
+| They know | They don't know |
+|---|---|
+| this computer visited `clinic.example`, at 10:02 | who sits in front of it |
+| it got much more than it sent, so probably pages or a file | which page or file |
+| port 443, so it's TLS | what was typed into a form |
+
+Is that harmless? Not always. For some websites, the name alone tells a lot.
+
+**4. Now you.** A mail says: "Your parcel is waiting", with a link to `https://parcel-service-pay.example`. The browser shows no warning: the certificate is valid today, the name fits, and a known authority signed it. The website wants the number of a credit card. All three checks say yes. Is it safe?
+
+<details><summary>Answer</summary>
+
+No. TLS says: you're really talking to <code>parcel-service-pay.example</code>, and nobody listens. It doesn't say who that is, or if they're honest. Anybody can register a name and get a certificate for it, also a thief. So check the name itself: is it the parcel service that you know? Open its website by typing the address yourself (3h).
+
+</details>
+
 ## Your turn
 [`practice_tls.py`](practice_tls.py) starts five websites. One is fine, and four have a problem. Fill in the two functions in [`exercise.py`](exercise.py):
 

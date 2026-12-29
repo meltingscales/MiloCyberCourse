@@ -92,6 +92,73 @@ Now open the same address in a private window. **You should see** visit number 1
 
 You can also look at the cookie in the browser: press `F12`, then **Application** (in Firefox: **Storage**), then **Cookies**.
 
+## More examples
+
+Three short looks at cookies, and a small case. Optional, like all sections with this name.
+
+**1. What arrives at the server.** The browser sends all cookies of a website in one line. This program takes it apart, as `web_lab.py` does for you:
+
+```python
+header = "theme=dark; basket=b41f; lang=en"
+
+cookies = {}
+for pair in header.split("; "):
+    name, value = pair.split("=")
+    cookies[name] = value
+
+print(cookies)
+print(cookies.get("basket", "no basket yet"))
+```
+
+```text
+{'theme': 'dark', 'basket': 'b41f', 'lang': 'en'}
+b41f
+```
+
+It's a text from the visitor, like a form. There's nothing in it that proves who wrote it.
+
+**2. What may stand in a cookie itself?** Ask: "What if the visitor changes it?"
+
+| Cookie | If somebody changes it | So |
+|---|---|---|
+| `theme=dark` | their page gets another color | fine |
+| `lang=en` | they read another language | fine |
+| `discount=10` | they pay less | keep it on the server |
+| `customer=812` | they're somebody else | keep it on the server, behind a session id |
+
+**3. A short id is a weak lock.** An app uses `secrets.token_hex(2)`: really random, but only 4 characters. Somebody tries 100 ids per second:
+
+```python
+for characters in (4, 16):
+    ids = 16 ** characters
+    minutes = ids / 100 / 60
+    years = minutes / 60 / 24 / 365
+    print(characters, "characters:", round(minutes), "minutes, or", round(years), "years")
+```
+
+```text
+4 characters: 11 minutes, or 0 years
+16 characters: 3074457345618258 minutes, or 5849424174 years
+```
+
+So good randomness isn't enough. The id has to be long as well. (And if 500 people are logged in, the attacker needs only *one* of their ids. That's 500 times faster.)
+
+**4. Now you.** You work at the help desk, and see this in a log (made up):
+
+```
+08:58  192.0.2.10     session=c07d...  ben   GET /inbox
+09:01  198.51.100.77  session=c07d...  ben   GET /inbox
+09:02  192.0.2.10     session=c07d...  ben   GET /calendar
+```
+
+What's strange? What could be the harmless reason, and what do you do?
+
+<details><summary>Answer</summary>
+
+One session id comes from two addresses at almost the same time. Harmless would be: Ben's laptop changed from the Wi-Fi to his phone's network. But then the first address wouldn't come back a minute later. (It could still be a company with two lines to the internet. Ask him.) If he doesn't know the second address, the cookie was copied. Delete the session on the server, for both. Ben logs in again and gets a new id. Then find out how it was copied.
+
+</details>
+
 ## Your turn
 
 [`vulnerable.py`](vulnerable.py) is the intranet of a small company. Two colleagues logged in this morning, before you.

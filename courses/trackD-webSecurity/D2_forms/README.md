@@ -76,6 +76,76 @@ Next, change the page itself. Right-click on the field with the number, and choo
 
 **You should see** `roof, 90 days: 360 euros`. Nothing on the server has changed. You only changed your own copy of the page.
 
+## More examples
+
+Extra practice with input that nobody expected. The programs run on their own, without `web_lab.py`.
+
+**1. Empty isn't the same as missing.** A form asks for a city. Three requests arrive:
+
+```python
+for form in ({"city": "Rome"}, {"city": ""}, {}):
+    city = form.get("city", "")
+    if city == "":
+        print(form, "-> please tell us the city")
+    else:
+        print(form, "->", city)
+```
+
+```text
+{'city': 'Rome'} -> Rome
+{'city': ''} -> please tell us the city
+{} -> please tell us the city
+```
+
+The second visitor left the field empty. The third request never had a field, so it probably didn't come from the form. `.get("city", "")` makes both cases the same, and one check is enough.
+
+**2. The allowlist is too strict for people.** A delivery can go `home` or to the `shop`:
+
+```python
+WAYS = {"home": 5, "shop": 0}
+
+for typed in ("home", " Home ", "moon"):
+    way = typed.strip().lower()
+    print(repr(typed), typed in WAYS, way in WAYS)
+```
+
+```text
+'home' True True
+' Home ' False True
+'moon' False False
+```
+
+`repr` shows the quotes, so that you see the spaces. First clean, then compare the *cleaned* text, and go on with that one. The list stays short, and people may type a big letter. The moon is still refused.
+
+**3. What counts as a whole number?** More than you'd think:
+
+```python
+for text in ("7", " 7 ", "1_0", "-2", "2.5", "seven"):
+    try:
+        print(repr(text), "is", int(text))
+    except ValueError:
+        print(repr(text), "is refused")
+```
+
+```text
+'7' is 7
+' 7 ' is 7
+'1_0' is 10
+'-2' is -2
+'2.5' is refused
+'seven' is refused
+```
+
+`1_0` is 10 for Python. That's no problem, as long as you check the range of the *number* that comes out, and not the look of the text.
+
+**4. Now you.** A shop sends gift boxes. Its form sends four fields: `address`, `ribbon` (yes or no), `weight` and `shipping_cost`. Which of them should the server take from the visitor?
+
+<details><summary>Answer</summary>
+
+<code>address</code> and <code>ribbon</code>: only the visitor knows those. (Still check them: is there an address, and is <code>ribbon</code> really yes or no?) The shop knows the weight of its own box, and calculates the cost from it. If a visitor may send the weight, everybody's box weighs 1 gram.
+
+</details>
+
 ## Your turn
 
 [`vulnerable.py`](vulnerable.py) is the ticket shop of a museum, with holes.
