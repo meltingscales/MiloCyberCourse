@@ -1,0 +1,68 @@
+# 9o: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 9o
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. ports = [row["port"] for row in rows if row["open"] == "yes"]   What is in ports?
+#    a) all rows   b) the ports of the rows with open = yes, as text   c) True and False
+q1: FILLMEIN
+
+# q2. Four backups took 10, 12, 14 and 200 minutes. What's the median?
+q2: FILLMEIN
+
+# q3. words = ["router", "pc", "laptop"]   What is first in   sorted(words, key=lambda w: -len(w)) ?
+#    a) router   b) pc   c) laptop
+q3: FILLMEIN
+
+# q4. when is a datetime at 18:07 o'clock. What does   when.strftime("%H")   give?
+q4: FILLMEIN
+
+# q5. PATTERN.match(line)   gave you None. What does that mean?
+#    a) the line is empty   b) the line doesn't look like the pattern   c) the pattern is wrong
+q5: FILLMEIN
+
+# q6. An address fails 12 times, and then gets in. The rule: at least 10 failures before the login. Alarm? (yes or no)
+q6: FILLMEIN
+
+# q7. 3 words, 2 ways to begin, 6 endings. How many guesses does a dictionary attack make?
+q7: FILLMEIN
+
+# q8. A list of 2,000 bills has a 5 in front as often as a 1. What does that prove?
+#    a) fraud   b) nothing yet, but somebody should look at it   c) that the program is wrong
+q8: FILLMEIN
+
+# q9. What does   df[df["port"] == 22]   give you?
+#    a) the column port   b) the row number 22   c) all rows with port 22
+q9: FILLMEIN
+
+# q10. Open tickets for each of five departments, today. Lines or bars fit best?
+q10: FILLMEIN
+
+# q11. Your program can't save the .xlsx, and shows a PermissionError. What do you do first?
+#    a) close the file in Excel   b) start the PC again   c) run it as administrator
+q11: FILLMEIN
+
+# q12. Which one sorts correctly as text?
+#    a) 7.3.2026   b) 2026-03-07   c) March 7, 2026
+q12: FILLMEIN
+
+# q13. There were 20 real attacks. The rule caught 16 of them, and gave 4 false alarms. What's the recall?
+q13: FILLMEIN
+
+# q14. A door writes local time (UTC + 2 hours), and its clock is right. It says 09:15. Which time is that in UTC?
+q14: FILLMEIN
+
+# q15. You raise the limit of a rule from 10 to 100. What gets worse?
+#    a) more false alarms   b) slow attackers aren't found any more   c) the report gets longer
+q15: FILLMEIN
+
+# q16. Who owns   bikes.example.win-now.test ?
+#    a) whoever has bikes.example   b) whoever has win-now.test   c) nobody knows
+q16: FILLMEIN
+
+# q17. Where does a password for a program NOT belong?
+#    a) in an environment variable   b) in a password manager   c) in the code that you push
+q17: FILLMEIN
+
+# q18. What does   grep -c Failed auth.log   give you?
+#    a) how many lines have the word   b) the first line with the word   c) it deletes the lines
+q18: FILLMEIN

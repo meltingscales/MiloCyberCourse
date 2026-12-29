@@ -1,0 +1,25 @@
+# 9g: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 9g
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What is a table called in pandas?
+q1: FILLMEIN
+
+# q2. df["total"] = df["hours"] * df["rate"]   For how many rows is this calculated?
+#    a) for the first one   b) for all of them   c) for none, you need a loop
+q2: FILLMEIN
+
+# q3. What does   df[df["hours"] > 8]   give you?
+#    a) a list of True and False   b) the number 8   c) the rows with more than 8 hours
+q3: FILLMEIN
+
+# q4. Which one counts how often each name is in a column?
+#    a) .value_counts()   b) .head()   c) .mean()
+q4: FILLMEIN
+
+# q5. means = df.groupby("team")["hours"].mean()   What does   means.idxmax()   give you?
+#    a) the highest mean   b) the name of the team with the highest mean   c) the number of teams
+q5: FILLMEIN
+
+# q6. After a groupby, the names of the groups aren't a normal column. Which method changes that? (reset_...)
+q6: FILLMEIN

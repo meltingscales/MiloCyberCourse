@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 266" width="760" height="266" font-family="Consolas, Menlo, monospace" font-size="15" role="img" aria-labelledby="t d">
+  <title id="t">First digits of real and of invented numbers</title>
+  <desc id="d">Bars for the digits 1 to 9. Benford&#x27;s law falls from 30 percent for 1 to 5 percent for 9. The invented numbers are low for 1 and highest in the middle.</desc>
+  <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker></defs>
+  <rect width="760" height="266" rx="8" fill="#ffffff"/>
+  <text x="30" y="30" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">how often is this the first digit?</text>
+  <rect x="470" y="16" width="16" height="16" rx="2" fill="#2f6ea8" stroke="#2f6ea8"/>
+  <text x="494" y="30" text-anchor="start" fill="#16232f" font-size="14" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">Benford&#x27;s law</text>
+  <rect x="600" y="16" width="16" height="16" rx="2" fill="#b3400e" stroke="#b3400e"/>
+  <text x="624" y="30" text-anchor="start" fill="#16232f" font-size="14" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">invented numbers</text>
+  <path d="M60 230.0 L740 230.0" stroke="#e3e9ef" stroke-width="1" fill="none"/>
+  <text x="52" y="235.0" text-anchor="end" fill="#5a6975" font-size="13" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">0%</text>
+  <path d="M60 176.0 L740 176.0" stroke="#e3e9ef" stroke-width="1" fill="none"/>
+  <text x="52" y="181.0" text-anchor="end" fill="#5a6975" font-size="13" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">10%</text>
+  <path d="M60 122.0 L740 122.0" stroke="#e3e9ef" stroke-width="1" fill="none"/>
+  <text x="52" y="127.0" text-anchor="end" fill="#5a6975" font-size="13" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">20%</text>
+  <path d="M60 68.0 L740 68.0" stroke="#e3e9ef" stroke-width="1" fill="none"/>
+  <text x="52" y="73.0" text-anchor="end" fill="#5a6975" font-size="13" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">30%</text>
+  <rect x="78" y="67.4" width="26" height="162.6" rx="1" fill="#2f6ea8" stroke="#2f6ea8"/>
+  <rect x="107" y="208.4" width="26" height="21.6" rx="1" fill="#b3400e" stroke="#b3400e"/>
+  <text x="106" y="252" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">1</text>
+  <rect x="152" y="134.9" width="26" height="95.1" rx="1" fill="#2f6ea8" stroke="#2f6ea8"/>
+  <rect x="181" y="197.6" width="26" height="32.4" rx="1" fill="#b3400e" stroke="#b3400e"/>
+  <text x="180" y="252" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">2</text>
+  <rect x="226" y="162.5" width="26" height="67.5" rx="1" fill="#2f6ea8" stroke="#2f6ea8"/>
+  <rect x="255" y="181.4" width="26" height="48.6" rx="1" fill="#b3400e" stroke="#b3400e"/>
+  <text x="254" y="252" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">3</text>
+  <rect x="300" y="177.7" width="26" height="52.3" rx="1" fill="#2f6ea8" stroke="#2f6ea8"/>
+  <rect x="329" y="154.4" width="26" height="75.6" rx="1" fill="#b3400e" stroke="#b3400e"/>
+  <text x="328" y="252" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">4</text>
+  <rect x="374" y="187.2" width="26" height="42.8" rx="1" fill="#2f6ea8" stroke="#2f6ea8"/>
+  <rect x="403" y="138.2" width="26" height="91.8" rx="1" fill="#b3400e" stroke="#b3400e"/>
+  <text x="402" y="252" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">5</text>
+  <rect x="448" y="193.8" width="26" height="36.2" rx="1" fill="#2f6ea8" stroke="#2f6ea8"/>
+  <rect x="477" y="143.6" width="26" height="86.4" rx="1" fill="#b3400e" stroke="#b3400e"/>
+  <text x="476" y="252" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">6</text>
+  <rect x="522" y="198.7" width="26" height="31.3" rx="1" fill="#2f6ea8" stroke="#2f6ea8"/>
+  <rect x="551" y="149.0" width="26" height="81.0" rx="1" fill="#b3400e" stroke="#b3400e"/>
+  <text x="550" y="252" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">7</text>
+  <rect x="596" y="202.4" width="26" height="27.6" rx="1" fill="#2f6ea8" stroke="#2f6ea8"/>
+  <rect x="625" y="165.2" width="26" height="64.8" rx="1" fill="#b3400e" stroke="#b3400e"/>
+  <text x="624" y="252" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">8</text>
+  <rect x="670" y="205.3" width="26" height="24.7" rx="1" fill="#2f6ea8" stroke="#2f6ea8"/>
+  <rect x="699" y="192.2" width="26" height="37.8" rx="1" fill="#b3400e" stroke="#b3400e"/>
+  <text x="698" y="252" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">9</text>
+</svg>

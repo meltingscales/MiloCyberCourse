@@ -110,7 +110,7 @@ objectives = [
   { id = "4.3", study = "course", label = "Finding and fixing known holes", gaps = "scanning for holes, reading a penetration test report, bug bounties" },
   { id = "4.4", study = "course", label = "Monitoring and alarms", gaps = "a SIEM, tuning alarms, network monitoring protocols" },
   { id = "4.5", study = "course", label = "Accounts, logins and rights", gaps = "single sign-on, logins with another company's account, the official names of access models" },
-  { id = "4.6", study = "outside", label = "Automating security work", why = "to be decided again when course9 is written" },
+  { id = "4.6", study = "course", label = "Automating security work", gaps = "tools made for it, connecting systems to each other, automatic reactions" },
   { id = "4.7", study = "course", label = "Responding to an incident", gaps = "exercises, the formal rules for handling evidence, negotiating" },
   { id = "4.8", study = "course", label = "Investigating with logs and other traces", gaps = "packet captures, memory and disk images" },
   { id = "5.1", study = "outside", label = "Policies, standards and procedures", why = "documents of a company" },

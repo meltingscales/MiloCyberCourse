@@ -18,7 +18,7 @@ the objectives that you need at work and can practice on your own PC.
 | Exam | About | We chose |
 |---|---|---|
 | CompTIA **Network+** (N10-009) | how networks work, and repairing them | 11 of 25 objectives |
-| CompTIA **Security+** (SY0-801) | the broad start in security | 14 of 27 |
+| CompTIA **Security+** (SY0-801) | the broad start in security | 15 of 27 |
 | ISC2 **Certified in Cybersecurity**, "CC" | the first ideas of security, for beginners | 12 of 19 |
 
 "Chose" doesn't mean "finished". Of most of these objectives, we teach only a part.

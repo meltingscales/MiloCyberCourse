@@ -1,0 +1,21 @@
+# 9f: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 9f
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Which first digit is the most common one in a long list of real bills?
+q1: FILLMEIN
+
+# q2. Why do you compare shares, and not counts?
+#    a) shares are easier to print   b) people have different numbers of bills   c) counts can be negative
+q2: FILLMEIN
+
+# q3. Expected: 0.5 and 0.5. Counted: 0.8 and 0.2. What's the mean absolute deviation?
+q3: FILLMEIN
+
+# q4. Which list would you NOT check with Benford's law?
+#    a) the sizes of all files on a server   b) the heights of 500 people in centimetres   c) the bills of a year
+q4: FILLMEIN
+
+# q5. Your program flags somebody. What comes next?
+#    a) tell everybody   b) block the account   c) compare some of the claims with the receipts
+q5: FILLMEIN

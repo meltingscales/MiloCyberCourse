@@ -1,0 +1,11 @@
+# 9n: your own words for the report. Write them after your program shows you the numbers.
+# One line for each, after the colon. Save, and run   py report.py   again.
+
+# What happened this month, in two sentences that the director understands. What's the most important thing?
+summary: FILLMEIN
+
+# What should somebody do now? Name a person or a job, and what exactly.
+to_do: FILLMEIN
+
+# What can't you know from these files?
+unknown: FILLMEIN

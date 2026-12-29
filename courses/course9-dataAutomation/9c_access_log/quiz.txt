@@ -1,0 +1,24 @@
+# 9c: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 9c
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. A line doesn't fit the pattern. What does   PATTERN.match(line)   give you?
+q1: FILLMEIN
+
+# q2. Which sign stands for the minutes in strptime and strftime?
+#    a) %m   b) %M   c) %b
+q2: FILLMEIN
+
+# q3. You have a datetime, and want text like 22:05. Which one?
+#    a) strptime   b) strftime
+q3: FILLMEIN
+
+# q4. seen = Counter(["up", "down", "up"])   What is   seen["left"] ?
+q4: FILLMEIN
+
+# q5. Your rule raises 200 alarms a day, and almost all of them are harmless. What do you change first?
+#    a) the threshold goes up   b) the threshold goes down   c) nothing, more alarms are safer
+q5: FILLMEIN
+
+# q6. An attacker tries 3 passwords an hour, all day long. Does a rule "20 in one minute" find that? (yes or no)
+q6: FILLMEIN

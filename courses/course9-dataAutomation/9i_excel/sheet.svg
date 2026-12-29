@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 244" width="780" height="244" font-family="Consolas, Menlo, monospace" font-size="15" role="img" aria-labelledby="t d">
+  <title id="t">A sheet, its cells and its formulas</title>
+  <desc id="d">A small Excel sheet with the columns A to D and three rows. Cell C2 is yellow. Column D has the formulas SUM of B2 to C2 and SUM of B3 to C3.</desc>
+  <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker></defs>
+  <rect width="780" height="244" rx="8" fill="#ffffff"/>
+  <rect x="40" y="40" width="34" height="28" rx="0" fill="#dfe9f3" stroke="#c3d0dc"/>
+  <text x="57.0" y="59" text-anchor="middle" fill="#5a6975" font-size="14" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve"></text>
+  <rect x="74" y="40" width="150" height="28" rx="0" fill="#dfe9f3" stroke="#c3d0dc"/>
+  <text x="149.0" y="59" text-anchor="middle" fill="#5a6975" font-size="14" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">A</text>
+  <rect x="224" y="40" width="110" height="28" rx="0" fill="#dfe9f3" stroke="#c3d0dc"/>
+  <text x="279.0" y="59" text-anchor="middle" fill="#5a6975" font-size="14" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">B</text>
+  <rect x="334" y="40" width="110" height="28" rx="0" fill="#dfe9f3" stroke="#c3d0dc"/>
+  <text x="389.0" y="59" text-anchor="middle" fill="#5a6975" font-size="14" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">C</text>
+  <rect x="444" y="40" width="170" height="28" rx="0" fill="#dfe9f3" stroke="#c3d0dc"/>
+  <text x="529.0" y="59" text-anchor="middle" fill="#5a6975" font-size="14" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">D</text>
+  <rect x="40" y="68" width="34" height="34" rx="0" fill="#dfe9f3" stroke="#c3d0dc"/>
+  <text x="57.0" y="90" text-anchor="middle" fill="#5a6975" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">1</text>
+  <rect x="74" y="68" width="150" height="34" rx="0" fill="#ffffff" stroke="#c3d0dc"/>
+  <text x="84" y="90" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">Name</text>
+  <rect x="224" y="68" width="110" height="34" rx="0" fill="#ffffff" stroke="#c3d0dc"/>
+  <text x="234" y="90" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">Mon</text>
+  <rect x="334" y="68" width="110" height="34" rx="0" fill="#ffffff" stroke="#c3d0dc"/>
+  <text x="344" y="90" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">Tue</text>
+  <rect x="444" y="68" width="170" height="34" rx="0" fill="#ffffff" stroke="#c3d0dc"/>
+  <text x="454" y="90" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">Sum</text>
+  <rect x="40" y="102" width="34" height="34" rx="0" fill="#dfe9f3" stroke="#c3d0dc"/>
+  <text x="57.0" y="124" text-anchor="middle" fill="#5a6975" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">2</text>
+  <rect x="74" y="102" width="150" height="34" rx="0" fill="#ffffff" stroke="#c3d0dc"/>
+  <text x="84" y="124" text-anchor="start" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">Mia</text>
+  <rect x="224" y="102" width="110" height="34" rx="0" fill="#ffffff" stroke="#c3d0dc"/>
+  <text x="234" y="124" text-anchor="start" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">6</text>
+  <rect x="334" y="102" width="110" height="34" rx="0" fill="#fff2cc" stroke="#c3d0dc"/>
+  <text x="344" y="124" text-anchor="start" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">9</text>
+  <rect x="444" y="102" width="170" height="34" rx="0" fill="#ffffff" stroke="#c3d0dc"/>
+  <text x="454" y="124" text-anchor="start" fill="#b3400e" font-size="15" xml:space="preserve">=SUM(B2:C2)</text>
+  <rect x="40" y="136" width="34" height="34" rx="0" fill="#dfe9f3" stroke="#c3d0dc"/>
+  <text x="57.0" y="158" text-anchor="middle" fill="#5a6975" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">3</text>
+  <rect x="74" y="136" width="150" height="34" rx="0" fill="#ffffff" stroke="#c3d0dc"/>
+  <text x="84" y="158" text-anchor="start" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">Tom</text>
+  <rect x="224" y="136" width="110" height="34" rx="0" fill="#ffffff" stroke="#c3d0dc"/>
+  <text x="234" y="158" text-anchor="start" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">8</text>
+  <rect x="334" y="136" width="110" height="34" rx="0" fill="#ffffff" stroke="#c3d0dc"/>
+  <text x="344" y="158" text-anchor="start" fill="#16232f" font-size="15" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">7.5</text>
+  <rect x="444" y="136" width="170" height="34" rx="0" fill="#ffffff" stroke="#c3d0dc"/>
+  <text x="454" y="158" text-anchor="start" fill="#b3400e" font-size="15" xml:space="preserve">=SUM(B3:C3)</text>
+  <text x="40" y="28" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">one sheet of the workbook: ws</text>
+  <text x="640" y="62" text-anchor="start" fill="#2c7a4b" font-size="14" xml:space="preserve">ws[&quot;C2&quot;]</text>
+  <text x="640" y="82" text-anchor="start" fill="#5a6975" font-size="13" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">is the yellow cell</text>
+  <text x="640" y="126" text-anchor="start" fill="#5a6975" font-size="13" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">a text that starts</text>
+  <text x="640" y="144" text-anchor="start" fill="#5a6975" font-size="13" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">with = is a formula</text>
+  <text x="40" y="204" text-anchor="start" fill="#2c7a4b" font-size="15" xml:space="preserve">ws.append([&quot;Mia&quot;, 6, 9, &quot;=SUM(B2:C2)&quot;])</text>
+  <text x="40" y="226" text-anchor="start" fill="#5a6975" font-size="13" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">adds one row at the bottom, one value per column</text>
+</svg>

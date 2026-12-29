@@ -154,6 +154,7 @@ Tick its checkboxes and add to its decision log as work lands.
   `E20_tls/certs/practice-key.pem` is public on purpose. Attacks only ever run against the lesson's own programs, and servers only on 127.0.0.1.
 * course10-capstone: everything in `case-a/`, `case-b/`, the questions, tables and report templates come from the solutions repo's `tools/gen_course10.py`, also the model reports. It plants a story in the logs (fixed seed), reads the logs again like a learner, and checks that both agree. Never edit the evidence by hand: hashes are in `manifest.csv`, and the grader compares it byte by byte with the solutions repo.
   Pages must not name what only the evidence shows (`tests/test_capstone.py` checks some of it, and about 30 typical mistakes). Marking is in `docs/CAPSTONE-MARKING.md`, without findings.
+* course9-dataAutomation: quizzes, 9m's case, the data of 9m, 9n and 9o and the assessment come from the solutions repo's `tools/gen_course9.py` (it runs 9m's reference to get the answers of `case.txt`); the data of 9a-9l from `tools/gen_course9_data.py`. `guided.py` files check themselves and aren't graded. `tests/test_data_demos.py` runs every demo and compares it with the ```text blocks of its page (so use ```text there only for real output), and checks every solved `guided.py`. 9n's grader runs `report.py` in a copy of its folder and reads `report.md` by its headings.
 
 ## Adding a course item
 1. Skeleton in `courses/courseN-name/<id>_<slug>/` (or `courses/trackX-name/` for a later track) with a docstring/comment spec,

@@ -1,0 +1,25 @@
+# 9l: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 9l
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Your rule is   "bank.example" in host   . Which host fools it?
+#    a) www.bank.example   b) bank.example.gift.test   c) shop.example
+q1: FILLMEIN
+
+# q2. And the rule   host.endswith("bank.example")   , without the dot. Which host fools it?
+#    a) mybank.example   b) bank.example.gift.test   c) login.bank.example
+q2: FILLMEIN
+
+# q3. 20 alarms, and 15 of them were real attacks. What's the precision, as a number like 0.4?
+q3: FILLMEIN
+
+# q4. There were 50 real attacks, and 15 were caught. What's the recall?
+q4: FILLMEIN
+
+# q5. What is a real attack called that raised no alarm?
+#    a) a false positive   b) a false negative   c) a true negative
+q5: FILLMEIN
+
+# q6. You raise the threshold. What usually happens?
+#    a) fewer false alarms, more missed   b) more false alarms, fewer missed   c) both get better
+q6: FILLMEIN

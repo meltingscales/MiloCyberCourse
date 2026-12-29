@@ -1,0 +1,20 @@
+# 9b: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 9b
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. You put rows into groups with a dictionary. What has to happen the first time a name comes up?
+#    a) nothing   b) an empty list is made for it   c) the list is sorted
+q1: FILLMEIN
+
+# q2. Somebody has three of the four grades: 80, 90 and 100. By how many do you divide for the average?
+q2: FILLMEIN
+
+# q3. What does   sorted(["pear", "fig", "apple"], key=len)   give as the first word?
+q3: FILLMEIN
+
+# q4. pairs of a name and a number, sorted with   key=lambda p: (-p[1], p[0])   . Which one comes first?
+#    a) ("Ada", 7)   b) ("Zoe", 9)   c) ("Ben", 9)
+q4: FILLMEIN
+
+# q5. Is   lambda n: n + 1   a function? (yes or no)
+q5: FILLMEIN

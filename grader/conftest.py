@@ -121,7 +121,7 @@ def pytest_addoption(parser):
     parser.addoption("--report", metavar="FILE", help="write the answered questions to an HTML page (grader/report.py)")
     parser.addoption(
         "--item", action="append", default=[], metavar="ID",
-        help="grade only these items, by exact id (0a, p4a, A2g) or whole courses (course0, trackA); comma-separated or repeated",
+        help="grade only these items, by exact id (0a, 9a, A2g) or whole courses (course0, trackA); comma-separated or repeated",
     )
 
 
@@ -160,7 +160,7 @@ def pytest_collection_modifyitems(config, items):
     if unknown:
         guesses = difflib.get_close_matches(unknown[0], sorted(known_ids | known_courses), n=3, cutoff=0.5)
         raise pytest.UsageError(
-            f"there's no lesson or course called {', '.join(unknown)}. Lesson ids look like 0a, 1c or p4a "
+            f"there's no lesson or course called {', '.join(unknown)}. Lesson ids look like 0a, 1c or A2g "
             "(see courses/README.md); courses look like course0 or trackA."
             + (f" Did you mean: {', '.join(guesses)}?" if guesses else "")
         )

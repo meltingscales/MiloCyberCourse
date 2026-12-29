@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 268" width="750" height="268" font-family="Consolas, Menlo, monospace" font-size="15" role="img" aria-labelledby="t d">
+  <title id="t">One small cleaner for each column</title>
+  <desc id="d">Four typed values go through a cleaning function each. Three come out clean, and the impossible 9999 becomes None.</desc>
+  <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker></defs>
+  <rect width="750" height="268" rx="8" fill="#ffffff"/>
+  <text x="30" y="30" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">as typed</text>
+  <text x="290" y="30" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">one function per column</text>
+  <text x="560" y="30" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">clean</text>
+  <rect x="24" y="46" width="200" height="34" rx="6" fill="#eef4fa" stroke="#c3d0dc"/>
+  <text x="36" y="68" text-anchor="start" fill="#16232f" font-size="15" xml:space="preserve">&quot;  laptop   07&quot;</text>
+  <path d="M228 63 L280 63" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#head)"/>
+  <rect x="286" y="46" width="200" height="34" rx="6" fill="#fdf3ec" stroke="#e6b89c"/>
+  <text x="386" y="68" text-anchor="middle" fill="#16232f" font-size="15" xml:space="preserve">clean_device</text>
+  <path d="M490 63 L546 63" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#head)"/>
+  <rect x="552" y="46" width="170" height="34" rx="6" fill="#eaf5ee" stroke="#a9d3b9"/>
+  <text x="564" y="68" text-anchor="start" fill="#16232f" font-size="15" xml:space="preserve">&quot;Laptop 07&quot;</text>
+  <rect x="24" y="92" width="200" height="34" rx="6" fill="#eef4fa" stroke="#c3d0dc"/>
+  <text x="36" y="114" text-anchor="start" fill="#16232f" font-size="15" xml:space="preserve">&quot;4.3.2025&quot;</text>
+  <path d="M228 109 L280 109" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#head)"/>
+  <rect x="286" y="92" width="200" height="34" rx="6" fill="#fdf3ec" stroke="#e6b89c"/>
+  <text x="386" y="114" text-anchor="middle" fill="#16232f" font-size="15" xml:space="preserve">clean_bought</text>
+  <path d="M490 109 L546 109" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#head)"/>
+  <rect x="552" y="92" width="170" height="34" rx="6" fill="#eaf5ee" stroke="#a9d3b9"/>
+  <text x="564" y="114" text-anchor="start" fill="#16232f" font-size="15" xml:space="preserve">&quot;2025-03-04&quot;</text>
+  <rect x="24" y="138" width="200" height="34" rx="6" fill="#eef4fa" stroke="#c3d0dc"/>
+  <text x="36" y="160" text-anchor="start" fill="#16232f" font-size="15" xml:space="preserve">&quot;16&quot;</text>
+  <path d="M228 155 L280 155" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#head)"/>
+  <rect x="286" y="138" width="200" height="34" rx="6" fill="#fdf3ec" stroke="#e6b89c"/>
+  <text x="386" y="160" text-anchor="middle" fill="#16232f" font-size="15" xml:space="preserve">clean_ram</text>
+  <path d="M490 155 L546 155" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#head)"/>
+  <rect x="552" y="138" width="170" height="34" rx="6" fill="#eaf5ee" stroke="#a9d3b9"/>
+  <text x="564" y="160" text-anchor="start" fill="#16232f" font-size="15" xml:space="preserve">16</text>
+  <rect x="24" y="184" width="200" height="34" rx="6" fill="#eef4fa" stroke="#c3d0dc"/>
+  <text x="36" y="206" text-anchor="start" fill="#16232f" font-size="15" xml:space="preserve">&quot;9999&quot;</text>
+  <path d="M228 201 L280 201" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#head)"/>
+  <rect x="286" y="184" width="200" height="34" rx="6" fill="#fdf3ec" stroke="#e6b89c"/>
+  <text x="386" y="206" text-anchor="middle" fill="#16232f" font-size="15" xml:space="preserve">clean_ram</text>
+  <path d="M490 201 L546 201" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#head)"/>
+  <rect x="552" y="184" width="170" height="34" rx="6" fill="#eaf5ee" stroke="#a9d3b9"/>
+  <text x="564" y="206" text-anchor="start" fill="#b3400e" font-size="15" xml:space="preserve">None</text>
+  <text x="30" y="250" text-anchor="start" fill="#5a6975" font-size="14" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">9999 can&#x27;t be right. Nobody knows the true number, so the answer is None: we don&#x27;t know.</text>
+</svg>

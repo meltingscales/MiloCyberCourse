@@ -24,7 +24,7 @@ In words: first choose a few pieces, then clean them, then put them in one publi
 | Investigation of a server | [8n](../courses/course8-linux/8n_project/README.md) | find your way around Linux |
 | What I repaired on a server, and how I know (see [below](#a-piece-to-add-what-i-repaired)) | [8m](../courses/course8-linux/8m_hardening/README.md) | make a system safer, and prove it |
 | Reports from logs with PowerShell | [F5](../courses/trackF-powershell/F5_report/README.md), [F6](../courses/trackF-powershell/F6_logs/README.md) (optional track) | automate boring work on Windows |
-| A monthly security report made by a Python program | 9n (course9) | write a program that others can use |
+| A monthly security report made by a Python program | [9n](../courses/course9-dataAutomation/9n_monthly_report/README.md) (course9) | write a program that others can use |
 | A website with holes, repaired | trackD's last project (optional track) | read and repair somebody else's code |
 | **The capstone**: a whole case, with a report and an appendix | [course10](../courses/course10-capstone/README.md) | do all of it, from the scope to the talk |
 

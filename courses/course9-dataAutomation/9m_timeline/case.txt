@@ -1,0 +1,32 @@
+# 9m: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 9m
+# Multiple choice: write just the letter, like  q1: b
+
+# intruder_ip. Which address did the stranger come from?
+intruder_ip: FILLMEIN
+
+# first_try. At what time (UTC) was the very first try from this address? Write it like 14:05:09
+first_try: FILLMEIN
+
+# got_in. At what time (UTC) did the stranger get in? Write it like 14:05:09
+got_in: FILLMEIN
+
+# badge. At what time (UTC) did Mia open the door of the office? Write it like 14:05:09
+badge: FILLMEIN
+
+# files_before. How many lines of the file server show the account mia BEFORE her badge at the door?
+files_before: FILLMEIN
+
+# changed. Which file did the account change (WRITE) in that time?
+changed: FILLMEIN
+
+# wrong_order. You forget that the file server's clock is 6 minutes fast. At what time (UTC) would the first file have been read? Write it like 14:05:09
+wrong_order: FILLMEIN
+
+# fact. Which sentence is a fact from these logs?
+#    a) Mia changed the bank details early in the morning   b) the account mia was used from another address before Mia came to the office   c) the stranger works for a competitor
+fact: FILLMEIN
+
+# next_step. What does Omar do first?
+#    a) check the new bank details by phone, and lock the account mia   b) write to the address 203.0.113.77   c) delete the three logs
+next_step: FILLMEIN

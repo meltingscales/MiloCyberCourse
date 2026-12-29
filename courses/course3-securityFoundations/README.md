@@ -51,7 +51,7 @@ In words: first what matters, what can go wrong and who's behind it, then how to
 * **[course0](../course0-computerFoundations/README.md):** 0b's disguised file is back in 3h, and 0e's least privilege in 3d.
 * **[course2](../course2-networks/README.md):** names (2d), ports (2e), certificates (2g) and firewalls (2h) are used all the time here. 3o's attackers meet 2m's separate networks.
 * **[trackF (PowerShell)](../trackF-powershell/README.md)** and **[trackG (SQL)](../trackG-sql/README.md):** F6 and G10 find 3j's break-in pattern in a much longer log, automatically. G11 is 3i's list of waiting updates.
-* **[course904](../course904-pythonExcel/README.md):** p4e counts leaked passwords (3g), and p4l sorts phishing mails with rules (3h).
+* **[course9](../course9-dataAutomation/README.md):** 9e counts leaked passwords (3g), and 9l sorts phishing mails with rules (3h).
 * **[course7](../course7-practicalSecurity/README.md)** turns all of this into practice: suspicious links, hashes, login logs, a timeline. 7k's report has a part for what you don't know yet, as 3o asks.
 * **[course6](../course6-git/README.md)** uses 3f's hashes as commit ids, and 3k's steps in an investigation (6l).
 * **[course8](../course8-linux/README.md)** uses 3c, 3d and 3i to make a Linux server safer.

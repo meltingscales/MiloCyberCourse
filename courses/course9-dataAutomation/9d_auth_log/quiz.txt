@@ -1,0 +1,21 @@
+# 9d: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 9d
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. The word you look for is in the middle of the line. Which one finds it?
+#    a) pattern.match(line)   b) pattern.search(line)
+q1: FILLMEIN
+
+# q2. An address fails 2 times, then gets in, then fails 9 times. The rule is: at least 5 failures before the login. Alarm? (yes or no)
+q2: FILLMEIN
+
+# q3. And the same address fails 6 times, and then gets in. Alarm? (yes or no)
+q3: FILLMEIN
+
+# q4. a and b are datetimes. What is   b - a ?
+#    a) a datetime   b) a number of seconds   c) a length of time (timedelta)
+q4: FILLMEIN
+
+# q5. Why does the program build a set for the tried accounts?
+#    a) every name should count once   b) it keeps the order   c) it hides the names
+q5: FILLMEIN

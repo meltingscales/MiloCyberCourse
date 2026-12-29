@@ -1,0 +1,24 @@
+# 9j: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 9j
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. " ".join("  main    office ".split())   What comes out?
+q1: FILLMEIN
+
+# q2. A temperature in the server room is written as "warm". What does a good cleaning function give back?
+#    a) 0   b) 30   c) None
+q2: FILLMEIN
+
+# q3. Which way to write a date sorts correctly, even as text?
+#    a) 2026-12-03   b) 03.12.2026   c) Dec 3, 2026
+q3: FILLMEIN
+
+# q4. strptime gets a text that doesn't fit the format. Which error does it raise?
+q4: FILLMEIN
+
+# q5. When do you look for rows that are there twice?
+#    a) before the cleaning   b) after the cleaning   c) it makes no difference
+q5: FILLMEIN
+
+# q6. 210 rows go in, and 190 come out. Should the report say that? (yes or no)
+q6: FILLMEIN

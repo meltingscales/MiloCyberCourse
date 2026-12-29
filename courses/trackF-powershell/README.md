@@ -44,6 +44,6 @@ A script that prints a red error fails, even if the rest of its output is right.
 ## Connects to
 
 * **course5 (Python):** variables, loops, `if`, functions and CSV files come back there. You'll recognise them, which makes Python easier.
-* **course9 (data automation)** and the parked [course904](../course904-pythonExcel/README.md): the same spreadsheet and log jobs in Python.
-* **[course7 (practical security)](../course7-practicalSecurity/README.md):** F6's failed-logon hunt is the start of log analysis, and [course904's 4d](../course904-pythonExcel/4d_auth_log/) does it on a Linux log.
+* **[course9 (data automation)](../course9-dataAutomation/README.md):** the same spreadsheet and log jobs in Python.
+* **[course7 (practical security)](../course7-practicalSecurity/README.md):** F6's failed-logon hunt is the start of log analysis, and [course9's 9d](../course9-dataAutomation/9d_auth_log/README.md) does it on a Linux log.
 * The [concept map](../../docs/CONCEPT-MAP.md) shows every link between courses.

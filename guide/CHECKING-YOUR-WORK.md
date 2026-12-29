@@ -67,7 +67,7 @@ The grader ends with a table like this:
 ```
 | Course               | Item | Title         | Test                  | Status | Details / hint                         |
 |----------------------|------|---------------|-----------------------|--------|----------------------------------------|
-| course904-pythonExcel| p4a  | apple stats   | test_p4a_stats        | PASS   |                                        |
+| course9-dataAutomatio| 9a   | apple stats   | test_9a_stats         | PASS   |                                        |
 | course5-pythonFromZe~| 5u   | slots: payout | test_5u_payout        | FAIL   | payout(['SEVEN', ...], 1) should be 50 |
 | trackB-C             | B3d  | qsort 1M ...  | test_B3d_sort         | TODO   | FILLMEIN left: sort.c does not compile |
 ```

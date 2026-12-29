@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 226" width="800" height="226" font-family="Consolas, Menlo, monospace" font-size="15" role="img" aria-labelledby="t d">
+  <title id="t">A log line and the pattern that takes it apart</title>
+  <desc id="d">A line of a web server&#x27;s log. The address, the time, the method, the path, the status, the size and the program are underlined, each with its name and its piece of the pattern.</desc>
+  <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker></defs>
+  <rect width="800" height="226" rx="8" fill="#ffffff"/>
+  <text x="24" y="60" fill="#16232f" font-size="13" xml:space="preserve" textLength="720.4">192.0.2.62 - - [16/Dec/2026:00:01:34 +0000] &quot;GET /blog HTTP/1.1&quot; 200 27059 &quot;-&quot; &quot;Mozilla/5.0&quot;</text>
+  <text x="24" y="28" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">one line of the log</text>
+  <path d="M24.0 70 L102.3 70" stroke="#b3400e" stroke-width="3" fill="none"/>
+  <path d="M63.1 72 L63.1 86" stroke="#e6b89c" stroke-width="2" fill="none"/>
+  <text x="63.1" y="102" text-anchor="middle" fill="#b3400e" font-size="14" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">ip</text>
+  <text x="63.1" y="120" text-anchor="middle" fill="#5a6975" font-size="13" xml:space="preserve">\S+</text>
+  <path d="M149.3 70 L352.9 70" stroke="#b3400e" stroke-width="3" fill="none"/>
+  <path d="M251.1 72 L251.1 86" stroke="#e6b89c" stroke-width="2" fill="none"/>
+  <text x="251.1" y="102" text-anchor="middle" fill="#b3400e" font-size="14" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">time</text>
+  <text x="251.1" y="120" text-anchor="middle" fill="#5a6975" font-size="13" xml:space="preserve">[^\]]+</text>
+  <path d="M376.4 70 L399.8 70" stroke="#b3400e" stroke-width="3" fill="none"/>
+  <path d="M388.1 72 L388.1 86" stroke="#e6b89c" stroke-width="2" fill="none"/>
+  <text x="388.1" y="102" text-anchor="middle" fill="#b3400e" font-size="14" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">method</text>
+  <text x="388.1" y="120" text-anchor="middle" fill="#5a6975" font-size="13" xml:space="preserve">[A-Z]+</text>
+  <path d="M407.7 70 L446.8 70" stroke="#b3400e" stroke-width="3" fill="none"/>
+  <path d="M427.2 72 L427.2 144" stroke="#e6b89c" stroke-width="2" fill="none"/>
+  <text x="427.2" y="160" text-anchor="middle" fill="#b3400e" font-size="14" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">path</text>
+  <text x="427.2" y="178" text-anchor="middle" fill="#5a6975" font-size="13" xml:space="preserve">\S+</text>
+  <path d="M533.0 70 L556.4 70" stroke="#b3400e" stroke-width="3" fill="none"/>
+  <path d="M544.7 72 L544.7 86" stroke="#e6b89c" stroke-width="2" fill="none"/>
+  <text x="544.7" y="102" text-anchor="middle" fill="#b3400e" font-size="14" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">status</text>
+  <text x="544.7" y="120" text-anchor="middle" fill="#5a6975" font-size="13" xml:space="preserve">\d{3}</text>
+  <path d="M564.3 70 L603.4 70" stroke="#b3400e" stroke-width="3" fill="none"/>
+  <path d="M583.8 72 L583.8 144" stroke="#e6b89c" stroke-width="2" fill="none"/>
+  <text x="583.8" y="160" text-anchor="middle" fill="#b3400e" font-size="14" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">size</text>
+  <text x="583.8" y="178" text-anchor="middle" fill="#5a6975" font-size="13" xml:space="preserve">\d+</text>
+  <path d="M650.4 70 L736.5 70" stroke="#b3400e" stroke-width="3" fill="none"/>
+  <path d="M693.5 72 L693.5 86" stroke="#e6b89c" stroke-width="2" fill="none"/>
+  <text x="693.5" y="102" text-anchor="middle" fill="#b3400e" font-size="14" font-weight="bold" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">agent</text>
+  <text x="693.5" y="120" text-anchor="middle" fill="#5a6975" font-size="13" xml:space="preserve">[^&quot;]*</text>
+  <text x="24" y="208" text-anchor="start" fill="#5a6975" font-size="13" font-family="Segoe UI, Arial, sans-serif" xml:space="preserve">red: the name that the piece gets in LOG_PATTERN.   grey: the part of the pattern that catches it.</text>
+</svg>

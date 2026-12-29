@@ -72,11 +72,11 @@ Documents\GitHub\
    ```
    This **setup check** tests each tool one at a time. For each one it says what the tool is for, then `OK` or `FIX`,
    and for a `FIX` the one next step to take. Fix them top first and run it again until it says **All set**.
-3. Then run the grader on one free example lesson:
+3. Then run the grader on the first lesson:
    ```powershell
-   py check.py p4a
+   py check.py 0a
    ```
-   It should end with a results table showing **PASS** for `p4a`.
+   It should end with a results table showing **TODO** for `0a`. That's right: the grader works, and the lesson isn't done yet.
 
 If something won't turn `OK`, that's a setup problem, not you: see [When you're stuck → setup problems](WHEN-YOU-ARE-STUCK.md#1-is-it-a-setup-problem).
 You can run the setup check again any time something seems broken.

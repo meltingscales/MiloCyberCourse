@@ -1,0 +1,24 @@
+# 9m: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 9m
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. A log says   2026-07-01T09:30:00+0200   . What time is that in UTC?
+q1: FILLMEIN
+
+# q2. A camera's clock is 10 minutes slow, and shows 14:05 (UTC). What time was it really?
+q2: FILLMEIN
+
+# q3. What does the letter Z at the end of a time mean?
+q3: FILLMEIN
+
+# q4. One datetime has a time zone, and the other one doesn't. What happens with   a < b ?
+#    a) Python stops with a TypeError   b) Python takes your local time   c) it's always False
+q4: FILLMEIN
+
+# q5. Why does every loader give back events with the same keys?
+#    a) it saves memory   b) so that one function can sort and print all of them   c) Python demands it
+q5: FILLMEIN
+
+# q6. The log says: account sam, READ, prices.xlsx. Which sentence belongs in the timeline?
+#    a) Sam stole the prices   b) somebody with bad intentions was there   c) the account sam read prices.xlsx
+q6: FILLMEIN
