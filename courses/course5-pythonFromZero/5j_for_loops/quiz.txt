@@ -1,0 +1,34 @@
+# 5j: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 5j
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What does this print? (3 lines. Write them behind each other, with a space in between)
+#      for n in [3, 1, 2]:
+#          print(n * 2)
+q1: FILLMEIN
+
+# q2. What does this print?
+#      total = 0
+#      for n in range(4):
+#          total += n
+#      print(total)
+q2: FILLMEIN
+
+# q3. What does this print?
+#      c = 0
+#      for w in ["ok", "fail", "ok"]:
+#          if w == "ok":
+#              c += 1
+#      print(c)
+q3: FILLMEIN
+
+# q4. How many numbers does   range(1, 10)   give?
+q4: FILLMEIN
+
+# q5. You want to see the total once, when everything is added up. Where does   print(total)   go?
+#    a) above the loop   b) into the loop, indented   c) below the loop, not indented
+q5: FILLMEIN
+
+# q6. Somebody wrote   total = 0   as the first line IN the loop. What is the total at the end?
+#    a) right   b) only the last number   c) always 0
+q6: FILLMEIN

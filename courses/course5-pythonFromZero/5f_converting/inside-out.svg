@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" width="720" height="250" font-family="Segoe UI, Arial, sans-serif" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">From the inside out</title>
+  <desc id="d">input gives the text &quot;12&quot;. int turns it into the number 12. It is stored under rooms.</desc>
+  <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker></defs>
+  <rect width="720" height="250" rx="8" fill="#ffffff"/>
+  <rect x="20" y="30" width="100" height="50" rx="5" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="70.0" y="61.65" text-anchor="middle" fill="#16232f" font-size="19" font-family="Consolas, Menlo, monospace" xml:space="preserve">rooms =</text>
+  <rect x="130" y="20" width="400" height="70" rx="5" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <rect x="200" y="32" width="310" height="46" rx="5" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="355.0" y="61.65" text-anchor="middle" fill="#16232f" font-size="19" font-family="Consolas, Menlo, monospace" xml:space="preserve">input(&quot;Rooms? &quot;)</text>
+  <text x="170" y="62" text-anchor="middle" fill="#16232f" font-size="19" font-family="Consolas, Menlo, monospace" xml:space="preserve">int(</text>
+  <text x="520" y="62" text-anchor="middle" fill="#16232f" font-size="19" font-family="Consolas, Menlo, monospace" xml:space="preserve">)</text>
+  <path d="M355 95 L355 125" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <rect x="200" y="130" width="310" height="40" rx="5" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="355.0" y="156.65" text-anchor="middle" fill="#16232f" font-size="19" font-family="Consolas, Menlo, monospace" xml:space="preserve">&quot;12&quot;</text>
+  <text x="535" y="156" text-anchor="start" fill="#16232f" font-size="15">1. a text</text>
+  <path d="M355 172 L355 196" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <rect x="130" y="200" width="400" height="40" rx="5" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="330.0" y="226.65" text-anchor="middle" fill="#16232f" font-size="19" font-family="Consolas, Menlo, monospace" xml:space="preserve">12</text>
+  <text x="545" y="226" text-anchor="start" fill="#16232f" font-size="15">2. a number</text>
+</svg>

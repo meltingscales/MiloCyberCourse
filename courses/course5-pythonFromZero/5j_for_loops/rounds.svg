@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" width="720" height="270" font-family="Segoe UI, Arial, sans-serif" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">A loop, round by round</title>
+  <desc id="d">Before the loop total is 0. Round 1: minutes is 4, total becomes 4. Round 2: 0, total stays 4. Round 3: 9, total becomes 13. After the loop 13 is printed.</desc>
+  <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker></defs>
+  <rect width="720" height="270" rx="8" fill="#ffffff"/>
+  <text x="330" y="30" text-anchor="middle" fill="#16232f" font-size="17" font-weight="bold" font-family="Consolas, Menlo, monospace" xml:space="preserve">minutes</text>
+  <text x="560" y="30" text-anchor="middle" fill="#16232f" font-size="17" font-weight="bold" font-family="Consolas, Menlo, monospace" xml:space="preserve">total</text>
+  <text x="30" y="67" text-anchor="start" fill="#5a6975" font-size="16">before</text>
+  <rect x="500" y="42" width="130" height="36" rx="5" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="565.0" y="66.3" text-anchor="middle" fill="#16232f" font-size="18" font-family="Consolas, Menlo, monospace" xml:space="preserve">0</text>
+  <text x="30" y="111" text-anchor="start" fill="#5a6975" font-size="16">round 1</text>
+  <rect x="280" y="86" width="100" height="36" rx="5" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="330.0" y="110.3" text-anchor="middle" fill="#16232f" font-size="18" font-family="Consolas, Menlo, monospace" xml:space="preserve">4</text>
+  <path d="M388 104 L492 104" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <text x="438" y="97" text-anchor="middle" fill="#16232f" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">+ 4</text>
+  <rect x="500" y="86" width="130" height="36" rx="5" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="565.0" y="110.3" text-anchor="middle" fill="#16232f" font-size="18" font-family="Consolas, Menlo, monospace" xml:space="preserve">4</text>
+  <text x="30" y="155" text-anchor="start" fill="#5a6975" font-size="16">round 2</text>
+  <rect x="280" y="130" width="100" height="36" rx="5" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="330.0" y="154.3" text-anchor="middle" fill="#16232f" font-size="18" font-family="Consolas, Menlo, monospace" xml:space="preserve">0</text>
+  <path d="M388 148 L492 148" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <text x="438" y="141" text-anchor="middle" fill="#16232f" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">+ 0</text>
+  <rect x="500" y="130" width="130" height="36" rx="5" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="565.0" y="154.3" text-anchor="middle" fill="#16232f" font-size="18" font-family="Consolas, Menlo, monospace" xml:space="preserve">4</text>
+  <text x="30" y="199" text-anchor="start" fill="#5a6975" font-size="16">round 3</text>
+  <rect x="280" y="174" width="100" height="36" rx="5" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="330.0" y="198.3" text-anchor="middle" fill="#16232f" font-size="18" font-family="Consolas, Menlo, monospace" xml:space="preserve">9</text>
+  <path d="M388 192 L492 192" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <text x="438" y="185" text-anchor="middle" fill="#16232f" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">+ 9</text>
+  <rect x="500" y="174" width="130" height="36" rx="5" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="565.0" y="198.3" text-anchor="middle" fill="#16232f" font-size="18" font-family="Consolas, Menlo, monospace" xml:space="preserve">13</text>
+  <text x="30" y="243" text-anchor="start" fill="#5a6975" font-size="16">after</text>
+  <rect x="500" y="218" width="130" height="36" rx="5" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="565.0" y="242.3" text-anchor="middle" fill="#16232f" font-size="18" font-family="Consolas, Menlo, monospace" xml:space="preserve">print: 13</text>
+</svg>

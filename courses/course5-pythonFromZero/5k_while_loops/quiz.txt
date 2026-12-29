@@ -1,0 +1,36 @@
+# 5k: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 5k
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What does this print?
+#      n = 1
+#      while n < 20:
+#          n = n * 3
+#      print(n)
+q1: FILLMEIN
+
+# q2. What does this print?
+#      x = 0
+#      while True:
+#          x += 1
+#          if x == 4:
+#              break
+#      print(x)
+q2: FILLMEIN
+
+# q3. What does this print? (3 lines. Write them behind each other, with a space in between)
+#      n = 3
+#      while n > 0:
+#          print(n)
+#          n = n - 1
+q3: FILLMEIN
+
+# q4. Your program prints lines without end. Which keys stop it?
+q4: FILLMEIN
+
+# q5. n is 1. What does   while n < 5:   do, if the only line below it is   print(n)   ?
+#    a) it prints 1 to 4   b) it prints 1 forever   c) it prints 1 four times
+q5: FILLMEIN
+
+# q6. You have a list of 200 users and want to check each one. Which loop fits? (for / while)
+q6: FILLMEIN

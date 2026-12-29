@@ -156,7 +156,7 @@ A text editor made for source code: it colors the code, numbers the lines, and c
 ### Python
 The main programming language in this course. Python files end in `.py`.
 
-*Example:* `print("hello")` is a whole Python program.  *See also:* [interpreter](#interpreter), [source code](#source-code).  *Lesson:* course5 (being written).
+*Example:* `print("hello")` is a whole Python program.  *See also:* [interpreter](#interpreter), [source code](#source-code).  *Lesson:* [5a](../course5-pythonFromZero/5a_print/README.md).
 
 ### interpreter
 A program that reads source code and runs it line by line. `python add.py` asks the Python interpreter to run `add.py`.
@@ -173,7 +173,7 @@ C uses a compiler (`gcc`); Python uses an [interpreter](#interpreter) instead.
 ### REPL
 "Read, evaluate, print, loop": an interactive mode where you type one line of code and immediately see the result. Type `python` in a terminal to start one, and `exit()` to leave.
 
-*See also:* [interpreter](#interpreter), [Python](#python).  *Lesson:* course5 (being written).
+*See also:* [interpreter](#interpreter), [Python](#python).  *Lesson:* [5b](../course5-pythonFromZero/5b_numbers_and_text/README.md).
 
 ### error message
 What a program prints when something goes wrong. It's information, not a disaster. The last line usually says *what* went wrong,
@@ -227,9 +227,9 @@ A PowerShell command, named *verb-noun*: `Get-ChildItem`, `Sort-Object`, `Export
 *See also:* [command](#command), [pipeline](#pipeline).  *Lesson:* [F2](../trackF-powershell/F2_pipeline/README.md).
 
 ### variable
-A name that holds a value so you can use it later. In PowerShell it starts with `$`: `$name = "Milo"`, then `"Hello $name"`.
+A name that holds a value so you can use it later. In PowerShell it starts with `$`: `$name = "Milo"`, then `"Hello $name"`. In Python it doesn't: `name = "Milo"`.
 
-*See also:* [object](#object), [string](#string).  *Lesson:* [F1](../trackF-powershell/F1_first_script/README.md).
+*See also:* [object](#object), [string](#string).  *Lesson:* [F1](../trackF-powershell/F1_first_script/README.md), [5c](../course5-pythonFromZero/5c_variables/README.md).
 
 ### object
 A bundle of facts about one thing. PowerShell commands pass objects, not plain text: a file object knows its `Name`, its
@@ -250,14 +250,15 @@ Commands joined with `|`: each one hands its output to the next, like stations o
 
 ### loop
 Code that repeats for each item in a list: `foreach ($file in $files) { ... }` runs the part in `{ }` once per file.
+In Python: `for file in files:`, and the indented lines below it are repeated.
 
-*See also:* [condition](#condition), [variable](#variable).  *Lesson:* [F3](../trackF-powershell/F3_tidy_downloads/README.md).
+*See also:* [condition](#condition), [variable](#variable).  *Lesson:* [F3](../trackF-powershell/F3_tidy_downloads/README.md), [5j](../course5-pythonFromZero/5j_for_loops/README.md).
 
 ### condition
 A question with a yes/no answer that decides what code runs: `if ($size -gt 100) { ... } else { ... }`.
-`-gt` means "greater than", `-lt` "less than", `-eq` "equal".
+`-gt` means "greater than", `-lt` "less than", `-eq` "equal". (That's PowerShell. Python writes `if size > 100:`.)
 
-*See also:* [loop](#loop), [function](#function).  *Lesson:* [F3](../trackF-powershell/F3_tidy_downloads/README.md).
+*See also:* [loop](#loop), [function](#function).  *Lesson:* [F3](../trackF-powershell/F3_tidy_downloads/README.md), [5h](../course5-pythonFromZero/5h_if_else/README.md).
 
 ### function
 A named, reusable piece of a script. You write it once and call it by name, like a cmdlet you made yourself.
@@ -347,17 +348,17 @@ A named step at the start of a query (`WITH name AS (...)`), which the rest of t
 ### string
 A programmer's word for a piece of text.
 
-*Example:* `"Milo"` and `"42"` are both strings.  *See also:* [data type](#data-type), [variable](#variable).  *Lesson:* [G6](../trackG-sql/G6_text/README.md).
+*Example:* `"Milo"` and `"42"` are both strings.  *See also:* [data type](#data-type), [variable](#variable).  *Lesson:* [G6](../trackG-sql/G6_text/README.md), [5a](../course5-pythonFromZero/5a_print/README.md).
 
 ### data type
 What kind of value something is, like a whole number, a decimal number or text. The text "10" and the number 10 are different types.
 
-*See also:* [string](#string), [cast](#cast).  *Lesson:* [G7](../trackG-sql/G7_casts/README.md).
+*See also:* [string](#string), [cast](#cast).  *Lesson:* [G7](../trackG-sql/G7_casts/README.md), [5b](../course5-pythonFromZero/5b_numbers_and_text/README.md).
 
 ### cast
 Turn a value into another data type, like the text "10" into the number 10.
 
-*Example:* `CAST('10' AS INTEGER)`  *See also:* [data type](#data-type), [string](#string).  *Lesson:* [G7](../trackG-sql/G7_casts/README.md).
+*Example:* `CAST('10' AS INTEGER)`  *See also:* [data type](#data-type), [string](#string).  *Lesson:* [G7](../trackG-sql/G7_casts/README.md), [5f](../course5-pythonFromZero/5f_converting/README.md).
 
 ## Networks
 
@@ -723,7 +724,7 @@ The readable text before encryption, and the scrambled text after it.
 ### remainder (mod)
 What's left after you take away as many whole rounds as you can: 17 mod 5 is 2, because 15 is three rounds of 5. It's how a clock counts.
 
-*See also:* [public key and private key](#public-key-and-private-key).  *Lesson:* [E1](../trackE-crypto/E1_clock/README.md).
+*See also:* [public key and private key](#public-key-and-private-key).  *Lesson:* [E1](../trackE-crypto/E1_clock/README.md), [5d](../course5-pythonFromZero/5d_operators/README.md).
 
 ### frequency analysis
 Breaking a [cipher](#cipher) by counting how often each letter (or block) appears.
@@ -1153,6 +1154,78 @@ A list of what's allowed. Everything that isn't on it is refused, so you can't f
 Several values under one name, next to each other in memory. The ancestor of the classes in Python.
 
 *Example:* a packet with an id, a size and a kind.  *See also:* [object](#object), [memory address](#memory-address).  *Lesson:* [B3f](../trackB-C/3f_structs/README.md).
+
+## Programming words
+
+### integer and float
+The two kinds of numbers in Python. An integer (`int`) is a whole number, and a float has a decimal point.
+
+*Example:* `42` is an integer, `42.0` and `3.5` are floats.  *See also:* [data type](#data-type), [cast](#cast).  *Lesson:* [5b](../course5-pythonFromZero/5b_numbers_and_text/README.md).
+
+### assignment
+A line that stores a value under a name: `failed = 3`. Python does the right side first, and then stores the result.
+
+*Example:* `failed = failed + 1` makes the value one bigger.  *See also:* [variable](#variable).  *Lesson:* [5c](../course5-pythonFromZero/5c_variables/README.md).
+
+### f-string
+A text in Python with an `f` in front of the quotes. Everything in `{ }` is replaced by its value.
+
+*Example:* `f"Room {room}"` gives `Room 12`, if `room` is 12.  *See also:* [string](#string), [variable](#variable).  *Lesson:* [5c](../course5-pythonFromZero/5c_variables/README.md).
+
+### operator
+A sign that does something with two values: `+`, `*`, `//`, but also `==` or `and`.
+
+*Example:* in `17 // 5`, the operator is `//`.  *See also:* [remainder (mod)](#remainder-mod), [boolean](#boolean).  *Lesson:* [5d](../course5-pythonFromZero/5d_operators/README.md).
+
+### input
+What a program gets from outside: what somebody types, a file, or data from the network. In Python, `input()` asks the person at the keyboard. A careful program checks it, because it can be anything.
+
+*Example:* `name = input("Name? ")`  *See also:* [string](#string), [command injection](#command-injection).  *Lesson:* [5e](../course5-pythonFromZero/5e_input/README.md).
+
+### method
+An instruction that belongs to a value. You write it behind the value, with a dot and brackets.
+
+*Example:* `"KIM".lower()` gives `"kim"`.  *See also:* [function](#function), [string](#string).  *Lesson:* [5e](../course5-pythonFromZero/5e_input/README.md).
+
+### ValueError
+Python's message for: the kind of value is right, but I can't do this with it.
+
+*Example:* `int("twelve")`: it's a text, but it doesn't look like a number.  *See also:* [error message](#error-message), [cast](#cast).  *Lesson:* [5f](../course5-pythonFromZero/5f_converting/README.md).
+
+### boolean
+A value that is either `True` or `False`. The answer to a yes-or-no question. Python calls the type `bool`.
+
+*Example:* `7 > 5` is `True`.  *See also:* [condition](#condition), [data type](#data-type).  *Lesson:* [5g](../course5-pythonFromZero/5g_comparisons/README.md).
+
+### indentation
+The spaces at the start of a line. In Python, they show which lines belong together, for example to an `if` or a loop. Usually it's 4 spaces.
+
+*Example:* the lines below `if failed > 5:` are moved to the right.  *See also:* [condition](#condition), [loop](#loop).  *Lesson:* [5h](../course5-pythonFromZero/5h_if_else/README.md).
+
+### list
+Several values in a row under one name, in square brackets. It can grow and shrink.
+
+*Example:* `ports = [22, 80, 443]`  *See also:* [index](#index), [array](#array).  *Lesson:* [5i](../course5-pythonFromZero/5i_lists/README.md).
+
+### index
+The number of a place in a list or a text. Counting starts at 0, and -1 is the last one.
+
+*Example:* in `["ada", "ben"]`, `"ben"` has the index 1.  *See also:* [list](#list).  *Lesson:* [5i](../course5-pythonFromZero/5i_lists/README.md).
+
+### range
+In Python: a row of numbers to loop over. It stops before the last number that you give it.
+
+*Example:* `range(1, 4)` gives 1, 2 and 3.  *See also:* [loop](#loop).  *Lesson:* [5j](../course5-pythonFromZero/5j_for_loops/README.md).
+
+### infinite loop
+A loop that never ends, because nothing changes its condition. `Ctrl+C` in the terminal stops it.
+
+*Example:* `while True:` without a `break`.  *See also:* [loop](#loop), [break](#break).  *Lesson:* [5k](../course5-pythonFromZero/5k_while_loops/README.md).
+
+### break
+A word that ends a loop at once. The program goes on with the first line below the loop.
+
+*Example:* leave a loop when the password was right.  *See also:* [loop](#loop), [infinite loop](#infinite-loop).  *Lesson:* [5k](../course5-pythonFromZero/5k_while_loops/README.md).
 
 ## How this course works
 

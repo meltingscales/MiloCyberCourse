@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" width="720" height="230" font-family="Segoe UI, Arial, sans-serif" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">The border: &gt;= or &gt;</title>
+  <desc id="d">For the numbers 3 to 7: failed &gt;= 5 is False for 3 and 4, and True for 5, 6 and 7. failed &gt; 5 is False up to 5, and True for 6 and 7.</desc>
+  <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker></defs>
+  <rect width="720" height="230" rx="8" fill="#ffffff"/>
+  <text x="20" y="96" text-anchor="start" fill="#16232f" font-size="18" font-weight="bold" font-family="Consolas, Menlo, monospace" xml:space="preserve">failed &gt;= 5</text>
+  <text x="236" y="45" text-anchor="middle" fill="#16232f" font-size="20" font-weight="bold">3</text>
+  <rect x="190" y="65" width="92" height="46" rx="5" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="236.0" y="93.95" text-anchor="middle" fill="#16232f" font-size="17" font-family="Consolas, Menlo, monospace" xml:space="preserve">False</text>
+  <text x="336" y="45" text-anchor="middle" fill="#16232f" font-size="20" font-weight="bold">4</text>
+  <rect x="290" y="65" width="92" height="46" rx="5" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="336.0" y="93.95" text-anchor="middle" fill="#16232f" font-size="17" font-family="Consolas, Menlo, monospace" xml:space="preserve">False</text>
+  <text x="436" y="45" text-anchor="middle" fill="#16232f" font-size="20" font-weight="bold">5</text>
+  <rect x="390" y="65" width="92" height="46" rx="5" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="436.0" y="93.95" text-anchor="middle" fill="#16232f" font-size="17" font-family="Consolas, Menlo, monospace" xml:space="preserve">True</text>
+  <text x="536" y="45" text-anchor="middle" fill="#16232f" font-size="20" font-weight="bold">6</text>
+  <rect x="490" y="65" width="92" height="46" rx="5" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="536.0" y="93.95" text-anchor="middle" fill="#16232f" font-size="17" font-family="Consolas, Menlo, monospace" xml:space="preserve">True</text>
+  <text x="636" y="45" text-anchor="middle" fill="#16232f" font-size="20" font-weight="bold">7</text>
+  <rect x="590" y="65" width="92" height="46" rx="5" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="636.0" y="93.95" text-anchor="middle" fill="#16232f" font-size="17" font-family="Consolas, Menlo, monospace" xml:space="preserve">True</text>
+  <text x="20" y="176" text-anchor="start" fill="#16232f" font-size="18" font-weight="bold" font-family="Consolas, Menlo, monospace" xml:space="preserve">failed &gt; 5</text>
+  <rect x="190" y="145" width="92" height="46" rx="5" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="236.0" y="173.95" text-anchor="middle" fill="#16232f" font-size="17" font-family="Consolas, Menlo, monospace" xml:space="preserve">False</text>
+  <rect x="290" y="145" width="92" height="46" rx="5" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="336.0" y="173.95" text-anchor="middle" fill="#16232f" font-size="17" font-family="Consolas, Menlo, monospace" xml:space="preserve">False</text>
+  <rect x="390" y="145" width="92" height="46" rx="5" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="436.0" y="173.95" text-anchor="middle" fill="#16232f" font-size="17" font-family="Consolas, Menlo, monospace" xml:space="preserve">False</text>
+  <rect x="490" y="145" width="92" height="46" rx="5" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="536.0" y="173.95" text-anchor="middle" fill="#16232f" font-size="17" font-family="Consolas, Menlo, monospace" xml:space="preserve">True</text>
+  <rect x="590" y="145" width="92" height="46" rx="5" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="636.0" y="173.95" text-anchor="middle" fill="#16232f" font-size="17" font-family="Consolas, Menlo, monospace" xml:space="preserve">True</text>
+  <text x="436" y="215" text-anchor="middle" fill="#b3400e" font-size="15">the border</text>
+  <path d="M385 20 L385 198" stroke="#b3400e" stroke-width="2" fill="none"/>
+  <path d="M487 20 L487 198" stroke="#b3400e" stroke-width="2" fill="none"/>
+</svg>

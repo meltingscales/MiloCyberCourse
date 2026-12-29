@@ -1,0 +1,26 @@
+# 5f: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 5f
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What does this print?
+#      print(int("30") + 11)
+q1: FILLMEIN
+
+# q2. What does this print?
+#      a = "6"
+#      print(a + a, int(a) * 2)
+q2: FILLMEIN
+
+# q3. What does   int("4.5")   do?
+#    a) it gives 4   b) it gives 4.5   c) it stops with a ValueError
+q3: FILLMEIN
+
+# q4. price = float(input("Price? "))   What does Python do first? (float / input)
+q4: FILLMEIN
+
+# q5. You wrote   age = int(input("Age? ")   and Python says "SyntaxError". What's missing?
+#    a) a quote   b) a closing bracket   c) a colon
+q5: FILLMEIN
+
+# q6. You ask how many people work in an office. Which one fits? (int / float)
+q6: FILLMEIN

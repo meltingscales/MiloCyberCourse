@@ -1,0 +1,28 @@
+# 5a: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 5a
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What does this print?
+#      print("Gate", 7, "closed")
+q1: FILLMEIN
+
+# q2. What does this print?
+#      print("2 * 3")
+q2: FILLMEIN
+
+# q3. What does this print? (2 lines. Write them behind each other, with a space in between)
+#      print("Monday")
+#      # print("Tuesday")
+#      print("Friday")
+q3: FILLMEIN
+
+# q4. Which line works?
+#    a) print(Good morning)   b) print("Good morning')   c) print('Good morning')
+q4: FILLMEIN
+
+# q5. What is a comment good for?
+#    a) it appears on the screen in another color   b) it explains the code to people   c) it makes the program faster
+q5: FILLMEIN
+
+# q6. You want an empty line between two texts. Which instruction do you write there?
+q6: FILLMEIN

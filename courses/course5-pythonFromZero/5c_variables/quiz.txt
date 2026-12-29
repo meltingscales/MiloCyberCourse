@@ -1,0 +1,31 @@
+# 5c: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 5c
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What does this print?
+#      city = "Rome"
+#      city = "Oslo"
+#      print(city)
+q1: FILLMEIN
+
+# q2. What does this print?
+#      a = 2
+#      b = a + 3
+#      a = 10
+#      print(b)
+q2: FILLMEIN
+
+# q3. What does this print?
+#      n = 6
+#      print(f"{n} and {n + 1}")
+q3: FILLMEIN
+
+# q4. Which name is allowed for a variable?
+#    a) 2nd_try   b) second try   c) second_try
+q4: FILLMEIN
+
+# q5. You wrote   price = 3   and then   print("price")   . What appears on the screen?
+q5: FILLMEIN
+
+# q6. The screen shows   Hello {user}   and not the name. Which letter is missing in front of the quotes?
+q6: FILLMEIN
