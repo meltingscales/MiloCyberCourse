@@ -1,0 +1,26 @@
+# L5: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py L5
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What does this print?
+#       well = [["", "red", ""], ["blue", "", "green"]]
+#       print(well[1][2])
+q1: FILLMEIN
+
+# q2. The cell (1, 2) is in a box of size 3. The box makes a quarter turn to the right. Where is the cell now? (like   (2, 2)   )
+q2: FILLMEIN
+
+# q3. And (1, 2) in a box of size 4?
+q3: FILLMEIN
+
+# q4. well = [[""] * 10] * 20      Then you color one cell. What do you see?
+#    a) one colored cell   b) a colored cell in all 20 rows   c) an error
+q4: FILLMEIN
+
+# q5. How does the game know that a block has landed?
+#    a) it's at y = 19   b) it wouldn't fit one row further down   c) after 20 steps
+q5: FILLMEIN
+
+# q6. A cell of a block is above the well, at y = -1. Why must   fits   not look into   well[y][x]   ?
+#    a) that's an IndexError   b) it would look at the bottom row   c) it would be too slow
+q6: FILLMEIN

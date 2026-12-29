@@ -2049,5 +2049,60 @@ id = "trackL"
 folder = "trackL-gamesAndGraphics"
 title = "Games and graphics"
 group = "track"
-status = "planned"
+status = "ready"
 requires = ["course5"]
+
+  [[course.item]]
+  id = "L1"
+  title = "Tic-tac-toe: who has won?"
+  minutes = [45, 75]
+  recalls = ["5i", "5g", "3e"]
+  certs = []
+
+  [[course.item]]
+  id = "L2"
+  title = "An opponent that never loses"
+  requires = ["L1"]
+  minutes = [75, 120]
+  recalls = ["L1", "5m", "5q"]
+  certs = []
+
+  [[course.item]]
+  id = "L3"
+  title = "Crates: movement, walls and undo"
+  requires = ["L1"]
+  minutes = [45, 75]
+  recalls = ["L1", "5o", "3i"]
+  certs = []
+
+  [[course.item]]
+  id = "L4"
+  title = "Mines: neighbors, edges, and an area that opens"
+  requires = ["L3"]
+  minutes = [60, 90]
+  recalls = ["L3", "L1", "5k"]
+  certs = []
+
+  [[course.item]]
+  id = "L5"
+  title = "Falling blocks: turn, fit, and clear the row"
+  requires = ["L4"]
+  minutes = [75, 120]
+  recalls = ["L4", "L3", "5n"]
+  certs = []
+
+  [[course.item]]
+  id = "L6"
+  title = "Bricks: speed, bouncing, and angles"
+  requires = ["L5"]
+  minutes = [75, 120]
+  recalls = ["L5", "L3", "5v"]
+  certs = []
+
+  [[course.item]]
+  id = "L7"
+  title = "Life: four rules that make machines"
+  requires = ["L6"]
+  minutes = [45, 75]
+  recalls = ["L6", "L4", "5d"]
+  certs = []

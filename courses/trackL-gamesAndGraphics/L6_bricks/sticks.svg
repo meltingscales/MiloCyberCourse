@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" width="760" height="260" font-family="Segoe UI, Arial, sans-serif">
+  <title>The ball sticks out of the left wall. Turning around each time makes it shake. Taking abs lets it fly away</title>
+  <defs><marker id="blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#33506b"/></marker><marker id="red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker><marker id="green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2e7d4f"/></marker></defs>
+  <rect width="760" height="260" fill="#ffffff"/>
+  <text x="190" y="30" text-anchor="middle" fill="#b3400e" font-size="18" font-weight="bold">vx = -vx</text>
+  <rect x="70" y="50" width="12" height="110" rx="0" fill="#8a99a6" stroke="none" stroke-width="1"/>
+  <text x="76" y="178" text-anchor="middle" fill="#5a6975" font-size="14">x = 0</text>
+  <rect x="72" y="62" width="26" height="26" rx="0" fill="#fdf3d0" stroke="#16232f" stroke-width="1.5"/>
+  <path d="M104 75 L144 75" stroke="#2e7d4f" stroke-width="3" fill="none" marker-end="url(#green)"/>
+  <text x="170" y="80" text-anchor="start" fill="#16232f" font-size="15">picture 1: turns to the right</text>
+  <rect x="80" y="112" width="26" height="26" rx="0" fill="#fdf3d0" stroke="#16232f" stroke-width="1.5"/>
+  <path d="M74 125 L40 125" stroke="#b3400e" stroke-width="3" fill="none" marker-end="url(#red)"/>
+  <text x="170" y="130" text-anchor="start" fill="#16232f" font-size="15">picture 2: still outside,</text>
+  <text x="170" y="150" text-anchor="start" fill="#16232f" font-size="15">so it turns to the left again</text>
+  <text x="570" y="30" text-anchor="middle" fill="#2e7d4f" font-size="18" font-weight="bold">vx = abs(vx)</text>
+  <rect x="450" y="50" width="12" height="110" rx="0" fill="#8a99a6" stroke="none" stroke-width="1"/>
+  <text x="456" y="178" text-anchor="middle" fill="#5a6975" font-size="14">x = 0</text>
+  <rect x="452" y="62" width="26" height="26" rx="0" fill="#fdf3d0" stroke="#16232f" stroke-width="1.5"/>
+  <path d="M484 75 L524 75" stroke="#2e7d4f" stroke-width="3" fill="none" marker-end="url(#green)"/>
+  <text x="550" y="80" text-anchor="start" fill="#16232f" font-size="15">picture 1: to the right</text>
+  <rect x="460" y="112" width="26" height="26" rx="0" fill="#fdf3d0" stroke="#16232f" stroke-width="1.5"/>
+  <path d="M492 125 L532 125" stroke="#2e7d4f" stroke-width="3" fill="none" marker-end="url(#green)"/>
+  <text x="550" y="130" text-anchor="start" fill="#16232f" font-size="15">picture 2: still outside,</text>
+  <text x="550" y="150" text-anchor="start" fill="#16232f" font-size="15">and it goes on to the right</text>
+  <text x="380" y="215" text-anchor="middle" fill="#5a6975" font-size="15">In between, it has moved a bit, but not enough to be inside again.</text>
+</svg>

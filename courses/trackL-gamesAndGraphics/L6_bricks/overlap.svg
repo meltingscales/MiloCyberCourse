@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" font-family="Segoe UI, Arial, sans-serif">
+  <title>Three pairs of boxes: side by side, touching, and overlapping with a shared piece</title>
+  <defs><marker id="blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#33506b"/></marker><marker id="red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker><marker id="green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2e7d4f"/></marker></defs>
+  <rect width="760" height="250" fill="#ffffff"/>
+  <rect x="40" y="60" width="70" height="50" rx="0" fill="#e3edf6" stroke="#33506b" stroke-width="2"/>
+  <rect x="140" y="80" width="80" height="60" rx="0" fill="#fdf3d0" stroke="#b9803f" stroke-width="2"/>
+  <text x="60" y="86" text-anchor="middle" fill="#33506b" font-size="17" font-weight="bold">a</text>
+  <text x="204" y="128" text-anchor="middle" fill="#8a5a20" font-size="17" font-weight="bold">b</text>
+  <text x="130" y="175" text-anchor="middle" fill="#16232f" font-size="15">a is completely left of b</text>
+  <text x="130" y="200" text-anchor="middle" fill="#b3400e" font-size="18" font-weight="bold">False</text>
+  <rect x="290" y="60" width="70" height="50" rx="0" fill="#e3edf6" stroke="#33506b" stroke-width="2"/>
+  <rect x="360" y="80" width="80" height="60" rx="0" fill="#fdf3d0" stroke="#b9803f" stroke-width="2"/>
+  <text x="310" y="86" text-anchor="middle" fill="#33506b" font-size="17" font-weight="bold">a</text>
+  <text x="424" y="128" text-anchor="middle" fill="#8a5a20" font-size="17" font-weight="bold">b</text>
+  <text x="365" y="175" text-anchor="middle" fill="#16232f" font-size="15">they only touch</text>
+  <text x="365" y="200" text-anchor="middle" fill="#b3400e" font-size="18" font-weight="bold">False</text>
+  <rect x="560" y="60" width="90" height="60" rx="0" fill="#e3edf6" stroke="#33506b" stroke-width="2"/>
+  <rect x="610" y="80" width="90" height="60" rx="0" fill="#fdf3d0" stroke="#b9803f" stroke-width="2"/>
+  <rect x="610" y="80" width="40" height="40" rx="0" fill="#8fd0a5" stroke="#2e7d4f" stroke-width="2"/>
+  <text x="580" y="86" text-anchor="middle" fill="#33506b" font-size="17" font-weight="bold">a</text>
+  <text x="684" y="128" text-anchor="middle" fill="#8a5a20" font-size="17" font-weight="bold">b</text>
+  <text x="630" y="175" text-anchor="middle" fill="#16232f" font-size="15">they share a piece</text>
+  <text x="630" y="200" text-anchor="middle" fill="#2e7d4f" font-size="18" font-weight="bold">True</text>
+  <text x="380" y="236" text-anchor="middle" fill="#5a6975" font-size="14">A shared piece that&#x27;s higher than it&#x27;s wide: the ball came from the side. Otherwise from above or below.</text>
+</svg>

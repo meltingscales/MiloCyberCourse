@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 400" width="480" height="400" font-family="Segoe UI, Arial, sans-serif">
+  <title>Bricks: rows of colored bricks with gaps, the ball below them, and the paddle at the bottom</title>
+  <rect width="480" height="400" fill="#14202b"/>
+  <rect x="10" y="40" width="54" height="20" fill="#e07a5f" stroke="none"/>
+  <rect x="68" y="40" width="54" height="20" fill="#e07a5f" stroke="none"/>
+  <rect x="126" y="40" width="54" height="20" fill="#e07a5f" stroke="none"/>
+  <rect x="184" y="40" width="54" height="20" fill="#e07a5f" stroke="none"/>
+  <rect x="242" y="40" width="54" height="20" fill="#e07a5f" stroke="none"/>
+  <rect x="300" y="40" width="54" height="20" fill="#e07a5f" stroke="none"/>
+  <rect x="358" y="40" width="54" height="20" fill="#e07a5f" stroke="none"/>
+  <rect x="416" y="40" width="54" height="20" fill="#e07a5f" stroke="none"/>
+  <rect x="10" y="64" width="54" height="20" fill="#f29e4c" stroke="none"/>
+  <rect x="68" y="64" width="54" height="20" fill="#f29e4c" stroke="none"/>
+  <rect x="126" y="64" width="54" height="20" fill="#f29e4c" stroke="none"/>
+  <rect x="184" y="64" width="54" height="20" fill="#f29e4c" stroke="none"/>
+  <rect x="300" y="64" width="54" height="20" fill="#f29e4c" stroke="none"/>
+  <rect x="358" y="64" width="54" height="20" fill="#f29e4c" stroke="none"/>
+  <rect x="416" y="64" width="54" height="20" fill="#f29e4c" stroke="none"/>
+  <rect x="10" y="88" width="54" height="20" fill="#f2c14e" stroke="none"/>
+  <rect x="68" y="88" width="54" height="20" fill="#f2c14e" stroke="none"/>
+  <rect x="126" y="88" width="54" height="20" fill="#f2c14e" stroke="none"/>
+  <rect x="300" y="88" width="54" height="20" fill="#f2c14e" stroke="none"/>
+  <rect x="358" y="88" width="54" height="20" fill="#f2c14e" stroke="none"/>
+  <rect x="416" y="88" width="54" height="20" fill="#f2c14e" stroke="none"/>
+  <rect x="126" y="112" width="54" height="20" fill="#58b368" stroke="none"/>
+  <rect x="255.36" y="370" width="90" height="14" fill="#f4f6f8" stroke="none"/>
+  <rect x="300.845" y="251.755" width="12" height="12" fill="#f4f6f8" stroke="none"/>
+</svg>
