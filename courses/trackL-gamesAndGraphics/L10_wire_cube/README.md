@@ -181,7 +181,8 @@ They come together in the middle, but they never quite meet. That's the vanishin
 Write the five functions in [`wire.py`](wire.py). The exact rules are under each `def`.
 
 1. `turn(a, b, angle)`: the two lines of part 2.
-2. `turn_y(point, angle)` and 3. `turn_x(point, angle)`: unpack the point, call `turn` with two of the numbers, and put it together again. The order counts.
+2. `turn_y(point, angle)`: unpack the point, call `turn` with two of the numbers, and put it together again. The order counts.
+3. `turn_x(point, angle)`: the same with the other two.
 4. `project(point, width, height, zoom)`: part 4, with the `None` first.
 5. `edges(corners)`: two loops, and in the middle, count how many of the three numbers are different.
 

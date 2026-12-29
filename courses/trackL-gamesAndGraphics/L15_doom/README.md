@@ -53,7 +53,7 @@ If you stood behind A, it would be exactly the other way round.
 
 Which side is the front? We agree on this: walk along the wall from its start to its end, and the front is on your **right**. The number from `edge` in L11 tells you: above 0 is right, so in front. The function `side` is `edge` once more, with one addition: tiny rounding errors count as exactly 0.
 
-**4. A wall that's on both sides gets cut.** C crosses the line. So cut it there, into two walls, and each half has a clear side. Where exactly? Its two ends have the numbers s and e from `side`. They say how far each end is from the line, with different signs. Say, s = 6 and e = -2. On the way from start to end, the number falls by 8 in all, from 6 to -2. After 6 of these 8, it's 0, and that's the line. So the cut is at 6/8 of the way: `s / (s - e)`. (Minus a minus is plus: 6 - -2 = 8.)
+**4. A wall that's on both sides gets cut.** C crosses the line. So cut it there, into two walls, and each half has a clear side. Where exactly? Its two ends have the numbers s and e from `side`. They say how far each end is from the line, with different signs. Say, s = 3 and e = -7. On the way from start to end, the number falls by 10 in all, from 3 to -7. After 3 of these 10, it's 0, and that's the line. So the cut is at 3/10 of the way: `s / (s - e)`. (Minus a minus is plus: 3 - -7 = 10.)
 
 **5. Do it again on each side: the tree.** In front of A, there are several walls again. So take the first of them, and let *it* cut that half in two. And so on, until nothing is left.
 

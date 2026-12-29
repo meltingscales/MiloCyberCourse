@@ -59,8 +59,8 @@ If both arrows have length 1, this number is easy to read:
 
 In between, it changes smoothly: at 60 degrees, it's 0.5. It's the cosine from L10, but you get it without knowing the angle.
 
-**3. Length 1.** So arrows should have length 1. How long is an arrow? For (3, 4, 0), draw it on squared paper: 3 to the right, 4 up. Then the slanted line has length 5, because 3 * 3 + 4 * 4 is 25, and that's 5 * 5. (This is the rule of Pythagoras for a triangle with a right angle.) In space, z * z is added, too.
-And that's the dot product of the arrow with itself! So the length is `math.sqrt(dot(a, a))`. (`math.sqrt` is the square root: which number, times itself, gives 25?) Divide each part by the length, and the arrow still points the same way, with length 1: (0.6, 0.8, 0).
+**3. Length 1.** So arrows should have length 1. How long is an arrow? For (5, 12, 0), draw it on squared paper: 5 to the right, 12 up. Then the slanted line has length 13, because 5 * 5 + 12 * 12 is 169, and that's 13 * 13. (This is the rule of Pythagoras for a triangle with a right angle.) In space, z * z is added, too.
+And that's the dot product of the arrow with itself! So the length is `math.sqrt(dot(a, a))`. (`math.sqrt` is the square root: which number, times itself, gives 169?) Divide each part by the length, and the arrow still points the same way, with length 1: (0.38, 0.92, 0), rounded.
 
 **4. Does the ray hit the ball?** A ball is all the points that are exactly `radius` away from its center. Here's a ray from the side:
 

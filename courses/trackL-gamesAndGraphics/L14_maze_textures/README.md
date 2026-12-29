@@ -21,7 +21,7 @@ Yesterday's maze is orange. Today it gets bricks and stones, it gets darker in t
 
 ![A narrow way between walls of rough stone. A blue crystal floats in front of the wall at the end. Behind it, bricks. Six small squares at the bottom](scene.png)
 
-In words: these are the same rays as in L13. New are the pictures on the walls, the shading, and a crystal that stands *in front of* one wall and *behind* others. The six squares count the crystals that are still out there.
+In words: these are the same rays as in L13. New are the pictures on the walls, the shading, and a crystal that stands in front of one wall, and disappears behind another one when you walk on. The six squares count the crystals that are still out there.
 
 ## You will be able to
 - put a texture on a wall that a ray has hit
@@ -33,7 +33,7 @@ In words: these are the same rays as in L13. New are the pictures on the walls, 
 
 ## The idea
 
-**1. Which part of the picture?** The ray hits a block at (6.0, 3.25). The block is 1 long, and the picture covers it once. The wall stands along y here (side "x"), so the decimals of y say how far along the wall you are: 0.25. That's u, and it's `% 1` from L9. On a wall of the other kind, the decimals of x count.
+**1. Which part of the picture?** The ray hits a block at (6.0, 3.4). The block is 1 long, and the picture covers it once. The wall stands along y here (side "x"), so the decimals of y say how far along the wall you are: 0.4. That's u, and it's `% 1` from L9. On a wall of the other kind, the decimals of x count.
 
 But each block has four sides, and you can stand on any of them. Walk around a sheet of glass with writing on it: from behind, it's mirrored. The same happens here, on two of the four sides. There you take `1 - u`. You notice it with the sign that says EXIT, and with bricks you'd never see it. That's a good reason to test with a picture that has letters in it.
 
