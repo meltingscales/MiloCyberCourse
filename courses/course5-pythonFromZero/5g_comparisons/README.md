@@ -120,6 +120,81 @@ Run it again with 49 and 51. That's "one below, the border, one above".
 
 **To start over:** change what you like, and run it again. In GitHub Desktop, *Discard changes* brings the old file back.
 
+## More examples
+
+Optional. Before you look at an output, say `True` or `False` for each line.
+
+**1. From a sentence to a sign.** Some people write a rule, and you have to turn it into Python:
+
+| The rule says | In Python |
+|---|---|
+| "at least 18 years old" | `age >= 18` |
+| "under 18" | `age < 18` |
+| "more than 3 bags" | `bags > 3` |
+| "anything except Monday" | `day != "Monday"` |
+
+If you aren't sure, put the number itself in. Is somebody who is exactly 18 "at least 18"? Yes, so the `=` belongs to it.
+
+```python
+age = 18
+print(age >= 18, age < 18)
+```
+
+```text
+True False
+```
+
+**2. A trap with floats.** 0.7 and 0.1 make 0.8. Or do they?
+
+```python
+print(0.7 + 0.1 == 0.8)
+print(70 + 10 == 80)
+```
+
+```text
+False
+True
+```
+
+It's the tiny error from 5b, far behind the point. `==` is strict and sees it. So don't use `==` between floats. With money, you can count in cents: those are whole numbers.
+
+**3. Is the download the right one?** The website shows the hash of a file (3f), and you calculated the hash of your copy. (These two are shortened, and made up.)
+
+```python
+website = "4be01c77d2"
+mine = "4BE01C77D2"
+print(website == mine)
+print(website == mine.lower())
+```
+
+```text
+False
+True
+```
+
+PowerShell shows hashes in capitals, and many websites show them in small letters. For the hash, that's the same value. For Python, it's another text. So bring both to the same form before you compare. Without that, you'd throw a good file away.
+
+**4. Now you.** Somebody typed a name, and there's a space behind it. What do these three lines print?
+
+```python
+typed = "root "
+print(typed == "root")
+print(typed.strip() == "root")
+print(len(typed) == len("root"))
+```
+
+<details><summary>Answer</summary>
+
+```text
+False
+True
+False
+```
+
+You can't see the space on the screen, but `==` and `len` can. If two texts look the same and `==` says `False`, look for spaces and capitals first.
+
+</details>
+
 ## Predict
 
 Open [`quiz.txt`](quiz.txt). Its first 3 questions show a short program. Write down what it prints **before** you run anything. A wrong guess is useful: it shows you what to look at again.

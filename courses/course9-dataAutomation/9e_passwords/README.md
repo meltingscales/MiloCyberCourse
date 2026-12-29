@@ -86,6 +86,89 @@ share: 60.0%
 
 `Coffee2024` has the most bits of the three, and it's the one that falls. Add the word `wifi` to the list of words. How many guesses are there now?
 
+## More examples
+
+Optional: the four parts again, with other passwords. All of them are made up, so please don't use one.
+
+**1. All, or at least one?** A whole text can answer too. But then it's about *every* letter:
+
+```python
+text = "WiFi"
+print(text.isupper())
+print(any(c.isupper() for c in text))
+print([c.isupper() for c in text])
+```
+
+```text
+False
+True
+[True, False, True, False]
+```
+
+`"WiFi".isupper()` asks if all the letters are capitals. For "is there a capital letter in it?", you have to go through it sign by sign, and use `any`.
+
+**2. Longer, or more kinds of signs?** Both were picked by a machine:
+
+```python
+import math
+
+print(f"{8 * math.log2(94):.1f} bits: 8 signs of all kinds")
+print(f"{12 * math.log2(26):.1f} bits: 12 small letters")
+print(f"{13 * math.log2(26):.1f} bits: 13 small letters")
+```
+
+```text
+52.4 bits: 8 signs of all kinds
+56.4 bits: 12 small letters
+61.1 bits: 13 small letters
+```
+
+The 12 small letters win, and they're easier to type. One more letter gives 4.7 bits more. That sounds like little, but every bit is a doubling: it's 26 times the work.
+
+**3. Four random words.** Here a machine picks whole words from a list with 2,048 of them:
+
+```python
+import math
+
+words = 4
+print(words * math.log2(2048), "bits")
+print(2048 ** words, "possibilities")
+```
+
+```text
+44.0 bits
+17592186044416 possibilities
+```
+
+It's the same formula. A "sign" is now a whole word, and the pool is the list. It works only if chance picks the words. A sentence from a song isn't chance.
+
+**4. A set drops the doubles.** Two words that make some of the same guesses:
+
+```python
+guesses = set()
+for word in ["Summer", "summer"]:
+    more = {word.lower(), word.upper(), word + "99"}
+    guesses |= more
+    print(len(more), "new,", len(guesses), "together")
+print("SUMMER" in guesses)
+```
+
+```text
+3 new, 3 together
+3 new, 4 together
+True
+```
+
+3 and 3 would be 6, but `summer` and `SUMMER` come up twice. If your number of guesses is smaller than the one that you calculated on paper, that can be the reason.
+
+**5. Now you.** A list has 5,000 words. An attacker writes each one in 2 ways, and puts one of 100 endings behind it. How many guesses is that? And how long does it take with a million guesses per second?
+
+<details><summary>Answer</summary>
+
+5,000 × 2 × 100 = 1,000,000 guesses, so it takes one second. All passwords of the form "word plus two digits" from this list are gone after that, whatever the formula with the bits says about them.
+
+</details>
+
 ## Guided practice
 
 [`guided.py`](guided.py) has four short functions: two for the first sitting (`has_digit`, `letters_only`), and two more (`pin_bits`, `variants`).

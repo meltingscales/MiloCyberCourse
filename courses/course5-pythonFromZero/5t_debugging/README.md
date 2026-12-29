@@ -92,6 +92,121 @@ Now the walk:
 4. Click `score` in the CALL STACK. VARIABLES changes to the values of `score`. Click `points` again.
 5. Press **Shift+F11** to get out of the function, then **F5** to let the program run to its end.
 
+## More examples
+
+Optional. Copy a program into a new file if you'd like to walk through it with the debugger yourself.
+
+**1. Predict each stop.** The breakpoint is on the line with `-=`:
+
+```python
+def weeks_left(licences, per_week):
+    weeks = 0
+    while licences >= per_week:
+        licences -= per_week
+        weeks += 1
+    return weeks
+
+print(weeks_left(17, 6))
+```
+
+```text
+2
+```
+
+| Stop | `licences` | `weeks` |
+|---|---|---|
+| 1st | 17 | 0 |
+| 2nd | 11 | 1 |
+
+There's no third stop. After the second round, 5 are left, and `5 >= 6` is False. So the program jumps over the block, and the breakpoint isn't reached. If the debugger doesn't stop where you expect it, that's a clue too: the line didn't run.
+
+**2. Find the first wrong value.** This function should count how often the temperature goes up. For `[18, 25]`, that's once. But:
+
+```python
+def count_rises(values):
+    rises = 0
+    previous = values[0]
+    for value in values:
+        previous = value
+        if value > previous:
+            rises += 1
+    return rises
+
+print(count_rises([18, 25]))
+```
+
+```text
+0
+```
+
+The list is as small as it can be, so there's little to look at. Say what you expect in the second round, at the `if`: `value` is 25, and `previous` is 18. Then set a breakpoint on the `if`, and look:
+
+| Stop | `value` | `previous` |
+|---|---|---|
+| 1st | 18 | 18 |
+| 2nd | 25 | **25** |
+
+There's the first wrong value. The mistake is just before it: `previous` gets the new number too early, so Python compares 25 with 25. The line has to go to the end of the round:
+
+```python
+def count_rises(values):
+    rises = 0
+    previous = values[0]
+    for value in values:
+        if value > previous:
+            rises += 1
+        previous = value
+    return rises
+
+print(count_rises([18, 25]))
+print(count_rises([18, 25, 19, 20]))
+print(count_rises([18]))
+```
+
+```text
+1
+2
+0
+```
+
+One repair, and then three tests: the small list, a longer one, and a list with a single number.
+
+**3. The mistake is one floor down.** The program stops in `per_person`, with `ZeroDivisionError`. Is `per_person` wrong?
+
+```python
+def per_person(cost, people):
+    return cost / people
+
+def report(teams):
+    for size in teams:
+        print(per_person(90, size))
+
+report([3, 0, 2])
+```
+
+The CALL STACK shows `per_person`, below it `report`, below it `<module>`. In `per_person` you see `people` = 0. It can't help that: it got the 0. Click `report`, and `size` is 0 as well. Click `<module>`: there's the list with a 0 in it. So walk down until you find out *where the bad value comes from*. That's the place to think about.
+
+**4. Now you.** The breakpoint is on the line with `text = `. What are `letter` and `text` at the third stop?
+
+```python
+text = ""
+for letter in "abc":
+    text = letter + text
+print(text)
+```
+
+<details><summary>Answer</summary>
+
+`letter` is `c`, and `text` is `ba`. The marked line hasn't run yet, so `text` shows what the first two rounds made. At the end, the program prints:
+
+```text
+cba
+```
+
+The new letter always goes to the front, so the word is turned around.
+
+</details>
+
 ## Predict
 Open [`quiz.txt`](quiz.txt). The questions q1 to q2 show short programs. Work out in your head what they print, and write it down. Only then type one of them into a file of your own, and run it. A wrong guess is useful: it shows you what to look at again.
 

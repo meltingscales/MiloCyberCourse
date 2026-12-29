@@ -114,6 +114,86 @@ Then try to break it: type `many`, or `4,8` with a comma. Read the last line of 
 
 **To start over:** change what you like, and run it again. In GitHub Desktop, *Discard changes* brings the old file back.
 
+## More examples
+
+More practice with texts and numbers, for whenever you want it.
+
+**1. Convert first, then add.** It makes a difference where the brackets are:
+
+```python
+morning = "7"
+evening = "5"
+print(int(morning + evening))
+print(int(morning) + int(evening))
+```
+
+```text
+75
+12
+```
+
+In the first line, `+` glues two texts together, and `int` makes a number of `"75"`. That's no error, and it's still wrong. In the second line there are two numbers before the `+` does anything.
+
+**2. From a float to an int.** `int` also takes a number. Then it cuts off everything behind the point:
+
+```python
+print(int(7.2))
+print(int(7.9))
+print(int(float("7.9")))
+```
+
+```text
+7
+7
+7
+```
+
+It doesn't round: 7.9 becomes 7. The last line shows the way from a text with a point to a whole number. `float` reads the text, and `int` cuts.
+
+**3. People add units.** You ask for the size of a disk, and somebody types `500 GB`:
+
+```python
+size = int("500 GB")
+```
+
+Python stops with `ValueError: invalid literal for int() with base 10: '500 GB'`. A letter isn't a digit. For now, the best repair is a better question, so that nobody has to guess: `input("Size in GB (only the number)? ")`.
+
+**4. A calculator for the help desk.** How long does it take to copy the files to a new computer?
+
+```python
+gigabytes = float(input("How many GB? "))
+speed = int(input("MB per second? "))
+minutes = gigabytes * 1000 / speed / 60
+print(f"About {minutes:.0f} minutes.")
+```
+
+<!-- typed: 37.2 | 50 -->
+```text
+How many GB? 37.2
+MB per second? 50
+About 12 minutes.
+```
+
+The size can have a point, so it's a `float`. `:.0f` shows no digits behind the point: nobody needs to know it better than that.
+
+**5. Now you.** Which of the two prints 42, and what does the other one print?
+
+```python
+print(str(4) + "2")
+print(4 + int("2"))
+```
+
+<details><summary>Answer</summary>
+
+```text
+42
+6
+```
+
+In the first line, the 4 becomes a text, so `+` glues. In the second line, the `"2"` becomes a number, so `+` calculates. It's always the types that decide.
+
+</details>
+
 ## Predict
 
 Open [`quiz.txt`](quiz.txt). Its first 2 questions show a short program. Write down what it prints **before** you run anything. A wrong guess is useful: it shows you what to look at again.

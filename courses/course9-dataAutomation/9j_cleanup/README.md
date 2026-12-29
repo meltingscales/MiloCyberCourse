@@ -95,6 +95,118 @@ Laptop 9,,
 
 `16 GB` became `None`, although you and I can read it. Is that a mistake? It depends: you can teach the function this form, or leave it. But it didn't guess.
 
+## More examples
+
+These are optional, and they use other columns than the exercise. Try to think of a nasty value before you read on.
+
+**1. A cleaner for serial numbers.** The right form is 6 letters and digits, all in capitals:
+
+```python
+def clean_serial(text):
+    serial = "".join(c for c in text if c.isalnum()).upper()
+    if len(serial) != 6:
+        return None
+    return serial
+
+for text in ["ab-12-9x", " AB129X ", "ab 129", ""]:
+    print(repr(text), clean_serial(text))
+```
+
+```text
+'ab-12-9x' AB129X
+' AB129X ' AB129X
+'ab 129' None
+'' None
+```
+
+First it throws away what doesn't matter, and then it checks what's left. The third one has only 5 signs. Is a letter missing, and which one? You don't know, so it's `None`. (`repr` shows a text with its quotes, so that you can see the spaces.)
+
+**2. The order of the formats decides.** A list has dates with the day first, and some with the month first:
+
+```python
+from datetime import datetime
+
+def read_date(text):
+    for fmt in ("%d/%m/%Y", "%m/%d/%Y"):
+        try:
+            return datetime.strptime(text, fmt).strftime("%Y-%m-%d")
+        except ValueError:
+            continue
+    return None
+
+for text in ["07/03/2026", "03/25/2026", "25/03/2026"]:
+    print(text, read_date(text))
+```
+
+```text
+07/03/2026 2026-03-07
+03/25/2026 2026-03-25
+25/03/2026 2026-03-25
+```
+
+The second one can only be March 25, because there's no month 25. But the first one could be both. The program took the first format that fits, and it doesn't tell you that it was a guess. If a file really mixes the two forms, a program can't repair it. Ask where the file comes from.
+
+**3. Clean first, then look for doubles.**
+
+```python
+rooms = ["Room 4", "room 4", " ROOM 4", "Room 5"]
+print(len(set(rooms)))
+print(len(set(room.strip().lower() for room in rooms)))
+```
+
+```text
+4
+2
+```
+
+Before the cleaning, a set sees four different texts. Afterwards, there are two rooms.
+
+**4. Say what you left out.** It costs three lines, and saves you a lot of questions:
+
+```python
+from collections import Counter
+
+rows = ["12", "", "abc", "15", "", "990"]
+reasons = Counter()
+good = []
+for text in rows:
+    if text == "":
+        reasons["empty"] += 1
+    elif not text.isdigit():
+        reasons["not a number"] += 1
+    elif int(text) > 100:
+        reasons["too big"] += 1
+    else:
+        good.append(int(text))
+print(f"{len(rows)} in, {len(good)} out")
+print(dict(reasons))
+```
+
+```text
+6 in, 2 out
+{'empty': 2, 'not a number': 1, 'too big': 1}
+```
+
+Somebody will ask "where's the rest?". Now you can answer. And if "too big" is suddenly at 500 next month, something has changed at the source.
+
+**5. Now you.** What are the three pieces, in both cases?
+
+```python
+print("floor 2: lamp".partition(": "))
+print("floor 2 lamp".partition(": "))
+```
+
+<details><summary>Answer</summary>
+
+```text
+('floor 2', ': ', 'lamp')
+('floor 2 lamp', '', '')
+```
+
+If the sign isn't there, the whole text is the first piece, and the other two are empty. There's no error, so look at the middle piece: if it's empty, the text doesn't have the form that you expected.
+
+</details>
+
 ## Guided practice
 
 [`guided.py`](guided.py) has a phone number, a time, and a list with repeats. Run `py guided.py`.

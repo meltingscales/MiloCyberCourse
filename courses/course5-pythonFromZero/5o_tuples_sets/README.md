@@ -97,6 +97,82 @@ Line by line:
 * Then two sets are compared. Ben logged in *and* is on holiday. That's worth a phone call: is it really Ben?
 * `sorted(...)` is there so that the output is the same each time.
 
+## More examples
+
+These are optional. For the ones with sets, two overlapping circles on paper help.
+
+**1. A list of tuples.** Each device has a name and a year. The `for` line unpacks them:
+
+```python
+devices = [("router", 2016), ("camera", 2024), ("switch", 2019)]
+for name, year in devices:
+    if year < 2020:
+        print(f"{name} is from {year}: any updates left?")
+```
+
+```text
+router is from 2016: any updates left?
+switch is from 2019: any updates left?
+```
+
+Without the unpacking, you'd have to write `device[0]` and `device[1]`. It does the same, but nobody can read what it means.
+
+**2. Too few names.** There are three values in the tuple, and only two names:
+
+```python
+name, year = ("printer", 2018, "floor 1")
+```
+
+Python stops with a `ValueError`. It says that there are too many values to unpack. Give the third value a name as well: `name, year, place = ...`.
+
+**3. The direction of `-`.** The company allows some programs. Others are really on the computer:
+
+```python
+allowed = {"browser", "mail", "office"}
+found = {"browser", "mail", "miner"}
+print("on the computer, not allowed:", found - allowed)
+print("allowed, not on the computer:", allowed - found)
+```
+
+```text
+on the computer, not allowed: {'miner'}
+allowed, not on the computer: {'office'}
+```
+
+Same two sets, two very different answers. The first one is for security: what is this `miner` doing here? The second one only says that somebody could still install something. Read `found - allowed` as "found, *without* the allowed ones".
+
+**4. Is anything there twice?** Every computer in a network needs an address of its own:
+
+```python
+addresses = ["192.0.2.10", "192.0.2.11", "192.0.2.12", "192.0.2.11"]
+if len(set(addresses)) < len(addresses):
+    print("One address is used twice!")
+```
+
+```text
+One address is used twice!
+```
+
+The set drops the double, so it's shorter than the list. That tells you *that* there's one. To find out *which*, you'd count them with a dictionary (5n).
+
+**5. Now you.** What does each line print?
+
+```python
+print(len(set("banana")))
+print(sorted(set("banana")))
+```
+
+<details><summary>Answer</summary>
+
+```text
+3
+['a', 'b', 'n']
+```
+
+`set` goes over a text letter by letter. There's a b, an a and an n, and each of them is kept once. `sorted` turns that into a list with a fixed order.
+
+</details>
+
 ## Predict
 Open [`quiz.txt`](quiz.txt). The questions q1 to q4 show short programs. Work out in your head what they print, and write it down. Only then type one of them into a file of your own, and run it. A wrong guess is useful: it shows you what to look at again.
 

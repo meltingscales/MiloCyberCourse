@@ -146,6 +146,95 @@ Try it with only one name. Try it with `kim` in the line. And what happens if yo
 
 **To start over:** change what you like, and run it again. In GitHub Desktop, *Discard changes* brings the old file back.
 
+## More examples
+
+These are for you if lists still feel new. Write the indexes 0, 1, 2 above the entries on paper. That helps every time.
+
+**1. Calculate with single entries.** `minutes[0]` is a normal number, so you can use it like one:
+
+```python
+minutes = [12, 45, 8, 30]
+print(minutes[0] + minutes[2])
+print(minutes[1] > minutes[-1])
+```
+
+```text
+20
+True
+```
+
+12 and 8 make 20. And 45 is more than 30, the last one.
+
+**2. You can't replace what isn't there.** A new list for the people who wait at the help desk:
+
+```python
+queue = []
+queue[0] = "mia"
+```
+
+Python stops with `IndexError: list assignment index out of range`. The list is empty, so there's no place 0 yet. `append` makes a new place, and `=` only changes one that's there:
+
+```python
+queue = []
+queue.append("mia")
+queue.append("tom")
+queue[0] = "lea"
+print(queue)
+```
+
+```text
+['lea', 'tom']
+```
+
+**3. `in` for a text, and `in` for a list.** Is Ann on the list?
+
+```python
+line = "joanna ben"
+print("ann" in line)
+print("ann" in line.split())
+```
+
+```text
+True
+False
+```
+
+In a text, `in` looks for the letters anywhere, and there's an "ann" in "jo**ann**a". In a list, it compares whole entries. When you check names, use the list.
+
+**4. A line from a log.** Every line of this made-up log has the same order: date, time, name, what happened.
+
+```python
+line = "2026-03-14 07:55 sam login failed"
+parts = line.split()
+if parts[-1] == "failed":
+    print(f"{parts[2]} had a problem at {parts[1]}")
+```
+
+```text
+sam had a problem at 07:55
+```
+
+`parts[2]` is the name, because you count from 0. `[-1]` is the last word, whatever the line's length is.
+
+**5. Now you.** What does this print?
+
+```python
+jobs = ["scan", "backup"]
+jobs.append("report")
+jobs[1] = "update"
+print(jobs[1], jobs[-1], len(jobs))
+```
+
+<details><summary>Answer</summary>
+
+```text
+update report 3
+```
+
+`append` makes it three entries. Then `backup`, at index 1, is replaced. Replacing doesn't make the list longer.
+
+</details>
+
 ## Predict
 
 Open [`quiz.txt`](quiz.txt). Its first 4 questions show a short program. Write down what it prints **before** you run anything. A wrong guess is useful: it shows you what to look at again.

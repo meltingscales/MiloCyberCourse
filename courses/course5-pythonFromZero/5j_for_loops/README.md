@@ -150,6 +150,95 @@ Watch it in the debugger: put a breakpoint on `size = int(text)`, press `F5`, an
 
 **To start over:** change what you like, and run it again. In GitHub Desktop, *Discard changes* brings the old file back.
 
+## More examples
+
+Loops need some practice, so here are a few more. It helps to write down the variables for each round, one line per round.
+
+**1. The same two steps for every word.** The loop doesn't care what's in the list:
+
+```python
+for device in ["router", "tv", "laptop"]:
+    print(device, len(device))
+```
+
+```text
+router 6
+tv 2
+laptop 6
+```
+
+Three entries, so three rounds. In the first round `device` is `"router"`, in the second `"tv"`, and so on.
+
+**2. Looking for one entry.** Is Tom in the building? This is the first try:
+
+```python
+for name in ["mia", "tom", "lea"]:
+    if name == "tom":
+        print("Tom is here.")
+    else:
+        print("Tom isn't here.")
+```
+
+```text
+Tom isn't here.
+Tom is here.
+Tom isn't here.
+```
+
+The `else` answers after *each* name, long before all of them were checked. You only know the answer when the loop is over. So remember it in a variable: before, during, after.
+
+```python
+found = False
+for name in ["mia", "tom", "lea"]:
+    if name == "tom":
+        found = True
+print(f"Tom is here: {found}")
+```
+
+```text
+Tom is here: True
+```
+
+(For a list alone, `"tom" in names` is shorter. The way with the variable works for every other question, too.)
+
+**3. Collect what matters.** Here are four lines from a door system. You want the badges that were refused, in a new list:
+
+```python
+log = ["badge-12 open", "badge-40 refused", "badge-07 open", "badge-33 refused"]
+refused = []
+for line in log:
+    parts = line.split()
+    if parts[1] == "refused":
+        refused.append(parts[0])
+print(refused)
+```
+
+```text
+['badge-40', 'badge-33']
+```
+
+It's the same pattern as adding up, only with a list: it starts empty, grows in the loop, and is printed after it. You'll do this again and again with real logs.
+
+**4. Now you.** What does this print? Go round by round.
+
+```python
+for n in range(4):
+    print(n, "=" * n)
+```
+
+<details><summary>Answer</summary>
+
+```text
+0
+1 =
+2 ==
+3 ===
+```
+
+`range(4)` starts at 0, and a text times 0 is empty. So there's nothing to see behind the 0. And the 4 never comes.
+
+</details>
+
 ## Predict
 
 Open [`quiz.txt`](quiz.txt). Its first 3 questions show a short program. Write down what it prints **before** you run anything. A wrong guess is useful: it shows you what to look at again.

@@ -91,6 +91,90 @@ Final balance: 115
 
 Line by line: a bet is taken from the balance first, and then the prize is added. `lots` isn't a number, so `parse_bet` gave back None, and nobody lost anything.
 
+## More examples
+
+You only need these if one of the new things in `main` is still strange. Each example takes one of them out of the game.
+
+**1. `continue` or `break`?** Two loops over the same files. The only difference is one word:
+
+```python
+for file in ["a.txt", "locked", "b.txt"]:
+    if file == "locked":
+        continue
+    print("open", file)
+
+print("---")
+
+for file in ["a.txt", "locked", "b.txt"]:
+    if file == "locked":
+        break
+    print("open", file)
+```
+
+```text
+open a.txt
+open b.txt
+---
+open a.txt
+```
+
+`continue` gives up on this *one* file, and `break` on all the rest. In the game, a wrong bet shouldn't end the evening. So it's `continue` there.
+
+**2. `join` is picky.** The text in front of the dot goes *between* the parts. And all parts have to be texts:
+
+```python
+print(", ".join(["mia", "tom", "lea"]))
+print(" -> ".join(["pc", "router", "internet"]))
+print("/".join(["alone"]))
+```
+
+```text
+mia, tom, lea
+pc -> router -> internet
+alone
+```
+
+With one part, there's no "between", so there's no `/`. And `", ".join([1, 2])` stops with a `TypeError`: turn the numbers into texts first.
+
+**3. An `if` in one line.** Good for small things like the right ending of a word:
+
+```python
+for number in [0, 1, 3]:
+    word = "message" if number == 1 else "messages"
+    print(f"You have {number} new {word}.")
+```
+
+```text
+You have 0 new messages.
+You have 1 new message.
+You have 3 new messages.
+```
+
+Read it aloud: "*message* if the number is 1, else *messages*." If you need more than two cases, take a normal `if`.
+
+**4. Is there a setting?** `os.environ` holds texts from outside the program. If nobody has set one, `get` gives you your own value, as with every dictionary:
+
+```python
+import os
+
+color = os.environ.get("MY_FAVORITE_COLOR", "not set")
+print(color)
+```
+
+```text
+not set
+```
+
+Type `$env:MY_FAVORITE_COLOR = "green"` in PowerShell, run the program again in the same terminal, and it says `green`. Remember that it's always a text. `SLOTS_SEED` is `"7"`, and not 7, so `main` turns it into a number.
+
+**5. Now you.** The player has 60 coins, bets 4, and the reels show three times CHERRY. How many coins are there after this round? Use the table with the rules.
+
+<details><summary>Answer</summary>
+
+96. First the bet is taken: 60 - 4 = 56. Three of the same (and not SEVEN) win 10 times the bet, and that's 40. 56 + 40 = 96. If you said 100, you forgot that the bet is paid in any case.
+
+</details>
+
 ## Predict
 Open [`quiz.txt`](quiz.txt). The questions q1 to q3 show short programs. Work out in your head what they print, and write it down. Only then type one of them into a file of your own, and run it. A wrong guess is useful: it shows you what to look at again. The questions q4 and q5 are about the table.
 

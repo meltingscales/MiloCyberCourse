@@ -125,6 +125,111 @@ cheapest kind: city  dearest kind: cargo
 
 Read the program next to its output, one block at a time. The numbers on the left (0, 1, 2 ...) are the row labels; pandas adds them.
 
+## More examples
+
+Optional. The first two use the bikes from the demo, so run them in this lesson's folder.
+
+**1. First pick, then calculate.** What does a bike from 2025 cost on average, and how many are there?
+
+```python
+import pandas as pd
+
+df = pd.read_csv("bikes.csv")
+new = df[df["year"] == 2025]
+print(len(new), "bikes, on average", new["price"].mean())
+print("all bikes:", len(df))
+```
+
+```text
+4 bikes, on average 1865.0
+all bikes: 7
+```
+
+The table that comes out is a normal DataFrame, so you can go on asking it. A name like `new` makes it easy to read. And `len` counts the rows.
+
+**2. Sorted, but not stored.** Why is the first bike still `Fjord`?
+
+```python
+import pandas as pd
+
+df = pd.read_csv("bikes.csv")
+df.sort_values("weight")
+print(list(df["model"].head(2)))
+df = df.sort_values("weight")
+print(list(df["model"].head(2)))
+```
+
+```text
+['Fjord', 'Gale']
+['Gale', 'Swift']
+```
+
+`sort_values` gives back a *new* table. In the first try, nobody kept it. It's 5c again: a result that isn't stored is gone.
+
+**3. The zero that disappeared.** Here's a small CSV with badge numbers. (The program writes it first.)
+
+```python
+import pandas as pd
+
+with open("badges.csv", "w", encoding="utf-8") as f:
+    f.write("badge,name\n0078,mia\n0113,tom\n")
+df = pd.read_csv("badges.csv")
+print(df)
+print(len(df[df["badge"] == "0078"]), len(df[df["badge"] == 78]))
+```
+
+```text
+   badge name
+0     78  mia
+1    113  tom
+0 1
+```
+
+pandas saw only digits, so it made numbers out of them. Now the text `"0078"` isn't found any more. Look at the table after reading it, always. The `csv` module from 9a keeps everything as text, and the zeros with it.
+
+**4. Three questions for the same groups.** Made-up tickets, with the minutes that each one took:
+
+```python
+import pandas as pd
+
+with open("tickets.csv", "w", encoding="utf-8") as f:
+    f.write("topic,minutes\nprinter,10\npassword,5\nprinter,20\npassword,5\npassword,5\nwifi,90\n")
+minutes = pd.read_csv("tickets.csv").groupby("topic")["minutes"]
+print(minutes.count().to_dict())
+print(minutes.sum().to_dict())
+print(minutes.mean().to_dict())
+```
+
+```text
+{'password': 3, 'printer': 2, 'wifi': 1}
+{'password': 15, 'printer': 30, 'wifi': 90}
+{'password': 5.0, 'printer': 15.0, 'wifi': 90.0}
+```
+
+Passwords come most often. But the one Wi-Fi ticket cost more time than all the others together. So "what's our biggest problem?" has two answers, and you should say which question you asked.
+
+**5. Now you.** What do the two last lines print, in words?
+
+```python
+import pandas as pd
+
+df = pd.read_csv("bikes.csv")
+lightest = df.groupby("kind")["weight"].min()
+print(lightest.max())
+print(lightest.idxmax())
+```
+
+<details><summary>Answer</summary>
+
+```text
+28.5
+cargo
+```
+
+`lightest` has one weight for each kind: its lightest bike. Of those, 28.5 kg is the biggest one. `max` gives the weight, and `idxmax` says which kind it belongs to.
+
+</details>
+
 ## Guided practice
 
 [`guided.py`](guided.py) asks four questions about the same bikes, two for each sitting. If you want to see what a line gives you, print it.

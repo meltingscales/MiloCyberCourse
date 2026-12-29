@@ -101,6 +101,93 @@ Line by line:
 
 Now start the module itself: `py office.py`. This time its last three lines run. When the demo imported it, they didn't.
 
+## More examples
+
+You can do the exercise without these. They show the modules in a few other situations.
+
+**1. Is it still valid?** A certificate (you'll meet them again in course 7) has a last day. The order of the subtraction tells you if it's over:
+
+```python
+from datetime import date
+
+today = date.fromisoformat("2026-09-20")
+for text in ["2026-10-02", "2026-09-17"]:
+    last_day = date.fromisoformat(text)
+    print(text, "days left:", (last_day - today).days)
+```
+
+```text
+2026-10-02 days left: 12
+2026-09-17 days left: -3
+```
+
+A negative number means "in the past". Here the day is written in the program, so that the output is always the same. In a real tool, you'd use `date.today()`.
+
+**2. The other way to write a date.** Many people write the day first:
+
+```python
+from datetime import date
+
+date.fromisoformat("17.09.2026")
+```
+
+Python stops with `ValueError: Invalid isoformat string: '17.09.2026'`. `fromisoformat` only knows the order year, month, day. That's good, in a way: it doesn't guess. (For other forms there's a tool that you'll see in course 9.)
+
+**3. Same seed, same choice.** Which computer gets checked by hand this week?
+
+```python
+import random
+
+computers = ["pc-1", "pc-2", "pc-3", "pc-4"]
+first = random.Random(7)
+second = random.Random(7)
+print(first.choice(computers), first.choice(computers))
+print(second.choice(computers), second.choice(computers))
+```
+
+```text
+pc-3 pc-2
+pc-3 pc-2
+```
+
+Two generators with the seed 7 make the same choices, in the same order. Good for a test. But if a colleague knows the seed, they also know which computers *won't* be checked.
+
+**4. A code that nobody can guess.** For anything secret, take `secrets`:
+
+```python
+import secrets
+
+code = ""
+for i in range(8):
+    code += secrets.choice("ABCDEFGHJKMNPQRSTUVWXYZ23456789")
+print(len(code), "characters")
+```
+
+```text
+8 characters
+```
+
+There's no seed here, so I can't show you the code itself: yours will be another one each time. Add a `print(code)` and run it twice. (Look at the letters: O, 0, I, L and 1 are left out. People mix them up when they read a code on the phone.)
+
+**5. Now you.** Next to this program is the `office.py` from the demo. How many lines does it print?
+
+```python
+import office
+from office import badge_text
+
+print(office.COMPANY)
+```
+
+<details><summary>Answer</summary>
+
+```text
+Example Office
+```
+
+One. The two imports make functions and variables available, and don't print anything. The lines at the bottom of `office.py` stand under `if __name__ == "__main__":`, so they only run when you start that file itself.
+
+</details>
+
 ## Predict
 Open [`quiz.txt`](quiz.txt). The questions q1 to q3 show short programs. Work out in your head what they print, and write it down. Only then type one of them into a file of your own, and run it. A wrong guess is useful: it shows you what to look at again.
 

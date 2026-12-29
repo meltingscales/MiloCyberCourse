@@ -120,6 +120,98 @@ You can also look at the values while it runs, like in [4h](../../course4-devEnv
 
 **To start over:** change what you like, and run it again. In GitHub Desktop, *Discard changes* brings the old file back.
 
+## More examples
+
+Optional: a few more programs with variables. In each one, say out loud what's stored under each name after every line.
+
+**1. One name, used three times.** The server gets a new name next month? Then you change one line, and not three.
+
+```python
+server = "FILES-02"
+print(f"{server} will be off tonight.")
+print(f"Please close your files on {server}.")
+print(f"{server} is back at 22:00.")
+```
+
+```text
+FILES-02 will be off tonight.
+Please close your files on FILES-02.
+FILES-02 is back at 22:00.
+```
+
+**2. Calculated, but not stored.** Three mice were given away. Why are there still 10?
+
+```python
+mice = 10
+mice - 3
+print(mice)
+```
+
+```text
+10
+```
+
+The second line calculates 7, and then forgets it, because there's no `=`. Python gives no error. This is right:
+
+```python
+mice = 10
+mice = mice - 3
+print(mice)
+```
+
+```text
+7
+```
+
+**3. A typo makes a new variable.** There's an `s` missing here:
+
+```python
+users = 5
+user = users + 1
+print(users)
+```
+
+```text
+5
+```
+
+Now there are two variables: `users` with 5, and `user` with 6. If a number doesn't change although you changed it, compare the names letter by letter.
+
+**4. Keep the old value.** A printer gets a new address. Before you replace the value, store it under a second name:
+
+```python
+address = "192.0.2.31"
+old_address = address
+address = "192.0.2.88"
+print(f"Printer moved from {old_address} to {address}.")
+```
+
+```text
+Printer moved from 192.0.2.31 to 192.0.2.88.
+```
+
+`old_address` got the value that `address` had at that moment. It doesn't follow along later.
+
+**5. Now you.** Mia and Tom want to swap desks. What does this print?
+
+```python
+desk_1 = "mia"
+desk_2 = "tom"
+desk_1 = desk_2
+desk_2 = desk_1
+print(f"{desk_1}, {desk_2}")
+```
+
+<details><summary>Answer</summary>
+
+```text
+tom, tom
+```
+
+After the third line, `desk_1` is `tom`, and `mia` is gone. So the fourth line can only give `tom` back. It works with a third name, as in example 4: first `old = desk_1`, then `desk_1 = desk_2`, and then `desk_2 = old`.
+
+</details>
+
 ## Predict
 
 Open [`quiz.txt`](quiz.txt). Its first 3 questions show a short program. Write down what it prints **before** you run anything. A wrong guess is useful: it shows you what to look at again.

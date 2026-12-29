@@ -87,6 +87,128 @@ Line by line:
 
 If the phone number changes, you change **one** line. Try it: change it, save, and run it again. Both notices have the new number.
 
+## More examples
+
+Optional. Put a finger on the line that Python is at, and follow the jumps.
+
+**1. Learned, but never called.** Two functions, one call:
+
+```python
+def lock_up():
+    print("Lock the door.")
+
+def lights_off():
+    print("Switch off the lights.")
+
+lights_off()
+```
+
+```text
+Switch off the lights.
+```
+
+`lock_up` is a perfectly good function. But nobody called it, so the door stays open. If a function "does nothing", look for its call first.
+
+**2. One line too far left.** The last line should belong to the function:
+
+```python
+def closing():
+    print("Save your work.")
+print("Log out.")
+
+closing()
+closing()
+```
+
+```text
+Log out.
+Save your work.
+Save your work.
+```
+
+`print("Log out.")` isn't indented, so it isn't part of `closing`. It runs once, on the way down, and even before the first call. Move it to the right, and each call prints both lines:
+
+```python
+def closing():
+    print("Save your work.")
+    print("Log out.")
+
+closing()
+closing()
+```
+
+```text
+Save your work.
+Log out.
+Save your work.
+Log out.
+```
+
+**3. The call comes too early.** Python reads from the top, and at the first line it hasn't seen the `def` yet:
+
+```python
+say_hello()
+
+def say_hello():
+    print("Hello!")
+```
+
+It stops with `NameError: name 'say_hello' is not defined`. The repair: the `def` goes up, and the call goes under it.
+
+**4. Call it from a loop.** A small office has three meeting rooms, and the same things have to be done in each one:
+
+```python
+def check_room():
+    print("  - windows closed?")
+    print("  - screen locked?")
+
+for room in ["blue", "green", "attic"]:
+    print("Room:", room)
+    check_room()
+```
+
+```text
+Room: blue
+  - windows closed?
+  - screen locked?
+Room: green
+  - windows closed?
+  - screen locked?
+Room: attic
+  - windows closed?
+  - screen locked?
+```
+
+The loop decides *how often*, and the function knows *what*. A third question for every room is now one more line.
+
+**5. Now you.** In which order do the letters come?
+
+```python
+def one():
+    print("B")
+
+def two():
+    print("A")
+    one()
+    print("C")
+
+one()
+two()
+```
+
+<details><summary>Answer</summary>
+
+```text
+B
+A
+B
+C
+```
+
+The first call at the bottom is `one()`, so B comes first. Then `two` prints A, jumps into `one` for the B, comes back, and goes on with C.
+
+</details>
+
 ## Predict
 Open [`quiz.txt`](quiz.txt). The questions q1 to q3 show short programs. Work out in your head what they print, and write it down. Only then type one of them into a file of your own, and run it. A wrong guess is useful: it shows you what to look at again.
 

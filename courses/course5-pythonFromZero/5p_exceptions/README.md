@@ -97,6 +97,127 @@ Line by line:
 
 Now take the `try` and `except` out of a copy of the file, and run that. The traceback is the one that you know from 4g.
 
+## More examples
+
+Optional reading, and good if you aren't sure yet where the `try` belongs.
+
+**1. Inside or outside the loop?** Three temperatures from a server room, and the sensor failed once. Here the whole loop is in the `try` block:
+
+```python
+readings = ["21", "error", "24"]
+try:
+    for text in readings:
+        print(int(text), "degrees")
+except ValueError:
+    print("one reading is broken")
+```
+
+```text
+21 degrees
+one reading is broken
+```
+
+After the exception, Python doesn't go back into the loop. The 24 is lost. If one bad entry shouldn't stop the others, put the `try` *into* the loop:
+
+```python
+readings = ["21", "error", "24"]
+for text in readings:
+    try:
+        print(int(text), "degrees")
+    except ValueError:
+        print("one reading is broken")
+```
+
+```text
+21 degrees
+one reading is broken
+24 degrees
+```
+
+**2. Two things can go wrong.** Then you can write two `except` blocks. Only the one that fits is run:
+
+```python
+def share(files, people):
+    try:
+        return int(files) // int(people)
+    except ValueError:
+        return "please use digits"
+    except ZeroDivisionError:
+        return "nobody is there"
+
+print(share("30", "4"))
+print(share("30", "four"))
+print(share("30", "0"))
+```
+
+```text
+7
+please use digits
+nobody is there
+```
+
+**3. Ask until it fits.** With `while True` and `break` (5k), a person gets another chance:
+
+```python
+while True:
+    try:
+        copies = int(input("How many copies? "))
+        break
+    except ValueError:
+        print("Only digits, please.")
+print(f"Printing {copies}.")
+```
+
+<!-- typed: two | 2 pages | 2 -->
+```text
+How many copies? two
+Only digits, please.
+How many copies? 2 pages
+Only digits, please.
+How many copies? 2
+Printing 2.
+```
+
+`break` is only reached if `int` worked. Otherwise Python has jumped to the `except` block, and the loop starts again.
+
+**4. An `except` that hides a bug.** This one catches everything. Can you see what's wrong?
+
+```python
+speed = 100
+try:
+    print(700 / sped)
+except:
+    print("The network is down.")
+```
+
+```text
+The network is down.
+```
+
+The network is fine. There's a typo, `sped`, and the program tells you a wrong story about it. With `except ZeroDivisionError:`, it would have stopped with a `NameError`, and you'd have found the typo in a minute.
+
+**5. Now you.** Which of these lists count as true behind an `if`?
+
+```python
+for value in [[], [0], ["", ""]]:
+    if value:
+        print(value, "is true")
+    else:
+        print(value, "is false")
+```
+
+<details><summary>Answer</summary>
+
+```text
+[] is false
+[0] is true
+['', ''] is true
+```
+
+Python only asks whether there's something in the list. A 0 or an empty text is something, too. Only the empty list is false.
+
+</details>
+
 ## Predict
 Open [`quiz.txt`](quiz.txt). The questions q1 to q3 show short programs. Work out in your head what they print, and write it down. Only then type one of them into a file of your own, and run it. A wrong guess is useful: it shows you what to look at again.
 

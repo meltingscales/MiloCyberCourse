@@ -80,6 +80,104 @@ sheet: Hours
 
 Now open `demo.xlsx` in Excel or LibreOffice. There, the last column shows 15 and 15.5. Change a number, and watch the sum. Then leave the file open, and run `py demo.py` once more. On Windows you get a `PermissionError`: Excel locks a file while it's open. Close it, and it works again.
 
+## More examples
+
+Skip these if you like. Every program writes its own small workbook, and you can open it afterwards.
+
+**1. Several sheets.** One for each floor:
+
+```python
+from openpyxl import Workbook, load_workbook
+
+wb = Workbook()
+ws = wb.active
+ws.title = "Floor 1"
+ws.append(["device", "year"])
+ws.append(["printer", 2019])
+ws = wb.create_sheet("Floor 2")
+ws.append(["device", "year"])
+ws.append(["scanner", 2023])
+ws.append(["router", 2017])
+wb.save("floors.xlsx")
+
+for ws in load_workbook("floors.xlsx").worksheets:
+    for device, year in ws.iter_rows(min_row=2, values_only=True):
+        print(ws.title, device, year)
+```
+
+```text
+Floor 1 printer 2019
+Floor 2 scanner 2023
+Floor 2 router 2017
+```
+
+A new workbook already has one sheet, `wb.active`. You make the others with `create_sheet`. The floor isn't in any row, so it has to come from `ws.title`.
+
+**2. The headings are in the way.** Without `min_row=2`, the first row is a row like all the others:
+
+```python
+from openpyxl import Workbook
+
+ws = Workbook().active
+ws.append(["device", "pages"])
+ws.append(["printer", 120])
+ws.append(["copier", 80])
+print([pages for device, pages in ws.iter_rows(values_only=True)])
+print(sum(pages for device, pages in ws.iter_rows(min_row=2, values_only=True)))
+```
+
+```text
+['pages', 120, 80]
+200
+```
+
+`sum` over the first list would stop with a `TypeError`: you can't add the word "pages" to a number.
+
+**3. One row off.** Each formula should be about its *own* row. `enumerate` counts along, but where does it begin?
+
+```python
+names = ["mia", "tom"]
+for row, name in enumerate(names, start=1):
+    print(row, name, f"=B{row}+C{row}")
+for row, name in enumerate(names, start=2):
+    print(row, name, f"=B{row}+C{row}")
+```
+
+```text
+1 mia =B1+C1
+2 tom =B2+C2
+2 mia =B2+C2
+3 tom =B3+C3
+```
+
+Row 1 has the headings. So with `start=1`, Mia's formula adds up two headings, and Tom gets Mia's sum. The file opens without any complaint. That's why you should check one formula in Excel by hand.
+
+**4. A prettier number is the same number.** The format changes what people see, and nothing else:
+
+```python
+from openpyxl import Workbook
+
+ws = Workbook().active
+ws.append([0.0349])
+cell = ws["A1"]
+cell.number_format = "0.0%"
+print(cell.value, cell.number_format)
+```
+
+```text
+0.0349 0.0%
+```
+
+Excel shows `3.5%`. The cell still has 0.0349, and formulas calculate with that. So you don't need to round before you write.
+
+**5. Now you.** You write the formula `=SUM(B2:B4)` with Python, save, and read the file again with `load_workbook`. You want to print the sum. What do you get, and what can you do?
+
+<details><summary>Answer</summary>
+
+You get the text `=SUM(B2:B4)`. Nobody has calculated it yet: Excel does that when somebody opens the file. If your program needs the sum itself, it reads the three values, and adds them up with `sum(...)`.
+
+</details>
+
 ## Your turn
 
 [`sales.xlsx`](sales.xlsx) has one sheet for each quarter. Open it first and look around, then close it without saving.
