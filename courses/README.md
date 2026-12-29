@@ -185,6 +185,8 @@ Reading code to find the hole in it, and practicing on computers that are made f
 - walkthrough of MITRE CWE
   - task: classify 20 different code snippets as either SQL injection, command injection, buffer overflow, or XML XXE
 - htb labs
+- [ARTEX](https://attack.mitre.org/software/S9069/), a pentesting platform where AI agents plan and run the steps by themselves. The idea is a case study: read its page at MITRE ATT&CK, choose five of the listed techniques,
+  and say for each one which log would show it and what stops it. Then the questions of 3l: who gives permission, who's responsible, and where does the client's data go?
 
 ### 🚧 trackK-localAI
 
@@ -201,5 +203,4 @@ What a game does sixty times a second. Would open after course5.
 
 ### Ideas without a track of their own
 
-- ARTEX (to be decided: what it's about, and where it fits)
 - a TLS handshake with a web server, in C (the basics are in trackE's E20; needs trackB too)

@@ -11,7 +11,7 @@ The certification map, mentor sign-offs, mixed labs, side quests and the portfol
 
 **Next, in this order:**
 1. **Pilot** with Milo, from 0a on, and fix what blocks. Everything below depends on it. Expect changes in all later courses, too.
-2. **After the 0a–0c pilot:** give 0a–0c the new template sections too (Ready?, Why it matters, Explain it back). They stay as they are until Milo has tried them.
+2. **After the 0a–0c pilot:** give 0a–0c the new template sections too (Ready?, Why it matters, More examples, Explain it back). They stay as they are until Milo has tried them.
 3. **On a real Windows PC**, by hand: VS Code in course4, the debugger in 5t, Ubuntu (WSL) in course8 and trackB, Logisim in trackA. The tests can't see those.
 4. **Planned tracks** H to L (containers, Android, code weaknesses, local AI, graphics), when somebody wants one.
 
@@ -510,13 +510,15 @@ It's Milo's **highest-priority learning feature**, so it is part of Phase 1b.
 
 | Date       | Decision | By |
 |------------|----------|----|
+| 2026-12-29 | Every lesson gets a section "More examples" (owner request): 2–4 worked cases between the demo and the exercise, optional for the learner, with real output (`tests/test_more_examples.py`). 0a–0c get theirs after the pilot, with their other changes. | Henry |
+| 2026-12-29 | ARTEX is a pentesting platform run by AI agents, and goes to the planned trackJ, as a case study for defenders. Learners don't install it: its author took the source code down after it was abused, and only copies from others and a commercial version are left (MITRE ATT&CK, S9069). | Henry (what it is), Claude (how to use it) |
 | 2026-12-28 | trackD-webSecurity is a full track, D1–D11. It opens after course5: nothing in it needs data work or Git. D5 also needs G2; D6–D9 don't need D5. Standard library only, and the only targets are practice apps on 127.0.0.1. Django Girls, bWAPP, Juice Shop and PortSwigger's academy are optional links at the end. | Agent |
 | 2026-12-28 | `course9` built (9a–9o). The old exercises and data are unchanged, and course904 is gone. Long pages are split into sittings, and an ungraded `guided.py` warms up for ideas that course5 doesn't teach. Regex patterns are always given. 9n is a portfolio project: the grader checks the report's headings and numbers, and the words are the learner's own. | Agent |
 | 2026-12-28 | `course10-capstone` (10a–10e): two made-up cases, A (a clinic) and B (a shop, smaller) for a retake. The grader checks counts, tables and the form of the report; the mentor judges the report and the talk (`docs/CAPSTONE-MARKING.md`). `--item=course1` never matches course10 (tested). | Agent |
 | 2026-12-28 | The remaining ideas are planned tracks: H containers and VMs, I Android, J weaknesses in code, K local AI, L graphics. A planned track without lessons isn't in the skill tree or the website's sidebar. | Agent |
 | 2026-12-28 | trackE's Python part (E12–E21): a small readable AES comes with the track, checked against NIST's examples, because the standard library has none. E20 ships practice certificates with their private key, public on purpose. | Agent |
 | 2026-12-28 | Three lessons added to finished courses: 2l (Wi-Fi), 2m (cutting a network), 3o (who attacks). `added_after` in `curriculum.toml`: who already passed the assessment keeps the course and its badge, and just gets the new lesson offered. | Agent |
-| 2026-12-28 | Exam objectives mapped for Network+ N10-009, Security+ SY0-801 and ISC2 CC. CompTIA A+ isn't mapped: mostly hardware and support. The chosen subset is a proposal, for Henry to confirm. | Agent |
+| 2026-12-28 | Exam objectives mapped for Network+ N10-009, Security+ SY0-801 and ISC2 CC. CompTIA A+ isn't mapped: mostly hardware and support. Henry confirmed the subset on 2026-12-29. | Agent, Henry |
 | 2026-12-28 | A lesson passed under an old id counts as "done before": XP, reviews and hints move to the new id (`was`), but the lesson stays open, because it has new parts. | Agent |
 | 2026-12-28 | The level of an idea is calculated, never stored; Transfer needs a mentor sign-off. Mixed labs, side quests and sign-offs give no XP. Sign-offs are an honor system in the local state file. | Agent |
 | 2026-12-28 | `course4-devEnvironment` (4a–4i): the learner reads, changes, runs and repairs programs, and writes none. The debugger starts with straight-line programs (4h); loops and functions follow in 5t. | Agent |
