@@ -1537,10 +1537,10 @@ requires = ["course9"]
 [[course]]
 id = "trackE"
 folder = "trackE-crypto"
-title = "Cryptography, by hand first"
+title = "Cryptography, by hand first, then in Python"
 group = "track"
 status = "ready"
-requires = ["course3"]          # the by-hand part needs no programming (decision 2026-12-28). The Python part (cryptopals, TLS) comes later: its items will require course5
+requires = ["course3"]          # the by-hand part needs no programming (decision 2026-12-28). The Python part (E12 to E21) requires course5, item by item
 
   [[course.item]]
   id = "E1"
@@ -1628,6 +1628,86 @@ requires = ["course3"]          # the by-hand part needs no programming (decisio
   minutes = [60, 100]
   recalls = ["E10", "E5", "E1"]
   certs = ["sec 1.3 RA", "cc 5.1 RA"]
+
+  [[course.item]]
+  id = "E12"
+  title = "Bytes, hex and Base64 in Python"
+  requires = ["E11", "course5"]
+  minutes = [40, 60]
+  recalls = ["E9", "3f", "5i"]
+  certs = ["sec 1.3 PR", "cc 5.1 PR"]
+
+  [[course.item]]
+  id = "E13"
+  title = "XOR in Python"
+  requires = ["E12", "course5"]
+  minutes = [40, 60]
+  recalls = ["E12", "E3", "5d"]
+  certs = ["sec 1.3 P", "cc 5.1 P"]
+
+  [[course.item]]
+  id = "E14"
+  title = "Break a key of one byte"
+  requires = ["E13", "course5"]
+  minutes = [45, 70]
+  recalls = ["E13", "E2", "5j"]
+  certs = ["sec 1.3 P", "cc 5.1 P"]
+
+  [[course.item]]
+  id = "E15"
+  title = "Break a key that repeats"
+  requires = ["E14", "course5"]
+  minutes = [50, 80]
+  recalls = ["E14", "E13", "E3"]
+  certs = ["sec 1.3 PR", "cc 5.1 PR"]
+
+  [[course.item]]
+  id = "E16"
+  title = "AES, block by block"
+  requires = ["E15", "course5"]
+  minutes = [45, 70]
+  recalls = ["E15", "E9", "5o"]
+  certs = ["sec 1.3 IPR", "cc 5.1 IPR"]
+
+  [[course.item]]
+  id = "E17"
+  title = "Padding and CBC"
+  requires = ["E16", "course5"]
+  minutes = [50, 80]
+  recalls = ["E16", "E10", "5p"]
+  certs = ["sec 1.3 IPR", "cc 5.1 IPR"]
+
+  [[course.item]]
+  id = "E18"
+  title = "Read a secret without the key"
+  requires = ["E17", "course5"]
+  minutes = [50, 80]
+  recalls = ["E17", "E16", "5k"]
+  certs = ["sec 1.3 IPR", "cc 5.1 IPR"]
+
+  [[course.item]]
+  id = "E19"
+  title = "Change a message without the key"
+  requires = ["E18", "course5"]
+  minutes = [50, 80]
+  recalls = ["E18", "E17", "3f"]
+  certs = ["sec 1.3 IPR", "cc 5.1 IPR"]
+
+  [[course.item]]
+  id = "E20"
+  title = "TLS: everything together"
+  requires = ["E19", "course5"]
+  minutes = [50, 80]
+  recalls = ["E19", "E4", "2g"]
+  certs = ["net 4.1 IPR", "sec 1.3 IPR", "cc 5.1 IPR"]
+
+  [[course.item]]
+  id = "E21"
+  title = "The assessment of the Python part"
+  requires = ["E20", "course5"]
+  minutes = [75, 120]
+  recalls = ["E20", "E19", "E15"]
+  certs = ["net 4.1 RA", "sec 1.3 RA", "cc 5.1 RA"]
 
 [[course]]
 id = "trackF"

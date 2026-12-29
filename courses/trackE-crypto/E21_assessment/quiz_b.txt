@@ -1,0 +1,64 @@
+# E21: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py E21
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What does   bytes([72, 105])   give you as text? (H is 72, h is 104)
+q1: FILLMEIN
+
+# q2. Which normal number is the byte   20   in hex?
+q2: FILLMEIN
+
+# q3. What is   (77 ^ 25) ^ 25   in Python?
+q3: FILLMEIN
+
+# q4. The key has 3 bytes. Which place of the key belongs to place 11 of the message? (Both start with 0.)
+q4: FILLMEIN
+
+# q5. A message is encrypted with one byte. How many keys do you try at most?
+q5: FILLMEIN
+
+# q6. With the points of E14, which text gets the most?
+#    a) b"XQZ WKJ"   b) b"the late train"   c) bytes with the values 1, 2 and 3
+q6: FILLMEIN
+
+# q7. The key has 6 letters. Which slice takes the bytes of its first letter?
+#    a) data[0:6]   b) data[6]   c) data[0::6]
+q7: FILLMEIN
+
+# q8. Why do so many places fit when you move the data by the length of the key?
+#    a) equal letters then have the same key letter   b) the data gets shorter   c) the key disappears
+q8: FILLMEIN
+
+# q9. A message has 96 bytes. How many blocks of AES is that?
+q9: FILLMEIN
+
+# q10. Does ECB with a key of 256 bits hide equal blocks? (yes or no)
+q10: FILLMEIN
+
+# q11. The last byte after decrypting is 6. How many bytes do you throw away?
+q11: FILLMEIN
+
+# q12. You send the same message twice with CBC and the same key. What makes both look different?
+#    a) the padding   b) the start value   c) the length
+q12: FILLMEIN
+
+# q13. You know 5 letters of the secret in E18. How many letters A do you put in front?
+q13: FILLMEIN
+
+# q14. Data is encrypted with CBC, and has no seal. An attacker can
+#    a) read it   b) change it without being noticed   c) find the key
+q14: FILLMEIN
+
+# q15. When do you check the seal?
+#    a) before decrypting   b) after decrypting   c) only if the text looks strange
+q15: FILLMEIN
+
+# q16. A website shows a certificate that it signed itself. What is it called?
+q16: FILLMEIN
+
+# q17. How often may you use the key of a one-time pad?
+q17: FILLMEIN
+
+# q18. Why should you use AES from a known library, and not your own cipher?
+#    a) your own is always slower   b) many experts have tried to break AES   c) it's the law
+q18: FILLMEIN

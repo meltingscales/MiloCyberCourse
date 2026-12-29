@@ -1,0 +1,21 @@
+# E16: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py E16
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. How many bytes does one block of AES have?
+q1: FILLMEIN
+
+# q2. A message has 80 bytes. How many blocks is that?
+q2: FILLMEIN
+
+# q3. The encrypted blocks are   P Q P P R   . What does count_repeats give?
+q3: FILLMEIN
+
+# q4. ECB shows the pattern. Does a longer key help? (yes or no)
+q4: FILLMEIN
+
+# q5. An encrypted message has no equal blocks. Do you know for sure that it isn't ECB? (yes or no)
+q5: FILLMEIN
+
+# q6. Run your exercise. Which message in messages.txt uses ECB? (a number)
+q6: FILLMEIN

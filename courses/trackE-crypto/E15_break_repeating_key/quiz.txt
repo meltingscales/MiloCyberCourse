@@ -1,0 +1,22 @@
+# E15: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py E15
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. The key has 6 letters. Place 2 of the message uses the same key letter as place ... (write the next one)
+q1: FILLMEIN
+
+# q2. Which letters does   b"abcdefgh"[1::3]   take?
+q2: FILLMEIN
+
+# q3. Moved by 2: 3 percent are equal. By 3: 2 percent. By 4: 3 percent. By 5: 8 percent. By 6: 2 percent. How long is the key?
+q3: FILLMEIN
+
+# q4. The key has 4 letters. Which other number up to 10 gives many equal places, too?
+q4: FILLMEIN
+
+# q5. Which message can this attack NOT open?
+#    a) a long one with a short key   b) one with a random key that is as long as the message   c) one with the key "password"
+q5: FILLMEIN
+
+# q6. Run your exercise. What is the code of the new alarm?
+q6: FILLMEIN

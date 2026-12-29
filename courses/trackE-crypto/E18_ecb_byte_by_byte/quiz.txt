@@ -1,0 +1,19 @@
+# E18: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py E18
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. You know the first 20 bytes of the secret. How many letters A do you need for the next one?
+q1: FILLMEIN
+
+# q2. The secret has 10 readable letters, and there are 95 readable signs. How many guesses do you need at most?
+q2: FILLMEIN
+
+# q3. What does this attack need?
+#    a) a part of the key   b) that you choose some of the text, and see the result   c) a very fast computer
+q3: FILLMEIN
+
+# q4. The printer uses CBC with a random start value. Can you still compare the first blocks? (yes or no)
+q4: FILLMEIN
+
+# q5. Run your exercise. What is the secret code?
+q5: FILLMEIN
