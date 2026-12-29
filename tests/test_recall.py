@@ -134,7 +134,7 @@ def play(folder: Path, answers: str, *args) -> str:
 def test_review_command(tmp_path):
     """The real command on a small copy of the course, with a hint, a wrong answer and stopping halfway."""
     (tmp_path / "grader").mkdir()
-    for name in ("review.py", "grader/recall.py", "grader/game.py", "curriculum.toml", "achievements.toml"):
+    for name in ("review.py", "grader/recall.py", "grader/game.py", "grader/skills.py", "curriculum.toml", "achievements.toml", "concepts.toml"):
         (tmp_path / name).write_bytes((ROOT / name).read_bytes())
     for page in ROOT.glob("courses/course0*/0*/README.md"):
         copy = tmp_path / page.relative_to(ROOT)

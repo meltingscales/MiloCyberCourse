@@ -9,7 +9,14 @@
 #                    needs       lesson or course ids that must all be passed
 #                    lessons     this many lessons passed, any lessons
 #                    remembered  this many review questions still known after a month's gap
-# scripts/check_curriculum.py checks this file.
+# [[quest]]        id, title, text, `after` (lesson or course ids that must be passed before it's suggested), and exactly one goal:
+#                    labs           this many weekly mixed labs finished (py review.py --mixed)
+#                    feedback       feedback given on this many lessons (py feedback.py 0a)
+#                    without_hints  this many lessons passed without a hint
+#                    optional       this many optional lessons passed
+#                    track_lessons  this many lessons of optional tracks passed
+#                  Quests are for fun: no XP, no deadline, and one suggestion at a time, another one each week.
+# scripts/check_curriculum.py checks the levels and badges, scripts/check_lists.py the quests.
 
 [[level]]
 name = "Beginner"
@@ -232,3 +239,45 @@ id = "twenty-five"
 title = "Halfway up the staircase"
 text = "Pass 25 lessons, in any course"
 lessons = 25
+
+[[quest]]
+id = "tell-us"
+title = "Tell us"
+text = "Say how one lesson went, in a minute: py feedback.py 0a"
+after = ["0a"]
+feedback = 1
+
+[[quest]]
+id = "mixed-bag"
+title = "Mixed bag"
+text = "Do one weekly mixed lab: py review.py --mixed"
+after = ["course0"]
+labs = 1
+
+[[quest]]
+id = "side-road"
+title = "Side road"
+text = "Try one lesson of an optional track, for example F1 or G1"
+after = ["course1"]
+track_lessons = 1
+
+[[quest]]
+id = "on-my-own"
+title = "On my own"
+text = "Pass ten lessons without using a hint"
+after = ["course0"]
+without_hints = 10
+
+[[quest]]
+id = "extra-window"
+title = "One extra"
+text = "Pass one lesson that's marked optional, for example 5v: a window with two buttons"
+after = ["5u"]
+optional = 1
+
+[[quest]]
+id = "well-mixed"
+title = "Well mixed"
+text = "Do four mixed labs, in any four weeks you like"
+after = ["course2"]
+labs = 4

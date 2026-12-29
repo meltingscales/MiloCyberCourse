@@ -1,11 +1,14 @@
 """Tests of XP, badges, the skill tree and the "My answers" page."""
 import sys
 import tomllib
+from datetime import date
 from pathlib import Path
 
 import game
 import helpers
+import recall
 import report
+import skills
 
 ROOT = Path(__file__).resolve().parent.parent
 COURSES = tomllib.loads((ROOT / "curriculum.toml").read_text(encoding="utf-8"))["course"]
@@ -55,7 +58,8 @@ def test_everything_done_reaches_the_top_level():
 def test_skill_tree_opens_step_by_step():
     tree = flat(game.skill_tree(set()))
     assert set(tree) == {c["id"] for c in COURSES if c["group"] != "parked"}
-    assert [tree[i].state for i in ("course0", "course1", "trackF", "course4")] == ["open", "locked", "locked", "planned"]
+    assert [tree[i].state for i in ("course0", "course1", "trackF")] == ["open", "locked", "locked"]
+    assert {i for i, b in tree.items() if b.state == "planned"} == {c["id"] for c in COURSES if c["status"] == "planned"}
     tree = flat(game.skill_tree(lessons("course0") | lessons("course1")))
     assert [tree[i].state for i in ("course0", "course1", "trackF")] == ["done", "done", "open"]
 
@@ -84,3 +88,11 @@ def test_page_escapes_answers_and_hides_untouched_lessons(tmp_path, monkeypatch)
     assert "Untouched" not in page
     assert "1 question(s) answered, 0 right" in page and "not answered yet" in page
     assert "First step" in page and "course0" in page
+
+
+def test_page_shows_how_far_the_ideas_have_come():
+    state = recall.empty_state()
+    recall.record_passes(state, ["0b", "1d"], date(2027, 1, 4))
+    page = report.render([], {"0b", "1d"}, game.standing_of(state), skills.skills(state, []))
+    assert "Files, extensions and real file types: <strong>Application</strong>" in page and "Not yet" not in page
+    assert "started here" not in report.render([], {"0b"}, game.standing({"0b"}, {}))  # on GitHub, where only the lessons are known

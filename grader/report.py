@@ -15,6 +15,7 @@ from datetime import date
 from pathlib import Path
 
 import game
+import skills
 from helpers import GRADED, learner, read_text_any
 
 MARKS = {"right": ("✓", "right"), "wrong": ("✗", "not right yet"), "empty": ("–", "not answered yet")}
@@ -55,15 +56,22 @@ def question_texts(text: str) -> dict[str, str]:
     return found
 
 
-def _tree(branches: list[game.Branch]) -> str:
+def _ideas(ideas: list[skills.Skill], course: str) -> str:
+    """The ideas that a course teaches first, with how far the learner has come. Only the ones that have started."""
+    rows = [f"{html.escape(s.idea)}: <strong>{skills.LEVELS[s.level]}</strong>" for s in ideas if s.course == course and s.level]
+    items = "".join(f"<li>{row}</li>" for row in rows)
+    return f'<details class="small"><summary>{len(rows)} idea(s) started here</summary><ul>{items}</ul></details>' if rows else ""
+
+
+def _tree(branches: list[game.Branch], ideas: list[skills.Skill]) -> str:
     words = {"done": "✓ done", "open": "open", "planned": "being written"}
     rows = []
     for b in branches:
         state = words.get(b.state) or f"🔒 opens after {', '.join(b.needs)}"
         count = f" · {b.done}/{b.total} lessons" if b.total else ""
-        children = f"<ul>{_tree(b.children)}</ul>" if b.children else ""
+        children = f"<ul>{_tree(b.children, ideas)}</ul>" if b.children else ""
         rows.append(f'<li><div class="course {b.state}"><strong>{html.escape(b.id)}</strong> {html.escape(b.title)}'
-                    f'<div class="small">{html.escape(state)}{count}</div></div>{children}</li>')
+                    f'<div class="small">{html.escape(state)}{count}</div>{_ideas(ideas, b.id)}</div>{children}</li>')
     return "\n".join(rows)
 
 
@@ -72,23 +80,25 @@ def _badges(badges: list[dict], css: str, mark: str) -> str:
                    for a in badges)
 
 
-def _game(passed: set[str], now: game.Standing) -> str:
+def _game(passed: set[str], now: game.Standing, ideas: list[skills.Skill]) -> str:
     size, done = now.next_xp - now.level_xp, now.xp - now.level_xp
     ahead = (f'<progress max="{size}" value="{done}" aria-label="XP towards {html.escape(now.next_level)}"></progress>'
              f'<p class="small">{now.next_xp - now.xp} XP to {html.escape(now.next_level)}</p>') if now.next_level else ""
     note = ('<p class="small">Made on GitHub, which only sees your lessons. XP and badges from the daily review are on your PC: '
             'run the grader there to see them.</p>') if os.environ.get("GITHUB_ACTIONS") else ""
+    levels = ('<p class="small">In each course: how far you\'ve come with the ideas it teaches first, from Recognition (its quiz passed), Recall (remembered on a later '
+              'day) and Application (used again, without a hint) to Transfer (your mentor signed it off).</p>') if ideas else ""
     return f"""<h2>{html.escape(now.level)}: {now.xp} XP</h2>
 {ahead}{note}
 <h2>Badges ({len(now.badges)} of {len(now.badges) + len(now.to_earn)})</h2>
 <ul class="badges">{_badges(now.badges, "earned", "🏅")}{_badges(now.to_earn, "to-earn", "To earn:")}</ul>
 <h2>Skill tree</h2>
 <p class="small">The beginner path runs from top to bottom. Indented courses are optional branches.</p>
-<ul class="tree">{_tree(game.skill_tree(passed))}</ul>
+{levels}<ul class="tree">{_tree(game.skill_tree(passed), ideas)}</ul>
 """
 
 
-def render(entries, passed: set[str], standing: game.Standing | None) -> str:
+def render(entries, passed: set[str], standing: game.Standing | None, ideas: list[skills.Skill] = ()) -> str:
     esc = html.escape
     sections, answered, right = [], 0, 0
     for entry in entries:
@@ -122,7 +132,7 @@ def render(entries, passed: set[str], standing: game.Standing | None) -> str:
 <body>
 <h1>My answers</h1>
 <p class="small">{made}. Only lessons with questions are listed; programs you wrote are in the course folder.</p>
-{_game(passed, standing) if standing else ""}
+{_game(passed, standing, ideas) if standing else ""}
 <h1>Questions</h1>
 <p>{answered} question(s) answered, {right} right.</p>
 {body}
@@ -131,5 +141,5 @@ def render(entries, passed: set[str], standing: game.Standing | None) -> str:
 """
 
 
-def write(path: Path, entries, passed: set[str], standing: game.Standing | None) -> None:
-    path.write_text(render(entries, passed, standing), encoding="utf-8")
+def write(path: Path, entries, passed: set[str], standing: game.Standing | None, ideas: list[skills.Skill] = ()) -> None:
+    path.write_text(render(entries, passed, standing, ideas), encoding="utf-8")
