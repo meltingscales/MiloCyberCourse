@@ -8,6 +8,8 @@ from pathlib import Path
 
 import pytest
 
+from more_examples import without_more_examples
+
 TRACK = Path(__file__).resolve().parent.parent / "courses/trackE-crypto"
 sys.path.insert(0, str(TRACK))
 import aes_block  # noqa: E402
@@ -93,7 +95,7 @@ def test_one_byte_key():
 def test_the_page_shows_what_the_demo_prints(folder):
     """Every line in a ```text block is a line of the demo's output, except what the page says is different each time."""
     printed = [line.rstrip() for line in demo(folder)]
-    page = (TRACK / folder / "README.md").read_text(encoding="utf-8")
+    page = without_more_examples((TRACK / folder / "README.md").read_text(encoding="utf-8"))
     promised = [line.rstrip() for block in re.findall(r"^```text\n(.*?)^```", page, re.S | re.M) for line in block.splitlines()]
     assert promised
     random_part = {"E18_ecb_byte_by_byte": r"first block: \w+", "E20_tls": r"cipher: \w+"}.get(folder)

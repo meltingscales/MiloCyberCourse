@@ -55,6 +55,9 @@ A course's own README (not a lesson's) ends with **Connects to**: where its idea
    External links go in "Want more?" at the end, never in place of the explanation.
    When the lesson uses an earlier idea in a new way, say so ("this is 0b again: ..."): that's the strongest kind of recall.
 6. **Demo**: walk through `demo.py` line by line. A demo and a guided lab say **where** to start (which folder), the **goal**, what you **should see**, and how to start over.
+   **More examples** (`## More examples`, right after the demo): 2–4 short worked cases with *other* values than the demo, the exercise and the quiz. Go from easy to a surprise: a plain case, an edge or a typical
+   mistake, a case from work or security, and at the end one to solve first, with its answer in `<details>`. The learner may skip it. `tests/test_more_examples.py` runs each `python`, `c`, `asm`, `powershell` and `sql` block
+   that is followed by a `text` block, and compares the output (typed answers: `<!-- typed: 15 | yes -->` above the `text` block). Other tests of a page ignore this section.
 7. **Predict**: the first questions of `quiz.txt` ("what does this print?"), answered **before** running anything. The expected answers in the solutions repo are calculated by running the snippets, never typed by hand.
 8. **Guided practice**: how to run `guided.py`, and what `[ok]` and `[not yet]` mean.
 9. **Your turn**: the graded exercise, with its exact input/output spec. It's like the demo or the guided task, but never the same, and with less help.

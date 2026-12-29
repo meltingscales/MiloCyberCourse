@@ -110,6 +110,8 @@ Tick its checkboxes and add to its decision log as work lands.
 * `--report=FILE` (`grader/report.py`) writes the learner's XP, badges, skill tree and answered questions as an HTML page. `check_answers` / `check_quiz` fill `helpers.GRADED`, so a new
   question file shows up by itself; the question text is the comment block directly above each answer. It never shows the right answer.
   `autograder.yml` uploads it as a run artifact, and in forks the `publish-answers` job puts it in the `my-answers` release.
+* "## More examples" in a lesson page: worked examples between the demo and the exercise. `tests/test_more_examples.py` runs their code and compares it with the `text` block under it (format: `docs/LESSON-TEMPLATE.md`). Tests that read a page's demo use
+  `without_more_examples(page)`. 0a–0c, the assessments and course10's 10a and 10e don't have the section.
 * `tests/` tests the course's own tools (`python3 -m pytest tests`; CI: `.github/workflows/tools.yml`, on Linux and Windows; its `powershell-5` job also grades trackF with Windows PowerShell 5.1). Learners' runs don't collect it.
 * `scripts/check_setup.py` is the learner's setup check (stdlib only): one line per tool with what it's for and the next step.
 * A folder containing `BUILD-HERE.md` is one the learner builds themselves (e.g. 1d). The whole-tree check in `conftest.py` skips it,

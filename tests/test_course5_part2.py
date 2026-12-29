@@ -8,6 +8,8 @@ from pathlib import Path
 
 import pytest
 
+from more_examples import without_more_examples
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "grader"))
 from helpers import SOLUTIONS  # noqa: E402
@@ -29,7 +31,7 @@ def run(root: Path, lesson: str, file: str, tmp_path: Path, stdin: str = "", **e
 
 
 def page(lesson: str) -> str:
-    return (ROOT / COURSE / lesson / "README.md").read_text(encoding="utf-8")
+    return without_more_examples((ROOT / COURSE / lesson / "README.md").read_text(encoding="utf-8"))
 
 
 def blocks(lesson: str, section: str, language: str) -> list[str]:

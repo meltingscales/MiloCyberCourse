@@ -7,6 +7,8 @@ from pathlib import Path
 
 import pytest
 
+from more_examples import without_more_examples
+
 import hints
 from helpers import SOLUTIONS, read_text_any
 from report import question_texts
@@ -20,7 +22,7 @@ TYPED = {"5e": ["Ada", "ACME"], "5f": ["500", "12.5"], "5k": ["red"]}   # what s
 def fences(folder):
     """The page's code blocks as (language, text, typed), where typed comes from a comment  <!-- typed: a | b -->  above it."""
     typed = []
-    text = (COURSE / folder / "README.md").read_text(encoding="utf-8")
+    text = without_more_examples((COURSE / folder / "README.md").read_text(encoding="utf-8"))
     for found in re.finditer(r"<!-- typed: (.*?) -->|^```(\w*)\n(.*?)^```$", text, re.M | re.S):
         if found[1] is not None:
             typed = found[1].split(" | ")

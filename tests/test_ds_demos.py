@@ -9,6 +9,8 @@ from pathlib import Path
 
 import pytest
 
+from more_examples import without_more_examples
+
 ROOT = Path(__file__).resolve().parents[1]
 TRACK = ROOT / "courses/trackC-dataStructures"
 LESSONS = sorted(p.parent.name for p in TRACK.glob("*/demo.py"))
@@ -27,7 +29,7 @@ def test_every_lesson_has_a_demo():
 def test_the_page_shows_what_the_demo_prints(lesson):
     proc = run(TRACK / lesson / "demo.py")
     assert proc.returncode == 0, proc.stderr
-    page = (TRACK / lesson / "README.md").read_text(encoding="utf-8").split("\n## Demo\n")[1].split("\n## Your turn\n")[0]
+    page = without_more_examples((TRACK / lesson / "README.md").read_text(encoding="utf-8")).split("\n## Demo\n")[1].split("\n## Your turn\n")[0]
     blocks = re.findall(r"```text\n(.*?)```", page, re.S)
     assert blocks, "the page shows no output"
     shown = [line.rstrip() for line in proc.stdout.splitlines()]

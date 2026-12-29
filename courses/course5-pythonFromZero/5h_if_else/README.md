@@ -143,6 +143,63 @@ If you're not sure why a branch runs, put a breakpoint on the first `if`, press 
 
 **To start over:** change what you like, and run it again. In GitHub Desktop, *Discard changes* brings the old file back.
 
+## More examples
+
+Skip these if the demo was clear. Otherwise read one, guess, and then look at the output.
+
+**1. No `else`: sometimes nothing happens.** An `if` can stand alone. When the answer is no, Python goes on below it.
+
+```python
+minutes_late = 3
+
+if minutes_late > 10:
+    print("Send a message.")
+
+print("Go in.")
+```
+
+```text
+Go in.
+```
+
+3 isn't more than 10, so the indented line is skipped. `Go in.` isn't indented, so it's always printed.
+
+**2. The order decides.** The first branch that fits wins, also when a later one would fit better.
+
+```python
+size_mb = 900
+
+if size_mb > 10:
+    print("too big for a mail")
+elif size_mb > 500:
+    print("too big for the cloud folder, too")
+```
+
+```text
+too big for a mail
+```
+
+900 is more than 500 as well, but Python never gets there. To repair it, ask for the biggest number first.
+
+**3. Now you.** What does this print with `guest`? And with `Admin`?
+
+```python
+role = input("Role? ")
+
+if role == "admin":
+    print("all doors")
+elif role == "guest":
+    print("front door")
+else:
+    print("no doors")
+```
+
+<details><summary>Answer</summary>
+
+With <code>guest</code>: <code>front door</code>. With <code>Admin</code>: <code>no doors</code>, because a big A isn't a small a (5g). <code>input("Role? ").lower()</code> would help.
+
+</details>
+
 ## Predict
 
 Open [`quiz.txt`](quiz.txt). Its first 3 questions show a short program. Write down what it prints **before** you run anything. A wrong guess is useful: it shows you what to look at again.

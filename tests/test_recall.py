@@ -8,6 +8,8 @@ from pathlib import Path
 
 import pytest
 
+from more_examples import without_more_examples
+
 import recall
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -119,7 +121,7 @@ def test_every_remember_question_in_the_course_is_found():
     for lesson, folder in [(i["id"], c["folder"]) for c in courses for i in c.get("item", [])]:
         page = recall.lesson_page(ROOT, folder, lesson)  # trackA's lesson A2a is in 2a_gates
         if page in pages:
-            assert hosts.count(lesson) == page.read_text(encoding="utf-8").count("<summary>Answer</summary>"), page
+            assert hosts.count(lesson) == without_more_examples(page.read_text(encoding="utf-8")).count("<summary>Answer</summary>"), page
     for q in questions:
         assert q.text and q.answer and "<" not in q.text.replace("<name>", ""), q
     assert dependents["0a"] > dependents["0f"]

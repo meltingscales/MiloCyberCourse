@@ -11,6 +11,8 @@ from pathlib import Path
 
 import pytest
 
+from more_examples import without_more_examples
+
 ROOT = Path(__file__).resolve().parents[1]
 COURSE = ROOT / "courses" / "course9-dataAutomation"
 SOLUTIONS = Path(os.environ.get("MILO_SOLUTIONS") or ROOT.parent / "MiloCyberCourse-solutions") / "courses" / "course9-dataAutomation"
@@ -36,7 +38,7 @@ def test_the_page_shows_the_real_output(lesson, tmp_path):
             pytest.importorskip(package)
     folder = tmp_path / lesson  # a copy: some demos write files next to themselves
     shutil.copytree(COURSE / lesson, folder)
-    page = (COURSE / lesson / "README.md").read_text(encoding="utf-8")
+    page = without_more_examples((COURSE / lesson / "README.md").read_text(encoding="utf-8"))
     blocks = [block.strip("\n") for block in re.findall(r"```text\n(.*?)```", page, re.S)]
     assert blocks, "the page shows no output"
     outputs = [run(folder, "demo.py")]

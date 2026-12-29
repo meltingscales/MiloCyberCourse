@@ -6,6 +6,8 @@ from pathlib import Path
 
 import pytest
 
+from more_examples import without_more_examples
+
 ROOT = Path(__file__).resolve().parents[1]
 COURSE = ROOT / "courses/course4-devEnvironment"
 
@@ -20,7 +22,7 @@ def run(path: Path, cwd: Path | None = None) -> subprocess.CompletedProcess:
 
 def blocks(folder: str, lang: str = "") -> list[str]:
     """The code blocks of a lesson page that have this language (none: output)."""
-    return [text for found, text in re.findall(r"^```(\w*)\n(.*?)^```", read(COURSE / folder / "README.md"), re.M | re.S) if found == lang]
+    return [text for found, text in re.findall(r"^```(\w*)\n(.*?)^```", without_more_examples(read(COURSE / folder / "README.md")), re.M | re.S) if found == lang]
 
 
 @pytest.mark.parametrize("folder", ["4a_source_code", "4g_error_messages", "4h_debugger"])
