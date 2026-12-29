@@ -67,7 +67,7 @@ def clean_country(text: str) -> str | None:
     raise NotImplementedError("FILLMEIN")
 
 
-def clean_rows(rows: list) -> list:
+def clean_rows(rows: list[dict[str, str]]) -> list[dict]:
     """Clean every row (a dict with the CSV's columns) into
     {"name", "email", "signup_date", "age", "country"} using the cleaners above.
 
@@ -78,7 +78,7 @@ def clean_rows(rows: list) -> list:
     raise NotImplementedError("FILLMEIN")
 
 
-def main():
+def main() -> None:
     with open(HERE / "signups_messy.csv", newline="", encoding="utf-8") as f:
         raw = list(csv.DictReader(f))
     clean = clean_rows(raw)

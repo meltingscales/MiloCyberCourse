@@ -23,7 +23,7 @@ CAMERA = ["15:18:40 person at the back door", "15:21:05 person with a box"]     
 SCANNER = ["16:19 parcel 88 arrives", "16:26 parcel 88 is missing"]                  # local time, UTC + 1 hour
 
 
-def load_camera(lines):
+def load_camera(lines: list[str]) -> list[dict]:
     events = []
     for line in lines:
         when = datetime.strptime("2026-12-05 " + line[:8], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
@@ -31,7 +31,7 @@ def load_camera(lines):
     return events
 
 
-def load_scanner(lines):
+def load_scanner(lines: list[str]) -> list[dict]:
     events = []
     for line in lines:
         when = datetime.strptime("2026-12-05 " + line[:5], "%Y-%m-%d %H:%M").replace(tzinfo=local)

@@ -46,13 +46,13 @@ The `if` is for the first row of each department: there's no list yet, and `grou
 **2. sorted() needs to know by what.** `totals.items()` gives pairs like `("office", 430)`. Without help, `sorted()` compares the first part of each pair, so you get them by name. You can hand it a function that says what to look at, the [sort key](../../course0-computerFoundations/GLOSSARY.md#sort-key):
 
 ```python
-def by_pages(pair):
+def by_pages(pair: tuple[str, int]) -> int:
     return pair[1]
 
 sorted(pairs, key=by_pages)
 ```
 
-There are no parentheses behind `by_pages`: you hand over the function itself, and `sorted()` calls it for every pair.
+There are no parentheses behind `by_pages`: you hand over the function itself, and `sorted()` calls it for every pair. The type hint `tuple[str, int]` describes such a pair: first a text, then a whole number.
 
 **3. A function without a name.** `by_pages` is used once, so it doesn't need a name. A [lambda](../../course0-computerFoundations/GLOSSARY.md#lambda) is the same function, in one line:
 
@@ -195,7 +195,7 @@ In [`guided.py`](guided.py) you group and sort the repairs of the workshop. Thre
 2. `average_by_student`: groups, then one average per group, rounded with `round(x, 2)`.
 3. `rank_students`: highest average first, and equal averages from A to Z.
 
-The lines `-> list` and `rows: list` are notes for people: "gives back a list", "expects a list". Python doesn't check them. Run `py grades.py` as often as you like, and compare with the output at the top of the file. Then check: `py check.py 9b`.
+The type hints tell you what goes in and what comes out. `list[dict]` is a list of dictionaries: nothing more is said about their values, because they're of different kinds (texts, and a number). `list[tuple[str, float]]` is a list of pairs. Run `py grades.py` as often as you like, and compare with the output at the top of the file. Then check: `py check.py 9b`.
 
 ## Common mistakes
 | You see or think | It means | Fix |

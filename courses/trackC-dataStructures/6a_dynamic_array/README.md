@@ -64,7 +64,9 @@ In words: the first two columns get four times as big when n doubles, so they're
 
 | You see | It means |
 |---|---|
-| `def append(self, value: int) -> bool:` | `: int` and `-> bool` are notes for the reader: "this should be a number", "this returns True or False". Python doesn't check them |
+| `value: object` | a type hint (5m) for *any* kind of value: a number, a text, whatever somebody wants to store |
+| `-> Iterator[object]` | values come out, but one at a time |
+| `Callable[[int], int]`, in the demo | a function that takes a whole number, and gives a whole number back |
 | `@property` above `capacity` | you read it without parentheses: `a.capacity`. It looks like a value, but a method calculates it |
 | `raise NotImplementedError("FILLMEIN")` | "nobody has written this yet". Delete the line when you've written it |
 | `__iter__` and `yield` | they make `for x in a` and `list(a)` work. They're finished. C6c explains them |
@@ -132,7 +134,7 @@ Already in the first round, the `b` is overwritten, and then the `a` is handed o
 
 ```python
 class Countdown:
-    def __getitem__(self, index):
+    def __getitem__(self, index: int) -> int:
         return 10 - index
 
 c = Countdown()

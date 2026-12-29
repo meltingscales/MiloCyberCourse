@@ -39,25 +39,25 @@ WORDLIST = ["123456", "password", "qwerty", "111111", "iloveyou", "dragon", "mon
             "pokemon", "minecraft", "batman", "pizza", "summer", "winter", "abc123"]
 
 
-def load_breach(path) -> list:
+def load_breach(path: Path) -> list[dict[str, str]]:
     """The CSV rows as a list of dicts (csv.DictReader), in file order."""
     # FILLMEIN
     raise NotImplementedError("FILLMEIN")
 
 
-def most_common(rows: list, n: int = 5) -> list:
+def most_common(rows: list[dict[str, str]], n: int = 5) -> list[tuple[str, int]]:
     """The n most common passwords: [(password, count), ...], most first, ties alphabetical."""
     # FILLMEIN
     raise NotImplementedError("FILLMEIN")
 
 
-def length_counts(rows: list) -> dict:
+def length_counts(rows: list[dict[str, str]]) -> dict[int, int]:
     """{password length: how many passwords have that length}"""
     # FILLMEIN
     raise NotImplementedError("FILLMEIN")
 
 
-def reuses_username(row: dict) -> bool:
+def reuses_username(row: dict[str, str]) -> bool:
     """True if the password contains the letters of the username.
 
     "Letters of the username": lowercase it and keep only a-z ("Jamie_42" -> "jamie").
@@ -87,7 +87,7 @@ def entropy_bits(password: str) -> float:
     raise NotImplementedError("FILLMEIN")
 
 
-def mutations(word: str) -> set:
+def mutations(word: str) -> set[str]:
     """The guesses an attacker makes from one word. Exactly these, for each of `word` and `word.capitalize()`:
     the word itself, and the word + each suffix in ["1", "12", "123", "!", "1!", "99", "2024", "2025", "2026"].
     So mutations("dragon") has 2 * 10 = 20 guesses, e.g. "dragon", "Dragon123", "dragon!".
@@ -96,7 +96,7 @@ def mutations(word: str) -> set:
     raise NotImplementedError("FILLMEIN")
 
 
-def dictionary_attack(rows: list, wordlist: list) -> list:
+def dictionary_attack(rows: list[dict[str, str]], wordlist: list[str]) -> list[str]:
     """Usernames whose password is in mutations() of ANY word in the wordlist, in file order.
 
     Build one big set of guesses first; checking `password in guesses` on a set is O(1) (trackC-dataStructures!).
@@ -105,7 +105,7 @@ def dictionary_attack(rows: list, wordlist: list) -> list:
     raise NotImplementedError("FILLMEIN")
 
 
-def main():
+def main() -> None:
     rows = load_breach(HERE / "breach.csv")
     n = len(rows)
     print(f"{n} accounts leaked")

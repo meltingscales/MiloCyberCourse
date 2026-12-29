@@ -41,19 +41,19 @@ def first_digit(amount: str) -> int:
     raise NotImplementedError("FILLMEIN")
 
 
-def benford() -> dict:
+def benford() -> dict[int, float]:
     """{d: log10(1 + 1/d)} for d = 1..9. (These add up to 1.)"""
     # FILLMEIN
     raise NotImplementedError("FILLMEIN")
 
 
-def distribution(amounts: list) -> dict:
+def distribution(amounts: list[str]) -> dict[int, float]:
     """{d: fraction of amounts whose first digit is d} for EVERY d = 1..9 (0.0 if none)."""
     # FILLMEIN
     raise NotImplementedError("FILLMEIN")
 
 
-def mad(amounts: list) -> float:
+def mad(amounts: list[str]) -> float:
     """Mean absolute deviation from Benford: the average over d = 1..9 of |observed[d] - benford()[d]|.
 
     0 means a perfect match. Honest data with ~100 numbers usually scores below 0.04.
@@ -62,19 +62,19 @@ def mad(amounts: list) -> float:
     raise NotImplementedError("FILLMEIN")
 
 
-def amounts_by_employee(path) -> dict:
+def amounts_by_employee(path: Path) -> dict[str, list[str]]:
     """{employee: [amount strings, in file order]}"""
     # FILLMEIN
     raise NotImplementedError("FILLMEIN")
 
 
-def suspects(by_employee: dict, threshold: float = 0.06) -> list:
+def suspects(by_employee: dict[str, list[str]], threshold: float = 0.06) -> list[tuple[str, float]]:
     """[(employee, mad), ...] for everyone whose MAD is ABOVE the threshold, highest MAD first."""
     # FILLMEIN
     raise NotImplementedError("FILLMEIN")
 
 
-def main():
+def main() -> None:
     by_employee = amounts_by_employee(HERE / "expenses.csv")
     expected = benford()
     print("digit  benford  " + "  ".join(name.split()[0][:6].rjust(6) for name in sorted(by_employee)))

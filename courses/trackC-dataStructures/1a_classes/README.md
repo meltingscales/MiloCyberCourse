@@ -40,7 +40,7 @@ You've used objects all the time: a list is an object, and `append` is one of it
 
 ```python
 class Printer:
-    def __init__(self, place, pages=100):
+    def __init__(self, place: str, pages: int = 100) -> None:
         self.place = place
         self.pages = pages
         self.jobs = 0
@@ -50,11 +50,12 @@ office = Printer("office", 20)
 ```
 
 In words: `init` is short for *initialize*, "set up". It has two underscores on each side. `pages=100` is a *default value*: it's used when the caller doesn't give one. A value that starts the same for everybody, like `jobs`, isn't a parameter at all.
+The type hints work as in [5m](../../course5-pythonFromZero/5m_return_values/README.md). `self` gets none. `__init__` always has `-> None`: it fills in the form, and gives nothing back. A class of your own can be a hint too: `account: Account` asks for an `Account` object.
 
 **3. `self` is the object in front of the dot.** A [method](../../course0-computerFoundations/GLOSSARY.md#method) has `self` as its first parameter, but you never write it in the call:
 
 ```python
-    def print_pages(self, wanted):      # still inside the class, so it's indented
+    def print_pages(self, wanted: int) -> bool:  # still inside the class, so it's indented
         if wanted > self.pages:
             return False
         self.pages -= wanted            # short for: self.pages = self.pages - wanted
@@ -103,11 +104,11 @@ Some more small classes. Put them into a file `try.py` if you want to play with 
 
 ```python
 class Ticket:
-    def __init__(self, title):
+    def __init__(self, title: str) -> None:
         self.title = title
         self.closed = False
 
-    def close(self):
+    def close(self) -> None:
         self.closed = True
 
 mouse = Ticket("mouse is broken")
@@ -128,11 +129,11 @@ True
 
 ```python
 class Box:
-    def __init__(self, label, pens):
+    def __init__(self, label: str, pens: int) -> None:
         self.label = label
         self.pens = pens
 
-    def fill_up_from(self, other):
+    def fill_up_from(self, other: "Box") -> None:
         self.pens += other.pens
         other.pens = 0
 
@@ -149,16 +150,17 @@ store 0
 ```
 
 In the call, `self` is `desk`, because it stands in front of the dot. `other` is `store`. If you turn it around, `store.fill_up_from(desk)`, all pens end up in the store.
+(Why the quotes in `other: "Box"`? Python reads this line while it's still making the class, so the name `Box` doesn't exist yet. In quotes, Python doesn't look for it. After the class, you write `Box` without quotes.)
 
 **3. Now you.** What does this print? It uses the class `Ticket` from above.
 
 ```python
 class Ticket:
-    def __init__(self, title):
+    def __init__(self, title: str) -> None:
         self.title = title
         self.closed = False
 
-    def close(self):
+    def close(self) -> None:
         self.closed = True
 
 tickets = [Ticket("printer"), Ticket("wifi")]
@@ -187,7 +189,7 @@ Then go back with `cd ..\..\..`, and check: `py check.py C1a`.
 | You see | It means | Fix |
 |---|---|---|
 | `AttributeError: 'Account' object has no attribute 'failed'` | nobody has written `self.failed` yet | set it in `__init__`, with `self.` in front |
-| `takes 1 positional argument but 2 were given` | `self` is missing in the `def` line. Python always passes the object too | `def add(self, account):` |
+| `takes 1 positional argument but 2 were given` | `self` is missing in the `def` line. Python always passes the object too | `def add(self, account: Account) -> None:` |
 | `missing 1 required positional argument: 'self'` | you called the method on the class: `Account.unlock()` | call it on an object: `ada.unlock()` |
 | `name 'failed' is not defined` | inside a method you need the way to the object | `self.failed`, not `failed` |
 | `can't open file ... accounts.py` | the terminal is in another folder | `cd courses\trackC-dataStructures\1a_classes` |

@@ -11,54 +11,55 @@ Big-O rules (the grader counts how many times your code follows `.next`):
   * find, remove, reverse                     are O(n)
 No Python list/dict/deque as storage: only Nodes.
 """
+from collections.abc import Iterator
 
 
 class Node:
     """GIVEN, don't edit (the grader swaps in a version that counts .next reads)."""
 
-    def __init__(self, value, next=None):
+    def __init__(self, value: object, next: "Node | None" = None) -> None:
         self.value = value
         self.next = next
 
 
 class LinkedList:
-    def __init__(self):
-        self.head = None
-        self.tail = None
+    def __init__(self) -> None:
+        self.head: Node | None = None
+        self.tail: Node | None = None
         self._size = 0
 
     def __len__(self) -> int:
         return self._size
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[object]:
         node = self.head
         while node is not None:
             yield node.value
             node = node.next
 
-    def push_front(self, value):
+    def push_front(self, value: object) -> None:
         # FILLMEIN
         raise NotImplementedError("FILLMEIN")
 
-    def push_back(self, value):
+    def push_back(self, value: object) -> None:
         # FILLMEIN hint: what if the list is empty? Then head AND tail must change.
         raise NotImplementedError("FILLMEIN")
 
-    def pop_front(self):
+    def pop_front(self) -> object:
         """Remove and return the first value. IndexError if empty. Don't forget tail when it becomes empty!"""
         # FILLMEIN
         raise NotImplementedError("FILLMEIN")
 
-    def find(self, value) -> bool:
+    def find(self, value: object) -> bool:
         # FILLMEIN
         raise NotImplementedError("FILLMEIN")
 
-    def remove(self, value) -> bool:
+    def remove(self, value: object) -> bool:
         """Remove the FIRST node holding value. Return True if something was removed."""
         # FILLMEIN hint: keep a `prev` pointer as you walk. Removing the head/tail are special cases.
         raise NotImplementedError("FILLMEIN")
 
-    def reverse(self):
+    def reverse(self) -> None:
         """Reverse the list IN PLACE by re-pointing .next (don't create new nodes). Classic interview question!"""
         # FILLMEIN
         raise NotImplementedError("FILLMEIN")

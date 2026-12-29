@@ -102,7 +102,7 @@ These are optional, and they use other columns than the exercise. Try to think o
 **1. A cleaner for serial numbers.** The right form is 6 letters and digits, all in capitals:
 
 ```python
-def clean_serial(text):
+def clean_serial(text: str) -> str | None:
     serial = "".join(c for c in text if c.isalnum()).upper()
     if len(serial) != 6:
         return None
@@ -126,7 +126,7 @@ First it throws away what doesn't matter, and then it checks what's left. The th
 ```python
 from datetime import datetime
 
-def read_date(text):
+def read_date(text: str) -> str | None:
     for fmt in ("%d/%m/%Y", "%m/%d/%Y"):
         try:
             return datetime.strptime(text, fmt).strftime("%Y-%m-%d")

@@ -9,7 +9,7 @@ NIGHTS = [
 ]
 
 
-def alarms(limit):
+def alarms(limit: int) -> list[tuple[str, int, str]]:
     return [night for night in NIGHTS if night[1] >= limit]
 
 

@@ -21,22 +21,22 @@ from pathlib import Path
 HERE = Path(__file__).parent
 
 
-def load(path):
+def load(path: Path) -> list[dict]:
     """A list with one dictionary per row: {"source": str, "port": int, "action": str}"""
     raise NotImplementedError("FILLMEIN")
 
 
-def blocked_by_source(rows):
+def blocked_by_source(rows: list[dict]) -> list[tuple[str, int]]:
     """[(source, how many rows were blocked), ...]: the most first, and equal numbers sorted by the source. Only blocked rows count."""
     raise NotImplementedError("FILLMEIN")
 
 
-def scanners(rows, limit):
+def scanners(rows: list[dict], limit: int) -> list[str]:
     """The sources that were blocked at `limit` or more DIFFERENT ports, sorted."""
     raise NotImplementedError("FILLMEIN")
 
 
-def main():
+def main() -> None:
     rows = load(HERE / "a1_firewall.csv")
     print(len(rows), "rows")
     for source, count in blocked_by_source(rows):

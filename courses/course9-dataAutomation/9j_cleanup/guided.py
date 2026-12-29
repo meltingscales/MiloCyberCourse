@@ -1,24 +1,25 @@
 """9j guided practice: phone numbers and appointments. Fill in the three functions, then run it:  py guided.py"""
+from collections.abc import Callable
 from datetime import datetime
 
 
-def clean_phone(text):
+def clean_phone(text: str) -> str | None:
     """Only the digits, as text: " 555-01 23 " becomes "5550123". None if there are fewer than 7 digits."""
     raise NotImplementedError("FILLMEIN")
 
 
-def clean_time(text):
+def clean_time(text: str) -> str | None:
     """Try the forms "%H:%M", "%H.%M" and "%I:%M %p" (like 2:30 PM), in this order: "14:30". None if none of them fits."""
     raise NotImplementedError("FILLMEIN")
 
 
-def without_repeats(phones):
+def without_repeats(phones: list[str | None]) -> list[str]:
     """The same list, but only the first of each number, and without None. The order stays."""
     raise NotImplementedError("FILLMEIN")
 
 
 # ---------------- the checks: nothing to change below this line ----------------
-def check(name, call, expected):
+def check(name: str, call: Callable, expected: object) -> None:
     try:
         got = call()
     except NotImplementedError:

@@ -22,38 +22,38 @@ Try it:  py a1_history.py
 class Node:
     """GIVEN, don't edit (the grader swaps in a version that counts .next and .prev)."""
 
-    def __init__(self, value):
+    def __init__(self, value: str) -> None:
         self.value = value
-        self.prev = None
-        self.next = None
+        self.prev: "Node | None" = None
+        self.next: "Node | None" = None
 
 
 class History:
-    def __init__(self):
+    def __init__(self) -> None:
         # FILLMEIN
         raise NotImplementedError("FILLMEIN")
 
-    def visit(self, page):
+    def visit(self, page: str) -> None:
         """Go to a new page. Everything that was ahead of the current page is forgotten."""
         # FILLMEIN
         raise NotImplementedError("FILLMEIN")
 
-    def current(self):
+    def current(self) -> str | None:
         """The page you're on, or None before the first visit."""
         # FILLMEIN
         raise NotImplementedError("FILLMEIN")
 
-    def back(self):
+    def back(self) -> str | None:
         """Go one page back, and return the page you're on now. On the first page (or before any visit) nothing moves."""
         # FILLMEIN
         raise NotImplementedError("FILLMEIN")
 
-    def forward(self):
+    def forward(self) -> str | None:
         """Go one page forward, and return the page you're on now. On the last page (or before any visit) nothing moves."""
         # FILLMEIN
         raise NotImplementedError("FILLMEIN")
 
-    def pages(self):
+    def pages(self) -> list[str]:
         """A list of all pages, the oldest first, also those ahead of the current one."""
         # FILLMEIN
         raise NotImplementedError("FILLMEIN")

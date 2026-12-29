@@ -20,22 +20,22 @@ from pathlib import Path
 HERE = Path(__file__).parent
 
 
-def load(path):
+def load(path: Path) -> list[dict]:
     """A list with one dictionary per row: {"person": str, "printer": str, "pages": int, "state": str}"""
     raise NotImplementedError("FILLMEIN")
 
 
-def pages_by_person(rows):
+def pages_by_person(rows: list[dict]) -> list[tuple[str, int]]:
     """[(person, all their pages together), ...]: the most first, and equal numbers sorted by the name. Only rows with "done" count."""
     raise NotImplementedError("FILLMEIN")
 
 
-def wanderers(rows, limit):
+def wanderers(rows: list[dict], limit: int) -> list[str]:
     """The people who used `limit` or more DIFFERENT printers, sorted. Here failed rows count too."""
     raise NotImplementedError("FILLMEIN")
 
 
-def main():
+def main() -> None:
     rows = load(HERE / "b1_printer.csv")
     print(len(rows), "rows")
     for person, pages in pages_by_person(rows):

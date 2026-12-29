@@ -11,20 +11,20 @@ Try it:  py folders.py
 """
 
 
-def total_size(folder):
+def total_size(folder: dict[str, int | dict]) -> int:
     """The sizes of all files together, also those in the folders inside. An empty folder has 0. (PC: 75)"""
     # FILLMEIN
     raise NotImplementedError("FILLMEIN")
 
 
-def depth(folder):
+def depth(folder: dict[str, int | dict]) -> int:
     """How many levels of folders? 1 if there are no folders inside (also when it's empty).
     Otherwise 1 more than the deepest folder inside. (PC: 3, because of PC, logs and old)"""
     # FILLMEIN
     raise NotImplementedError("FILLMEIN")
 
 
-def find_files(folder, ending, path=""):
+def find_files(folder: dict[str, int | dict], ending: str, path: str = "") -> list[str]:
     """Return a list with the path of every file (not folder) whose name ends with `ending`, in the order in which they stand.
     find_files(PC, ".log") gives ["logs/mail.log", "logs/old/web.log"].
     `path` is what's in front of the names here: "" at the start, "logs/" one level down."""

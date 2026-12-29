@@ -4,6 +4,7 @@
 Each line at the end says ok, not yet or todo. To start over, undo with Ctrl+Z.
 """
 import statistics
+from collections.abc import Callable
 
 ROWS = [
     {"printer": "office", "pages": "120"},
@@ -13,23 +14,23 @@ ROWS = [
 ]
 
 
-def pages(rows):
+def pages(rows: list[dict[str, str]]) -> list[int]:
     """A list with the pages of every row, as whole numbers: [120, 15, 60, 25]"""
     raise NotImplementedError("FILLMEIN")
 
 
-def middle(rows):
+def middle(rows: list[dict[str, str]]) -> float:
     """The median of the pages. Use pages(rows) from above."""
     raise NotImplementedError("FILLMEIN")
 
 
-def busy(rows, limit):
+def busy(rows: list[dict[str, str]], limit: int) -> list[str]:
     """The names of the printers with MORE than `limit` pages, in the order of the table."""
     raise NotImplementedError("FILLMEIN")
 
 
 # ---------------- the checks: nothing to change below this line ----------------
-def check(name, call, expected):
+def check(name: str, call: Callable, expected: object) -> None:
     try:
         got = call()
     except NotImplementedError:

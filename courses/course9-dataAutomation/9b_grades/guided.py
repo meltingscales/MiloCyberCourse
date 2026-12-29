@@ -2,6 +2,7 @@
 
 Each line at the end says ok, not yet or todo.
 """
+from collections.abc import Callable
 
 ROWS = [
     {"mechanic": "Tom", "minutes": 30},
@@ -11,23 +12,23 @@ ROWS = [
 ]
 
 
-def group(rows):
+def group(rows: list[dict]) -> dict[str, list[int]]:
     """One list of minutes per mechanic: {"Tom": [30, 50], "Mia": [45], "Lea": [45]}"""
     raise NotImplementedError("FILLMEIN")
 
 
-def shortest_first(pairs):
+def shortest_first(pairs: list[tuple[str, int]]) -> list[tuple[str, int]]:
     """Sort pairs like ("Tom", 80) by their number, smallest first."""
     raise NotImplementedError("FILLMEIN")
 
 
-def longest_first(pairs):
+def longest_first(pairs: list[tuple[str, int]]) -> list[tuple[str, int]]:
     """Biggest number first. Pairs with the same number: by name, from A to Z."""
     raise NotImplementedError("FILLMEIN")
 
 
 # ---------------- the checks: nothing to change below this line ----------------
-def check(name, call, expected):
+def check(name: str, call: Callable, expected: object) -> None:
     try:
         got = call()
     except NotImplementedError:

@@ -31,7 +31,7 @@ OPPOSITE = {"up": "down", "down": "up", "left": "right", "right": "left"}
 
 
 class SnakeGame:
-    def __init__(self, width: int = 20, height: int = 15, seed=None):
+    def __init__(self, width: int = 20, height: int = 15, seed: int | None = None) -> None:
         self.width, self.height = width, height
         self.rng = random.Random(seed)
         cx, cy = width // 2, height // 2
@@ -40,21 +40,21 @@ class SnakeGame:
         self.direction = "right"
         self.score = 0
         self.game_over = False
-        self.food = None
+        self.food: tuple[int, int] | None = None
         self.place_food()
 
     @property
-    def head(self) -> tuple:
+    def head(self) -> tuple[int, int]:
         return self.body[0]
 
-    def place_food(self):
+    def place_food(self) -> None:
         # FILLMEIN
         raise NotImplementedError("FILLMEIN")
 
-    def turn(self, direction: str):
+    def turn(self, direction: str) -> None:
         # FILLMEIN
         raise NotImplementedError("FILLMEIN")
 
-    def step(self):
+    def step(self) -> None:
         # FILLMEIN
         raise NotImplementedError("FILLMEIN")

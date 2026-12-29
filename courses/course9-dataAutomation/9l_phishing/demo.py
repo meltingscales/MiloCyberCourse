@@ -20,7 +20,7 @@ for url, label in DOWNLOADS[:3]:
 
 
 # Part 2: rules with points
-def reasons(url):
+def reasons(url: str) -> list[tuple[str, int]]:
     host = urlparse(url).hostname
     found = []
     if url.startswith("http://"):
@@ -32,7 +32,7 @@ def reasons(url):
     return found
 
 
-def score(url):
+def score(url: str) -> int:
     return sum(points for name, points in reasons(url))
 
 

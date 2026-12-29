@@ -23,24 +23,30 @@ Ideas, from simple to strong:
 Test it:  python rps_bot.py
 """
 import random
+from typing import Protocol
 
 MOVES = "RPS"
 BEATS = {"R": "S", "P": "R", "S": "P"}       # key beats value: R beats S
 COUNTER = {"S": "R", "R": "P", "P": "S"}     # COUNTER[x] is the move that beats x
 
 
+class Player(Protocol):
+    """Not a bot, only a description: everything that has this method can play."""
+    def move(self, my_history: list[str], their_history: list[str]) -> str: ...
+
+
 class Bot:
-    def __init__(self, seed=None):
+    def __init__(self, seed: int | None = None) -> None:
         self.rng = random.Random(seed)
         # FILLMEIN: whatever state you want (dicts of counts are a great start)
 
-    def move(self, my_history: list, their_history: list) -> str:
+    def move(self, my_history: list[str], their_history: list[str]) -> str:
         """Return "R", "P" or "S". my_history/their_history are the moves so far (oldest first)."""
         # FILLMEIN: right now it plays randomly
         return self.rng.choice(MOVES)
 
 
-def play(bot_a, bot_b, rounds: int = 1000):
+def play(bot_a: Player, bot_b: Player, rounds: int = 1000) -> tuple[int, int, int]:
     """Returns (a_wins, b_wins, ties)."""
     a_hist, b_hist, score = [], [], [0, 0, 0]
     for _ in range(rounds):
@@ -48,11 +54,11 @@ def play(bot_a, bot_b, rounds: int = 1000):
         score[0 if BEATS[a] == b else 1 if BEATS[b] == a else 2] += 1
         a_hist.append(a)
         b_hist.append(b)
-    return tuple(score)
+    return score[0], score[1], score[2]
 
 
 class AlwaysRock:
-    def move(self, my_history, their_history):
+    def move(self, my_history: list[str], their_history: list[str]) -> str:
         return "R"
 
 

@@ -91,7 +91,7 @@ Four times counting steps. All of them are optional.
 **1. A loop isn't always O(n).** This function shows the start of a log, however long the log is:
 
 ```python
-def preview(lines):
+def preview(lines: list[str]) -> int:
     steps = 0
     for number in range(5):
         steps += 1          # here it would print lines[number]
@@ -139,7 +139,7 @@ print(steps)
 
 ## Your turn
 
-Finish the three functions in [`steps.py`](steps.py). They get a `CountingList`, which behaves like a list that you can only read, and counts how often you do it. The task is to give the right answer **and** to need few steps.
+Finish the three functions in [`steps.py`](steps.py). They get a `CountingList`, which behaves like a list that you can only read, and counts how often you do it. The task is to give the right answer **and** to need few steps. (`Iterable[str]`, in the finished part, means: anything with texts in it that a `for` loop can go through, for example a list or a set.)
 
 Before you write `position_sorted`, do it on paper: 7 names, a finger on `low` and one on `high`. Then try a name that isn't there.
 

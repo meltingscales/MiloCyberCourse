@@ -73,7 +73,9 @@ In words: before you turn an arrow, save the rest of the list in `after`. Then t
 **5. `yield` hands out one value at a time.** `__iter__` in the exercise is finished. It's what makes `for x in ll` and `list(ll)` work. A function with `yield` is called a [generator](../../course0-computerFoundations/GLOSSARY.md#generator):
 
 ```python
-def count_down(n):
+from collections.abc import Iterator
+
+def count_down(n: int) -> Iterator[int]:
     while n > 0:
         yield n             # hand out n, then wait here
         n -= 1
@@ -81,7 +83,7 @@ def count_down(n):
 print(list(count_down(5)))  # [5, 4, 3, 2, 1]
 ```
 
-In words: `return` ends a function, `yield` only pauses it. You'll write one yourself in the next lesson.
+In words: `return` ends a function, `yield` only pauses it. The hint `Iterator[int]` says that whole numbers come out, one at a time. You'll write one yourself in the next lesson.
 
 ## Demo
 
@@ -114,7 +116,7 @@ More chains to draw. A pencil helps more than reading fast. You don't need them 
 
 ```python
 class Wagon:
-    def __init__(self, load, next=None):
+    def __init__(self, load: str, next: "Wagon | None" = None) -> None:
         self.load = load
         self.next = next
 
@@ -142,7 +144,7 @@ The first loop runs until it has left the train. That's right for visiting every
 
 ```python
 class Wagon:
-    def __init__(self, load, next=None):
+    def __init__(self, load: str, next: "Wagon | None" = None) -> None:
         self.load = load
         self.next = next
 
@@ -162,7 +164,9 @@ We only changed something through `north`, but `south` leads to the same wagon. 
 **3. Now you.** A generator can have a loop, and more than one `yield` in it. What does this print?
 
 ```python
-def alarm(times):
+from collections.abc import Iterator
+
+def alarm(times: int) -> Iterator[str | int]:
     for number in range(times):
         yield "beep"
         yield number
@@ -179,7 +183,7 @@ print(list(alarm(2)))
 
 ## Your turn
 
-Finish the class `LinkedList` in [`linked_list.py`](linked_list.py). `Node`, `__len__` and `__iter__` are given.
+Finish the class `LinkedList` in [`linked_list.py`](linked_list.py). `Node`, `__len__` and `__iter__` are given. In a `Node`, the hint `"Node | None"` means: another node, or nobody (the quotes are from C1a). `self.head: Node | None = None` is such a note for a variable: there's nobody yet, but later there can be a node.
 
 Take a pencil: for each method, draw the list before and after, and count which arrows change. Go in the order of the file, and leave `reverse` for the end. After each method, ask three questions: is `head` right? Is `tail` right? Is `_size` right?
 

@@ -43,7 +43,7 @@ TARGET = 18000
 GREEN = "C6EFCE"  # Excel's own "Good" cell color
 
 
-def load_sales(path) -> list:
+def load_sales(path: Path) -> list[dict]:
     """Every data row of every sheet: [{"quarter": sheet name, "rep", "region", "product", "units", "unit_price"}, ...]
 
     Sheets in workbook order, rows top to bottom, skipping each sheet's header row.
@@ -53,20 +53,20 @@ def load_sales(path) -> list:
     raise NotImplementedError("FILLMEIN")
 
 
-def revenue_table(rows: list) -> dict:
+def revenue_table(rows: list[dict]) -> dict[str, dict[str, float]]:
     """{rep: {"Q1": revenue, "Q2": ..., "Q3": ..., "Q4": ...}} with every quarter present (0 if no sales),
     each value rounded to 2 decimals."""
     # FILLMEIN
     raise NotImplementedError("FILLMEIN")
 
 
-def write_report(table: dict, out_path):
+def write_report(table: dict[str, dict[str, float]], out_path: Path) -> None:
     """Write the Summary workbook described at the top of this file to out_path."""
     # FILLMEIN
     raise NotImplementedError("FILLMEIN")
 
 
-def main():
+def main() -> None:
     table = revenue_table(load_sales(HERE / "sales.xlsx"))
     write_report(table, HERE / "report.xlsx")
     print(f"wrote report.xlsx: {len(table)} reps")
