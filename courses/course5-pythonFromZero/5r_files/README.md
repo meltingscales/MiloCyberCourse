@@ -11,8 +11,8 @@ Answer in your head first, then open the answer. Bringing an old idea back is wh
 
 1. From 5q: what does <code>import tools</code> do?
    <details><summary>Answer</summary>It runs the file tools.py once. Then you can use its functions with <code>tools.</code> in front.</details>
-2. From 5j: what's the difference between <code>"a b".split()</code> and <code>"a b".lower()</code>?
-   <details><summary>Answer</summary>split gives a list of the parts, lower a text in small letters.</details>
+2. From 5j: <code>for port in [22, 80]:</code> What is <code>port</code> in the second round?
+   <details><summary>Answer</summary>80. In each round, it's the next thing in the list.</details>
 3. From 1c: what does a relative path start from?
    <details><summary>Answer</summary>From the folder that you're in at the moment.</details>
 
