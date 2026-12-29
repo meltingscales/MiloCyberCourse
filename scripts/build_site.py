@@ -37,7 +37,7 @@ def page_title(rel: str) -> str:
 
 
 def lesson_page(folder: str, item_id: str) -> str | None:
-    """The README of an item: 0a -> 0a_*/, and p1d / A2a -> 1d_*/ / 2a_*/ (parked and track folders kept their old names)."""
+    """The README of an item: 0a -> 0a_*/, and p4a / A2a -> 4a_*/ / 2a_*/ (parked and track folders kept their old names)."""
     for prefix in (item_id, item_id[1:]):
         for readme in (ROOT / "courses" / folder).glob(f"{prefix}_*/README.md"):
             return readme.relative_to(ROOT).as_posix()

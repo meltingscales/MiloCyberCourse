@@ -1,0 +1,39 @@
+# 5l: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 5l
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What is the SECOND line that this program prints?
+#      def hello():
+#          print("Hi")
+#      print("A")
+#      hello()
+#      print("B")
+q1: FILLMEIN
+
+# q2. What does this program print?
+#      def alarm():
+#          print("Beep")
+#      print("Ready")
+q2: FILLMEIN
+
+# q3. How many times does this program print x?
+#      def small():
+#          print("x")
+#      def big():
+#          small()
+#          small()
+#      big()
+#      small()
+q3: FILLMEIN
+
+# q4. A function is called   backup   . Which line starts it?
+#    a) def backup():   b) backup()   c) backup
+q4: FILLMEIN
+
+# q5. You run a file, and nothing appears. There's no error either. The file has three functions, and nothing else. Why?
+#    a) print doesn't work in functions   b) nobody calls the functions   c) functions need a file of their own
+q5: FILLMEIN
+
+# q6. How does Python know which lines belong to a function?
+#    a) they're indented under the def line   b) they stand in braces   c) all the lines up to the end of the file belong to it
+q6: FILLMEIN

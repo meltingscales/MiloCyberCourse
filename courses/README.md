@@ -28,17 +28,6 @@ One exception: course7-practicalSecurity can be started any time after course3.
 
 These are the old courses whose items are moving into the beginner path. They still work and are still graded.
 
-### ✅ [course901-programmingBasics](course901-programmingBasics/README.md) (Python) (was course1; becomes milestones in course5-pythonFromZero)
-
-- **p1a.** What is a REPL
-- **p1b.** Basic data types
-- **p1c.** Reading input from a user
-- **p1d.** How to use a debugger (REALLY IMPORTANT). This is foundational: stepping through program execution and reading the stack and local variables. VS Code, with a few examples and video links.
-- **p1e.** Basic addition program (stdin/stdout)
-- **p1f.** Basic slot machine game (stdin/stdout)
-- **p1g.** Basic GUI: yes/no buttons, close the window (tkinter)
-- **p1h.** Basic GUI calculator (tkinter)
-
 ### ✅ [course904-pythonExcel](course904-pythonExcel/README.md) (was course4; becomes most of course9-dataAutomation)
 
 - **p4a.** ✅ A CSV of apple harvest yields and rainfall: a free, no-work example of reading a CSV and calculating basic statistics (stdlib, no pandas yet)

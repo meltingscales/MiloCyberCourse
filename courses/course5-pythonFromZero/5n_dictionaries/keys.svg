@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 240" width="660" height="240" font-family="Segoe UI, Arial, sans-serif" font-size="15" role="img" aria-labelledby="t d">
+  <title id="t">A dictionary: keys and values</title>
+  <desc id="d">The dictionary places has three pairs. printer leads to floor 2, scanner to floor 1, server to basement. Asking for places with the key scanner gives floor 1.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="660" height="240" rx="8" fill="#ffffff"/>
+  <text x="20" y="35" text-anchor="start" fill="#16232f" font-size="17" font-weight="bold" font-family="Consolas, Menlo, monospace" xml:space="preserve">places[&quot;scanner&quot;]</text>
+  <text x="300" y="35" text-anchor="start" fill="#5a6975" font-size="14">start at the key, and follow the arrow</text>
+  <text x="120" y="75" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold">keys</text>
+  <text x="420" y="75" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold">values</text>
+  <rect x="40" y="90" width="160" height="36" rx="0" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="120" y="114" text-anchor="middle" fill="#16232f" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">&quot;printer&quot;</text>
+  <path d="M205 108 L332 108" stroke="#9fb0bf" stroke-width="2.5" fill="none"/>
+  <rect x="340" y="90" width="160" height="36" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="420" y="114" text-anchor="middle" fill="#16232f" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">&quot;floor 2&quot;</text>
+  <rect x="40" y="137" width="160" height="36" rx="0" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="120" y="161" text-anchor="middle" fill="#16232f" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">&quot;scanner&quot;</text>
+  <path d="M205 155 L332 155" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+  <rect x="340" y="137" width="160" height="36" rx="0" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="420" y="161" text-anchor="middle" fill="#16232f" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">&quot;floor 1&quot;</text>
+  <rect x="40" y="184" width="160" height="36" rx="0" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="120" y="208" text-anchor="middle" fill="#16232f" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">&quot;server&quot;</text>
+  <path d="M205 202 L332 202" stroke="#9fb0bf" stroke-width="2.5" fill="none"/>
+  <rect x="340" y="184" width="160" height="36" rx="0" fill="#ffffff" stroke="#33506b" stroke-width="1.5"/>
+  <text x="420" y="208" text-anchor="middle" fill="#16232f" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">&quot;basement&quot;</text>
+</svg>

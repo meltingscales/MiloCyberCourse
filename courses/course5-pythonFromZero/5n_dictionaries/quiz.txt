@@ -1,0 +1,33 @@
+# 5n: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 5n
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What does this program print?
+#      prices = {"tea": 3, "soup": 5}
+#      print(prices["soup"])
+q1: FILLMEIN
+
+# q2. What does this program print?
+#      seats = {"A1": "kim"}
+#      seats["A1"] = "ada"
+#      seats["B2"] = "ben"
+#      print(len(seats))
+q2: FILLMEIN
+
+# q3. What does this program print?
+#      count = {}
+#      for color in ["red", "blue", "red", "red"]:
+#          count[color] = count.get(color, 0) + 1
+#      print(count["red"])
+q3: FILLMEIN
+
+# q4. rooms = {"lab": 12}   . What does   rooms["hall"]   do?
+#    a) it gives 0   b) it gives None   c) it stops with a KeyError
+q4: FILLMEIN
+
+# q5. And what does   rooms.get("hall", 0)   give?
+q5: FILLMEIN
+
+# q6. for x in rooms:   What is x?
+#    a) a key   b) a value   c) a number that counts up from 0
+q6: FILLMEIN

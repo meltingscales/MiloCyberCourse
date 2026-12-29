@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 250" width="700" height="250" font-family="Segoe UI, Arial, sans-serif" font-size="15" role="img" aria-labelledby="t d">
+  <title id="t">The call stack</title>
+  <desc id="d">Three boxes on top of each other: price on top, bill below it, and module at the bottom. Each was called by the one below it.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="700" height="250" rx="8" fill="#ffffff"/>
+  <text x="20" y="32" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold">CALL STACK</text>
+  <rect x="20" y="50" width="250" height="46" rx="0" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="35" y="79" text-anchor="start" fill="#16232f" font-size="15" font-weight="bold" font-family="Consolas, Menlo, monospace" xml:space="preserve">price    line 4</text>
+  <rect x="20" y="96" width="250" height="46" rx="0" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="35" y="125" text-anchor="start" fill="#16232f" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">bill     line 11</text>
+  <rect x="20" y="142" width="250" height="46" rx="0" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="35" y="171" text-anchor="start" fill="#16232f" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve">&lt;module&gt; line 15</text>
+  <text x="290" y="78" text-anchor="start" fill="#b3400e" font-size="15">you&#x27;re here now: stopped before line 4</text>
+  <text x="290" y="124" text-anchor="start" fill="#16232f" font-size="15">called price, and waits for it in line 11</text>
+  <text x="290" y="170" text-anchor="start" fill="#16232f" font-size="15">the main part: called bill, and waits in line 15</text>
+  <text x="20" y="225" text-anchor="start" fill="#5a6975" font-size="14">Read it from top to bottom: &quot;price was called by bill, which was called by the main part&quot;.</text>
+</svg>

@@ -1,0 +1,40 @@
+# 5p: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 5p
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What does this program print?
+#      try:
+#          age = int("4O")
+#          print("a number")
+#      except ValueError:
+#          print("no number")
+q1: FILLMEIN
+
+# q2. What does this program print?
+#      try:
+#          n = int("7")
+#      except ValueError:
+#          n = 0
+#      print(n + 1)
+q2: FILLMEIN
+
+# q3. How many lines does this program print?
+#      print("start")
+#      try:
+#          print(10 / 0)
+#          print("done")
+#      except ZeroDivisionError:
+#          print("stopped")
+#      print("end")
+q3: FILLMEIN
+
+# q4. A program only has   except ValueError:   . Then a KeyError happens inside the try. What does the program do?
+#    a) it runs the except part anyway   b) it stops with a traceback   c) it ignores the error
+q4: FILLMEIN
+
+# q5. Why don't you write   except:   without a name?
+#    a) Python doesn't allow it   b) it's slower   c) it also hides mistakes that you didn't expect, like a typo in a name
+q5: FILLMEIN
+
+# q6. text = "0"   . Does   if text:   run its block? (yes or no)
+q6: FILLMEIN

@@ -1154,6 +1154,88 @@ Several values under one name, next to each other in memory. The ancestor of the
 
 *Example:* a packet with an id, a size and a kind.  *See also:* [object](#object), [memory address](#memory-address).  *Lesson:* [B3f](../trackB-C/3f_structs/README.md).
 
+## More programming words
+
+### call (function)
+Using a function: you write its name with brackets behind it, and its lines run. Afterwards the program goes on under the call.
+
+*Example:* `greet()` calls the function greet.  *See also:* [function](#function), [parameter](#parameter).  *Lesson:* [5l](../course5-pythonFromZero/5l_functions/README.md).
+
+### docstring
+A text in three quotes at the start of a function or file that says what it's for. It's for people: Python doesn't run it.
+
+*Example:* `"""Say where to get help."""`  *See also:* [function](#function).  *Lesson:* [5l](../course5-pythonFromZero/5l_functions/README.md).
+
+### parameter
+A name in the brackets of a function's first line. It stands for a value that the caller gives.
+
+*Example:* in `def left_over(minutes, size):` there are two: minutes and size.  *See also:* [argument](#argument), [return value](#return-value).  *Lesson:* [5m](../course5-pythonFromZero/5m_return_values/README.md).
+
+### return value
+The value that a function gives back to the place where it was called.
+
+*Example:* `len("kim")` gives back 3.  *See also:* [parameter](#parameter), [None](#none).  *Lesson:* [5m](../course5-pythonFromZero/5m_return_values/README.md).
+
+### None
+Python's word for "no value here". A function without a `return` gives back None.
+
+*Example:* a search that finds nothing can give back None.  *See also:* [return value](#return-value).  *Lesson:* [5m](../course5-pythonFromZero/5m_return_values/README.md).
+
+### type hint
+A note in Python code that says what kind of value something should be. Python itself doesn't check it.
+
+*Example:* `def add(a: int, b: int) -> int:`  *See also:* [parameter](#parameter).  *Lesson:* [5m](../course5-pythonFromZero/5m_return_values/README.md).
+
+### dictionary
+A collection of pairs in Python: you give a key, and get the value that belongs to it. Each key exists only once.
+
+*Example:* `{"printer": "floor 2", "scanner": "floor 1"}`  *See also:* [set](#set), [tuple](#tuple).  *Lesson:* [5n](../course5-pythonFromZero/5n_dictionaries/README.md).
+
+### tuple
+A few values that belong together, in a fixed order. It can't be changed.
+
+*Example:* `("web-01", 443)` is a computer's name with a port.  *See also:* [dictionary](#dictionary), [set](#set).  *Lesson:* [5o](../course5-pythonFromZero/5o_tuples_sets/README.md).
+
+### set
+A collection in which everything is there only once, without an order. It's made for the question "is it in there?".
+
+*Example:* a list of blocked addresses.  *See also:* [dictionary](#dictionary), [tuple](#tuple).  *Lesson:* [5o](../course5-pythonFromZero/5o_tuples_sets/README.md).
+
+### exception
+An error that happens while a program runs. The program can catch it and go on. If it doesn't, it stops.
+
+*Example:* `int("abc")` raises a ValueError.  *See also:* [error message](#error-message).  *Lesson:* [5p](../course5-pythonFromZero/5p_exceptions/README.md).
+
+### module
+A file with Python code that other programs can use, with `import`. Many come with Python.
+
+*Example:* `random` for chance, `datetime` for dates.  *See also:* [package](#package), [function](#function).  *Lesson:* [5q](../course5-pythonFromZero/5q_modules/README.md).
+
+### seed (random numbers)
+The start value from which a program calculates its "random" numbers. The same seed gives the same numbers again.
+
+*Example:* a game with a fixed seed can be tested. A password made that way can be guessed.  *See also:* [module](#module).  *Lesson:* [5q](../course5-pythonFromZero/5q_modules/README.md).
+
+### call stack
+The list of the functions that are running at the moment. Each one was called by the one below it, and that one waits for its answer.
+
+*Example:* `price`, below it `bill`, below that the main part of the program.  *See also:* [call](#call-function), [debugger](#debugger).  *Lesson:* [5t](../course5-pythonFromZero/5t_debugging/README.md).
+
+### GUI
+The part of a program that you click: windows, buttons and menus. Short for *graphical user interface*.
+
+*Example:* VS Code has one. `git` has none: you type its commands.  *See also:* [terminal](#terminal).  *Lesson:* [5v](../course5-pythonFromZero/5v_yesno_gui/README.md).
+
+### class
+A plan for objects that keep some values, and have functions of their own.
+
+*Example:* from a class Lamp, you can make a lamp for the kitchen and one for the hall.  *See also:* [function](#function).  *Lesson:* [5v](../course5-pythonFromZero/5v_yesno_gui/README.md).
+
+### callback
+A function that you hand over, so that somebody else can call it later.
+
+*Example:* the function that a button calls when you click it.  *See also:* [call](#call-function).  *Lesson:* [5v](../course5-pythonFromZero/5v_yesno_gui/README.md).
+
 ## How this course works
 
 ### lesson

@@ -1,0 +1,34 @@
+# 5o: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 5o
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What does this program print?
+#      printer = ("floor 2", 9100)
+#      place, port = printer
+#      print(port)
+q1: FILLMEIN
+
+# q2. What does this program print?
+#      seen = {"kim", "ada"}
+#      seen.add("kim")
+#      seen.add("ben")
+#      print(len(seen))
+q2: FILLMEIN
+
+# q3. What does this program print?
+#      print(len(set([22, 80, 22, 443, 80, 22])))
+q3: FILLMEIN
+
+# q4. What does this program print?
+#      mine = {1, 2, 3, 4}
+#      yours = {3, 4, 5}
+#      print(len(mine - yours))
+q4: FILLMEIN
+
+# q5. place = ("desk", 4)   . What does   place[1] = 5   do?
+#    a) it changes the 4 into a 5   b) it adds a 5   c) it stops with a TypeError
+q5: FILLMEIN
+
+# q6. You have a list of 50,000 forbidden passwords, and you only want to ask: is this one in there? What fits best?
+#    a) a set   b) a tuple   c) one long text
+q6: FILLMEIN

@@ -1,0 +1,97 @@
+# 5x: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 5x
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What does this program print?
+#      print("7" + "2")
+q1: FILLMEIN
+
+# q2. What does this program print?
+#      name = "ada"
+#      tickets = 4
+#      print(f"{name}: {tickets + 1}")
+q2: FILLMEIN
+
+# q3. What does this program print?
+#      print(17 // 5, 17 % 5)
+q3: FILLMEIN
+
+# q4. input() gives you what somebody typed. What type is it, even if they typed 25? (text / number / list)
+q4: FILLMEIN
+
+# q5. What does this program print?
+#      print(int(" 12 ") * 2)
+q5: FILLMEIN
+
+# q6. What does this program print?
+#      print(5 != 5)
+q6: FILLMEIN
+
+# q7. What does this program print?
+#      failed = 10
+#      if failed > 10:
+#          print("lock")
+#      elif failed > 3:
+#          print("warn")
+#      else:
+#          print("fine")
+q7: FILLMEIN
+
+# q8. What does this program print?
+#      names = ["kim", "ada", "ben"]
+#      names.append("zoe")
+#      print(names[1])
+q8: FILLMEIN
+
+# q9. What does this program print?
+#      total = 0
+#      for n in range(4):
+#          total += n
+#      print(total)
+q9: FILLMEIN
+
+# q10. What does this program print?
+#      n = 20
+#      while n > 3:
+#          n = n // 2
+#      print(n)
+q10: FILLMEIN
+
+# q11. A file has a function, but its lines never run. What is missing?
+#    a) a comment   b) a call   c) a second def
+q11: FILLMEIN
+
+# q12. What does this program print?
+#      def fee(days):
+#          if days < 3:
+#              return 0
+#          return days * 2
+#      print(fee(3))
+q12: FILLMEIN
+
+# q13. What does this program print?
+#      stock = {"mouse": 4}
+#      stock["mouse"] = stock.get("mouse", 0) + 1
+#      stock["cable"] = stock.get("cable", 0) + 1
+#      print(stock["mouse"] + stock["cable"])
+q13: FILLMEIN
+
+# q14. What does this program print?
+#      a = {"kim", "ada", "ben"}
+#      b = {"ben", "zoe"}
+#      print(len(a & b))
+q14: FILLMEIN
+
+# q15. Which exception does   int("ten")   raise?
+q15: FILLMEIN
+
+# q16. You open a file with   "w"   , and it already exists. What happens to its old content?
+#    a) it stays, and new lines come behind it   b) it's gone   c) Python asks you
+q16: FILLMEIN
+
+# q17. The debugger has stopped at a line. Has that line run already? (yes or no)
+q17: FILLMEIN
+
+# q18. Two files have the same hash. What does that tell you?
+#    a) they have the same name   b) their content is the same   c) they're encrypted
+q18: FILLMEIN
