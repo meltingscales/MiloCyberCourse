@@ -17,13 +17,13 @@ REASONS = {
 }
 
 
-def reason(error):
+def reason(error: ssl.SSLCertVerificationError) -> str:
     """error is what Python raised, and error.verify_code is its number. Give back the text from REASONS,
     or "other" for a number that isn't in there."""
     raise NotImplementedError("FILLMEIN")
 
 
-def visit(name, port, trusted):
+def visit(name: str, port: int, trusted: str) -> tuple[str, str]:
     """Visit the website with this name, on 127.0.0.1 and this port. trusted is the file with the certificate authority that we trust.
 
     Give back two values:
@@ -37,7 +37,7 @@ def visit(name, port, trusted):
     raise NotImplementedError("FILLMEIN")
 
 
-def main():
+def main() -> None:
     sites = start_sites()
     for name in sites:
         verdict, answer = visit(name, sites[name], TRUSTED)

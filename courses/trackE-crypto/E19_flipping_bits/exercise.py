@@ -9,7 +9,7 @@ import hmac
 from door import SEAL_KEY, level_on, make_card
 
 
-def change(message, place, old, new):
+def change(message: bytes, place: int, old: bytes, new: bytes) -> bytes:
     """Change the text inside an encrypted message. At this place of the TEXT (the first letter is 0) there is old. It should become new.
     old and new are bytes with the same length. Give back the changed message (bytes).
 
@@ -20,19 +20,19 @@ def change(message, place, old, new):
     raise NotImplementedError("FILLMEIN")
 
 
-def upgrade(card):
+def upgrade(card: bytes) -> bytes:
     """The text on every card starts with   level=guest;   Give back a card with   level=admin;"""
     # FILLMEIN hint: at which place does the word guest start?
     raise NotImplementedError("FILLMEIN")
 
 
-def seal(message, seal_key):
+def seal(message: bytes, seal_key: bytes) -> bytes:
     """Give back the message, and behind it its seal: the HMAC-SHA-256 of the message with seal_key (32 bytes)."""
     # FILLMEIN hint: hmac.new(seal_key, message, hashlib.sha256).digest()
     raise NotImplementedError("FILLMEIN")
 
 
-def open_sealed(sealed, seal_key):
+def open_sealed(sealed: bytes, seal_key: bytes) -> bytes:
     """sealed is what seal gave back. If the seal is right, give back the message without its seal.
     If not (or if it's too short to have a seal), raise ValueError("this message was changed").
     """
@@ -40,7 +40,7 @@ def open_sealed(sealed, seal_key):
     raise NotImplementedError("FILLMEIN")
 
 
-def main():
+def main() -> None:
     card = make_card("Milo")
     print("the door reads:", level_on(card))
     print("and now:       ", level_on(upgrade(card)))

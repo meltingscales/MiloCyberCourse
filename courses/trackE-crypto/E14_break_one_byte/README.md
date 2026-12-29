@@ -125,7 +125,7 @@ Two points, one for each space. The digits are allowed, but they give nothing. A
 </details>
 
 ## Your turn
-Fill in the three functions in [`exercise.py`](exercise.py), one after the other. `xor_one` is already there.
+Fill in the three functions in [`exercise.py`](exercise.py), one after the other. `xor_one` is already there. The hint `-> tuple[int, bytes]` means that two values come back together: first an `int`, then `bytes`.
 
 1. `score(data)`: the points from the table above.
 2. `break_one_byte(data)`: try all keys, and give back the best key and its text.
