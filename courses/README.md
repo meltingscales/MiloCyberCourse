@@ -194,7 +194,7 @@ A language model that runs on your own computer. Would open after course8.
 
 - ollama/localAI
 
-### 🚧 trackL-graphics
+### 🚧 trackL-gamesAndGraphics
 
 What a game does sixty times a second. Would open after course5.
 

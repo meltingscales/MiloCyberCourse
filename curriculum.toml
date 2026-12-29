@@ -2046,8 +2046,8 @@ requires = ["course8"]
 
 [[course]]
 id = "trackL"
-folder = "trackL-graphics"
-title = "Graphics and games"
+folder = "trackL-gamesAndGraphics"
+title = "Games and graphics"
 group = "track"
 status = "planned"
 requires = ["course5"]
