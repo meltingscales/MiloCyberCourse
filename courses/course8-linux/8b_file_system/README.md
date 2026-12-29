@@ -69,6 +69,48 @@ Because everybody may write in `/tmp`, attackers like that folder too.
 
 And the best trick: type the first letters of a name, and press **Tab**. The shell completes it. If nothing happens, press Tab twice, and it shows what's possible.
 
+## More examples
+
+A few extra steps in another small tree, if you want them. The folder `hall` has two folders called `plans`:
+
+```
+hall/plans/floor.txt
+hall/old/plans/floor.txt
+hall/Photos/
+```
+
+You're inside `hall`.
+
+**1. One slash too many.**
+
+```
+$ cat plans/floor.txt
+a
+$ cat /plans/floor.txt
+cat: /plans/floor.txt: No such file or directory
+```
+
+(The `$` is the prompt, and `a` is all that's in the file.) Without a slash in front, the path starts *here*. With one, it starts at the very top of the tree, and there's no `/plans`.
+
+**2. Capitals, once more.** `cd photos` says `No such file or directory`, and you can *see* the folder. It's called `Photos`. In Windows, both would work. If you type `cd P` and press Tab, the shell writes the right name for you.
+
+**3. More than one answer.** `find . -name floor.txt` prints:
+
+```
+./old/plans/floor.txt
+./plans/floor.txt
+```
+
+The dot at the start is "here". Two files with the same name, and `find` can't know which one you mean. Read the *path*: the first one is in `old`. And if `find` prints nothing at all, the name isn't exactly like that. `Floor.txt` finds nothing here.
+
+**4. Now you.** You look at a server that you don't know. A program called `update` is running, and somebody says "that's just the updater". `find / -name update` gives two results: `/usr/bin/update` and `/tmp/.x/update`. (The two are made up.) Which one do you look at more closely, and why?
+
+<details><summary>Answer</summary>
+
+`/tmp/.x/update`. Programs belong in `/usr/bin`. `/tmp` is for temporary files, everybody may write there, and the folder `.x` starts with a dot, so `ls` doesn't show it. Somebody could have put it there without any special rights. It isn't proof yet, but it's the one to look at.
+
+</details>
+
 ## Try it
 
 On the real system:

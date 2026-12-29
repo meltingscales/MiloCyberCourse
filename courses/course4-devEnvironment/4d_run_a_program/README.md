@@ -84,6 +84,34 @@ KeyboardInterrupt
 
 (`import time` in the program means "I want to use the toolbox called time". `time.sleep(60)` is the tool that waits 60 seconds.)
 
+## More examples
+
+Extra cases about the terminal's folder. Read the ones you're unsure about.
+
+**1. Where does the new file land?** The terminal's folder counts for writing too:
+
+| Terminal is in | You type | The file is then |
+|---|---|---|
+| `C:\cafe` | `py menu.py > today.txt` | `C:\cafe\today.txt` |
+| `C:\` | `py cafe\menu.py > today.txt` | `C:\today.txt` |
+| `C:\` | `py cafe\menu.py > cafe\today.txt` | `C:\cafe\today.txt` |
+
+In the second row, the program is in `cafe`, but the list isn't. "It wrote no file!" often means: it's in the folder where you were.
+
+**2. You forgot the file's name.** You type only `py` and press Enter. The prompt changes to `>>>`, and commands like `cd` give strange errors. Nothing is broken: you're now talking to Python itself, and it waits for Python lines. Type `exit()` and press Enter, and the normal prompt is back.
+(**Ctrl+C** doesn't help here. Python only says `KeyboardInterrupt` and goes on waiting.)
+
+**3. No error, and still wrong.** The folder `C:\cafe` has `menu.py` and `prices.txt`. A folder in it, `C:\cafe\2019`, has an old `prices.txt`. The terminal is in `C:\cafe\2019`, and somebody types `py ..\menu.py`.
+The program starts, finds *a* `prices.txt` where it looks, and prints the menu, with the prices of 2019. This is worse than `FileNotFoundError`, because nobody warns you. Before you send a result to somebody, look at the prompt.
+
+**4. Now you.** A log checker prints 200 lines, and you want to give them to a colleague in a file. You type `py logcheck.py > monday.txt`, and on Tuesday the same command again. How many lines are in the file on Tuesday evening if it printed 150 that day, and what would you do differently?
+
+<details><summary>Answer</summary>
+
+150. The second run writes the file new, so Monday's 200 lines are gone. Use another name for each day: `py logcheck.py > tuesday.txt`.
+
+</details>
+
 ## Your turn
 
 [`order.py`](order.py) calculates an order. It reads the customer's name from the file `customer.txt`.

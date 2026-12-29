@@ -67,6 +67,44 @@ flowchart LR
 
 In words: begin with the few logins that worked, and not with the thousands that failed. Is one of them different from what's normal for this person? Then collect everything from that address, and read what the account did next.
 
+## More examples
+
+Optional: single lines from a made-up log of an office. Its people work from 192.0.2.40, and all times are UTC.
+
+**1. A robot at the door.**
+
+```
+2026-03-10T04:12:07+00:00 office sshd[2210]: Failed password for invalid user oracle from 198.51.100.9 port 40112 ssh2
+2026-03-10T04:12:09+00:00 office sshd[2213]: Failed password for invalid user test from 198.51.100.9 port 40150 ssh2
+2026-03-10T04:12:11+00:00 office sshd[2216]: Failed password for invalid user admin from 198.51.100.9 port 40188 ssh2
+```
+
+`invalid user`, three times: these accounts don't exist here. Two seconds apart, and always another name. This is a program that goes through a list, and it does the same with thousands of other servers. It knows nothing about this office.
+
+**2. What sudo writes.**
+
+```
+2026-03-10T09:31:44+00:00 office sudo: rosa : TTY=pts/0 ; PWD=/home/rosa ; USER=root ; COMMAND=/usr/bin/apt upgrade
+```
+
+Read it like this: `rosa` was in the folder `/home/rosa` (PWD), and ran `/usr/bin/apt upgrade` as `root` (USER). It's easy to mix up: `USER=root` isn't who typed it. The name after `sudo:` is.
+
+**3. A key, and still a question.**
+
+```
+2026-03-11T13:05:50+00:00 office sshd[3344]: Accepted publickey for tim from 203.0.113.140 port 51800 ssh2: ED25519 SHA256:...
+```
+
+A key is much better than a password. But this isn't the office's address. Did Tim work from home? Then it's fine. Or was his laptop stolen? A key proves that somebody has the *key file* (6k). So "it was a key" doesn't end the check: address, time and way have to fit the person, all three.
+
+**4. Now you.** Your boss reads the log of example 1 and says: "Block 198.51.100.9, and then we're safe!" What do you answer? And which search do you do first?
+
+<details><summary>Answer</summary>
+
+First `grep Accepted` with the address: did it get in? If there's no such line, it only knocked. You can block the address, and it does no harm. But tomorrow the next robot comes from another one, so it doesn't make you safe. What helps for good is to switch off passwords, and only allow keys. Then all this guessing leads nowhere (you do that in 8l).
+
+</details>
+
 ## Try it
 
 Make the practice folder. In Ubuntu:

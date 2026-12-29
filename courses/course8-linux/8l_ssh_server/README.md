@@ -66,6 +66,40 @@ If a setting is there twice, the **first** one counts, and the small files are r
 3. `sudo systemctl restart ssh`.
 4. Keep the old window **open**, and log in from a second one. Only when that works, close the first.
 
+## More examples
+
+Some typical moments with SSH, for reading. They're optional, and the names are made up.
+
+**1. The forgotten colon.** Tim wants to bring `plan.txt` to the server, and types `scp plan.txt alex@office-server`. No question about a password or passphrase, no error. On the server: nothing. In his own folder, `ls` shows a new file:
+
+```
+alex@office-server
+plan.txt
+```
+
+Without the colon, `scp` thinks that this is the *name of a file*, and makes a copy here. With `alex@office-server:` it's a place on another computer. If a copy is suspiciously fast and quiet, look for the colon.
+
+**2. Which setting wins?** Rosa made a small file, and passwords still work:
+
+| File in `sshd_config.d` | Line |
+|---|---|
+| `50-cloud-init.conf` (was there already) | `PasswordAuthentication yes` |
+| `90-rosa.conf` | `PasswordAuthentication no` |
+
+The files are read in the order of their names, and the *first* one counts: 50 comes before 90, so it's `yes`. Many people expect it the other way round. If she renames hers to `10-rosa.conf` and restarts the service, it's `no`. `sudo sshd -T | grep -i passwordauth` shows what really counts, whatever is in the files.
+
+**3. Whose rights are these?** Tim's key works for `alex@office-server`, and he tries `ssh rosa@office-server`: `Permission denied (publickey)`. The same PC, the same key, the same server. But the list belongs to the *account*: his key is in `/home/alex/.ssh/authorized_keys`, and not in Rosa's. That's right. A key opens exactly the accounts in which somebody put it.
+
+**4. Now you.** A server in a data center, 300 km away. Tim changes both lines from part 2, restarts the service, closes his window, and goes to lunch. After lunch: `Permission denied (publickey)`. He'd always used a password until then. What did he skip, and what's left to him now?
+
+<details><summary>Answer</summary>
+
+He never tested a login with a key, and there's no key of his on the server. Passwords are off now, so there's no way in for him. With the old window still open, he could have repaired it in a minute. That's why it stays open until a second login works.
+
+Now he needs another way: a colleague whose key does work, or the company that runs the data center. Many of them offer a screen and keyboard through their website. It can be repaired, but lunch would have been nicer with step 1 and step 4.
+
+</details>
+
 ## Try it
 
 You only have one Linux computer. No problem: it can be both sides. `localhost` is "this computer" (2b).

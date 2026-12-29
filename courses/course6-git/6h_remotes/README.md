@@ -62,6 +62,37 @@ git push
 
 You'll also find `git push --force` on the internet. It makes the server take your version, and **throws away your colleague's commits**. Don't.
 
+## More examples
+
+Optional: `git status` tells you where you stand with the server, if you know its sentences.
+
+**1. Four sentences, four situations.**
+
+| `git status` says | It means | You type |
+|---|---|---|
+| `Your branch is up to date with 'origin/main'.` | both have the same commits | nothing |
+| `Your branch is ahead of 'origin/main' by 1 commit.` | you have one that the server doesn't | `git push` |
+| `Your branch is behind 'origin/main' by 1 commit, and can be fast-forwarded.` | the server has one that you don't | `git pull` |
+| `Your branch and 'origin/main' have diverged, and have 1 and 1 different commits each, respectively.` | both have something new | `git pull --no-rebase --no-edit`, then `git push` |
+
+**2. "Up to date", and it isn't true.** Your colleague pushed an hour ago. You type `git status`, and it says `up to date`. Git doesn't call the server for that! It compares with what it knew the last time. Type `git fetch`, then `git status` again: now it says `behind`. So fetch first, then ask.
+
+**3. The push that did nothing.** You changed `stock.txt`, saved it, and pushed:
+
+```
+Everything up-to-date
+```
+
+And the change isn't on the server. `git status` shows why: `stock.txt` stands under *Changes not staged for commit*. Push sends commits, and there was no new one. So: `git add`, `git commit`, `git push`.
+
+**4. Now you.** On Thursday, Eva makes three commits in the train and closes her laptop. On Friday morning she only types `git fetch`. At noon the laptop falls into a river. Which of her work can she get back, and what should she have typed?
+
+<details><summary>Answer</summary>
+
+None of the three commits. A commit is only on her own disk until she pushes, and `git fetch` goes the other way: it brings news from the server. `git push` on Friday morning would have saved them. What she pushed before Thursday is safe: a new `git clone` brings it back.
+
+</details>
+
 ## Try it
 
 In the main course folder:

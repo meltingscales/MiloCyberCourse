@@ -90,6 +90,65 @@ At 08:03 a card opened the door, and the camera saw nobody. Interesting! As writ
 
 `TO_UTC` has one `timedelta` for each clock. Your logs write their times in other ways, so you also need other patterns for `strptime`: `%d/%b/%Y:%H:%M:%S` for the web log, and `%b %d %H:%M:%S` for a log like `Mar  4 09:15:00` (it has no year: Python fills in 1900, and `.replace(year=2026)` repairs that).
 
+## More examples
+
+More practice with another client, if you want it: the made-up Larch Library. Its people log in on a jump server called DOOR, and go on to BOOKS.
+
+**1. A story that runs backwards.** As written in the logs:
+
+| System | Written | The clock is | In UTC |
+|---|---|---|---|
+| BOOKS | 09:12 list printed | right | 09:12 |
+| DOOR | 10:05 login | 60 minutes ahead | 09:05 |
+
+As written, somebody prints the list 53 minutes *before* they come in. In UTC, they come in and print it seven minutes later. The story didn't need a second visitor. It needed one subtraction.
+
+**2. One line can be many people.** The library's web page `/readers?page=1` shows 50 readers at once. The visitor got these answers:
+
+```python
+answers = [(1, 200), (2, 200), (2, 200), (3, 200), (4, 404)]
+pages = {page for page, status in answers if status == 200}
+print("pages:", len(pages))
+print("at most", len(pages) * 50, "readers")
+```
+
+```text
+pages: 3
+at most 150 readers
+```
+
+Why "at most"? The last page may not be full. So look at it, and count: if page 3 has 12 names, it's 112. Always ask what *one* line stands for, before you give the owner a number of people.
+
+**3. Fact, or story?**
+
+| Sentence | Which is it? |
+|---|---|
+| "At 09:12 UTC, the account `desk2` printed the list of readers." | a fact: time, system, account |
+| "The visitor wanted to sell the list." | a guess: no log knows what somebody wants |
+| "Nobody else has the list." | a guess: you'd have to look everywhere in the world |
+| "We found no second print of the list on BOOKS between 1 and 5 May." | a fact: it says where you looked, and for which time |
+
+The last two sound alike. Only one of them can stand in a report.
+
+**4. Now you.** Two people worked from home on the same morning. BOOKS shows the inside address of DOOR for both. All times are in UTC already. Who changed the prices?
+
+```
+DOOR   08:58  login   ines   from 192.0.2.17
+DOOR   09:01  login   omid   from 198.51.100.8
+BOOKS  09:03  login   omid   from 10.4.0.2
+BOOKS  09:04  login   ines   from 10.4.0.2
+BOOKS  09:20  omid   prices changed
+DOOR   09:25  logout  ines
+```
+
+<details><summary>Answer</summary>
+
+The account `omid` changed them. The address 10.4.0.2 can't tell you that: it's DOOR's, and it's the same for both. The account can. And through DOOR's log, you get to the address outside: `omid` came from 198.51.100.8.
+
+If it was Omid himself, the log doesn't know. Is that the address of his home? That's the next question, and one phone call answers it.
+
+</details>
+
 ## Your turn
 
 You need `web-access.log`, `remote-auth.log` and `records-app.csv` in [`case-a/evidence`](../case-a/evidence/), and your answers of 10b.

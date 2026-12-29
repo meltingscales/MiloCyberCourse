@@ -78,6 +78,44 @@ This difference saves a lot of time. A new password never repairs an "access den
 
 In a log, both can be interesting. Many authentication failures: somebody is guessing. Many authorization failures: somebody is inside, and looking around.
 
+## More examples
+
+Extra practice with another network, called `MUSEUM`. Everything in it is made up.
+
+```
+S:\Exhibits     MUSEUM\Curators:(M)
+                MUSEUM\Guides:(RX)
+                MUSEUM\Admins:(F)
+```
+
+**1. Two groups at once.** Paula is in `Guides` *and* in `Curators`. Guides may only read, Curators may change. What may she do? Add it up: she may change files. The stronger right counts, as long as there's no DENY. "But she's a guide!" doesn't matter to Windows.
+
+**2. No group, no access.** Ravi starts today. His account works and he can log in, but `S:\Exhibits` says "access denied". There's no DENY for him either. He just isn't in any of the three groups. The repair is one line: put Ravi in `Guides`. Not a new password, and not a line with his own name on the folder. Next year nobody would remember why it's there.
+
+**3. Read a small log.** Made up, from the file server:
+
+```
+08:01:12  ravi   login failed: password expired
+08:03:40  ravi   login ok
+08:04:05  ravi   open S:\Exhibits\plan.docx: access denied
+```
+
+Two problems in three minutes, and they're different ones. The first was *who are you?*, and he solved it himself with a new password. The third line is *what may you do?*. If he calls and says "my password still doesn't work", you know better: it did, at 08:03:40.
+
+**4. Now you.** Interns mustn't see `S:\Exhibits`. A colleague wants to be on the safe side, and adds this line. (Everybody with an account is in `Everyone`.) What happens on the next morning, and what's the right way?
+
+```
+                MUSEUM\Everyone:(DENY)(F)
+```
+
+<details><summary>Answer</summary>
+
+Nobody can open the folder any more: no curator, no guide, no administrator. They're all in `Everyone` too, and DENY wins against every right that they have.
+
+The right way is to do nothing. The interns aren't in one of the three groups, so they had no access in the first place. "No line, no access" is already the safe side, and DENY is for rare exceptions.
+
+</details>
+
 ## Try it
 
 Look at your own home folder:

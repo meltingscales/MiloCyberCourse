@@ -62,6 +62,51 @@ That's what you want. Others may already have the old commit, and after an incid
 
 **3. What Git can't bring back:** anything that was never in a commit. So commit often. And you'll find `git reset --hard` on the internet as the answer to everything. It throws away commits *and* uncommitted work. Not needed in this course, and never typed in a panic.
 
+## More examples
+
+More ways to undo something. Skip them if you're ready for Lena's folder.
+
+**1. A deleted file.** You deleted `keys.txt` in the explorer, and it was committed before. `git status` says:
+
+```
+Changes not staged for commit:
+  (use "git add/rm <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	deleted:    keys.txt
+```
+
+For Git, deleting is a change like any other. `git restore keys.txt` undoes it, and the file is back.
+
+**2. Restore brings back the *last known* version.** Which one is that, if you staged something in between?
+
+| Step | `rooms.txt` says |
+|---|---|
+| in the last commit | `Room A: 20 chairs` |
+| you change it, and type `git add rooms.txt` | `Room A: 25 chairs` |
+| you change it again, and save | `Room A: 99 chairs` |
+| `git restore rooms.txt` | `Room A: 25 chairs` |
+
+You get 25, and not 20. Git looks in the staging area first. It's only the commit's version if nothing is staged.
+
+**3. After a revert, the history is longer.** The badge rule was a mistake, and then somebody added a map. After `git revert --no-edit 984fa96`, `git log --oneline` shows:
+
+```
+1030057 Revert "Visitors wear a badge"
+af72b22 Add the parking map
+984fa96 Visitors wear a badge
+06f31ba Write the visitor rules
+```
+
+Git wrote the message itself. The rule is gone from the file, and the map is still there. Anybody can see that there *was* such a rule, and when it ended.
+
+**4. Now you.** A week later, the boss says: "The badges were right after all!" What can you do, without typing the rule again?
+
+<details><summary>Answer</summary>
+
+Revert the revert: `git revert --no-edit 1030057`. A revert is an ordinary commit, so you can undo it too, and the rule is back. The history now has the rule, the revert, and the revert of the revert. That looks funny, but it's exactly what happened.
+
+</details>
+
 ## Try it
 
 A small one in the main course folder. Open any `answers.txt` that you finished *and committed*, and type some nonsense at the end. Save. Then:

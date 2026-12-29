@@ -57,6 +57,34 @@ Real commits aren't called c1 and c2. Their **id** is a hash (3f), like `9f2c41a
 
 This course is a repository too. Every lesson that you finished and committed is a step in it.
 
+## More examples
+
+Optional: three small histories to think about before you look at a real one. The people are made up.
+
+**1. A question, and the commit that answers it.** This is a History tab, newest first:
+
+| Message | Who | When |
+|---|---|---|
+| Add a map for visitors | Nadia | 9 June |
+| Close the back door at 18:00, two bikes were stolen | Tariq | 2 June |
+| Add the opening hours | Nadia | 14 May |
+| Write down the house rules | Nadia | 12 May |
+
+"Since when do we close the back door at six, and why?" The second row answers all of it: since 2 June, Tariq wrote it down, and bikes were stolen. In a folder with only the newest file, you'd see the rule and nobody would know the reason.
+
+**2. The id changes with the content.** We made a commit in which a file says `Open from 9 to 5`. Its id was `b1651c1`. Then the same again, with the same person, date and message, but the file said `Open from 9 to 6`: `3689a0a`. One digit, and a completely different id. With the first text again, it was `b1651c1` again.
+So if two people have a commit with the same id, they have the same content.
+
+**3. The newest isn't "the only".** Nadia clicks the commit of 12 May. On the right she sees the house rules as they were on that day, without the back door. Did she lose the newer version? No. She's looking at an old photo in an album, and the newer ones are still in it.
+
+**4. Now you.** Tariq copies the *files* of a project onto a USB stick for the new colleague, but not the folder `.git`, because he can't see it. What can the new colleague do with it, and what can't they do?
+
+<details><summary>Answer</summary>
+
+They can open and change every file, and all of them are up to date. But they can't see who changed what, when and why, and they can't go back to an older state. The history was in `.git`, so it's just an ordinary folder now.
+
+</details>
+
 ## Try it
 
 Make the practice folder. From the main course folder:

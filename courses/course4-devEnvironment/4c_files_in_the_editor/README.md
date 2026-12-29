@@ -58,6 +58,40 @@ Search for something that has to be there, and for as much of it as you're sure 
 
 **4. Going back.** **Ctrl+Z** undoes your last steps, one by one, while the file is open. For older versions there's the **Timeline**, a line at the very bottom of the explorer: click the file, open **Timeline**, and you see the times at which it was saved. Click one, and VS Code shows the difference between then and now. (It only knows what you saved in VS Code on this PC. It isn't a backup, 3i. GitHub Desktop's history is better, and course6 explains that one.)
 
+## More examples
+
+More practice with searching and saving, if you'd like some. The files here are made up.
+
+**1. A search finds parts of words.** A folder has four files, with one line each:
+
+```
+Printer port: 9100
+Monthly report: send it on Friday
+Airport taxi: ask the front desk
+Support: 5510
+```
+
+| You search | Results | Why |
+|---|---|---|
+| `port` | 4 | it's also inside re**port**, Air**port** and Sup**port** |
+| `port:` | 3 | the colon helps, but `report:` and `Support:` still fit |
+| ` port:` (with a space in front) | 1 | only `Printer port:` has a space before it |
+
+Add a bit of what stands around the word, until only the right lines are left.
+
+**2. A search that finds nothing.** You search for `Wi-Fi password` and get "No results found". That doesn't prove that there's no such text. Perhaps it says `WiFi password`, or `password for the Wi-Fi`. Search for the shortest part that must be there: `fi`, or `password`.
+
+**3. Before a folder leaves the house.** A colleague wants to send a folder with notes to another company. Right-click it → **Find in Folder...**, and search for `password`, then for `PIN`. It takes ten seconds, and it's a good habit. Look at each result: "Ask Lena for the password" is harmless, "password: ..." isn't.
+(Afterwards you know that these *words* aren't in there. A password without a label next to it isn't found this way.)
+
+**4. Now you.** Omar repairs a price in `prices.txt`. There's no dot on the tab, so it's saved. He opens the folder `shop` in Windows and double-clicks `prices.txt`: the old price. What could have happened? (Think of two places.)
+
+<details><summary>Answer</summary>
+
+There are two files called `prices.txt`, in two folders. He repaired one and looked at the other. **Ctrl+P** and `prices` shows both, each with its folder. If two files with the same name are open, VS Code also writes the folder on the tab.
+
+</details>
+
 ## Try it
 
 **Where:** the explorer, in this lesson's folder. The folder [`office`](office/readme.txt) has the handbook of a small company: 21 files in 10 folders.

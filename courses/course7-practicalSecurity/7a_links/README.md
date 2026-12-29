@@ -68,6 +68,46 @@ flowchart TD
 
 In words: find the host, skip everything before an @, read the last two parts, and look whether there's a second address after the question mark. Then ask: is this the owner I expected?
 
+## More examples
+
+Optional: four more links, all of them made up. The real museum is `citymuseum.example`.
+
+**1. Two good ones that look different.** `https://tickets.citymuseum.example/today` and `https://citymuseum.example/tickets/today`. In the first one, "tickets" is in the host, in the second one it's in the path. The host ends in `citymuseum.example` both times, so both belong to the museum. Different isn't suspicious by itself.
+
+**2. A hyphen isn't a dot.** `https://citymuseum-tickets.example/today`
+
+| Read from the right | |
+|---|---|
+| host | `citymuseum-tickets.example` |
+| last two parts | `citymuseum-tickets.example` |
+| is that the museum? | no. It's one long name, and anybody can buy it |
+
+Only a **dot** separates parts. With `tickets.citymuseum.example`, the museum decides. With a hyphen, whoever bought the name decides.
+
+**3. A colon after the host.** What does the tool say to a longer link?
+
+```
+py desk.py link "https://files.citymuseum.example:8443/plan%20for%20june.pdf"
+
+protocol:         https
+host:             files.citymuseum.example
+last two parts:   citymuseum.example
+port:             8443
+path:             /plan for june.pdf
+```
+
+`:8443` is the port (2h), and it doesn't change the owner. `%20` is a space. It's an unusual link, and it does belong to the museum.
+
+**4. Now you.** A mail about a parking permit shows the blue text `https://citymuseum.example/parking`. You hold the mouse over it, without clicking, and at the bottom you read: `https://citymuseum.example-parking.example/map`. Who owns the page, and how do you write it in a ticket?
+
+<details><summary>Answer</summary>
+
+The host is `citymuseum.example-parking.example`, and its last two parts are `example-parking.example`. That's the owner, and not the museum. The hyphen makes it hard to see: "example-parking" is one word. And the blue text is only text, like the words in a letter: the sender can write anything there.
+
+In the ticket: `hxxps://citymuseum[.]example-parking[.]example/map`
+
+</details>
+
 ## Try it
 
 This course has a small tool that takes a link apart. It works offline and never opens anything:

@@ -50,6 +50,69 @@ Some commands from earlier lessons, now for an investigation:
 
 **A name isn't proof.** A commit says "Kim" because somebody typed `Kim` in Git's settings (6c). To be sure who made a commit, it needs a signature with a key (6k). GitHub shows **Verified** next to those.
 
+## More examples
+
+A warm-up with another small repository, if you'd like one before the webshop. It has one file, `heating.txt`, and one question: "The server room is far too warm. Since when is it set to 28 degrees?"
+
+**1. From the file to its commits.** `git log --oneline -- heating.txt`:
+
+```
+9d150b2 Begin each line with a capital
+c67a2de Add the cellar
+f86fd6a Write down the temperatures
+```
+
+Three candidates, and not one message about the server room. So the messages don't help. You have to look into the commits.
+
+**2. What does blame say?** `git blame heating.txt`:
+
+```
+9d150b2 (Lin 2026-05-20 09:30:00 +0200 1) Server room: 28 degrees
+9d150b2 (Lin 2026-05-20 09:30:00 +0200 2) Offices: 21 degrees
+9d150b2 (Lin 2026-05-20 09:30:00 +0200 3) Cellar: 15 degrees
+```
+
+From left to right: the commit, who, when, the line number, the line. So it was Lin? Look at that commit with `git show 9d150b2`:
+
+```diff
+-server room: 28 degrees
+-offices: 21 degrees
+-cellar: 15 degrees
++Server room: 28 degrees
++Offices: 21 degrees
++Cellar: 15 degrees
+```
+
+The 28 was there *before*. Lin only made the first letters big. Blame names the **last** person who touched a line, not the one who put the number in.
+
+**3. Facts and guesses.** Before you write a report, sort your sentences:
+
+| Sentence | Fact or guess? |
+|---|---|
+| "Commit 9d150b2 changed three lines." | fact: `git show` shows it |
+| "Its author is given as Lin." | fact, and worded with care |
+| "Lin was careless." | a guess about a person. It doesn't belong in a report |
+
+**4. Now you.** Here's `git show c67a2de`, a little shortened. Answer the question about the server room, in one or two sentences for a report.
+
+```diff
+Author: Theo <theo@example.com>
+Date:   Tue May 12 14:05:00 2026 +0200
+
+    Add the cellar
+
+-server room: 18 degrees
++server room: 28 degrees
+ offices: 21 degrees
++cellar: 15 degrees
+```
+
+<details><summary>Answer</summary>
+
+"Since 12 May, 14:05. Commit c67a2de, with Theo given as the author, added the cellar and also changed the server room from 18 to 28 degrees. The message doesn't mention that second change, so we don't know yet whether it was a typing mistake." Then you ask Theo.
+
+</details>
+
 ## Try it
 
 From the main course folder: `cd courses\course6-git`, `py git_lab.py start 6l`, and go there with the `cd` line that you see. Then get an overview, before you look for anything:

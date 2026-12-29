@@ -69,6 +69,59 @@ echo "Done"
 
 Give it the `x` (8d), and start it with the variable in front: `STICK=~/stick ./save-photo.sh`.
 
+## More examples
+
+Short scripts to read, if you like. What they print is real.
+
+**1. A typing mistake in a name.** The file `hello.sh`:
+
+```
+guest="Nora"
+echo "Hello $guest"
+echo "Hello $gust"
+```
+
+It prints:
+
+```
+Hello Nora
+Hello
+```
+
+There's no variable `gust`, and bash doesn't complain. It puts *nothing* in its place. With `echo` that's harmless. In `rm -r "$folder/old"`, an empty `folder` turns it into `rm -r "/old"`: a different place, right at the top of the tree. So show the value with `echo` before you delete anything with it.
+
+**2. Who can see it?** The script `show.sh` has one line under the `#!/bin/bash`: `echo "The team is $TEAM"`.
+
+| You type | It prints |
+|---|---|
+| `TEAM=blue`, then `./show.sh` | `The team is ` and nothing after it |
+| `export TEAM`, then `./show.sh` | `The team is blue` |
+
+The first time, only your shell knew the name. The script is a program that you *start*, so it only gets what's exported.
+
+**3. Only for this one run.** In a new window, where `TEAM` doesn't exist, you type `TEAM=red ./show.sh`, and then `echo "Here: $TEAM"`:
+
+```
+The team is red
+Here:
+```
+
+Written in front, on the same line, the value belongs only to that one program. Your shell never gets it. That's handy for settings that you want to try once.
+
+**4. Now you.** This script (made up) runs on Monday at 9:00, on Monday at 17:00 and on Tuesday at 9:00. How many files are in `copies` on Tuesday evening, and what is lost?
+
+```
+#!/bin/bash
+mkdir -p copies
+cp orders.txt "copies/orders-$(date +%F).txt"
+```
+
+<details><summary>Answer</summary>
+
+Two. `date +%F` only has the day in it, so Monday's second run writes over the file of the first one. Monday morning's version is lost. If you need both, the name needs the time as well. Nothing warns you about this: the script works without an error, all three times.
+
+</details>
+
 ## Try it
 
 ```bash

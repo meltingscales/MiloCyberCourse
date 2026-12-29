@@ -60,6 +60,48 @@ In words: who can come near, who may come in, what they can reach inside, whethe
 3. Write down what you changed, and why.
 4. At the end, make a **baseline** (7e): the list of ports, users and hashes from a good day. Next month you compare.
 
+## More examples
+
+Another server, another list: the one in the office kitchen. These cases are made up, and reading them is optional.
+
+**1. One open port, four questions.** `sudo ss -tlnp` shows `0.0.0.0:631`, with the program `cupsd`.
+
+| Question | Answer |
+|---|---|
+| What is it? | the service for printers |
+| Who can reach it? | everybody who can reach this computer (`0.0.0.0`) |
+| Who needs it? | nobody. The printer moved to another room last year |
+| So? | `sudo systemctl disable --now cups`, and write it down |
+
+It isn't a *bad* program, and it had no known hole. It's a door that nobody uses. That's reason enough.
+
+**2. The `find` command from part 2, with a result.**
+
+```
+$ find . -type f -perm -o=w
+./etc/menu.conf
+$ ls -l etc/menu.conf
+-rw-rw-rw- 1 nina kitchen 2 Mar 10 09:12 etc/menu.conf
+```
+
+Everybody can change the settings of the menu program. The smallest repair that solves it is `chmod o-w etc/menu.conf`. Then run the same `find` again. It prints nothing now, and *that's* your test. (`chmod 600` would also make it silent, but perhaps the program can't read its own file then.)
+
+**3. One change, one test.** Nina switches off the printer service, changes the SSH settings, and removes an old account. She does it all at once, and then restarts. The menu doesn't open any more. Which of the three was it? She has to undo all of them to find out. With a test after each one, she'd know: the old account was the one that the menu program ran under. The backup of `/etc` from this morning saves her day.
+
+**4. Now you.** You have time for *one* of these before the weekend. Which one do you choose, and what do you say about the other two?
+
+* A: an update for a drawing program, no security update.
+* B: the web server has a hole that attackers are using right now. The repaired version is there since Tuesday.
+* C: the file `/var/www/menu.html` could be read by everybody.
+
+<details><summary>Answer</summary>
+
+B. Everybody on the internet can reach a web server, and attackers already know how to use the hole (7i). The repair takes a few minutes: a backup, `apt update`, `apt upgrade`, and a look if the website still works.
+
+A can wait for the normal round of updates. C isn't a problem at all: it's a web page, and everybody *should* read it. Not every line in a long list of findings needs a repair. Saying "this one is fine, because ..." is part of the job, too.
+
+</details>
+
 ## Try it
 
 On your own Ubuntu, only looking:

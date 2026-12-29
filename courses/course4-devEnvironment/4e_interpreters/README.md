@@ -73,6 +73,46 @@ And the best question comes first: *do I need it?* Every extension is one more d
 
 An extension can also *become* bad later, with an update, when somebody buys it or steals the publisher's account. If a colleague's extension suddenly does strange things: turn it off, uninstall it, and tell somebody (3h).
 
+## More examples
+
+Optional practice with versions and extensions. The extensions here are made up.
+
+**1. Put versions in order.** Compare the first numbers. If they're the same, compare the second ones *as whole numbers*, then the third.
+
+| Which is newer? | Compare | Answer |
+|---|---|---|
+| 2.9 or 2.31 | 2 = 2, then 9 and 31 | 2.31 |
+| 1.100 or 1.99.7 | 1 = 1, then 100 and 99 | 1.100. The `.7` never gets its turn |
+| 4.0 or 3.98 | 4 and 3 | 4.0. The first number decides |
+
+**2. An old script for once.** A colleague's script only works with Python 3.11, and your default is 3.14. `py -0` shows that you have both. You don't have to remove or change anything:
+
+```powershell
+py -3.11 old_labels.py
+```
+
+That's for this one run. Afterwards, `py` starts 3.14 again.
+
+**3. An extension, judged line by line.** You'd like to see tables in color:
+
+| What the page says | What you think |
+|---|---|
+| Name: *Rainbow Tables* | anybody can choose a name |
+| Identifier: `lin-dev.rainbow-tables` | that's the one to compare with your colleague's tip, letter by letter |
+| no check mark | not a bad sign by itself: many good small publishers have none |
+| 2 million installs, first published 7 years ago | good |
+| "Sends the open file to our server for better colors" | stop. Colors can be made on your PC. Customer lists would leave the house |
+
+One bad line is enough, also when all the others look fine.
+
+**4. Now you.** Your colleague Jonas writes: "I turned off that strange extension, but tell me: could it have read the passwords in my file `logins.txt`? It wasn't even open in VS Code." What do you answer, and what should he do next?
+
+<details><summary>Answer</summary>
+
+Yes, it could. An extension runs with his rights, so it can read every file that he can read, open or not. He should uninstall it, tell the person who's responsible for IT security (3h), and change those passwords. And a file with passwords is a bad idea anyway: that's what a password manager is for.
+
+</details>
+
 ## Try it
 
 **Where:** the terminal, in this lesson's folder: `cd courses\course4-devEnvironment\4e_interpreters`.

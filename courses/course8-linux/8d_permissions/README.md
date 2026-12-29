@@ -60,6 +60,43 @@ chmod o-r plan.txt      # the others (o) lose (-) the r.  g is the group
 * **Folders** are a little different. `x` on a folder means: you may **go in**. `r` means: you may see the list. `w` means: you may make and *delete* files in it. So folders usually have 755, 750 or 700.
 * **Never `777`.** "Others" is every account on the computer, also the one that an attacker just got. If they can change your script, they decide what it does when *you* run it.
 
+## More examples
+
+Optional practice with other letters and numbers. The file belongs to Nina, and to the group `kitchen`.
+
+**1. From a line to a sentence.**
+
+```
+-rw-rw-r-- 1 nina kitchen 2 Mar 10 09:12 menu.txt
+```
+
+A file (`-`). Nina may read and change it (`rw-`). So may everybody in the group `kitchen` (`rw-`). All others may only read it (`r--`). As a number: 4+2, 4+2, 4, so `664`.
+
+**2. One letter at a time.** After `chmod o-r menu.txt`, the line starts with `-rw-rw----`, so `660`. Only the last three have changed. That's the advantage of the form with letters: you don't have to know the other six. With a number, you always set all nine.
+
+**3. "Nobody may change this file, so it's safe."** Nina types `chmod 444 menu.txt`. Now she can't write into it herself:
+
+```
+$ echo soup >> menu.txt
+bash: menu.txt: Permission denied
+```
+
+But `rm -f menu.txt` works, and the file is gone! Deleting doesn't change the *file*. It takes a name out of the *folder*, and there she still has the `w`. So if somebody mustn't delete a file, look at the permissions of the folder it's in.
+
+**4. Now you.** You see this on a server. What may the others do with the folder, and what can't they do? And which number is it?
+
+```
+drwxr-x--x 2 nina kitchen 40 Mar 10 09:20 recipes
+```
+
+<details><summary>Answer</summary>
+
+The others have only the `x`: they may go in, but they can't see the list of files. Somebody who already knows the name `recipes/bread.txt` can open it, if the file itself allows that. It's like a corridor without signs on the doors. So it isn't a good way to hide something: names can be guessed.
+
+The number is `751`: 4+2+1, then 4+1, then 1.
+
+</details>
+
 ## Try it
 
 Make the practice folder. In Ubuntu:

@@ -62,6 +62,51 @@ flowchart LR
 
 In words: count per account, then look at the addresses from outside. If one of them has a login that worked, treat that account as stolen. If not, block the address and keep an eye on it.
 
+## More examples
+
+Four short pieces of a made-up log from another office. Its own addresses start with `10.8.1.`, and the columns are the same as in the exercise. Skip them if you'd rather start with the real thing.
+
+**1. Monday morning.**
+
+```
+2026-03-09 08:02:11,ines,failed,wrong password,10.8.1.14
+2026-03-09 08:02:19,ines,failed,wrong password,10.8.1.14
+2026-03-09 08:02:41,ines,ok,,10.8.1.14
+```
+
+Her own desk, a few seconds between the tries like a person who types, and then it works. A typo. Nothing to do.
+
+**2. An address from outside, and it worked.**
+
+```
+2026-03-10 19:47:30,karl,ok,,192.0.2.77
+```
+
+Not an office address, in the evening. Stolen? Not enough to say so. There are no failures before it, and Karl is at a trade fair this week. Ask him: "Did you log in from your hotel at about a quarter to eight?" If yes: a false alarm. If no: block the account. One question to the right person is often faster than an hour in the log.
+
+**3. The trap in counting.** You want Ines's failures and search for `ines`. You get 9 lines, and one of them is this:
+
+```
+2026-03-11 10:15:00,karl,failed,account locked: ask ines,10.8.1.20
+```
+
+Her name is in the *reason*, and the account is Karl's. Two of the other lines say `ok`. Search for `,ines,failed` with the commas, and you get only the right column, and only the failures.
+
+**4. Now you.** What's your first idea, what speaks against it, and what do you check?
+
+```
+2026-03-12 08:00:03,ines,failed,password expired,10.8.1.14
+2026-03-12 08:00:09,karl,failed,password expired,10.8.1.20
+2026-03-12 08:01:15,nadia,failed,password expired,10.8.1.17
+2026-03-12 08:01:52,omid,failed,password expired,10.8.1.11
+```
+
+<details><summary>Answer</summary>
+
+First idea: spraying, because it's many accounts with one failure each. But every line comes from another address, and all of them are desks in the office. And the reason isn't "wrong password": it's "password expired", for everybody on the same morning. So it looks like a rule that ran out for all accounts at once, and people starting work at eight. Check when the passwords were last set, and help them choose new ones. The *reason* column told you more than the count.
+
+</details>
+
 ## Try it
 
 **With a spreadsheet.** Open [`logins.csv`](logins.csv) in Excel or LibreOffice. Click somewhere in the table and turn on the filter: `Ctrl+Shift+L`. Every column now has a small arrow. In the column **result**, choose only *failed*. At the bottom of the window you see how many lines are left. Sort or filter the other columns in the same way.

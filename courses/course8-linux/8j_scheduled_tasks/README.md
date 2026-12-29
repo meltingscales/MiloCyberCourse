@@ -59,6 +59,40 @@ flowchart TD
 
 In words: the lists of the users, the lists of the system, the services, and systemd's own timers, which are a newer way to do the same. A line that downloads something and runs it as root is nearly always wrong.
 
+## More examples
+
+More lines to translate, in both directions. You can skip these if the five fields are clear.
+
+**1. From the line to a sentence.** Say the fields out loud, from left to right.
+
+| Line | In words |
+|---|---|
+| `5 14 * * 2` | minute 5, hour 14, any day, any month, day 2: Tuesdays at 14:05 |
+| `0 7 15 6 *` | minute 0, hour 7, on the 15th, in month 6: once a year, on 15 June at 07:00 |
+| `0 */6 * * *` | minute 0 of every 6th hour: at 00:00, 06:00, 12:00 and 18:00 |
+
+**2. The star that was too much.** Tim wants a report every day at seven, and writes `* 7 * * *`. The next morning, there are **60** mails. The first star means *every* minute, as long as the hour is 7: 07:00, 07:01, 07:02 and so on until 07:59. He needs `0 7 * * *`. If you know the hour, the minute is never a star.
+
+**3. It works by hand, and cron does nothing.** Rosa's script has the line `cp menu.txt backup/`. She goes to the folder, starts it, and all is well. Her line in the crontab is right too, and in the morning there's no copy. cron doesn't start in her folder, so there's no `menu.txt` where it looks. That's the current folder again (1b, 4d). With whole paths it works from everywhere:
+
+```
+cp /home/rosa/kitchen/menu.txt /home/rosa/kitchen/backup/
+```
+
+**4. Now you.** This line is in a file in `/etc/cron.d`. (Made up.) When does it run, as whom, and what do you ask about it?
+
+```
+30 1 * * 6 root /home/tim/bin/tidy.sh
+```
+
+<details><summary>Answer</summary>
+
+Every Saturday at 01:30, as root. (Here the sixth field is the user.)
+
+The question: why does root run a script that's in Tim's home folder? Tim can change that file whenever he likes, and so can anybody who gets into Tim's account. On Saturday, root does what's in it. A script for root belongs in a folder that only root can change. Tim doesn't have to be a bad person for this to be a problem.
+
+</details>
+
 ## Try it
 
 ```bash

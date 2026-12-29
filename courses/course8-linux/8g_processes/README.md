@@ -64,6 +64,47 @@ kill -9 4711       # ends it at once. The program isn't asked
 
 Try the first one first. If it's still there after some seconds, use `-9`. You can only stop your own processes, and with `sudo` all of them. And look twice at the number: `kill` doesn't ask.
 
+## More examples
+
+Optional: lines from `ps aux` on another server, made up and shortened to the columns that matter.
+
+```
+USER       PID %CPU %MEM COMMAND
+root         1  0.0  0.1 /usr/lib/systemd/systemd
+root       612  0.0  0.0 /usr/sbin/cron -f
+www-data   840  0.3  1.2 /usr/sbin/nginx
+rosa      2210 97.4  2.0 gzip photos-2025.tar
+rosa      2315  0.1  0.6 python3 /home/rosa/menu.py
+```
+
+**1. Busy isn't bad.** PID 2210 uses nearly the whole processor. Before you stop it, read the line: `gzip` makes files smaller, Rosa started it, and the file has photos in its name. That takes long and then it's over. One question to Rosa, and you're done. A high number tells you where to look first, and not what it is.
+
+**2. The first word isn't everything.** PID 2315 is "python3". That's only the interpreter (4e). *What* it runs comes after it: `/home/rosa/menu.py`. If you only write "a python3 process was running" in a report, the important half is missing.
+
+**3. Which one do I stop?** You want to end Rosa's `menu.py`, and search:
+
+```
+rosa      2315  0.1  0.6 python3 /home/rosa/menu.py
+tim       2377  0.1  0.6 python3 /home/tim/menu.py
+tim       2402  0.0  0.0 grep menu.py
+```
+
+Three lines. The last one is your own search. The second is Tim's program, with the same name. So the right one is 2315: compare the *user* and the *path*, and only then type `kill 2315`. Search again afterwards, to see that it's gone.
+
+**4. Now you.** Two hours later, one line is new. What do you notice, and what do you do *before* you stop it?
+
+```
+www-data  3120  0.4  0.3 /tmp/nginx
+```
+
+<details><summary>Answer</summary>
+
+It's called `nginx`, like the web server, but the real one is in `/usr/sbin`. This one is in `/tmp`, where everybody may write. It runs under `www-data`, the account of the web server. So perhaps somebody got in through the website.
+
+First write down the whole line with the time, and look at the file (`ls -l /tmp/nginx`), without running it. Then tell somebody, and stop it. If you kill it first, you lose what you could have learned.
+
+</details>
+
 ## Try it
 
 Make the practice folder. In Ubuntu:

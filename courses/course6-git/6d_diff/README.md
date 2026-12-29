@@ -56,6 +56,64 @@ Can a file be in both? Yes: if you stage it, and then change it again.
 
 **3. The last look.** Make it a habit: `git diff --staged`, then commit. It takes ten seconds. It's how people find the wrong number, the forgotten test line, and the password that should never be there (6j).
 
+## More examples
+
+Four more diffs, for more practice in reading them. (The lines at the top of each one are left out here, up to the one with `@@`.)
+
+**1. Only something new.** A new line has a `+`, and there's no `-` next to it:
+
+```diff
+@@ -1,3 +1,4 @@
+ monday: Ines
+ tuesday: Karl
+ wednesday: Ines
++thursday: Moses
+```
+
+**2. A line that moved.** Somebody put Monday below Wednesday. Git has no sign for "moved":
+
+```diff
+@@ -1,4 +1,4 @@
+-monday: Ines
+ tuesday: Karl
+ wednesday: Ines
++monday: Ines
+ thursday: Moses
+```
+
+It's gone in one place, and new in another. So before you say "somebody deleted Monday!", look whether the same line comes back with a `+`.
+
+**3. The last look, and what it's good for.** You want to leave the lights on for an hour longer. You tried something with the alarm too, and meant to put it back. `git diff --staged` says:
+
+```diff
+@@ -1,4 +1,4 @@
+ door_locks_at = 19:00
+-alarm = on
++alarm = off
+ alarm_calls = security desk
+-lights_off = 20:00
++lights_off = 21:00
+```
+
+Check each pair against what you *wanted* to do. The lights: yes. The alarm: no! Put it back in the file, save, `git add` it again, and look once more.
+
+**4. Now you.** What did the entry cost before, what does it cost now, and for whom did nothing change?
+
+```diff
+@@ -1,3 +1,4 @@
+ adults 12
+ children 6
+-parking free
++students 8
++parking 2
+```
+
+<details><summary>Answer</summary>
+
+Nothing changed for adults (12) and children (6): these lines have no sign. Parking was free, and costs 2 now. Students are new, with 8. The `+students` line stands right below `-parking free`, but the two have nothing to do with each other. A `-` and a `+` next to each other aren't always "before and after", so read the words too.
+
+</details>
+
 ## Try it
 
 In the main course folder, look at your own newest commit:

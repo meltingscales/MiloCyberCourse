@@ -66,6 +66,43 @@ In words: first the status, then the log of this service (`-u` for unit), then t
 
 A database that only the website on the same server needs belongs on 127.0.0.1. Then there's no door at all.
 
+## More examples
+
+Here are three more services to diagnose on paper. They're made up, in the format that you'll see.
+
+**1. Two answers in one status.**
+
+```
+printer-hub.service - Shows the queue of the printers
+     Loaded: loaded (/etc/systemd/system/printer-hub.service; disabled; preset: enabled)
+     Active: active (running) since Tue 2026-03-10 08:14:02 UTC; 2h ago
+```
+
+`Active` is about *now*: it runs. In the line `Loaded`, after the file, stands `disabled`: it won't start by itself after the next restart. (Ignore `preset`: that's what Ubuntu would do by default.) Everything looks fine today, and that's why nobody notices, until somebody restarts the server.
+
+**2. It can't find its program.** The unit file says `ExecStart=/usr/bin/printer-hbu`. The status shows `code=exited, status=203/EXEC`. EXEC means that systemd couldn't start the program behind `ExecStart`. Then ask: is the path right, letter by letter? (`ls -l` with that path answers it.) Is there an `x` on the file (8d)? Here it's the first one: `hbu` in place of `hub`.
+After the repair: `sudo systemctl daemon-reload`, then `start`, then `status` again.
+
+**3. Read the ports.**
+
+```
+State   Recv-Q  Send-Q  Local Address:Port  Peer Address:Port
+LISTEN  0       511     0.0.0.0:80          0.0.0.0:*
+LISTEN  0       244     127.0.0.1:5432      0.0.0.0:*
+```
+
+Only look at the column *Local*. The first line is a web server on port 80, open for everybody: that's its job. The second one (a database) only talks to programs on this same computer. The `0.0.0.0:*` on the right stands in every line and doesn't say "open to the world". That's the column that people read by mistake.
+
+**4. Now you.** Rosa installed a small calendar service. `curl http://localhost:7100` on the server shows the page. From her own PC, the browser can't reach it. `systemctl status` says `active (running)`, and `ss -tln` has the line `127.0.0.1:7100`. What's the reason? And is it a mistake?
+
+<details><summary>Answer</summary>
+
+The service only listens on 127.0.0.1, so only the server itself can reach it. It runs, and there's nothing to restart. A setting of the calendar program would have to change its address.
+
+Whether it's a mistake depends on what they want. If everybody in the office should use it, yes. But opening it is a decision: who may see the calendar, and does it ask for a password? Think first, then open the door.
+
+</details>
+
 ## Try it
 
 ```bash

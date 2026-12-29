@@ -84,6 +84,59 @@ print("To pay:", total)
 
 **You should see** `total` with two different values, and a normal run shows you only the last one. (To start over: press **F5** again.)
 
+## More examples
+
+Extra cases. Example 1 and 2 also work as an exercise: copy the program into a new file and step through it.
+
+**1. Swap two names.** Two people change desks, and the program should show it. It doesn't:
+
+```python
+anna = 12
+bilal = 30
+anna = bilal
+bilal = anna
+print("Anna:", anna, "Bilal:", bilal)
+```
+
+```text
+Anna: 30 Bilal: 30
+```
+
+With the breakpoint on line 3 and **F10**, you see why:
+
+| The marked line | `anna` | `bilal` |
+|---|---|---|
+| line 3 | 12 | 30 |
+| line 4 | 30 | 30 |
+| line 5 | 30 | 30 |
+
+When line 4 is marked, the 12 is gone from the list already. Line 4 can't copy what isn't there any more. (The repair is a third name that keeps the 12: `old = anna`, before line 3.)
+
+**2. Where do I put the red dot?** A program has 60 lines, and the wrong number is printed in line 58. Stepping from line 1 takes long. Put one breakpoint on line 30 and press **F5**. Is everything still right there? Then the mistake is below it, and you've saved half of the steps. Is a value wrong already? Then it's above. Move the dot, and start again.
+
+**3. Right on paper, wrong on the screen.** Two rooms cost 80 and 100. The average should be 90:
+
+```python
+first = 80
+second = 100
+average = first + second / 2
+print("Average:", average)
+```
+
+```text
+Average: 130.0
+```
+
+The first wrong value is `average`, so line 3 makes it. Python does `/` and `*` before `+`, like a spreadsheet: 100 / 2 is 50, and 80 + 50 is 130. With `(first + second) / 2` it's `90.0`.
+
+**4. Now you.** On paper: 40 phones, 4 are broken, so 36 are left. 9 people get the same number each, so 4. The debugger shows `phones` 40, `broken` 4, `left` 36, `people` 6, `each` 6.0. Which value is the first wrong one, and which line do you look at?
+
+<details><summary>Answer</summary>
+
+`people` is 6, and it should be 9. You look at the line that gives `people` its value. `left` is right, so everything up to there is fine. `each` is wrong too, but only because 36 / 6 uses the wrong `people`. Don't touch that line.
+
+</details>
+
 ## Your turn
 
 1. [`parcel.py`](parcel.py) prints nothing but `Done.`, and it hides its numbers. Don't change it. Use a breakpoint on line 5 and F10, and answer the questions in [`answers.txt`](answers.txt).

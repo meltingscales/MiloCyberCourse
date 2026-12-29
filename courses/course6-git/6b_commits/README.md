@@ -51,6 +51,42 @@ The message says what, and if it isn't obvious, why:
 
 **4. Two buttons to know.** **Push origin** sends your commits to GitHub. Before that, they're only on this PC. **Discard changes** (right-click a file) throws away what you did since the last commit. Git never saw that work, so it's really gone.
 
+## More examples
+
+If you're still unsure what belongs in one commit, these cases help.
+
+**1. Four changed files, how many commits?** A small museum. You worked for an hour, and the tab Changes shows:
+
+| File | What you did |
+|---|---|
+| `tickets.txt` | groups pay less |
+| `poster.txt` | "groups pay less" is on the poster too |
+| `cafe.txt` | corrected a spelling mistake |
+| `ideas.txt` | half a sentence, not finished |
+
+Two commits. First check `tickets.txt` and `poster.txt`: *Groups of 10 pay less, schools asked for it*. Then `cafe.txt` alone: *Correct the spelling of cappuccino*. `ideas.txt` stays unchecked until it's something. It isn't lost: it's still in your folder.
+
+**2. Which versions does Git know?** One file, one morning:
+
+| Time | What you do | Known to Git |
+|---|---|---|
+| 9:00 | write, save, commit | yes |
+| 9:30 | change, save | no |
+| 10:00 | change, save | no |
+| 10:30 | change, save, commit | yes |
+
+There are two versions in the history: 9:00 and 10:30. What you had at 9:30 and at 10:00 was on the disk, and each save wrote over it.
+
+**3. Look at the list, and not only at your own file.** You changed `price-list.txt`, and the tab Changes shows *two* files: that one, and `customers.csv`. You exported it this morning for something else and forgot it. GitHub Desktop checks new files by itself. One click on **Commit** and **Push** would send your customer list to a server. That's why the look at the checkboxes comes first, every time.
+
+**4. Now you.** A colleague's commit has the message `Correct the phone number and start the page about autumn and new prices`. Which word tells you that something is wrong, and what will be hard later?
+
+<details><summary>Answer</summary>
+
+The word *and*, twice. These are three changes in one commit. If the new prices turn out to be wrong, you can't undo them without losing the right phone number and the autumn page. It should have been three commits.
+
+</details>
+
 ## Try it
 
 Make the practice folder. From the main course folder:

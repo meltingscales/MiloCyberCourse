@@ -99,6 +99,51 @@ The new part is one line: `hashlib.sha256(path.read_bytes()).hexdigest()`. Read 
 
 The demo walks through the *list*. So it stops with an error when a file on the list is missing, and it never sees a file that isn't on the list. For your case, you need both.
 
+## More examples
+
+Four small cases from another client, the made-up Larch Library. They're optional, and they say nothing about your own case.
+
+**1. Two texts that look the same.** The library's list of opening days, once saved on Linux and once on Windows:
+
+```python
+import hashlib
+
+linux = b"day,open\nMonday,10:00\n"
+windows = b"day,open\r\nMonday,10:00\r\n"
+print(linux.decode().split() == windows.decode().split())
+print(hashlib.sha256(linux).hexdigest()[:8])
+print(hashlib.sha256(windows).hexdigest()[:8])
+```
+
+```text
+True
+5c5a2e6f
+b9281d98
+```
+
+The words are the same (`True`), and the hashes aren't. Windows programs often end a line with two signs (`\r\n`), and Linux with one. Nobody lied, and nobody attacked. It's still another file, so you ask for the original.
+
+**2. Missing, and extra: the same file?** Your comparison says:
+
+| File | Hash in the list | Hash in the folder | Status |
+|---|---|---|---|
+| `loans.csv` | `5e1b07c4` | | `missing` |
+| `loans (1).csv` | | `5e1b07c4` | `extra` |
+
+Look at the hashes: they're equal. So it's the right content under another name. ` (1)` is what a browser adds when it downloads a file for the second time. Both lines are still correct in your table, and you write the explanation next to them.
+
+**3. A clock that's behind.** At 14:00:00 UTC, the door system of the library showed 13:20:00. That's 40 minutes too early, so you *add* 40 minutes. Its line `4 May 23:50` was really at 00:30 UTC on **5** May. Test your direction with the pair that you know: 13:20 + 40 minutes = 14:00. If that doesn't come out, you've turned it round.
+
+**4. Now you.** The log of the return box writes a line when somebody returns a book. There's no line between 19:10 and 08:55. The library closes at 19:00. Is that a hole? And what would you need, to be sure?
+
+<details><summary>Answer</summary>
+
+You can't tell from this log. At night nobody returns books, so silence is normal here. But a log that was switched off looks the same. There's nothing in it that comes regularly, like a heartbeat.
+
+You could look at the other nights (is it always silent then?), or for a second source, like the computer that the box is connected to. In the report: "no line between 19:10 and 08:55, which is usual for the night", if you checked that it's usual.
+
+</details>
+
 ## Your turn
 
 The evidence is in [`case-a/evidence`](../case-a/evidence/). The manifest is [`manifest.csv`](../case-a/evidence/manifest.csv) (it isn't on its own list, of course).
