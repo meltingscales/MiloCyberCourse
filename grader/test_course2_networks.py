@@ -47,6 +47,16 @@ def test_2h_answers(note):
     note(f"{check_answers(f'{P}/2h_firewalls/answers.txt')} answers correct")
 
 
+@pytest.mark.item(C, "2l", "Wi-Fi", files=[f"{P}/2l_wifi/answers.txt"])
+def test_2l_answers(note):
+    note(f"{check_answers(f'{P}/2l_wifi/answers.txt')} answers correct")
+
+
+@pytest.mark.item(C, "2m", "cutting a network", files=[f"{P}/2m_subnets/answers.txt"])
+def test_2m_answers(note):
+    note(f"{check_answers(f'{P}/2m_subnets/answers.txt')} answers correct")
+
+
 @pytest.mark.item(C, "2i", "opening a website", files=[f"{P}/2i_open_a_website/answers.txt"])
 def test_2i_answers(note):
     note(f"{check_answers(f'{P}/2i_open_a_website/answers.txt')} answers correct")

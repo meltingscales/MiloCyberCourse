@@ -11,8 +11,8 @@ Answer in your head first, then open the answer. Bringing an old idea back is wh
    <details><summary>Answer</summary>It names the result of a step, so the rest of the query can use it like a table. Nothing is saved.</details>
 2. From G6: how do you make sure that `A.Lopez` and `a.lopez` count as one username?
    <details><summary>Answer</summary>Make them the same first: <code>LOWER(username)</code>, also inside <code>GROUP BY</code>.</details>
-3. From 0e: why should an account be closed when somebody leaves?
-   <details><summary>Answer</summary>Otherwise somebody can still use its rights, and nobody notices, because nobody is using the account.</details>
+3. From 0e: what can somebody do with an administrator account that a standard account can't?
+   <details><summary>Answer</summary>Change things for everybody: install programs, turn security off, read other people's files. So a guessed administrator password is the worst one.</details>
 
 ## You will be able to
 - find password guessing in a login table

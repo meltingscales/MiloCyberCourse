@@ -85,10 +85,10 @@ Why is "block everything else" the last rule, and not the first?
 <details><summary>One good answer</summary>The first match wins. At the top, it would match everything, and no other rule would ever be read.</details>
 
 ## Stop point
-✅ Good place to stop, or carry on with [2i: what happens when you open a website](../2i_open_a_website/README.md).
+✅ Good place to stop, or carry on with [2l: Wi-Fi at home and at work](../2l_wifi/README.md).
 
 ## Optional challenge
 Write rules for your own home: who may connect to your printer, and from where? Three rules are enough. (Not graded.)
 
 ---
-← [2g: HTTPS and certificates](../2g_https/README.md) · Next: **[2i: what happens when you open a website →](../2i_open_a_website/README.md)**
+← [2g: HTTPS and certificates](../2g_https/README.md) · Next: **[2l: Wi-Fi at home and at work →](../2l_wifi/README.md)**

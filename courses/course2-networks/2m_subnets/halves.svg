@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 262" width="740" height="262" font-family="Segoe UI, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Cutting a network in halves</title>
+  <desc id="d">Three bars with the numbers 0 to 255. The /24 is one piece. The /25 is two pieces, 0 to 127 and 128 to 255. The /26 is four pieces that start at 0, 64, 128 and 192. The address 192.168.1.150 falls in the piece 128 to 255 of the /25, and in the piece 128 to 191 of the /26.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#33506b"/>
+    </marker>
+  </defs>
+  <rect width="740" height="262" rx="8" fill="#ffffff"/>
+  <text x="18" y="90" text-anchor="start" fill="#16232f" font-size="18" font-weight="bold">/24</text>
+  <rect x="70.0" y="62" width="640.0" height="44" rx="0" fill="#fde8dc" stroke="#b3400e" stroke-width="2"/>
+  <text x="257.5" y="90" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold">0 to 255</text>
+  <text x="18" y="156" text-anchor="start" fill="#16232f" font-size="18" font-weight="bold">/25</text>
+  <rect x="70.0" y="128" width="320.0" height="44" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="230.0" y="156" text-anchor="middle" fill="#16232f" font-size="15">0 to 127</text>
+  <rect x="390.0" y="128" width="320.0" height="44" rx="0" fill="#fde8dc" stroke="#b3400e" stroke-width="2"/>
+  <text x="585.0" y="156" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold">128 to 255</text>
+  <text x="18" y="222" text-anchor="start" fill="#16232f" font-size="18" font-weight="bold">/26</text>
+  <rect x="70.0" y="194" width="160.0" height="44" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="150.0" y="222" text-anchor="middle" fill="#16232f" font-size="15">0 to 63</text>
+  <rect x="230.0" y="194" width="160.0" height="44" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="310.0" y="222" text-anchor="middle" fill="#16232f" font-size="15">64 to 127</text>
+  <rect x="390.0" y="194" width="160.0" height="44" rx="0" fill="#fde8dc" stroke="#b3400e" stroke-width="2"/>
+  <text x="497.5" y="222" text-anchor="middle" fill="#16232f" font-size="14" font-weight="bold">128 to 191</text>
+  <rect x="550.0" y="194" width="160.0" height="44" rx="0" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="630.0" y="222" text-anchor="middle" fill="#16232f" font-size="15">192 to 255</text>
+  <line x1="446.25" y1="44" x2="446.25" y2="238" stroke="#b3400e" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="446.25" y="34" text-anchor="middle" fill="#b3400e" font-size="16" font-weight="bold">192.168.1.150</text>
+</svg>

@@ -130,7 +130,7 @@ Your skill tree (+- is an optional branch):
   course0      #####.......  3/7     Computer foundations
   course1      ............  0/8     Terminal and filesystem foundations  (after course0)
   +- trackF    ............  0/9     PowerShell for Windows: everyday automation  (after course1)
-  course2      ............  0/11    How the internet and networks work  (after course1)
+  course2      ............  0/13    How the internet and networks work  (after course1)
 
 You are here: 0d  Processes   (courses/course0-computerFoundations/README.md)
   usually takes 20-30 min. Check it with:  py check.py 0d

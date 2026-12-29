@@ -94,10 +94,10 @@ Why do we multiply likelihood and impact, instead of looking at only one of them
 <details><summary>One good answer</summary>Something terrible that never happens isn't your first problem, and neither is something harmless that happens every day. The first problem is what's likely and bad.</details>
 
 ## Stop point
-✅ Good place to stop, or carry on with [3c: controls and the attack surface](../3c_controls/README.md).
+✅ Good place to stop, or carry on with [3o: who attacks, and why](../3o_who_attacks/README.md).
 
 ## Optional challenge
 Make a list of five risks for your own digital life (phone lost, account hacked, photos gone...), and give them a score. (Not graded.)
 
 ---
-← [3a: what security protects](../3a_what_we_protect/README.md) · Next: **[3c: controls and the attack surface →](../3c_controls/README.md)**
+← [3a: what security protects](../3a_what_we_protect/README.md) · Next: **[3o: who attacks, and why →](../3o_who_attacks/README.md)**

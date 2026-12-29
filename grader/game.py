@@ -47,6 +47,12 @@ def _toml(name: str) -> dict:
     return tomllib.loads((ROOT / name).read_text(encoding="utf-8"))
 
 
+def required_items(course: dict, passed: set[str]) -> list[str]:
+    """The lessons that finish a course. One that was added later (`added_after`: the assessment's id) doesn't count for who passed that
+    assessment, so a new lesson never takes a badge away or closes a course again."""
+    return [i["id"] for i in course.get("item", []) if not i.get("optional") and i.get("added_after") not in passed]
+
+
 def standing(passed: set[str], reviews: dict[str, dict], renamed=()) -> Standing:
     """`renamed`: old ids of lessons that passed before they moved (state["renamed"]). Their XP stays, but a lesson counts only once."""
     rules = _toml("achievements.toml")
@@ -120,14 +126,13 @@ def quest_lines(state: dict, today: date, with_done: bool = False) -> list[str]:
 
 def finished_courses(passed: set[str]) -> set[str]:
     """Courses of which every lesson has passed, optional ones aside."""
-    return {c["id"] for c in _toml("curriculum.toml")["course"]
-            if c.get("item") and all(i["id"] in passed for i in c["item"] if not i.get("optional"))}
+    return {c["id"] for c in _toml("curriculum.toml")["course"] if c.get("item") and passed.issuperset(required_items(c, passed))}
 
 
 def skill_tree(passed: set[str]) -> list[Branch]:
     """The beginner path in order; each optional track hangs under the course it opens after. Parked courses aren't part of it."""
     courses = [c for c in _toml("curriculum.toml")["course"] if c["group"] != "parked"]
-    required = {c["id"]: [i["id"] for i in c.get("item", []) if not i.get("optional")] for c in courses}
+    required = {c["id"]: required_items(c, passed) for c in courses}
     done = {cid for cid, ids in required.items() if ids and passed.issuperset(ids)}
     tracks = [c for c in courses if c["group"] == "track"]
 

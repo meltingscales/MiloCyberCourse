@@ -26,6 +26,7 @@ Every control fails one day. The two ideas in this lesson decide whether that da
 ## New words
 - **[defense in depth](../../course0-computerFoundations/GLOSSARY.md#defense-in-depth)**: several different layers of protection, so that one failure isn't a disaster.
 - **[least privilege](../../course0-computerFoundations/GLOSSARY.md#least-privilege)**: only the access that the job needs. (You know this one from 0e.)
+- **[zero trust](../../course0-computerFoundations/GLOSSARY.md#zero-trust)**: nobody is trusted just because they're inside the network.
 
 ## The idea
 
@@ -52,6 +53,8 @@ flowchart TD
 ```
 
 In words: the mail filter stops most of it. If it misses one, the person may notice it. If not, a normal account limits what the malware can do, separate networks limit where it can go, and the backup brings the files back. All five have to fail before it's a disaster.
+
+**Zero trust** is a word you'll hear for these two ideas together, taken one step further: being *inside* the office network isn't a reason to be trusted. Every person and every device proves who it is, each time, and gets only what the job needs.
 
 **3. The layers have to be different.** Two locks that open with the same key are really one lock. Good layers fail for *different* reasons: a program, a person, a network, a copy.
 

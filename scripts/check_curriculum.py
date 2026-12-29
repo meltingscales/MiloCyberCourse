@@ -82,6 +82,8 @@ def main() -> int:
                 err(f"duplicate id {iid}")
             ids[iid] = "item"
             requires[iid] = item.get("requires", [])
+            if "added_after" in item and item["added_after"] not in [i["id"] for i in course["item"]]:
+                err(f"item {iid}: added_after must be an item of the same course (its assessment)")
             listed[folder].add(iid)
             m = item.get("minutes")
             if m is not None and not (isinstance(m, list) and len(m) == 2 and 0 < m[0] <= m[1]):

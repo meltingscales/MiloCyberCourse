@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 754 336" width="754" height="336" font-family="Segoe UI, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Five kinds of attackers</title>
+  <desc id="d">Outside the firewall stand four kinds of attackers, from little to a lot of skill, money and patience: bored people with ready-made tools, activists, criminals and states. Insiders are on the other side of the firewall: they already have a key.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#33506b"/>
+    </marker>
+  </defs>
+  <rect width="754" height="336" rx="8" fill="#ffffff"/>
+  <text x="20" y="30" text-anchor="start" fill="#5a6975" font-size="15" font-weight="bold">OUTSIDE</text>
+  <rect x="20" y="48" width="166" height="66" rx="6" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="103" y="76" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold">bored people,</text>
+  <text x="103" y="97" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold">ready-made tools</text>
+  <text x="103" y="135" text-anchor="middle" fill="#b3400e" font-size="15">fun, showing off</text>
+  <rect x="202" y="48" width="166" height="66" rx="6" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="285" y="87" text-anchor="middle" fill="#16232f" font-size="17" font-weight="bold">activists</text>
+  <text x="285" y="135" text-anchor="middle" fill="#b3400e" font-size="15">attention for a cause</text>
+  <rect x="384" y="48" width="166" height="66" rx="6" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="467" y="87" text-anchor="middle" fill="#16232f" font-size="17" font-weight="bold">criminals</text>
+  <text x="467" y="135" text-anchor="middle" fill="#b3400e" font-size="15">money</text>
+  <rect x="566" y="48" width="166" height="66" rx="6" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="649" y="87" text-anchor="middle" fill="#16232f" font-size="17" font-weight="bold">states</text>
+  <text x="649" y="135" text-anchor="middle" fill="#b3400e" font-size="15">secrets, for years</text>
+  <line x1="20" y1="166" x2="734" y2="166" stroke="#33506b" stroke-width="2" marker-end="url(#head)"/>
+  <text x="20" y="188" text-anchor="start" fill="#16232f" font-size="14">little skill, money and patience</text>
+  <text x="734" y="188" text-anchor="end" fill="#16232f" font-size="14">a lot</text>
+  <rect x="20" y="212" width="714" height="22" rx="0" fill="#33506b" stroke="#33506b" stroke-width="1.5"/>
+  <text x="377" y="228" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">the firewall and the login screen</text>
+  <text x="20" y="262" text-anchor="start" fill="#5a6975" font-size="15" font-weight="bold">INSIDE</text>
+  <rect x="202" y="250" width="350" height="66" rx="6" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="377" y="278" text-anchor="middle" fill="#16232f" font-size="17" font-weight="bold">insiders</text>
+  <text x="377" y="301" text-anchor="middle" fill="#b3400e" font-size="15">they already have a key</text>
+</svg>

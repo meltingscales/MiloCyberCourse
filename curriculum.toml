@@ -19,6 +19,8 @@
 #                              0 for a finished example that passes untouched, so a new learner doesn't start with points
 #                    was       older ids of this lesson (a parked item that moved here), so progress saved under them still counts
 #                    optional  true for extras that never block later lessons (default false)
+#                    added_after  for a lesson that was added to a finished course: the id of the course's assessment. Who already passed that
+#                              keeps the course as finished (badge, skill tree), and the progress map still offers the new lesson
 #                    recalls   the earlier items this lesson's "Remember?" questions bring back (spaced recall; see CLAUDE.md).
 #                              Required for every item with `minutes` (= written to the lesson template), except a path's
 #                              very first lesson. Each must come earlier: reachable through `requires`.
@@ -272,6 +274,24 @@ checkpoint_after = "networking"
   certs = ["net 1.2 I", "net 1.7 R", "net 4.1 R", "net 4.3 IP", "sec 1.3 R", "sec 2.4 R", "sec 3.2 I", "sec 4.1 IP", "cc 4.1 IPR"]
 
   [[course.item]]
+  id = "2l"
+  title = "Wi-Fi at home and at work"
+  requires = ["2h"]
+  added_after = "2k"
+  minutes = [25, 40]
+  recalls = ["2h", "2c", "0e"]
+  certs = ["net 2.3 IP", "net 4.1 I", "net 4.2 I", "net 4.3 PR", "sec 2.3 IP", "sec 4.1 IPR", "cc 4.1 IR", "cc 4.2 IP"]
+
+  [[course.item]]
+  id = "2m"
+  title = "Cutting a network into pieces"
+  requires = ["2l"]
+  added_after = "2k"
+  minutes = [30, 45]
+  recalls = ["2l", "2c", "0e"]
+  certs = ["net 1.7 IPR", "net 4.3 I", "sec 1.1 R", "sec 3.2 I", "cc 3.2 R", "cc 4.2 IPR"]
+
+  [[course.item]]
   id = "2i"
   title = "What happens when you open a website"
   requires = ["2h"]
@@ -318,6 +338,15 @@ checkpoint_after = "security-foundations"
   minutes = [30, 45]
   recalls = ["3a", "2h", "2e"]
   certs = ["net 4.1 I", "net 4.3 R", "sec 1.1 R", "sec 2.1 IP", "sec 2.4 R", "sec 4.1 R", "sec 5.2 IP", "cc 1.1 R", "cc 1.2 IP"]
+
+  [[course.item]]
+  id = "3o"
+  title = "Who attacks, and why"
+  requires = ["3b"]
+  added_after = "3n"
+  minutes = [25, 35]
+  recalls = ["3b", "2h", "0e"]
+  certs = ["net 4.3 R", "sec 1.1 R", "sec 2.1 R", "sec 2.2 IP", "sec 4.1 R", "sec 5.2 R", "cc 1.2 R", "cc 3.2 R"]
 
   [[course.item]]
   id = "3c"
@@ -1695,7 +1724,7 @@ requires = ["course1"]          # SQLite comes with Python; writing SQL needs no
   requires = ["G10"]
   minutes = [60, 120]
   recalls = ["G10", "G4", "0c"]
-  certs = ["sec 4.2 P", "sec 4.3 P", "cc 5.4 P"]
+  certs = ["sec 2.3 R", "sec 4.2 P", "sec 4.3 P", "cc 5.4 P"]
 
   [[course.item]]
   id = "G12"
