@@ -91,4 +91,4 @@ Why is a backup a security control, although it doesn't stop a single attacker?
 Walk through your home. Write down one control of each kind: one that prevents, one that detects, one that helps you recover. (Not graded.)
 
 ---
-← [3b: threats, weak spots and risk](../3b_risk/README.md) · Next: **[3d: least privilege and layers →](../3d_layers/README.md)**
+← [3o: who attacks, and why](../3o_who_attacks/README.md) · Next: **[3d: least privilege and layers →](../3d_layers/README.md)**

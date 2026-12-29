@@ -23,7 +23,7 @@ Bringing it all back, a while later and without looking, is what makes it stay. 
 
 ## How it works
 
-There are 19 questions about everything from 3a to 3l (plus two from course0 and course2), and one short case. There's no time limit, and nothing to lose: a wrong answer only tells you what to reread.
+There are 19 questions about everything from 3a to 3l (plus two from course0 and course2), and one short case. (3o was added later, so there are no questions about it.) There's no time limit, and nothing to lose: a wrong answer only tells you what to reread.
 
 * Try it without the lessons first. Looking something up is fine afterwards.
 * There are **two versions**. Do version A: `quiz_a.txt` and `case_a.txt`. If a part doesn't work out, reread the lessons the grader names, and do version B of that part, a day later if you can.

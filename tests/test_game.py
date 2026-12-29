@@ -60,6 +60,19 @@ def test_skill_tree_opens_step_by_step():
     assert [tree[i].state for i in ("course0", "course1", "trackF")] == ["done", "done", "open"]
 
 
+def test_a_lesson_added_later_takes_nothing_away():
+    added = {i["id"]: i["added_after"] for c in COURSES for i in c.get("item", []) if "added_after" in i}
+    assert added["2l"] == added["2m"] == "2k" and added["3o"] == "3n"
+    before = (lessons("course0") | lessons("course1") | lessons("course2") | lessons("course3")) - added.keys()  # finished before the lessons existed
+    assert {"connected", "defender"} <= titles(game.standing(before, {}))
+    tree = flat(game.skill_tree(before))
+    assert (tree["course2"].state, tree["course3"].state, tree["course6"].state) == ("done", "done", "open")
+    # somebody who hasn't passed the assessment yet needs them all, and the assessment itself doesn't ask for them
+    assert "connected" not in titles(game.standing(before - {"2k"}, {})) and "connected" in titles(game.standing(lessons("course2"), {}))
+    tree = flat(game.skill_tree(lessons("course0") | lessons("course1") | {"2a"}))
+    assert (tree["course2"].done, tree["course2"].total) == (1, len(lessons("course2")))
+
+
 def test_only_what_is_new_is_announced():
     before, now = game.standing({"0b"}, {}), game.standing({"0b", "0d"}, {})
     text = "\n".join(game.standing_lines(now, before))

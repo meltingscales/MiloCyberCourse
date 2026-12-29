@@ -97,4 +97,4 @@ Tell the whole story, out loud, without looking: what happens after you press En
 Draw the story on paper, from memory, and compare it with the diagram. (Not graded.)
 
 ---
-← [2h: firewalls](../2h_firewalls/README.md) · Next: **[2j: project: network diagnosis →](../2j_diagnosis/README.md)**
+← [2m: cutting a network into pieces](../2m_subnets/README.md) · Next: **[2j: project: network diagnosis →](../2j_diagnosis/README.md)**

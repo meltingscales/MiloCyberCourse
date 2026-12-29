@@ -46,7 +46,7 @@ You'll also see this written as `/24` after an address. It's the same thing, sho
 | `255.255.0.0` | `/16` | first two numbers | about 65 thousand |
 | `255.0.0.0` | `/8` | first number | about 16 million |
 
-(Masks in between exist too, like `/26`. The idea is the same. You can learn to calculate with those when you need it.)
+(Masks in between exist too, like `/26`. The idea is the same, and [2m](../2m_subnets/README.md) shows how they work.)
 
 **2. The same network: direct. Another network: through the gateway.** That's the whole decision your PC makes for everything it sends:
 

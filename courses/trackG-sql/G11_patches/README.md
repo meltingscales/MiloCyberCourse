@@ -11,8 +11,8 @@ Answer in your head first, then open the answer. Bringing an old idea back is wh
    <details><summary>Answer</summary>Join the table with itself, and give each copy its own name with <code>AS</code>.</details>
 2. From G4: what happens when you join two tables without an `ON`?
    <details><summary>Answer</summary>Every row is paired with every row of the other table. In this lesson, that's exactly what you want.</details>
-3. From 0c: where do updates come from, and why do they matter for security?
-   <details><summary>Answer</summary>From the maker of the program, over the internet. Updates close holes that attackers already know about.</details>
+3. From 0c: where is it safe to get a program from, and where isn't it?
+   <details><summary>Answer</summary>From the maker's own website or an app store. Not from a link in an unexpected email or a pop-up. An update is a program too, so the same goes for patches.</details>
 
 ## You will be able to
 - find what *should* be there but isn't

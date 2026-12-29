@@ -41,12 +41,18 @@ def _toml(name: str) -> dict:
     return tomllib.loads((ROOT / name).read_text(encoding="utf-8"))
 
 
+def required_items(course: dict, passed: set[str]) -> list[str]:
+    """The lessons that finish a course. One that was added later (`added_after`: the assessment's id) doesn't count for who passed that
+    assessment, so a new lesson never takes a badge away or closes a course again."""
+    return [i["id"] for i in course.get("item", []) if not i.get("optional") and i.get("added_after") not in passed]
+
+
 def standing(passed: set[str], reviews: dict[str, dict]) -> Standing:
     rules = _toml("achievements.toml")
     courses = _toml("curriculum.toml")["course"]
     items = {i["id"]: i for c in courses for i in c.get("item", [])}
     passed = passed & items.keys()
-    finished = passed | {c["id"] for c in courses if c.get("item") and all(i["id"] in passed for i in c["item"] if not i.get("optional"))}
+    finished = passed | {c["id"] for c in courses if c.get("item") and passed.issuperset(required_items(c, passed))}
     best = [r["best"] for r in reviews.values()]
     lesson_xp = {i: items[i].get("xp", items[i].get("minutes", [0, 30])[1]) for i in passed}
     xp = sum(lesson_xp.values()) + XP_PER_STEP * sum(best)
@@ -67,7 +73,7 @@ def standing(passed: set[str], reviews: dict[str, dict]) -> Standing:
 def skill_tree(passed: set[str]) -> list[Branch]:
     """The beginner path in order; each optional track hangs under the course it opens after. Parked courses aren't part of it."""
     courses = [c for c in _toml("curriculum.toml")["course"] if c["group"] != "parked"]
-    required = {c["id"]: [i["id"] for i in c.get("item", []) if not i.get("optional")] for c in courses}
+    required = {c["id"]: required_items(c, passed) for c in courses}
     done = {cid for cid, ids in required.items() if ids and passed.issuperset(ids)}
     tracks = [c for c in courses if c["group"] == "track"]
 

@@ -17,6 +17,11 @@ def test_3b_answers(note):
     note(f"{check_answers(f'{P}/3b_risk/answers.txt')} answers correct")
 
 
+@pytest.mark.item(C, "3o", "who attacks, and why", files=[f"{P}/3o_who_attacks/answers.txt"])
+def test_3o_answers(note):
+    note(f"{check_answers(f'{P}/3o_who_attacks/answers.txt')} answers correct")
+
+
 @pytest.mark.item(C, "3c", "controls, attack surface", files=[f"{P}/3c_controls/answers.txt"])
 def test_3c_answers(note):
     note(f"{check_answers(f'{P}/3c_controls/answers.txt')} answers correct")

@@ -461,6 +461,36 @@ A guard that allows or blocks network traffic, by rules about addresses and port
 
 *Example:* "Allow port 443 from anywhere, and block the rest."  *See also:* [port](#port), [control](#control).  *Lesson:* [2h](../course2-networks/2h_firewalls/README.md).
 
+### network name (SSID)
+The name of a Wi-Fi network, as you see it in the list on your phone. It proves nothing: anybody can give their own network the same name.
+
+*Example:* `CafeLuna`  *See also:* [evil twin](#evil-twin), [router](#router).  *Lesson:* [2l](../course2-networks/2l_wifi/README.md).
+
+### WPA2 and WPA3
+The two good ways to protect a Wi-Fi network: they encrypt what goes through the air, and only let in who knows the password. WPA3 is newer, and harder to guess.
+
+*Example:* An older router that offers only WPA2 is fine with a long password.  *See also:* [encryption](#encryption), [passphrase](#passphrase).  *Lesson:* [2l](../course2-networks/2l_wifi/README.md).
+
+### guest network
+A second Wi-Fi network on the same router, for visitors and cheap devices. They get internet, but normally can't reach your own devices.
+
+*See also:* [router](#router), [subnet](#subnet).  *Lesson:* [2l](../course2-networks/2l_wifi/README.md).
+
+### evil twin
+A false Wi-Fi network with the name of a real one, so that devices join it by mistake. Everything they send then passes through the attacker.
+
+*Example:* A second "CafeLuna" without a password, next to the café's real one.  *See also:* [network name (SSID)](#network-name-ssid), [HTTPS](#https).  *Lesson:* [2l](../course2-networks/2l_wifi/README.md).
+
+### slash notation (CIDR)
+The short way to write a subnet mask: /24 is 255.255.255.0. A bigger number after the slash means a smaller network: each step cuts it in half.
+
+*Example:* A /24 has 256 addresses, a /25 has 128, and a /26 has 64.  *See also:* [subnet](#subnet), [broadcast address](#broadcast-address).  *Lesson:* [2m](../course2-networks/2m_subnets/README.md).
+
+### broadcast address
+The last address of a network. What's sent there goes to every device in it, so no device can have it as its own.
+
+*Example:* In 192.168.1.0/24, it's 192.168.1.255.  *See also:* [subnet](#subnet), [slash notation (CIDR)](#slash-notation-cidr).  *Lesson:* [2m](../course2-networks/2m_subnets/README.md).
+
 ## Security
 
 ### asset
@@ -707,6 +737,21 @@ How bad a security hole is by itself, from 0 to 10. It doesn't say how important
 The world's standard time. It has no summer time, and it's the same everywhere, so logs from different places can be compared.
 
 *Example:* 10:00 in Oslo in winter is 09:00 UTC.  *See also:* [log file](#log-file), [event](#event).  *Lesson:* [7j](../course7-practicalSecurity/7j_timeline/README.md).
+
+### attacker (threat actor)
+A person or group that does harm to computers or data, or could: criminals, insiders, activists, states, or somebody bored with a ready-made tool.
+
+*See also:* [threat](#threat), [insider](#insider).  *Lesson:* [3o](../course3-securityFoundations/3o_who_attacks/README.md).
+
+### insider
+Somebody who already has access, like an employee or a supplier, and does harm with it. It can be on purpose, and very often it's a mistake.
+
+*Example:* A colleague who emails the list of salaries to the wrong person.  *See also:* [least privilege](#least-privilege), [attacker (threat actor)](#attacker-threat-actor).  *Lesson:* [3o](../course3-securityFoundations/3o_who_attacks/README.md).
+
+### zero trust
+The idea that being inside a network isn't a reason to be trusted. Every person and device proves who it is, each time, and gets only what the job needs.
+
+*See also:* [least privilege](#least-privilege), [defense in depth](#defense-in-depth), [authentication](#authentication).  *Lesson:* [3d](../course3-securityFoundations/3d_layers/README.md).
 
 ## Cryptography
 

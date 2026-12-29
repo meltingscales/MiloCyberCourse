@@ -23,7 +23,7 @@ Bringing it all back, a while later and without looking, is what makes it stay. 
 
 ## How it works
 
-There are 18 questions about everything from 2a to 2j (plus two from course0 and course1), and one network problem to solve. There's no time limit, and nothing to lose: a wrong answer only tells you what to reread.
+There are 18 questions about everything from 2a to 2j (plus two from course0 and course1), and one network problem to solve. (2l and 2m were added later, so there are no questions about them.) There's no time limit, and nothing to lose: a wrong answer only tells you what to reread.
 
 * Try it without the lessons first. Looking something up is fine afterwards.
 * There are **two versions**. Do version A: `quiz_a.txt` and `case_a.txt`. If a part doesn't work out, reread the lessons the grader names, and do version B of that part, a day later if you can.

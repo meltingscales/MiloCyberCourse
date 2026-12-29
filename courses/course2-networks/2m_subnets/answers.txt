@@ -1,0 +1,32 @@
+# 2m: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 2m
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. A /26 has 64 addresses. How many does a /27 have? (All of them, the first and the last too.)
+q1: FILLMEIN
+
+# q2. How many places does a /25 have for devices, the router included?
+q2: FILLMEIN
+
+# q3. Open hotel.txt. In which piece is tablet-12: A, B, C or D?
+q3: FILLMEIN
+
+# q4. In hotel.txt: are the printer and cam-door on the same network? (yes or no)
+q4: FILLMEIN
+
+# q5. One camera has an address in the wrong piece. Which one? (its name)
+q5: FILLMEIN
+
+# q6. What is the LAST address of piece C, the broadcast address? (Write the whole address.)
+q6: FILLMEIN
+
+# q7. Suppose the hotel had used /25 instead. Would front-desk and tablet-12 be on the same network? (yes or no)
+q7: FILLMEIN
+
+# q8. The hotel expects 90 devices of guests at the same time. What is the smallest piece that fits them?
+#    a) a /26   b) a /25   c) a /24
+q8: FILLMEIN
+
+# q9. Somebody breaks into the camera with the wrong address. Which devices can they reach directly, without passing the router?
+#    a) the ones in piece B, the guests   b) the ones in piece C, the cameras   c) none at all
+q9: FILLMEIN

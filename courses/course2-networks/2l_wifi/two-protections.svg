@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 275" width="740" height="275" font-family="Segoe UI, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">How far each protection reaches</title>
+  <desc id="d">A laptop, a router, the internet and a web server in a row. The Wi-Fi's encryption covers only the piece from the laptop to the router. HTTPS covers the whole way from the laptop to the web server.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#33506b"/>
+    </marker>
+  </defs>
+  <rect width="740" height="275" rx="8" fill="#ffffff"/>
+  <rect x="22" y="40" width="116" height="46" rx="6" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="80" y="69" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold">laptop</text>
+  <rect x="222" y="40" width="116" height="46" rx="6" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="280" y="69" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold">router</text>
+  <rect x="412" y="40" width="116" height="46" rx="6" fill="#e3f0e6" stroke="#33506b" stroke-width="1.5"/>
+  <text x="470" y="69" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold">the internet</text>
+  <rect x="602" y="40" width="116" height="46" rx="6" fill="#d5e1ec" stroke="#33506b" stroke-width="1.5"/>
+  <text x="660" y="69" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold">web server</text>
+  <line x1="138" y1="63" x2="222" y2="63" stroke="#b3400e" stroke-width="3" stroke-dasharray="3 6" stroke-linecap="round"/>
+  <text x="180" y="50" text-anchor="middle" fill="#b3400e" font-size="14">radio</text>
+  <line x1="338" y1="63" x2="412" y2="63" stroke="#33506b" stroke-width="2"/>
+  <text x="375" y="50" text-anchor="middle" fill="#16232f" font-size="14">cable</text>
+  <line x1="528" y1="63" x2="602" y2="63" stroke="#33506b" stroke-width="2"/>
+  <rect x="80" y="122" width="200" height="44" rx="6" fill="#fde8dc" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="180" y="150" text-anchor="middle" fill="#b3400e" font-size="15" font-weight="bold">the Wi-Fi's encryption</text>
+  <text x="300" y="150" text-anchor="start" fill="#16232f" font-size="15">stops at the router</text>
+  <rect x="80" y="190" width="580" height="44" rx="6" fill="#e3f0e6" stroke="#2f6b46" stroke-width="1.5"/>
+  <text x="370" y="218" text-anchor="middle" fill="#1f5134" font-size="15" font-weight="bold">HTTPS: encrypted all the way to the website</text>
+  <line x1="80" y1="90" x2="80" y2="240" stroke="#8a99a6" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="280" y1="90" x2="280" y2="120" stroke="#8a99a6" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="660" y1="90" x2="660" y2="240" stroke="#8a99a6" stroke-width="1" stroke-dasharray="4 4"/>
+</svg>

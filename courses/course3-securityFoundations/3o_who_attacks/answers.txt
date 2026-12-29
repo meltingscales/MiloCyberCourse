@@ -1,0 +1,38 @@
+# 3o: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 3o
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Read cases.txt. Who was it in case 1, most likely?
+#    (criminals / insider / activists / state / bored)
+q1: FILLMEIN
+
+# q2. And in case 2?
+#    (criminals / insider / activists / state / bored)
+q2: FILLMEIN
+
+# q3. And in case 3?
+#    (criminals / insider / activists / state / bored)
+q3: FILLMEIN
+
+# q4. And in case 4?
+#    (criminals / insider / activists / state / bored)
+q4: FILLMEIN
+
+# q5. And in case 5?
+#    (criminals / insider / activists / state / bored)
+q5: FILLMEIN
+
+# q6. Case 6 was an insider too. On purpose or by mistake? (purpose or mistake)
+q6: FILLMEIN
+
+# q7. Why didn't the firewall stop case 5?
+#    a) it was too old   b) Lena was already inside, with rights of her own   c) firewalls don't work at night
+q7: FILLMEIN
+
+# q8. A shop with four employees has money for one thing this year. What stops the most attacks?
+#    a) equipment that finds spies of a foreign state   b) updates, a different password for each account, and a tested backup   c) taking the shop's name off the building
+q8: FILLMEIN
+
+# q9. After a break-in your boss wants to write: "Country X attacked us." You only know the address that the login came from. What do you say?
+#    a) fine, the address proves it   b) let's write what we saw, and that we don't know who it was   c) let's write nothing at all
+q9: FILLMEIN
