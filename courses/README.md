@@ -173,6 +173,7 @@ Write the few functions that make a game a game, and then play it.
 - ✅ L13 [A maze in 3D, part 1: rays](trackL-gamesAndGraphics/L13_maze_rays/README.md): walk through your own map, with one ray per column
 - ✅ L14 [A maze in 3D, part 2: textures and things](trackL-gamesAndGraphics/L14_maze_textures/README.md): pictures on the walls, sliding along them, and six crystals
 - ✅ L15 [What DOOM did differently](trackL-gamesAndGraphics/L15_doom/README.md): walls at any angle, and a tree that knows the right order
+- ✅ L16 [MiloCraft: a small world of blocks](trackL-gamesAndGraphics/L16_milocraft/README.md) (project): walk, dig, build, make things and save them, in seven milestones
 
 ## Ideas for later
 
