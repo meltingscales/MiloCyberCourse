@@ -54,6 +54,95 @@ SELECT (julianday('2026-11-02 14:00') - julianday('2026-11-02 08:00')) * 24;    
 This works because the dates are written as year-month-day. That style also sorts correctly as text; `02/11/2026` does neither.
 (`julianday` is SQLite's own function. Other databases have the same idea under another name.)
 
+## More examples
+
+A few more, all optional. The ones without `FROM` only calculate. Try them with `py sql.py G7 "..."`.
+
+**1. Text also spoils a `WHERE`.** Which different values of `hours` are more than 10?
+
+```sql
+SELECT DISTINCT hours
+FROM old_tickets
+WHERE hours > '10'
+ORDER BY hours;
+```
+
+```text
+  hours
+  -----
+  12
+  24
+  9
+  (3 rows)
+```
+
+9 isn't more than 10, but the text `'9'` comes after the text `'10'`. With numbers on both sides, it's right:
+
+```sql
+SELECT DISTINCT hours
+FROM old_tickets
+WHERE CAST(hours AS REAL) > 10
+ORDER BY hours;
+```
+
+```text
+  hours
+  -----
+  12
+  24
+  (2 rows)
+```
+
+**2. A percentage of 0.** 3 of 8 laptops are encrypted. How many percent is that?
+
+```sql
+SELECT 3 / 8 * 100 AS first_try, 100 * 3 / 8 AS second_try, 100.0 * 3 / 8 AS third_try;
+```
+
+```text
+  first_try | second_try | third_try
+  ----------+------------+----------
+          0 |         37 |      37.5
+  (1 row)
+```
+
+SQL works from left to right. In the first try, `3 / 8` is already 0, and 0 times 100 stays 0. The second one loses its decimals at the end. With `100.0`, there's a decimal number from the start.
+
+**3. How long is the license still valid?** The license of the antivirus program ends on 24 December 2026, and today is 1 December. The second column has the same date in another style:
+
+```sql
+SELECT julianday('2026-12-24') - julianday('2026-12-01') AS days_left,
+       julianday('24/12/2026') AS other_style;
+```
+
+```text
+  days_left | other_style
+  ----------+------------
+       23.0 |        NULL
+  (1 row)
+```
+
+23 days: put it on somebody's list. `julianday` can't read the other style, and gives `NULL` instead of an error. So an empty column of days often means that the dates are written in the wrong way.
+
+**4. Now you.** The text is `2.9 GB`. What do these two give?
+
+```sql
+SELECT CAST('2.9 GB' AS INTEGER) AS whole, ROUND(CAST('2.9 GB' AS REAL), 0) AS rounded;
+```
+
+<details><summary>Answer</summary>
+
+```text
+  whole | rounded
+  ------+--------
+      2 |     3.0
+  (1 row)
+```
+
+`AS INTEGER` reads up to the dot, and cuts off the rest. It doesn't round. `ROUND` does, and gives a decimal number, so there's a `.0` behind it. Neither of them minds the `GB`: reading stops there.
+
+</details>
+
 ## Try it
 
 ```powershell

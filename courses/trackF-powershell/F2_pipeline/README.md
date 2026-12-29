@@ -48,6 +48,79 @@ needed inside quotes whenever you use a dot.)
 
 **4. Adding up.** `Measure-Object -Property Length -Sum` gives one object with `.Count` (how many) and `.Sum` (the total).
 
+## More examples
+
+Extra practice, if you want it. These examples need no files: they send words and numbers through the pipeline. A comma between them makes a list.
+
+**1. Words have properties too.** `Length` of a file is its size in bytes. `Length` of a text is its number of characters.
+
+```powershell
+"mop", "printer", "desk" | Sort-Object Length | ForEach-Object { "$_ has $($_.Length) letters" }
+```
+
+```text
+mop has 3 letters
+desk has 4 letters
+printer has 7 letters
+```
+
+`$_` alone is the whole object, here the word. With a dot you ask for one property, and then the `$( )` is needed.
+
+**2. The order of the stations matters.** You want the two highest numbers of printed pages. Both lines use the same two cmdlets:
+
+```powershell
+$pages = 40, 7, 95, 12
+Write-Output "Pick first, then sort:"
+$pages | Select-Object -First 2 | Sort-Object -Descending
+Write-Output "Sort first, then pick:"
+$pages | Sort-Object -Descending | Select-Object -First 2
+```
+
+```text
+Pick first, then sort:
+40
+7
+Sort first, then pick:
+95
+40
+```
+
+The first one took 40 and 7, because they stood in front, and only then sorted them. No error, just a wrong answer. (Plain numbers have no columns, so `Sort-Object` needs no property name.)
+
+**3. A practice list of bad passwords.** Which three are the longest?
+
+```powershell
+"sunshine", "qwerty", "welcome2026", "letmein", "iloveyou12" |
+    Sort-Object Length -Descending |
+    Select-Object -First 3 |
+    ForEach-Object { "$($_.Length) characters: $_" }
+```
+
+```text
+11 characters: welcome2026
+10 characters: iloveyou12
+8 characters: sunshine
+```
+
+A line may end with `|`: PowerShell knows that more is coming. By the way, long isn't enough: `welcome2026` is the longest here, and one of the first that an attacker tries.
+
+**4. Now you.** What does this print? Follow the numbers from station to station.
+
+```powershell
+$result = 30, 8, 19, 45 | Sort-Object -Descending | Select-Object -First 3 | Measure-Object -Sum
+Write-Output "$($result.Count) numbers, $($result.Sum) in total"
+```
+
+<details><summary>Answer</summary>
+
+```text
+3 numbers, 94 in total
+```
+
+After sorting: 45, 30, 19, 8. The first three go on, and the 8 stays behind. So `Measure-Object` only ever sees three numbers: 45 + 30 + 19 = 94.
+
+</details>
+
 ## Try it
 ```powershell
 cd courses\trackF-powershell\F2_pipeline

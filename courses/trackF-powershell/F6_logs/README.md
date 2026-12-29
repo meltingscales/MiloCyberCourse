@@ -58,6 +58,77 @@ In words: `Account=` has to be in the line exactly like that. The part in bracke
 
 **4. Then count:** a list of account names piped into `Group-Object` gives one group per name with its `.Count`, as in F5.
 
+## More examples
+
+Optional: three traps of `-match`, and a night to judge. All the lines are made up.
+
+**1. Two pieces from one line.** Each successful `-match` fills `$Matches` again, so the first catch is lost. Put it in a variable at once:
+
+```powershell
+$line = "2026-12-02 10:14:09 Printer=P3 Pages=120 Paper=A4"
+
+if ($line -match "Printer=(\S+)") { $printer = $Matches[1] }
+if ($line -match "Pages=(\S+)") { $pages = $Matches[1] }
+
+Write-Output "$printer printed $pages pages"
+Write-Output "Now in Matches: $($Matches[1])"
+```
+
+```text
+P3 printed 120 pages
+Now in Matches: 120
+```
+
+**2. The old catch that's still there.** The second line has no `Printer=`. What does the script say about it?
+
+```powershell
+foreach ($line in "Printer=P3 Pages=120", "Paper is empty", "Printer=P5 Pages=2") {
+    $found = $line -match "Printer=(\S+)"
+    Write-Output "$found $($Matches[1])"
+}
+```
+
+```text
+True P3
+False P3
+True P5
+```
+
+A `-match` that fails doesn't empty `$Matches`. So the line about the paper seems to belong to P3. That's why `$Matches[1]` belongs inside the `if`, where you know that the match worked.
+
+**3. A pattern finds more than you meant.** Only connections to port 22 are asked for (that's how people manage a Linux server from far away).
+
+```powershell
+$log = "To=192.0.2.10 Port=22 Result=blocked", "To=192.0.2.10 Port=2222 Result=allowed", "To=192.0.2.11 Port=22 Result=allowed"
+
+Write-Output "Without a space: $(@($log | Where-Object { $_ -match "Port=22" }).Count)"
+Write-Output "With a space:    $(@($log | Where-Object { $_ -match "Port=22 " }).Count)"
+```
+
+```text
+Without a space: 3
+With a space:    2
+```
+
+`Port=2222` contains `Port=22` too. With the space behind it, the number has to end there. When you count something in a log, look at a few of the lines that you counted.
+
+**4. Now you.** This goes on the whole night, always on the same account and from the same server in your own building. Would you call it brute force?
+
+```
+2026-12-05 01:00:03 EventID=4625 Account=svc-scan Source=10.0.0.40
+2026-12-05 01:15:03 EventID=4625 Account=svc-scan Source=10.0.0.40
+2026-12-05 01:30:03 EventID=4625 Account=svc-scan Source=10.0.0.40
+2026-12-05 01:45:03 EventID=4625 Account=svc-scan Source=10.0.0.40
+```
+
+<details><summary>Answer</summary>
+
+Probably not. There are many failures, but they aren't fast: exactly one every 15 minutes, to the second. That looks like a program with a timer that still has an old password saved. Somebody guessing would try much faster, and wouldn't be so regular.
+
+It's still worth a message: "Did anybody change the password of `svc-scan` this week?" If nobody did, somebody has to look at that server.
+
+</details>
+
 ## Try it
 ```powershell
 cd courses\trackF-powershell\F6_logs

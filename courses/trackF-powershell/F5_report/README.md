@@ -50,6 +50,88 @@ In words: `Group-Object` makes the piles: Finance has 2 tickets, Sales 3 and Sup
 **3. Two outputs from the same rows:** `Export-Csv` makes the spreadsheet, and `ConvertTo-Html | Set-Content -Path summary.html`
 makes a web page with the same table, ready to email or open in a browser.
 
+## More examples
+
+Optional: more piles, with small tables that each script makes itself.
+
+**1. Piles of plain words.** Without columns, `Group-Object` needs no `-Property`.
+
+```powershell
+"mouse", "cable", "mouse", "screen", "mouse", "cable" |
+    Group-Object |
+    Sort-Object Count -Descending |
+    ForEach-Object { "$($_.Count) x $($_.Name)" }
+```
+
+```text
+3 x mouse
+2 x cable
+1 x screen
+```
+
+**2. One pile too many.** Two sales offices, you thought. The names are typed by hand:
+
+```powershell
+Set-Content -Path orders.csv -Value "office,amount", "Porto,20", "Lyon,35", "Porto ,15"
+
+Import-Csv orders.csv |
+    Group-Object -Property office |
+    Sort-Object Name |
+    ForEach-Object { "[$($_.Name)] $($_.Count)" }
+```
+
+```text
+[Lyon] 1
+[Porto] 1
+[Porto ] 1
+```
+
+The third row has a space after `Porto`, so it's a different text, and gets its own pile. You can't see that in a normal table. That's why the names stand between `[` and `]` here: a handy trick when a report has "the same" group twice.
+
+**3. The most rows isn't always the most trouble.** How long was each system down this month?
+
+```powershell
+Set-Content -Path outages.csv -Value "system,minutes", "wifi,5", "mail,90", "wifi,10", "wifi,5", "door,30", "door,15"
+
+Import-Csv outages.csv | Group-Object -Property system | ForEach-Object {
+    [pscustomobject]@{
+        system  = $_.Name
+        outages = $_.Count
+        minutes = ($_.Group | Measure-Object -Property minutes -Sum).Sum
+    }
+} | Sort-Object minutes -Descending | ForEach-Object { "$($_.system): $($_.minutes) minutes, outages: $($_.outages)" }
+```
+
+```text
+mail: 90 minutes, outages: 1
+door: 45 minutes, outages: 2
+wifi: 20 minutes, outages: 3
+```
+
+The wifi failed most often, and cost the least time. By `Count` it would be on top of your report, by minutes it's at the bottom. Show both, and your manager can judge. (`Measure-Object -Sum` turns the text of a CSV into numbers by itself, so there's no `[int]` here.)
+
+**4. Now you.** What does this print, line by line?
+
+```powershell
+Set-Content -Path windows.csv -Value "floor,window", "1,open", "2,closed", "1,closed", "1,open", "2,closed"
+
+Import-Csv windows.csv | Group-Object -Property floor | Sort-Object Name | ForEach-Object {
+    $open = @($_.Group | Where-Object { $_.window -eq "open" }).Count
+    "Floor $($_.Name): $open of $($_.Count) open"
+}
+```
+
+<details><summary>Answer</summary>
+
+```text
+Floor 1: 2 of 3 open
+Floor 2: 0 of 2 open
+```
+
+Two piles: floor 1 with three rows, and floor 2 with two. On floor 2 no row fits, and `@( ).Count` makes that a clean 0.
+
+</details>
+
 ## Try it
 ```powershell
 cd courses\trackF-powershell\F5_report

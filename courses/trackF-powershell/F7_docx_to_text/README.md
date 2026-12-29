@@ -70,6 +70,65 @@ $doc.Close(); $word.Quit()
 ```
 That only works on a PC with Word installed, so it isn't graded. The zip-and-XML way works anywhere, even on a server.
 
+## More examples
+
+Optional. The first two use short pieces of XML with made-up tags, so that you can see everything at once.
+
+**1. XML isn't only for Word.** The same two steps work for any XML: read it with `[xml]`, and ask for the elements by their name.
+
+```powershell
+[xml]$shop = "<shop><item>broom</item><note>closed on Monday</note><item>lamp</item></shop>"
+
+foreach ($item in $shop.GetElementsByTagName("item")) {
+    Write-Output $item.InnerText
+}
+```
+
+```text
+broom
+lamp
+```
+
+The note isn't an `<item>`, so it's left out. In a Word document the elements have another name, that's all.
+
+**2. Why not just search in the XML?** You look for policies about passwords, and one document has this paragraph. Only the first half of the word is bold.
+
+```powershell
+$text = "<doc><p><t>Never share a pass</t><t>word by mail.</t></p></doc>"
+[xml]$document = $text
+
+$paragraph = $document.GetElementsByTagName("p") | Select-Object -First 1
+
+Write-Output "In the raw XML: $($text -match "password")"
+Write-Output "In the paragraph: $($paragraph.InnerText -match "password")"
+```
+
+```text
+In the raw XML: False
+In the paragraph: True
+```
+
+In the raw text, `</t><t>` stands in the middle of the word, so the search misses it. `InnerText` puts the pieces together first. A search that says "nothing found" is only as good as the text it looked in.
+
+**3. Four files, and what's inside.** You unpack a copy of each one, like `letter.docx` above.
+
+| File | What happens with the copy called `.zip` | So it is |
+|---|---|---|
+| `budget.xlsx` | opens, with a folder `xl` in it | a real Excel file |
+| `minutes.docx` | opens, with a folder `word` in it | a real Word file |
+| `offer.docx` | opens, but there's only `offer.exe` in it | a zip with a program: don't touch it, report it |
+| `list.docx` | Windows says that the zip isn't valid | not a normal Word file, whatever its name says |
+
+The name was right only twice. Looking at a list of what's in a zip doesn't run anything. Double-clicking a file in it does.
+
+**4. Now you.** Somebody renamed `letter.docx` to `letter.txt`. You change the name in your script to `letter.txt`, too. Does it still print the letter? And what does Notepad show when you double-click the file?
+
+<details><summary>Answer</summary>
+
+The script still prints the letter. It opens the file as a zip, and the contents didn't change, only the label (0b). Notepad shows mostly strange characters: it does what the extension says, and tries to show a zip file as text.
+
+</details>
+
 ## Try it
 ```powershell
 cd courses\trackF-powershell\F7_docx_to_text

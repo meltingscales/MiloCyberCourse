@@ -53,6 +53,87 @@ adds a strange first line, `#TYPE ...`, that Excel shows as a row.)
 
 This is the job behind every "which machines are behind on updates?" report in an IT team.
 
+## More examples
+
+Optional, with other spreadsheets. Each script first makes its own small CSV file, so you can see all of its rows.
+
+**1. The same list, without the private column.** You may share the phone list, but not the home addresses.
+
+```powershell
+Set-Content -Path phones.csv -Value "name,address,phone", "Noor,Mill Lane 4,555-0101", "Sam,Dock Road 9,555-0102"
+
+Import-Csv phones.csv |
+    Select-Object phone, name |
+    Export-Csv -Path phones-to-share.csv -NoTypeInformation
+```
+
+Now `cat phones-to-share.csv` shows:
+
+```
+"phone","name"
+"555-0101","Noor"
+"555-0102","Sam"
+```
+
+The address isn't hidden, it's really not in the new file. `Export-Csv` puts quotes around everything. Excel understands them and doesn't show them.
+
+**2. "9 is more than 10."** As text, it is:
+
+```powershell
+"9" -gt "10"
+[int]"9" -gt [int]"10"
+```
+
+```text
+True
+False
+```
+
+`-gt` looks at what stands on its left. If that's text, it compares text. No error tells you, so with a CSV, think of `[int]` at every `-gt` and `-lt`.
+
+**3. The empty cell.** Which servers had no backup for more than 7 days? Nobody knows it for `web`, so its cell is empty.
+
+```powershell
+Set-Content -Path backups.csv -Value "server,days_since_backup", "mail,2", "web,", "files,11"
+
+Import-Csv backups.csv |
+    Where-Object { [int]$_.days_since_backup -gt 7 } |
+    ForEach-Object { "Late: $($_.server)" }
+
+Import-Csv backups.csv |
+    Where-Object { $_.days_since_backup -eq "" } |
+    ForEach-Object { "Unknown: $($_.server)" }
+```
+
+```text
+Late: files
+Unknown: web
+```
+
+`[int]""` is 0, so `web` looks as if it was saved today. The first question alone would have missed it. "We don't know" deserves its own line in a report.
+
+**4. Now you.** Four visitors. Who is in the result?
+
+```powershell
+Set-Content -Path visitors.csv -Value "name,floor,hours", "Ada,2,1", "Bo,3,9", "Cem,2,10", "Dee,1,8"
+
+Import-Csv visitors.csv |
+    Where-Object { $_.floor -eq "2" -or [int]$_.hours -gt 8 } |
+    ForEach-Object { $_.name }
+```
+
+<details><summary>Answer</summary>
+
+```text
+Ada
+Bo
+Cem
+```
+
+Ada is on floor 2, and for `-or` that's enough. Bo stayed for 9 hours. Cem fits both, and is still there only once. Dee isn't on floor 2, and 8 isn't more than 8.
+
+</details>
+
 ## Try it
 ```powershell
 cd courses\trackF-powershell\F4_csv_filter

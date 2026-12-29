@@ -78,6 +78,97 @@ JOIN people ON computers.owner_id = people.id
 GROUP BY people.id;
 ```
 
+## More examples
+
+Optional: four more joins, for `py sql.py G4 "..."`.
+
+**1. A join, and then a filter.** Which computers does the Support team use?
+
+```sql
+SELECT people.name, computers.name, os
+FROM people
+JOIN computers ON computers.owner_id = people.id
+WHERE team = 'Support'
+ORDER BY people.name;
+```
+
+```text
+  name        | name   | os
+  ------------+--------+-------------
+  Chloe Lopez | PC-106 | Ubuntu 24.04
+  Grace Lopez | PC-103 | Ubuntu 24.04
+  Iris Novak  | PC-111 | Windows 10
+  (3 rows)
+```
+
+`os` and `team` have no table's name in front. That's fine, because only one of the two tables has such a column. This time `people` comes after `FROM`; for a plain `JOIN` that makes no difference.
+
+**2. Five rows aren't five people.** The same question for Finance:
+
+```sql
+SELECT people.name, computers.name
+FROM people
+JOIN computers ON computers.owner_id = people.id
+WHERE team = 'Finance'
+ORDER BY people.name, computers.name;
+```
+
+```text
+  name         | name
+  -------------+-------
+  Elif Yilmaz  | PC-110
+  Finn Berg    | PC-101
+  Finn Berg    | PC-113
+  Jonas Okafor | PC-107
+  Liam Novak   | PC-105
+  (5 rows)
+```
+
+Finn Berg has two computers, so he's there twice. And Finance has six people, but Omar and Priya have no computer, so they aren't there at all. If you count these rows, you count computers, not people.
+
+**3. Whom do we call about the malware?** That takes all three tables:
+
+```sql
+SELECT tickets.id, computers.name, people.name
+FROM tickets
+JOIN computers ON tickets.computer_id = computers.id
+JOIN people ON computers.owner_id = people.id
+WHERE category = 'malware'
+ORDER BY tickets.id;
+```
+
+```text
+  id | name   | name
+  ---+--------+-----------
+   4 | PC-105 | Liam Novak
+  20 | PC-113 | Finn Berg
+  26 | PC-113 | Finn Berg
+  (3 rows)
+```
+
+Looks complete. But there are **four** malware tickets: number 15 is about PC-102, which has no owner, so the second `JOIN` dropped it. Count before and after a join, and you notice such things.
+
+**4. Now you.** There are 30 tickets and 13 computers, and every ticket has a computer. How many rows do you get when you join them? 13, 30, or 13 × 30 = 390?
+
+<details><summary>Answer</summary>
+
+```sql
+SELECT COUNT(*)
+FROM tickets
+JOIN computers ON tickets.computer_id = computers.id;
+```
+
+```text
+  COUNT(*)
+  --------
+        30
+  (1 row)
+```
+
+30. Each ticket finds exactly one computer, so there's one row for each ticket. 390 is what you'd get without the `ON`.
+
+</details>
+
 ## Try it
 
 ```powershell

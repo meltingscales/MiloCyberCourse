@@ -65,6 +65,90 @@ flowchart LR
 
 In words: there are two loops, one inside the other. The outer one goes through the documents, the inner one through the paragraphs of one document. At the end of each document, you have one `.md` file and one row for the index.
 
+## More examples
+
+Optional: four small functions, without any Word files.
+
+**1. Two inputs.** Put a space between the values, and nothing else. No brackets, no comma.
+
+```powershell
+function Get-Label($Room, $Number) {
+    "$Room-$Number"
+}
+
+Get-Label "B2" 14
+Get-Label("B2", 14)
+```
+
+```text
+B2-14
+B2 14-
+```
+
+The second call is the typical mistake. In a spreadsheet, functions look like that. For PowerShell, `("B2", 14)` is one list, so all of it goes into `$Room`, and `$Number` stays empty.
+
+**2. Everything that a function prints is part of its result.** A friendly message can spoil the answer:
+
+```powershell
+function Get-Total($A, $B) {
+    Write-Output "adding..."
+    $A + $B
+}
+
+$total = Get-Total 2 3
+Write-Output "Total: $total"
+```
+
+```text
+Total: adding... 5
+```
+
+`$total` holds two things: the message and the 5. Leave out the message, and it's only `5`. A function gives back its result, and the code that calls it does the talking.
+
+**3. Where the counter starts, in a loop inside a loop.** Two shelves with boxes. Each shelf should get its own number:
+
+```powershell
+$boxes = 0
+foreach ($shelf in "left", "right") {
+    foreach ($box in "cables", "mice", "screens") {
+        $boxes = $boxes + 1
+    }
+    Write-Output "Shelf ${shelf}: $boxes boxes"
+}
+```
+
+```text
+Shelf left: 3 boxes
+Shelf right: 6 boxes
+```
+
+The second shelf goes on counting where the first one stopped. Move `$boxes = 0` into the outer loop, above the inner one, and both say 3. (`${shelf}` is `$shelf`: before a `:`, the name needs these brackets.)
+
+**4. Now you.** What does this print?
+
+```powershell
+function Get-Level($Days) {
+    if ($Days -gt 30) { "late" } else { "fine" }
+}
+
+foreach ($d in 12, 45, 30) {
+    $level = Get-Level $d
+    Write-Output "$d days: $level"
+}
+```
+
+<details><summary>Answer</summary>
+
+```text
+12 days: fine
+45 days: late
+30 days: fine
+```
+
+The function runs three times, each time with another value in `$Days`. 30 isn't more than 30, so it's still `fine`.
+
+</details>
+
 ## Your turn
 Finish [`convert-all.ps1`](convert-all.ps1), run `.\convert-all.ps1`, and open the files in `converted`
 (open a `.md` and press Ctrl+Shift+V for the preview). Then check: `py check.py F8`.

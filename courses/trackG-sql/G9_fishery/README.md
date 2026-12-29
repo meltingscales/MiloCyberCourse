@@ -87,6 +87,112 @@ flowchart LR
 In words: `per_trip` has one row per trip, so joining it with `trips` doesn't repeat anything, and the hours are counted once.
 The name `per_trip` only exists inside this query. Nothing is saved.
 
+## More examples
+
+Optional warm-ups, with other questions than your four tasks. Use `py sql.py G9 "..."`.
+
+**1. An average of counts.** How many trips does a boat make? First count for each boat, then take the average of those counts. That's two steps, so it's a job for `WITH`:
+
+```sql
+WITH per_boat AS (
+  SELECT boat_id, COUNT(*) AS trip_count
+  FROM trips
+  GROUP BY boat_id
+)
+SELECT MIN(trip_count), AVG(trip_count), MAX(trip_count)
+FROM per_boat;
+```
+
+```text
+  MIN(trip_count) | AVG(trip_count) | MAX(trip_count)
+  ----------------+-----------------+----------------
+                2 |             4.0 |               7
+  (1 row)
+```
+
+If you're lost in a query like this, run the part between the brackets alone, and look at it.
+
+**2. "What is one row now?"** Say it after every join:
+
+| After | One row is | Rows |
+|---|---|---|
+| `FROM boats` | a boat | 6 |
+| `JOIN trips ON trips.boat_id = boats.id` | a trip, with its boat | 24 |
+| `JOIN catches ON catches.trip_id = trips.id` | one kind of fish on a trip | 55 |
+
+In words: with each step, one row means something smaller. A `COUNT(*)` counts trips after the second step, and catches after the third.
+
+**3. A harbor that grows.** How many boats does each harbor have?
+
+```sql
+SELECT harbor, COUNT(*) AS boats
+FROM boats
+JOIN trips ON trips.boat_id = boats.id
+GROUP BY harbor
+ORDER BY harbor;
+```
+
+```text
+  harbor    | boats
+  ----------+------
+  Eastbay   |    10
+  Northport |     6
+  Skerry    |     8
+  (3 rows)
+```
+
+There are only six boats in the whole table! After the join, one row is a trip, so these are the trips of each harbor. The question doesn't need `trips` at all:
+
+```sql
+SELECT harbor, COUNT(*) AS boats
+FROM boats
+GROUP BY harbor
+ORDER BY harbor;
+```
+
+```text
+  harbor    | boats
+  ----------+------
+  Eastbay   |     2
+  Northport |     2
+  Skerry    |     2
+  (3 rows)
+```
+
+Join only the tables that the question needs.
+
+**4. Now you.** On how many trips did a boat report four kinds of fish? Count them for each season. Start with the `per_trip` step from the page.
+
+<details><summary>Answer</summary>
+
+```sql
+WITH per_trip AS (
+  SELECT trip_id, COUNT(*) AS kinds
+  FROM catches
+  GROUP BY trip_id
+)
+SELECT season, COUNT(*) AS trips
+FROM trips
+JOIN per_trip ON per_trip.trip_id = trips.id
+WHERE kinds = 4
+GROUP BY season
+ORDER BY season;
+```
+
+```text
+  season | trips
+  -------+------
+  autumn |     1
+  spring |     3
+  summer |     1
+  winter |     1
+  (4 rows)
+```
+
+In the main query, one row is a trip again, so `COUNT(*)` counts trips. `kinds` was made by the step above, so an ordinary `WHERE` can use it.
+
+</details>
+
 ## Try it
 
 ```powershell

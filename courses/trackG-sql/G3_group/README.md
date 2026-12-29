@@ -67,6 +67,106 @@ GROUP BY priority
 HAVING COUNT(*) > 2;             -- only priorities with more than 2 of them
 ```
 
+## More examples
+
+More piles, if you want them. Try them with `py sql.py G3 "..."`.
+
+**1. One row about some of the rows.** How many computers still have Windows 10, and how much space is free on them, at least and at most?
+
+```sql
+SELECT COUNT(*) AS computers, MIN(disk_free_gb) AS least, MAX(disk_free_gb) AS most
+FROM computers
+WHERE os = 'Windows 10';
+```
+
+```text
+  computers | least | most
+  ----------+-------+-----
+          4 |    20 |  120
+  (1 row)
+```
+
+There's no `GROUP BY`, so it's one row. The `WHERE` did its work before the counting.
+
+**2. The same number in `WHERE` and in `HAVING`.** The two queries look alike, but they answer different questions. First: how many *long tickets* does each priority have?
+
+```sql
+SELECT priority, COUNT(*) AS how_many
+FROM tickets
+WHERE hours > 2
+GROUP BY priority;
+```
+
+```text
+  priority | how_many
+  ---------+---------
+  high     |        1
+  low      |        1
+  medium   |        8
+  (3 rows)
+```
+
+And now: which priorities had at least one long ticket, and how many tickets, *long or short*, do they have?
+
+```sql
+SELECT priority, COUNT(*) AS how_many
+FROM tickets
+GROUP BY priority
+HAVING MAX(hours) > 2;
+```
+
+```text
+  priority | how_many
+  ---------+---------
+  high     |        4
+  low      |        1
+  medium   |       25
+  (3 rows)
+```
+
+In the first, the short tickets never got into a pile. In the second, all of them are in the piles, and the question is asked about each finished pile.
+
+**3. The computer that keeps getting infected.** One malware ticket is bad luck. Two on the same computer means that somebody should look closer:
+
+```sql
+SELECT computer_id, COUNT(*) AS infections, SUM(hours) AS total_hours
+FROM tickets
+WHERE category = 'malware'
+GROUP BY computer_id
+HAVING COUNT(*) >= 2;
+```
+
+```text
+  computer_id | infections | total_hours
+  ------------+------------+------------
+           13 |          2 |         4.5
+  (1 row)
+```
+
+Perhaps the first cleaning missed something, or the person got the same bad file again. The query can't say which.
+
+**4. Now you.** There are five categories of tickets, and only one ticket has a low priority. How many rows does this give? One, or five with four zeros?
+
+```sql
+SELECT category, COUNT(*) AS low_ones
+FROM tickets
+WHERE priority = 'low'
+GROUP BY category;
+```
+
+<details><summary>Answer</summary>
+
+```text
+  category | low_ones
+  ---------+---------
+  password |        1
+  (1 row)
+```
+
+One. `WHERE` left only one row, so there's only one pile. A category without low tickets has no pile, and so no 0 either. Keep that in mind when you read a report: "not in the list" can mean zero. (G5 shows how to get the zeros.)
+
+</details>
+
 ## Try it
 
 ```powershell

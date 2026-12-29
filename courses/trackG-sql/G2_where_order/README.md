@@ -59,6 +59,100 @@ The parts always go in this order: `SELECT`, `FROM`, `WHERE`, `ORDER BY`, `LIMIT
 
 For a security team this matters: a computer nobody owns is a computer nobody updates.
 
+## More examples
+
+Skip these if you like. Each one is a query for `py sql.py G2 "..."`.
+
+**1. Two conditions, two kinds of value.** Which malware tickets took more than one hour?
+
+```sql
+SELECT id, hours
+FROM tickets
+WHERE category = 'malware' AND hours > 1
+ORDER BY hours DESC;
+```
+
+```text
+  id | hours
+  ---+------
+  20 |   3.0
+  26 |   1.5
+  (2 rows)
+```
+
+The text has quotes, and the number has none. Tickets of exactly one hour aren't there: 1 isn't more than 1.
+
+**2. `AND` goes before `OR`.** You want the printer and malware tickets that took 3 hours or more:
+
+```sql
+SELECT id, category, hours
+FROM tickets
+WHERE category = 'printer' OR category = 'malware' AND hours >= 3;
+```
+
+```text
+  id | category | hours
+  ---+----------+------
+  10 | printer  |   2.0
+  20 | malware  |   3.0
+  (2 rows)
+```
+
+Why is there a printer ticket of 2 hours? SQL reads `AND` first, like × before + in a calculation: "malware with 3 hours or more, or any printer ticket". Brackets say what you mean:
+
+```sql
+SELECT id, category, hours
+FROM tickets
+WHERE (category = 'printer' OR category = 'malware') AND hours >= 3;
+```
+
+```text
+  id | category | hours
+  ---+----------+------
+  20 | malware  |   3.0
+  (1 row)
+```
+
+**3. The rows that disappear on both sides.** There are three computers with Windows 11. One belongs to person 5, and two have no owner. Which ones are *not* person 5's?
+
+```sql
+SELECT name, owner_id
+FROM computers
+WHERE os = 'Windows 11' AND owner_id <> 5;
+```
+
+```text
+  name | owner_id
+  -----+---------
+  (0 rows)
+```
+
+None? "Is unknown different from 5?" has no yes or no either, so `<>` drops the `NULL` rows, just like `=` does. If you want them, ask for them: `(owner_id <> 5 OR owner_id IS NULL)`. In a security report, the forgotten computers are the ones you don't want to lose.
+
+**4. Now you.** All these tickets took 3 hours. In which order will `high`, `medium` and `low` come?
+
+```sql
+SELECT DISTINCT priority
+FROM tickets
+WHERE hours = 3
+ORDER BY priority;
+```
+
+<details><summary>Answer</summary>
+
+```text
+  priority
+  --------
+  high
+  low
+  medium
+  (3 rows)
+```
+
+It's text, so it's sorted A to Z: h, l, m. SQL doesn't know that medium lies between low and high.
+
+</details>
+
 ## Try it
 
 ```powershell

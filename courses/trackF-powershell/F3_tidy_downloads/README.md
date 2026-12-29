@@ -65,6 +65,97 @@ In words: each file goes in at the top and takes exactly one way down. Then it's
 
 **3. Counting:** start a variable at 0 before the loop, and add one inside it: `$moved = $moved + 1`.
 
+## More examples
+
+Optional: a few more loops, without the practice folder.
+
+**1. A loop over a list you typed.** It doesn't have to be files.
+
+```powershell
+foreach ($pc in "PC-07", "PC-08", "PC-09") {
+    Write-Output "Restart $pc tonight"
+}
+Write-Output "Done"
+```
+
+```text
+Restart PC-07 tonight
+Restart PC-08 tonight
+Restart PC-09 tonight
+Done
+```
+
+`Done` stands below the `}`, so it's outside the loop and is printed once.
+
+**2. The first branch takes too much.** Tickets that wait longer than 14 days should be `late`. What goes wrong?
+
+```powershell
+foreach ($days in 2, 5, 30) {
+    if ($days -gt 2) {
+        Write-Output "$days days: soon"
+    } elseif ($days -gt 14) {
+        Write-Output "$days days: late"
+    } else {
+        Write-Output "$days days: new"
+    }
+}
+```
+
+```text
+2 days: new
+5 days: soon
+30 days: soon
+```
+
+30 is more than 14, but it's also more than 2, and that question comes first. PowerShell never gets to the second one. Repair: ask for `-gt 14` first, and for `-gt 2` after it.
+
+**3. Look before you touch.** Somebody saved three mail attachments. This script moves nothing, it only says what it thinks of them. That's a good first version of any script that will move files.
+
+```powershell
+New-Item -ItemType Directory -Force -Path attachments | Out-Null
+Set-Content -Path "attachments\photo.jpg" -Value "practice"
+Set-Content -Path "attachments\photo.jpg.scr" -Value "practice"
+Set-Content -Path "attachments\scr-list.txt" -Value "practice"
+
+foreach ($file in Get-ChildItem -Path attachments -File | Sort-Object Name) {
+    if ($file.Extension -in ".scr", ".bat") {
+        Write-Output "$($file.Name): a program! Ask first."
+    } else {
+        Write-Output "$($file.Name): looks normal"
+    }
+}
+```
+
+```text
+photo.jpg: looks normal
+photo.jpg.scr: a program! Ask first.
+scr-list.txt: looks normal
+```
+
+`.scr` is a Windows screen saver, and that's a program. `Extension` is only the last part, with its dot. So `photo.jpg.scr` is caught, and `scr-list.txt` isn't, although `scr` is in its name.
+
+**4. Now you.** What does this print?
+
+```powershell
+$unlocked = 0
+foreach ($door in "locked", "open", "LOCKED", "broken") {
+    if ($door -ne "locked") {
+        $unlocked = $unlocked + 1
+    }
+}
+Write-Output "$unlocked doors to check"
+```
+
+<details><summary>Answer</summary>
+
+```text
+2 doors to check
+```
+
+`open` and `broken` aren't equal to `locked`. `LOCKED` is, for PowerShell: `-ne` ignores capitals, just like `-in`.
+
+</details>
+
 ## Try it: work on a copy
 The script moves files, so you run it on a **copy** of the practice folder (the `cp` of 1d, PowerShell style):
 ```powershell

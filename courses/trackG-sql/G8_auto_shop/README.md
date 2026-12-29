@@ -72,6 +72,134 @@ In words: the customer pays 340. Three hours of work at 35 an hour cost 105, and
 **One trap.** Joining `parts` gives a job with three parts three rows. `SUM(parts.cost)` is right, because each part is counted once.
 But `SUM(jobs.hours)` would count the same hours three times, so in `2_profit.sql` use `jobs.hours` without `SUM`.
 
+## More examples
+
+Optional warm-ups for the project, with other questions than the four tasks. Use `py sql.py G8 "..."`.
+
+**1. In small steps.** How often does each make of car come in? First the join, and a look at a few rows:
+
+```sql
+SELECT jobs.id, make
+FROM jobs
+JOIN cars ON jobs.car_id = cars.id
+ORDER BY jobs.id
+LIMIT 3;
+```
+
+```text
+  id | make
+  ---+-------
+   1 | Ford
+   2 | Toyota
+   3 | Toyota
+  (3 rows)
+```
+
+One row for each job, with the make next to it. That's what you want to count, so now the piles:
+
+```sql
+SELECT make, COUNT(*) AS visits
+FROM jobs
+JOIN cars ON jobs.car_id = cars.id
+GROUP BY make
+ORDER BY visits DESC;
+```
+
+```text
+  make   | visits
+  -------+-------
+  Fiat   |     14
+  Ford   |      8
+  Toyota |      7
+  Volvo  |      1
+  (4 rows)
+```
+
+Does it add up to all 30 jobs? 14 + 8 + 7 + 1 = 30. That check takes ten seconds.
+
+**2. The trap with your own eyes.** Job 4 took 9 hours and used three parts:
+
+```sql
+SELECT jobs.id, hours, parts.name, cost
+FROM jobs
+JOIN parts ON parts.job_id = jobs.id
+WHERE jobs.id = 4;
+```
+
+```text
+  id | hours | name        |  cost
+  ---+-------+-------------+------
+   4 |   9.0 | gasket      |  60.0
+   4 |   9.0 | timing belt | 149.0
+   4 |   9.0 | water pump  |  92.0
+  (3 rows)
+```
+
+The 9 is there three times. `SUM(cost)` would add 60, 149 and 92, which is right. `SUM(hours)` would add 9, 9 and 9, and say 27.
+
+**3. `COUNT` and `NULL`.** One row about all the jobs:
+
+```sql
+SELECT COUNT(*) AS all_jobs, COUNT(picked_up) AS picked_up, COUNT(*) - COUNT(picked_up) AS still_here
+FROM jobs;
+```
+
+```text
+  all_jobs | picked_up | still_here
+  ---------+-----------+-----------
+        30 |        27 |          3
+  (1 row)
+```
+
+`COUNT(picked_up)` skips the `NULL`s, as in G5. So the difference is the number of cars in the yard.
+
+**4. Now you.** Are there cars that never came in for a job? Write the query. Then look at the answer: would you trust it?
+
+<details><summary>Answer</summary>
+
+```sql
+SELECT plate
+FROM cars
+LEFT JOIN jobs ON jobs.car_id = cars.id
+WHERE jobs.id IS NULL;
+```
+
+```text
+  plate
+  -----
+  (0 rows)
+```
+
+No rows. That can mean "there are none", or "my query is wrong". So check it in another way: how many different cars are in `jobs`?
+
+```sql
+SELECT DISTINCT car_id
+FROM jobs
+ORDER BY car_id;
+```
+
+```text
+  car_id
+  ------
+       1
+       2
+       3
+       4
+       5
+       6
+       7
+       8
+       9
+      10
+      11
+      12
+  (12 rows)
+```
+
+All 12 cars are there, so the 0 rows are a real answer.
+
+</details>
+
 ## Try it
 
 ```powershell
