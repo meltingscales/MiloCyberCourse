@@ -25,7 +25,7 @@ OUT = ROOT / "build" / "site"
 GITHUB = "https://github.com/meltingscales/MiloCyberCourse"
 GLOSSARY = "courses/course0-computerFoundations/GLOSSARY.md"
 PICTURES = {".svg", ".png", ".jpg", ".gif"}
-GUIDE = ["START-HERE", "SETUP", "EDITOR", "CHECKING-YOUR-WORK", "WHEN-YOU-ARE-STUCK", "GETTING-UPDATES"]
+GUIDE = ["START-HERE", "SETUP", "EDITOR", "CHECKING-YOUR-WORK", "WHEN-YOU-ARE-STUCK", "GETTING-UPDATES", "CERTIFICATIONS"]
 GROUPS = {"core": "The beginner path", "track": "Later tracks (optional)", "parked": "Parked: being reorganised"}
 
 # Code comes first, so a link inside a code example is left alone.

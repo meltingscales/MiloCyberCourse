@@ -1,0 +1,172 @@
+# The exams that this course looks at, and what we decided to do with each of their objectives.
+#
+# This is a layer on top of the lessons, not a test-prep manual (docs/REVAMP-ROADMAP-2026.md, "Certification mapping").
+# Which lesson gives what is in curriculum.toml, in the field `certs` of each item.
+#   py scripts/cert_report.py          shows every objective with its lessons
+#   py scripts/check_curriculum.py     checks that every marker names an exam and an objective in this file
+#
+# The official outlines are copyrighted, and this repo is public. So this file has the official ids and numbers, and a short
+# label IN OUR OWN WORDS. Don't paste the official text or its lists of topics here. The outline itself is behind `outline`.
+#
+# Fields
+#   [[exam]]  id         short name used in the markers (net, sec, cc)
+#             name, code, issuer, url (the exam's official page), outline (the official document that the ids come from)
+#             outline_version  version or date printed in that document
+#             checked    the day somebody compared this file with `outline` and `url`
+#             verified   true: the ids come from the issuer's own document. false: from other sources, so check again
+#             launched, retires, next   what the issuer says about dates. Look again before you book: these change
+#             domains    id, weight (percent of the exam), label
+#             objectives id, label, study, and:
+#                        study = "course"   we teach the everyday part of it. `gaps`: what the objective also has and we don't teach
+#                        study = "outside"  a choice (roadmap decision 8: a taste, not everything). `why`: the reason, where it helps
+#   [[not_mapped]]       exams that we left out on purpose, and why
+
+schema = 1
+
+[[exam]]
+id = "net"
+name = "CompTIA Network+"
+code = "N10-009 (V9)"
+issuer = "CompTIA"
+url = "https://www.comptia.org/en-us/certifications/network/"
+outline = "https://assets.ctfassets.net/82ripq7fjls2/113XqW3JHT7AlIU33M63I0/af42da2af7383a38f318bad10aa9afbd/Network_Plus_N10-009_Exam_Objectives.pdf"
+outline_version = "4.0 (a copy of 5.0, found elsewhere, has the same ids)"
+checked = 2026-12-28
+verified = true
+launched = "2024-06-20"
+retires = "no date yet: CompTIA's page says usually three years after launch, estimated 2027"
+next = "N10-010 (V10): CompTIA has a public draft of the outline (1.2, 2026), without a launch date. Its ids are different"
+domains = [
+  { id = "1", weight = 23, label = "How networks work" },
+  { id = "2", weight = 20, label = "Building a network" },
+  { id = "3", weight = 19, label = "Keeping it running" },
+  { id = "4", weight = 14, label = "Keeping it safe" },
+  { id = "5", weight = 24, label = "Finding what's broken" },
+]
+objectives = [
+  { id = "1.1", study = "outside", label = "The seven-layer model", why = "exam language: 2i tells the same story as the steps of opening a website" },
+  { id = "1.2", study = "course", label = "Devices and what each one is for", gaps = "load balancers, proxies, network storage, wireless controllers, intrusion detection" },
+  { id = "1.3", study = "outside", label = "Cloud basics", why = "needs a lesson of its own, and hard to practice offline" },
+  { id = "1.4", study = "course", label = "Ports, protocols and kinds of traffic", gaps = "the longer list of ports (mail, file sharing, directory, time), tunnel protocols, multicast and anycast" },
+  { id = "1.5", study = "outside", label = "Cables, connectors and radio standards", why = "needs hardware in your hands" },
+  { id = "1.6", study = "outside", label = "Shapes of networks", why = "design of larger networks" },
+  { id = "1.7", study = "course", label = "IPv4 addresses and masks", gaps = "calculating subnets with masks like /26, address classes" },
+  { id = "1.8", study = "outside", label = "Newer kinds of networks", why = "for later: software-defined networks, moving to IPv6" },
+  { id = "2.1", study = "outside", label = "Routing", why = "routing protocols are for network engineers. 2b does teach NAT" },
+  { id = "2.2", study = "outside", label = "Setting up switches", why = "needs switches or a simulator" },
+  { id = "2.3", study = "course", label = "Setting up Wi-Fi", gaps = "everything: network names, WPA2 and WPA3, guest networks, channels. 2a only says what Wi-Fi is" },
+  { id = "2.4", study = "outside", label = "Racks, power and cooling", why = "needs a server room" },
+  { id = "3.1", study = "outside", label = "Paperwork: diagrams, inventories, changes", why = "7i and 8m touch it; the rest is learned at a company" },
+  { id = "3.2", study = "outside", label = "Watching a network", why = "needs monitoring tools and equipment" },
+  { id = "3.3", study = "outside", label = "Recovering from a disaster", why = "planning for larger companies" },
+  { id = "3.4", study = "course", label = "Services that every network needs: DHCP, DNS, time", gaps = "setting up a DHCP server, kinds of DNS records, IPv6, time servers" },
+  { id = "3.5", study = "course", label = "Reaching a device from somewhere else", gaps = "kinds of VPN, jump hosts, consoles, a separate management network" },
+  { id = "4.1", study = "course", label = "Basic security ideas for networks", gaps = "login servers, single sign-on, physical security, honeypots, industrial devices, rules like PCI DSS and GDPR" },
+  { id = "4.2", study = "outside", label = "Attacks on networks", why = "attacks on switches and addresses need more network theory; phishing is in 3h" },
+  { id = "4.3", study = "course", label = "Defending a network: rules, zones, hardening", gaps = "network access control, port security, content filters, a zone for public servers" },
+  { id = "5.1", study = "course", label = "Troubleshooting step by step", gaps = "the official names of the steps" },
+  { id = "5.2", study = "outside", label = "Cable and port problems", why = "needs hardware in your hands" },
+  { id = "5.3", study = "course", label = "Wrong address, no address, wrong gateway", gaps = "loops between switches, wrong VLAN, two devices with one address, no addresses left" },
+  { id = "5.4", study = "outside", label = "Slow networks", why = "2i reads one slow request; measuring networks is for later" },
+  { id = "5.5", study = "course", label = "The right tool for a network problem", gaps = "packet capture, port scanners, cable testers, commands on switches and routers" },
+]
+
+[[exam]]
+id = "sec"
+name = "CompTIA Security+"
+code = "SY0-801 (V8)"
+issuer = "CompTIA"
+url = "https://www.comptia.org/en-us/certifications/security/v8/"
+outline = "https://lecbyo.files.cmp.optimizely.com/download/77f3bd3223ac11f180820e495f189928"
+outline_version = "2.0 (2025)"
+checked = 2026-12-28
+verified = true
+launched = "2026-11-17"
+retires = "no date yet: CompTIA's page estimates three years after launch"
+next = "The older SY0-701 (V7) is still offered: in English until 2027-06-11, in other languages until 2027-08-13. Its ids are different, and not in this file"
+domains = [
+  { id = "1", weight = 16, label = "The basic ideas" },
+  { id = "2", weight = 24, label = "What can go wrong, and who does it" },
+  { id = "3", weight = 19, label = "Building it safely" },
+  { id = "4", weight = 27, label = "The daily work" },
+  { id = "5", weight = 14, label = "Rules, risk and people" },
+]
+objectives = [
+  { id = "1.1", study = "course", label = "CIA, least privilege, layers and kinds of controls", gaps = "zero trust, non-repudiation, the official names of all categories and types of controls" },
+  { id = "1.2", study = "outside", label = "Making changes in an orderly way", why = "approval boards belong to a company; 6i and 8m teach the habit" },
+  { id = "1.3", study = "course", label = "Encryption, hashes, keys and certificates", gaps = "withdrawing certificates, requesting one, keeping a copy of keys, encrypting disks and databases" },
+  { id = "2.1", study = "course", label = "Threats, holes, and how bad they are", gaps = "sources of threat intelligence" },
+  { id = "2.2", study = "course", label = "Who attacks, and why", gaps = "everything: no lesson compares criminals, insiders, activists and states" },
+  { id = "2.3", study = "course", label = "Ways in for an attacker", gaps = "QR codes, USB sticks, suppliers, radio, smart devices" },
+  { id = "2.4", study = "course", label = "Weak spots and the attack surface", gaps = "cloud storage, phones, virtual machines, devices that nobody registered" },
+  { id = "2.5", study = "course", label = "Recognizing an attack", gaps = "kinds of malware by name, physical tricks, attacks on network protocols" },
+  { id = "2.6", study = "outside", label = "Risks of AI", why = "new and changing fast" },
+  { id = "3.1", study = "outside", label = "Kinds of architecture, such as cloud", why = "needs a lesson of its own, and hard to practice offline" },
+  { id = "3.2", study = "outside", label = "Designing a safe infrastructure", why = "design work for later; 2c, 2h and 8l teach some parts" },
+  { id = "3.3", study = "outside", label = "Classes of data and how to handle them", why = "policies of a company; hashing and encryption are in 3f" },
+  { id = "3.4", study = "outside", label = "Staying up, and coming back", why = "planning for larger companies; 3i does teach backups" },
+  { id = "4.1", study = "course", label = "Hardening and other protections", gaps = "tools that companies buy: endpoint protection, data loss prevention, phone management; decoys, web firewalls" },
+  { id = "4.2", study = "outside", label = "Knowing and tracking what you own", why = "7i and trackG use an inventory; buying and disposing isn't taught" },
+  { id = "4.3", study = "course", label = "Finding and fixing known holes", gaps = "scanning for holes, reading a penetration test report, bug bounties" },
+  { id = "4.4", study = "course", label = "Monitoring and alarms", gaps = "a SIEM, tuning alarms, network monitoring protocols" },
+  { id = "4.5", study = "course", label = "Accounts, logins and rights", gaps = "single sign-on, logins with another company's account, the official names of access models" },
+  { id = "4.6", study = "outside", label = "Automating security work", why = "to be decided again when course9 is written" },
+  { id = "4.7", study = "course", label = "Responding to an incident", gaps = "exercises, the formal rules for handling evidence, negotiating" },
+  { id = "4.8", study = "course", label = "Investigating with logs and other traces", gaps = "packet captures, memory and disk images" },
+  { id = "5.1", study = "outside", label = "Policies, standards and procedures", why = "documents of a company" },
+  { id = "5.2", study = "course", label = "Weighing risks", gaps = "a risk register, risk in money per year, how much risk a company wants" },
+  { id = "5.3", study = "outside", label = "Suppliers and other outside parties", why = "contracts; 3l does teach the scope of a test" },
+  { id = "5.4", study = "outside", label = "Obeying laws and rules", why = "differs per country and company" },
+  { id = "5.5", study = "outside", label = "Audits and tests by others", why = "for later" },
+  { id = "5.6", study = "outside", label = "Teaching colleagues", why = "for whoever runs the training" },
+]
+
+[[exam]]
+id = "cc"
+name = "ISC2 Certified in Cybersecurity"
+code = "CC (outline of 2026-09-01)"
+issuer = "ISC2"
+url = "https://www.isc2.org/certifications/cc"
+outline = "https://www.isc2.org/certifications/cc/cc-certification-exam-outline"
+outline_version = "of 2026-09-01 (the day it started)"
+checked = 2026-12-28
+verified = true
+retires = "nothing announced on the outline page"
+domains = [
+  { id = "1", weight = 24, label = "The basic ideas" },
+  { id = "2", weight = 17.3, label = "Steering security" },
+  { id = "3", weight = 20, label = "Who may do what" },
+  { id = "4", weight = 21.3, label = "Networks and cloud" },
+  { id = "5", weight = 17.3, label = "The daily work, and incidents" },
+]
+objectives = [
+  { id = "1.1", study = "course", label = "CIA and proving who you are", gaps = "non-repudiation, privacy as a field" },
+  { id = "1.2", study = "course", label = "Weighing risks", gaps = "the formal process" },
+  { id = "1.3", study = "outside", label = "Laws, standards and policies", why = "differs per country and company; 3l teaches the most important law" },
+  { id = "1.4", study = "course", label = "Kinds of controls", gaps = "the other way to sort them: technical, administrative, physical" },
+  { id = "1.5", study = "course", label = "Acting ethically", gaps = "ISC2's own code: read it on their site" },
+  { id = "2.1", study = "outside", label = "Why companies steer security", why = "management" },
+  { id = "2.2", study = "outside", label = "Keeping the business going", why = "planning for larger companies; 3i does teach backups" },
+  { id = "2.3", study = "course", label = "Careful people: phishing and passwords", gaps = "setting up training, the role of leaders" },
+  { id = "2.4", study = "outside", label = "Measuring and reporting", why = "management" },
+  { id = "3.1", study = "course", label = "Accounts from the first day to the last", gaps = "tools that do this for a whole company" },
+  { id = "3.2", study = "course", label = "Least privilege and models of access", gaps = "splitting a task over two people, the official names of access models" },
+  { id = "4.1", study = "course", label = "How networks work", gaps = "the layer models, IPv6, VPN, Wi-Fi and Bluetooth, smart and industrial devices" },
+  { id = "4.2", study = "course", label = "Splitting networks, and layers of defense", gaps = "VLANs, zero trust" },
+  { id = "4.3", study = "outside", label = "Cloud basics", why = "needs a lesson of its own. The first one to add if Milo chooses this exam" },
+  { id = "5.1", study = "course", label = "Protecting data", gaps = "classes and labels, destroying data, encryption against quantum computers" },
+  { id = "5.2", study = "course", label = "Logs, alarms and threats", gaps = "threat intelligence, frameworks that describe attacks" },
+  { id = "5.3", study = "course", label = "Being ready for an incident", gaps = "exercises" },
+  { id = "5.4", study = "outside", label = "Looking after computers and changes", why = "7i and 8m touch it; the rest is learned at a company" },
+  { id = "5.5", study = "outside", label = "Testing the defense", why = "for later" },
+]
+
+[[not_mapped]]
+name = "CompTIA A+ (220-1201 and 220-1202, V15)"
+url = "https://www.comptia.org/en-us/certifications/a/core-1-and-2-v15/"
+why = "Two exams, for a helpdesk job. More than half of the first one is about devices, hardware and repairs, which no lesson teaches. Markers for the small part that courses 0, 1 and 8 touch would look like more than it is."
+
+[[not_mapped]]
+name = "CompTIA CySA+ and PenTest+"
+url = "https://www.comptia.org/"
+why = "For after some years of work. To be looked at when the beginner path is done."

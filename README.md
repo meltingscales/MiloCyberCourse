@@ -43,6 +43,7 @@ All courses, with every lesson listed: **[courses/README.md](courses/README.md)*
 * **[Daily review](guide/CHECKING-YOUR-WORK.md#your-daily-review-5-minutes)**: `py review.py`, 5 minutes a day to remember what you learned
 * **[Hints](guide/CHECKING-YOUR-WORK.md#hints-one-step-at-a-time)**: `py check.py 0b --hint`, one small step at a time, when you're stuck on a question
 * **[Lesson feedback](guide/CHECKING-YOUR-WORK.md#tell-us-how-the-lesson-went-1-minute)**: `py feedback.py 0a`, 1 minute after a lesson to say what was clear and where you got stuck
+* **[Certificates](guide/CERTIFICATIONS.md)**: which exams this course touches, what it leaves out, and what to do before you book one
 * **[Glossary](courses/course0-computerFoundations/GLOSSARY.md)**: plain meanings for every technical word in the course
 
 ### For mentors and maintainers
@@ -52,6 +53,7 @@ All courses, with every lesson listed: **[courses/README.md](courses/README.md)*
 * [Lesson template](docs/LESSON-TEMPLATE.md): the structure every new lesson follows
 * [scripts/build_site.py](scripts/build_site.py): builds the website from these Markdown files
 * [curriculum.toml](curriculum.toml): the default path, prerequisites and mentor checkpoints, in a form the grader can read
+* [certifications.toml](certifications.toml): the exam objectives that we chose; `python3 scripts/cert_report.py` shows which lessons cover them
 * [CLAUDE.md](CLAUDE.md): notes for AI agents working on the course
 * Reference solutions: [MiloCyberCourse-solutions](https://github.com/meltingscales/MiloCyberCourse-solutions)
 
