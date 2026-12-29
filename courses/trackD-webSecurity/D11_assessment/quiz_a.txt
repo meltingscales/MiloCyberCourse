@@ -1,0 +1,73 @@
+# D11: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py D11
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Somebody opens   /film?id=8&lang=en   . What does   request["query"].get("lang", "")   give?
+q1: FILLMEIN
+
+# q2. Which status code says: something in the server's own program went wrong?
+#    a) 404   b) 303   c) 500
+q2: FILLMEIN
+
+# q3. A form lets you choose from 1 to 4 tickets, with max="4". A request with 400 tickets arrives. How?
+#    a) that's impossible   b) somebody sent it without the form   c) the browser made a mistake
+q3: FILLMEIN
+
+# q4. Which of these must the server work out by itself, and never take from the form?
+#    a) the visitor's address   b) the message   c) the discount
+q4: FILLMEIN
+
+# q5. HTTP forgets you after every answer. What does the browser send along each time, so that the server knows you?
+q5: FILLMEIN
+
+# q6. Session ids are 5001, 5002, 5003. What can an attacker do?
+#    a) nothing, they don't know the password   b) write another number into their own cookie   c) only see how many people are logged in
+q6: FILLMEIN
+
+# q7. /medical?id=12   shows your letter. You type 13. Which answer is right, if 13 belongs to somebody else and you're logged in?
+#    a) 200 and the letter   b) 401   c) 403
+q7: FILLMEIN
+
+# q8. A page for managers has no link anywhere. Is that enough? (yes or no)
+q8: FILLMEIN
+
+# q9. SELECT * FROM cats WHERE name = '{name}'   Somebody types   ' OR 'a' = 'a   . Which cats does the app show?
+#    a) none   b) all   c) the cat called a
+q9: FILLMEIN
+
+# q10. What takes the place of the text in a safe SQL command?
+q10: FILLMEIN
+
+# q11. Which text stands in the page, so that the visitor sees   <   ?
+q11: FILLMEIN
+
+# q12. A comment has a script in it, and the app doesn't escape. Who gets into trouble?
+#    a) everybody who opens the page   b) only the one who wrote it   c) the database
+q12: FILLMEIN
+
+# q13. Which attack makes YOUR browser send a request that you didn't want, to a site where you're logged in?
+#    a) SQL injection   b) CSRF   c) path traversal
+q13: FILLMEIN
+
+# q14. What does a form need, so that the server knows that it comes from its own page?
+#    a) a token that belongs to the session   b) the name of the visitor   c) method="get"
+q14: FILLMEIN
+
+# q15. uploads/../config.txt   Which folder is config.txt in?
+#    a) in uploads   b) in the folder above uploads   c) in a folder called ..
+q15: FILLMEIN
+
+# q16. Which two checks tell more about a picture than its name does?
+#    a) its size, and its first bytes   b) its date and its color   c) its folder and its owner
+q16: FILLMEIN
+
+# q17. An error page shows the lines of the program. For whom is that useful, besides the programmer?
+#    a) for nobody   b) for an attacker   c) for the search engine
+q17: FILLMEIN
+
+# q18. Passwords are stored as a hash. What makes the same password look different for each person?
+q18: FILLMEIN
+
+# q19. A friend's website looks as if it had one of these holes. You want to try. What do you need first?
+#    a) a good tool   b) the friend's permission, in writing   c) nothing, it's a friend
+q19: FILLMEIN

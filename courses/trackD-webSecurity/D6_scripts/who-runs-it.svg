@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300" font-family="Segoe UI, Arial, sans-serif" font-size="15" role="img" aria-labelledby="t d">
+  <title id="t">Where the script runs</title>
+  <desc id="d">Mallory writes a message with a script. The app stores it. When Ada opens the page, the app sends the message as a part of the page, and Ada&#x27;s browser runs the script, with Ada&#x27;s rights.</desc>
+  <defs>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#33506b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1f6b45"/></marker>
+  </defs>
+  <rect width="800" height="300" rx="8" fill="#ffffff"/>
+  <rect x="20" y="40" width="170" height="80" rx="6" fill="#fdeee6" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="105.0" y="74.75" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" xml:space="preserve">Mallory</text>
+  <text x="105.0" y="95.75" text-anchor="middle" fill="#16232f" font-size="15" xml:space="preserve">writes a message</text>
+  <line x1="192" y1="80" x2="306" y2="80" stroke="#b3400e" stroke-width="2" marker-end="url(#r)"/>
+  <text x="249" y="68" text-anchor="middle" fill="#b3400e" font-size="14" font-family="Consolas, Menlo, monospace" xml:space="preserve">&lt;script&gt;</text>
+  <rect x="310" y="40" width="190" height="80" rx="6" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="405.0" y="74.75" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" xml:space="preserve">the app</text>
+  <text x="405.0" y="95.75" text-anchor="middle" fill="#16232f" font-size="15" xml:space="preserve">stores the message</text>
+  <line x1="502" y1="80" x2="606" y2="80" stroke="#b3400e" stroke-width="2" marker-end="url(#r)"/>
+  <text x="554" y="68" text-anchor="middle" fill="#b3400e" font-size="14" xml:space="preserve">the page</text>
+  <rect x="610" y="40" width="170" height="80" rx="6" fill="#fdeee6" stroke="#b3400e" stroke-width="1.5"/>
+  <text x="695.0" y="74.75" text-anchor="middle" fill="#16232f" font-size="15" font-weight="bold" xml:space="preserve">Ada&#x27;s browser</text>
+  <text x="695.0" y="95.75" text-anchor="middle" fill="#16232f" font-size="15" xml:space="preserve">runs the script</text>
+  <path d="M695 122 L695 175 L405 175 L405 124" fill="none" stroke="#b3400e" stroke-width="2" marker-end="url(#r)"/>
+  <text x="550" y="167" text-anchor="middle" fill="#b3400e" font-size="14" xml:space="preserve">requests with Ada&#x27;s cookie</text>
+  <text x="20" y="225" text-anchor="start" fill="#16232f" font-size="15" xml:space="preserve">For the browser, every script in the page is from the app. It can&#x27;t tell who wrote it.</text>
+  <text x="20" y="255" text-anchor="start" fill="#16232f" font-size="15" xml:space="preserve">So the script may do what Ada may do: read the page, fill in forms, and send them.</text>
+</svg>

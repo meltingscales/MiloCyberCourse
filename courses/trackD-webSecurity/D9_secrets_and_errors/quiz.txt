@@ -1,0 +1,25 @@
+# D9: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py D9
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Your app crashes for a visitor. Where do the details go?
+#    a) on the page   b) into the log   c) nowhere
+q1: FILLMEIN
+
+# q2. A password for the database stood in the program, and the program is on GitHub. You delete the line and push. Is the password safe again? (yes or no)
+q2: FILLMEIN
+
+# q3. Two members have the same password. Their stored hashes are different. What makes the difference?
+q3: FILLMEIN
+
+# q4. Why is scrypt better for passwords than SHA-256?
+#    a) its hashes are longer   b) it can be turned back   c) each guess costs an attacker much more time
+q4: FILLMEIN
+
+# q5. Which of these belongs in a log?
+#    a) login failed: 'ada'   b) login failed: 'ada' with password 'sunshine'   c) password of 'ada' changed to 'moonlight'
+q5: FILLMEIN
+
+# q6. Which answer to a failed login tells an attacker the least?
+#    a) No such member   b) Wrong password   c) Wrong name or password
+q6: FILLMEIN

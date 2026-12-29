@@ -1,0 +1,30 @@
+# D10: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py D10
+# Multiple choice: write just the letter, like  q1: b
+
+# home. home(), the page   / . Which letter?
+home: FILLMEIN
+
+# login. login(), the page   POST /login . Which letter?
+login: FILLMEIN
+
+# search. search(), the page   /search . Which letter?
+search: FILLMEIN
+
+# product. product(), the page   /product   . Look at what it shows. Which letter?
+product: FILLMEIN
+
+# buy. buy(), the page   POST /buy   . What does a customer pay? Which letter?
+buy: FILLMEIN
+
+# order. order(), the page   /order . Which letter?
+order: FILLMEIN
+
+# cancel. cancel(), the page   /cancel . Which letter?
+cancel: FILLMEIN
+
+# manual. manual(), the page   /manual . Which letter?
+manual: FILLMEIN
+
+# staff. staff(), the page   /staff . Which letter?
+staff: FILLMEIN

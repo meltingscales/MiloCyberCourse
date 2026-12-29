@@ -1,0 +1,20 @@
+# D8: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py D8
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. The app opens   files/ + name   . The folder files is in the folder app. The name is   ../notes.txt   . Which folder is the file in?
+q1: FILLMEIN
+
+# q2. An app removes every   ../   from the name, once. What is left of   ....//notes.txt   ?
+q2: FILLMEIN
+
+# q3. What is the right order?
+#    a) check the name, then find out where the path leads   b) find out where the path really leads, then check it
+q3: FILLMEIN
+
+# q4. A file is called   holiday.jpg.exe   . Which ending counts for Windows? (with the dot)
+q4: FILLMEIN
+
+# q5. Why does an uploaded file get a new, random name?
+#    a) it's shorter   b) the visitor's name can overwrite a file, or lead to another folder   c) random names are faster
+q5: FILLMEIN

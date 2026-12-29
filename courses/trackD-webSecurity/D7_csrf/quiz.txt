@@ -1,0 +1,21 @@
+# D7: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py D7
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. You're logged in at your bank. Another website sends a form to the bank, from your browser, and the bank's cookie says SameSite=None. Does the cookie go along? (yes or no)
+q1: FILLMEIN
+
+# q2. Which of these may be a GET request?
+#    a) delete a photo   b) show a photo   c) change the password
+q2: FILLMEIN
+
+# q3. The bank puts a secret random token into its own forms. Why can't the other website send it too?
+#    a) it can't read the bank's page   b) tokens are too long   c) it isn't allowed by law
+q3: FILLMEIN
+
+# q4. Which value of SameSite keeps the cookie at home when another site sends a POST form, but still lets normal links work? (None, Lax or Strict)
+q4: FILLMEIN
+
+# q5. The app checks   if form_token == session_token   . Neither of them exists, so both are None. What happens?
+#    a) the request is refused   b) the request is accepted   c) the app stops
+q5: FILLMEIN

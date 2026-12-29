@@ -117,10 +117,21 @@ Everything is built from scratch, and the grader counts operations to check Big-
 - **C6g.** Project: Snake in tkinter: a deque for the body and a set for O(1) collision checks
 - **C6h.** The Iocaine Powder challenge (inspired by Saelee's IIT assignment): a rock-paper-scissors bot that reads its opponent, graded in a tournament against house bots
 
-### 🚧 trackD-webSecurity
+### ✅ [trackD-webSecurity](trackD-webSecurity/README.md) (opens after course5)
 
-- Go through the Django Girls tutorial and sites: https://tutorial.djangogirls.org/ (was the course7-DjangoGirls idea)
-- bWAPP, a deliberately vulnerable web app (was the course8-bWAPP idea)
+Build small web apps in Python, attack them on your own PC, and repair them. Only your own practice apps are attacked.
+
+- ✅ D1 [How a web app answers](trackD-webSecurity/D1_first_app/README.md): addresses, functions and pages: a site for meeting rooms
+- ✅ D2 [Forms, and what the visitor sends](trackD-webSecurity/D2_forms/README.md): cheat a ticket shop, then teach it to check
+- ✅ D3 [Cookies and sessions](trackD-webSecurity/D3_sessions/README.md): become the manager by changing a number, then make ids that nobody can guess
+- ✅ D4 [Who may see this?](trackD-webSecurity/D4_access/README.md): payslips that forget to ask whose they are
+- ✅ D5 [SQL injection](trackD-webSecurity/D5_sql_injection/README.md): log in without a password, then close the hole with a `?` (needs trackG's G1 and G2)
+- ✅ D6 [Scripts in a page](trackD-webSecurity/D6_scripts/README.md): XSS, escaping, and a second layer
+- ✅ D7 [A click you didn't mean](trackD-webSecurity/D7_csrf/README.md): CSRF: build a trap for your own bank, then make it useless
+- ✅ D8 [Files: paths and uploads](trackD-webSecurity/D8_files/README.md): `..` in a file name, and pictures that aren't pictures
+- ✅ D9 [Secrets, error pages and passwords](trackD-webSecurity/D9_secrets_and_errors/README.md): tell less, log the right things, store passwords with a slow hash
+- ✅ D10 [Project: a shop with seven holes](trackD-webSecurity/D10_shop/README.md): find, prove, repair, and write a report for your portfolio
+- ✅ D11 [The assessment](trackD-webSecurity/D11_assessment/README.md): an unknown app with four holes, and 19 questions, in two versions
 
 ### ✅ [trackE-crypto](trackE-crypto/README.md) (opens after course3)
 
