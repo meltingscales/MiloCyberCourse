@@ -57,9 +57,10 @@ def test_everything_done_reaches_the_top_level():
 
 def test_skill_tree_opens_step_by_step():
     tree = flat(game.skill_tree(set()))
-    assert set(tree) == {c["id"] for c in COURSES if c["group"] != "parked"}
+    ideas = {c["id"] for c in COURSES if game.is_idea(c)}     # planned tracks without lessons stay out
+    assert set(tree) == {c["id"] for c in COURSES if c["group"] != "parked"} - ideas
     assert [tree[i].state for i in ("course0", "course1", "trackF")] == ["open", "locked", "locked"]
-    assert {i for i, b in tree.items() if b.state == "planned"} == {c["id"] for c in COURSES if c["status"] == "planned"}
+    assert {i for i, b in tree.items() if b.state == "planned"} == {c["id"] for c in COURSES if c["status"] == "planned"} - ideas
     tree = flat(game.skill_tree(lessons("course0") | lessons("course1")))
     assert [tree[i].state for i in ("course0", "course1", "trackF")] == ["done", "done", "open"]
 

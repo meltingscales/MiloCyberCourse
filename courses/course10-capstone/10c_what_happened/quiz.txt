@@ -1,0 +1,22 @@
+# 10c: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 10c
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. One address sent 2,000 requests and got only 404. Another one sent 12, and all of them worked. Which one do you look at first?
+#    a) the one with 2,000   b) the one with 12
+q1: FILLMEIN
+
+# q2. People log in on a server called DOOR, and go on to FILES from there. Whose address does the log of FILES show?
+#    a) their address at home   b) the inside address of DOOR   c) no address
+q2: FILLMEIN
+
+# q3. Somebody opened the pages 7, 8, 8, 9 and 12. Page 12 was a 404. How many different pages did they get?
+q3: FILLMEIN
+
+# q4. Two logs have a login at almost the same time, and it's the same account. What do you check before you connect them?
+#    a) if both clocks were turned into UTC   b) if both logs are equally long   c) if the account has a strong password
+q4: FILLMEIN
+
+# q5. Your timeline has a line without a source. What do you do with it?
+#    a) keep it, because it's probably right   b) find the source, or move it to "what we think"   c) guess a time for it
+q5: FILLMEIN

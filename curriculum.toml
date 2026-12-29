@@ -1045,6 +1045,53 @@ requires = ["course5", "course8"]
 # ---------------------------------------------------------------- parked (being split into the path)
 
 [[course]]
+id = "course10"
+folder = "course10-capstone"
+title = "Capstone: a whole assignment"
+group = "core"
+status = "ready"
+requires = ["course9"]
+
+  [[course.item]]
+  id = "10a"
+  title = "The assignment"
+  minutes = [60, 90]
+  recalls = ["3l", "7k", "9d"]
+  certs = ["sec 5.3 PR", "cc 1.5 PR"]
+
+  [[course.item]]
+  id = "10b"
+  title = "Checking the evidence"
+  requires = ["10a"]
+  minutes = [75, 120]
+  recalls = ["10a", "7e", "8l"]
+  certs = ["sec 2.5 PR", "sec 4.7 P", "sec 4.8 PR", "cc 5.1 R"]
+
+  [[course.item]]
+  id = "10c"
+  title = "What happened?"
+  requires = ["10b"]
+  minutes = [90, 150]
+  recalls = ["10b", "7j", "5o"]
+  certs = ["sec 2.5 PR", "sec 4.7 PR", "sec 4.8 PR", "cc 5.2 P", "cc 5.3 P"]
+
+  [[course.item]]
+  id = "10d"
+  title = "Risks, fixes and proof"
+  requires = ["10c"]
+  minutes = [60, 100]
+  recalls = ["10c", "3b", "7i"]
+  certs = ["sec 2.1 P", "sec 4.3 PR", "sec 5.2 PR", "cc 1.2 PR"]
+
+  [[course.item]]
+  id = "10e"
+  title = "The report and the talk"
+  requires = ["10d"]
+  minutes = [120, 200]
+  recalls = ["10d", "3m", "6j"]
+  certs = ["sec 2.4 R", "sec 4.7 PR", "sec 5.2 PR", "cc 5.3 PR"]
+
+[[course]]
 id = "course901"
 folder = "course901-programmingBasics"
 title = "Programming basics in Python (old course1; becomes course5 milestones)"
@@ -1663,3 +1710,45 @@ requires = ["course1"]          # SQLite comes with Python; writing SQL needs no
   minutes = [60, 120]
   recalls = ["G11", "G9", "G3"]
   certs = []
+
+# Ideas for later (courses/README.md, "Ideas for later"). Planned tracks without items stay out of the skill tree and the website's sidebar.
+
+[[course]]
+id = "trackH"
+folder = "trackH-containersAndVMs"
+title = "Containers and virtual machines"
+group = "track"
+status = "planned"
+requires = ["course8"]
+
+[[course]]
+id = "trackI"
+folder = "trackI-android"
+title = "Android apps"
+group = "track"
+status = "planned"
+requires = ["course5"]
+
+[[course]]
+id = "trackJ"
+folder = "trackJ-codeWeaknesses"
+title = "Weaknesses in code (CWE)"
+group = "track"
+status = "planned"
+requires = ["course9"]
+
+[[course]]
+id = "trackK"
+folder = "trackK-localAI"
+title = "AI models on your own computer"
+group = "track"
+status = "planned"
+requires = ["course8"]
+
+[[course]]
+id = "trackL"
+folder = "trackL-graphics"
+title = "Graphics and games"
+group = "track"
+status = "planned"
+requires = ["course5"]

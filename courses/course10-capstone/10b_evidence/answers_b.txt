@@ -1,0 +1,51 @@
+# 10b: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 10b
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. One file isn't the one that was on the list any more. There's another copy in the folder evidence-again. Does the hash of that copy fit the list? (yes or no)
+q1: FILLMEIN
+
+# q2. REMOTE01's clock: how many minutes is it away from UTC, and which way? To get UTC from a time in remote-auth.log, you ...
+#    a) change nothing: it says +00:00   b) take 12 minutes away   c) add 12 minutes   d) add 5 hours
+q2: FILLMEIN
+
+# q3. REC01's clock: to get UTC from a time in records-app.csv, you ...
+#    a) take 5 hours away   b) add 5 hours   c) change nothing
+q3: FILLMEIN
+
+# q4. web-access.log has a hole. A program looks at the website every 20 minutes (/health), so there should never be a longer silence. What's the time of the last line BEFORE the hole, as it's written there? (HH:MM)
+q4: FILLMEIN
+
+# q5. And the time of the first line AFTER the hole? (HH:MM)
+q5: FILLMEIN
+
+# q6. What may you write about those hours?
+#    a) nothing happened on the website   b) the attacker deleted the lines   c) the log doesn't show what happened then
+q6: FILLMEIN
+
+# q7. Could these logs show that the account scan was used in October? (yes or no)
+q7: FILLMEIN
+
+# q8. Compare the two lists of the website's files. Which file is new?
+q8: FILLMEIN
+
+# q9. Which file was changed, but can be explained with a mail?
+q9: FILLMEIN
+
+# c1. S1 of the earlier report: is it right, going by YOUR evidence? (true / false / unknown)
+c1: FILLMEIN
+
+# c2. S2 of the earlier report: is it right, going by YOUR evidence? (true / false / unknown)
+c2: FILLMEIN
+
+# c3. S3 of the earlier report: is it right, going by YOUR evidence? (true / false / unknown)
+c3: FILLMEIN
+
+# c4. S4 of the earlier report: is it right, going by YOUR evidence? (true / false / unknown)
+c4: FILLMEIN
+
+# c5. S5 of the earlier report: is it right, going by YOUR evidence? (true / false / unknown)
+c5: FILLMEIN
+
+# c6. S6 of the earlier report: is it right, going by YOUR evidence? (true / false / unknown)
+c6: FILLMEIN

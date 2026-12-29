@@ -34,7 +34,7 @@ All courses, with every lesson listed: **[courses/README.md](courses/README.md)*
 
 | Group | Courses | Status |
 |-------|---------|--------|
-| **The beginner path**: do in order | [course0 computer foundations](courses/course0-computerFoundations/README.md) · [course1 terminal](courses/course1-terminal/README.md) · [course2 networks](courses/course2-networks/README.md) · [course3 security foundations](courses/course3-securityFoundations/README.md) · course4 your dev environment · course5 Python from zero · [course6 Git](courses/course6-git/README.md) (open after course3) · [course7 practical security](courses/course7-practicalSecurity/README.md) (open after course3) · [course8 Linux](courses/course8-linux/README.md) · course9 data and automation | ✅ course0–3 and 6–8 ready, 🚧 course4, 5 and 9 being written |
+| **The beginner path**: do in order | [course0 computer foundations](courses/course0-computerFoundations/README.md) · [course1 terminal](courses/course1-terminal/README.md) · [course2 networks](courses/course2-networks/README.md) · [course3 security foundations](courses/course3-securityFoundations/README.md) · course4 your dev environment · course5 Python from zero · [course6 Git](courses/course6-git/README.md) (open after course3) · [course7 practical security](courses/course7-practicalSecurity/README.md) (open after course3) · [course8 Linux](courses/course8-linux/README.md) · course9 data and automation · [course10 capstone](courses/course10-capstone/README.md) | ✅ course0–3, 6–8 and 10 ready, 🚧 course4, 5 and 9 being written |
 | **Parked**: older material being reorganised | [course901-programmingBasics](courses/course901-programmingBasics/README.md) · [course904-pythonExcel](courses/course904-pythonExcel/README.md) | ✅ works, graded |
 | **Later tracks**: optional advanced topics | [trackF-powershell](courses/trackF-powershell/README.md) (open after course1) · [trackA-architecture](courses/trackA-architecture/README.md) · [trackB-C](courses/trackB-C/README.md) · [trackC-dataStructures](courses/trackC-dataStructures/) · [trackG-sql](courses/trackG-sql/README.md) (open after course1) · [trackE-crypto](courses/trackE-crypto/README.md) (open after course3) · trackD web security | ✅ A–C and E–G ready, 🚧 D |
 
@@ -45,11 +45,12 @@ All courses, with every lesson listed: **[courses/README.md](courses/README.md)*
 * **[Hints](guide/CHECKING-YOUR-WORK.md#hints-one-step-at-a-time)**: `py check.py 0b --hint`, one small step at a time, when you're stuck on a question
 * **[Lesson feedback](guide/CHECKING-YOUR-WORK.md#tell-us-how-the-lesson-went-1-minute)**: `py feedback.py 0a`, 1 minute after a lesson to say what was clear and where you got stuck
 * **[Certificates](guide/CERTIFICATIONS.md)**: which exams this course touches, what it leaves out, and what to do before you book one
+* **[Your portfolio](guide/PORTFOLIO.md)**: which of your work you can show to others, and how
 * **[Glossary](courses/course0-computerFoundations/GLOSSARY.md)**: plain meanings for every technical word in the course
 
 ### For mentors and maintainers
 
-* [Mentor guide](docs/MENTOR-GUIDE.md): what to ask at each checkpoint, and signing off with `py mentor.py`
+* [Mentor guide](docs/MENTOR-GUIDE.md): what to ask at each checkpoint, and signing off with `py mentor.py`; [marking the capstone](docs/CAPSTONE-MARKING.md)
 * [Revamp roadmap 2026](docs/REVAMP-ROADMAP-2026.md): the plan for rebuilding the course into a beginner path
 * [Milo's curriculum feedback](docs/Milo_Cyber_Course_Curriculum_Feedback.md): what the roadmap responds to
 * [Lesson template](docs/LESSON-TEMPLATE.md): the structure every new lesson follows

@@ -1,0 +1,42 @@
+# 10d: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 10d
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Five warnings are in warnings.csv. For how many of them does the client have the program, in a version with the hole?
+q1: FILLMEIN
+
+# q2. Which program do you update first?
+q2: FILLMEIN
+
+# q3. And which one second?
+q3: FILLMEIN
+
+# q4. What removes the CAUSE of R1?
+#    a) longer order numbers   b) WEB01 checks if this visitor may see this order   c) blocking the attacker's address   d) asking people not to change the number
+q4: FILLMEIN
+
+# q5. What do you do about R2, and in which order?
+#    a) delete the account and all its logs   b) switch the account off, keep the logs, then look for other accounts like it   c) give the account a longer password
+q5: FILLMEIN
+
+# q6. The password in nightly-copy.sh: what comes first?
+#    a) hide the script   b) change the password   c) write to the maker of the script
+q6: FILLMEIN
+
+# t1. T1 in retest.txt: what does the check show about the sentence between the quotes? (proven / failed / not proven)
+t1: FILLMEIN
+
+# t2. T2 in retest.txt: what does the check show about the sentence between the quotes? (proven / failed / not proven)
+t2: FILLMEIN
+
+# t3. T3 in retest.txt: what does the check show about the sentence between the quotes? (proven / failed / not proven)
+t3: FILLMEIN
+
+# t4. T4 in retest.txt: what does the check show about the sentence between the quotes? (proven / failed / not proven)
+t4: FILLMEIN
+
+# t5. T5 in retest.txt: what does the check show about the sentence between the quotes? (proven / failed / not proven)
+t5: FILLMEIN
+
+# t6. T6 in retest.txt: what does the check show about the sentence between the quotes? (proven / failed / not proven)
+t6: FILLMEIN

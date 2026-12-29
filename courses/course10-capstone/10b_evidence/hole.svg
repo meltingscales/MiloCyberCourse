@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 190" width="740" height="190" font-family="Segoe UI, Arial, sans-serif" font-size="15" role="img" aria-labelledby="t d">
+  <title id="t">A hole in a log</title>
+  <desc id="d">Dots every ten minutes from 00:00 to 06:00, with none between 02:40 and 04:30.</desc>
+  <rect width="740" height="190" rx="8" fill="#ffffff"/>
+  <rect x="345" y="62" width="167" height="56" fill="#fde8dc"/>
+  <text x="70" y="32" fill="#16232f" font-weight="bold">a line every 10 minutes: "still alive"</text>
+  <text x="428" y="54" text-anchor="middle" fill="#b3400e" font-weight="bold">the hole: we don't know</text>
+  <line x1="70" y1="130" x2="670" y2="130" stroke="#5a6975" stroke-width="2"/>
+  <circle cx="70.0" cy="90" r="5" fill="#1f5f99"/>
+  <circle cx="86.7" cy="90" r="5" fill="#1f5f99"/>
+  <circle cx="103.3" cy="90" r="5" fill="#1f5f99"/>
+  <circle cx="120.0" cy="90" r="5" fill="#1f5f99"/>
+  <circle cx="136.7" cy="90" r="5" fill="#1f5f99"/>
+  <circle cx="153.3" cy="90" r="5" fill="#1f5f99"/>
+  <circle cx="170.0" cy="90" r="5" fill="#1f5f99"/>
+  <circle cx="186.7" cy="90" r="5" fill="#1f5f99"/>
+  <circle cx="203.3" cy="90" r="5" fill="#1f5f99"/>
+  <circle cx="220.0" cy="90" r="5" fill="#1f5f99"/>
+  <circle cx="236.7" cy="90" r="5" fill="#1f5f99"/>
+  <circle cx="253.3" cy="90" r="5" fill="#1f5f99"/>
+  <circle cx="270.0" cy="90" r="5" fill="#1f5f99"/>
+  <circle cx="286.7" cy="90" r="5" fill="#1f5f99"/>
+  <circle cx="303.3" cy="90" r="5" fill="#1f5f99"/>
+  <circle cx="320.0" cy="90" r="5" fill="#1f5f99"/>
+  <circle cx="336.7" cy="90" r="5" fill="#1f5f99"/>
+  <circle cx="520.0" cy="90" r="5" fill="#1f5f99"/>
+  <circle cx="536.7" cy="90" r="5" fill="#1f5f99"/>
+  <circle cx="553.3" cy="90" r="5" fill="#1f5f99"/>
+  <circle cx="570.0" cy="90" r="5" fill="#1f5f99"/>
+  <circle cx="586.7" cy="90" r="5" fill="#1f5f99"/>
+  <circle cx="603.3" cy="90" r="5" fill="#1f5f99"/>
+  <circle cx="620.0" cy="90" r="5" fill="#1f5f99"/>
+  <circle cx="636.7" cy="90" r="5" fill="#1f5f99"/>
+  <circle cx="653.3" cy="90" r="5" fill="#1f5f99"/>
+  <circle cx="670.0" cy="90" r="5" fill="#1f5f99"/>
+  <line x1="70" y1="125" x2="70" y2="135" stroke="#5a6975" stroke-width="2"/><text x="70" y="154" text-anchor="middle" fill="#5a6975">00:00</text>
+  <line x1="170" y1="125" x2="170" y2="135" stroke="#5a6975" stroke-width="2"/><text x="170" y="154" text-anchor="middle" fill="#5a6975">01:00</text>
+  <line x1="270" y1="125" x2="270" y2="135" stroke="#5a6975" stroke-width="2"/><text x="270" y="154" text-anchor="middle" fill="#5a6975">02:00</text>
+  <line x1="370" y1="125" x2="370" y2="135" stroke="#5a6975" stroke-width="2"/><text x="370" y="154" text-anchor="middle" fill="#5a6975">03:00</text>
+  <line x1="470" y1="125" x2="470" y2="135" stroke="#5a6975" stroke-width="2"/><text x="470" y="154" text-anchor="middle" fill="#5a6975">04:00</text>
+  <line x1="570" y1="125" x2="570" y2="135" stroke="#5a6975" stroke-width="2"/><text x="570" y="154" text-anchor="middle" fill="#5a6975">05:00</text>
+  <line x1="670" y1="125" x2="670" y2="135" stroke="#5a6975" stroke-width="2"/><text x="670" y="154" text-anchor="middle" fill="#5a6975">06:00</text>
+  <text x="337" y="178" text-anchor="middle" fill="#b3400e">last line 02:40</text>
+  <text x="520" y="178" text-anchor="middle" fill="#b3400e">first line 04:30</text>
+</svg>

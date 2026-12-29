@@ -1,0 +1,22 @@
+# 10b: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 10b
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. The hash of a log file isn't the one on the list. What do you know for sure?
+#    a) an attacker changed it   b) it isn't the same file any more   c) the list is wrong
+q1: FILLMEIN
+
+# q2. A server writes a line at least every 10 minutes. At night, there's no line for 2 hours. What do you write in the report?
+#    a) nothing happened in those 2 hours   b) lines are missing for 2 hours, reason unknown   c) somebody was hiding something
+q2: FILLMEIN
+
+# q3. It's 14:00 UTC, and a server's clock shows 16:03. Its log says 09:33. What was that in UTC? (HH:MM)
+q3: FILLMEIN
+
+# q4. Nobody can show you a file for or against a sentence in an old report. What is the sentence?
+#    a) true   b) false   c) unknown
+q4: FILLMEIN
+
+# q5. You opened a CSV from the evidence in Excel and pressed Save. What happened?
+#    a) nothing: you didn't change a number   b) the file may be different now, so its hash doesn't fit any more   c) the file is safer now
+q5: FILLMEIN

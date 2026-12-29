@@ -19,7 +19,7 @@ args = [a for a in sys.argv[1:] if a != "--write"]
 ROOT = Path(args[0]) if args and __name__ == "__main__" else Path(__file__).resolve().parent.parent
 MARKS = {"ready": "\u2705", "planned": "\U0001f6a7"}
 QUEST_KINDS = {"labs", "feedback", "without_hints", "optional", "track_lessons"}  # the same as in grader/game.py
-ITEM_ID = r"(?:[A-Z]\d+[a-z]?|p?\d[a-z])"   # E1, A2a, p1a, 0a
+ITEM_ID = r"(?:[A-Z]\d+[a-z]?|p?\d+[a-z])"   # E1, A2a, p1a, 0a, 10a
 
 
 def _toml(root: Path, name: str) -> dict:
