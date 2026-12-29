@@ -510,6 +510,7 @@ It's Milo's **highest-priority learning feature**, so it is part of Phase 1b.
 
 | Date       | Decision | By |
 |------------|----------|----|
+| 2026-12-29 | trackA serves its own unchanged copy of the LC-3 Assembly Lab Manual (Georgiou and Strader, CSU San Bernardino), with the authors' names and a link to the original, in case that goes offline. The PDF names no license: take the copy down if the authors ask. | Henry |
 | 2026-12-29 | Every lesson gets a section "More examples" (owner request): 2–4 worked cases between the demo and the exercise, optional for the learner, with real output (`tests/test_more_examples.py`). 0a–0c get theirs after the pilot, with their other changes. | Henry |
 | 2026-12-29 | ARTEX is a pentesting platform run by AI agents, and goes to the planned trackJ, as a case study for defenders. Learners don't install it: its author took the source code down after it was abused, and only copies from others and a commercial version are left (MITRE ATT&CK, S9069). | Henry (what it is), Claude (how to use it) |
 | 2026-12-28 | trackD-webSecurity is a full track, D1–D11. It opens after course5: nothing in it needs data work or Git. D5 also needs G2; D6–D9 don't need D5. Standard library only, and the only targets are practice apps on 127.0.0.1. Django Girls, bWAPP, Juice Shop and PortSwigger's academy are optional links at the end. | Agent |
