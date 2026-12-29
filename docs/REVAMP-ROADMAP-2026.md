@@ -511,6 +511,7 @@ It's Milo's **highest-priority learning feature**, so it is part of Phase 1b.
 
 | Date       | Decision | By |
 |------------|----------|----|
+| 2026-12-29 | Type hints on every function that learners see, from 5m on, where they're explained. This changes released skeletons once, only in their `def` lines, while nobody has reached Python yet. `tests/test_type_hints.py` and `scripts/check_types.py` keep it that way. | Henry |
 | 2026-12-29 | L16 "MiloCraft": 28 small functions in seven graded milestones, and ungraded extras. The game starts from the first minute: a dull stand-in plays for each function that's missing or broken. One ray per pixel at 96 x 60, in pure Python. Own pictures, nothing from Minecraft. Needs only L6 and L15 (and so course5); other tracks are links. | Henry (the idea), Claude |
 | 2026-12-29 | L17, the assessment: two games that no lesson shows, Bubbles (A) and Trails (B), and 18 questions. It needs neither L2 nor L16. | Claude |
 | 2026-12-29 | trackL gets a project at the end, L16 "MiloCraft": a small world of blocks in first person, in the learner's own functions. The assessment is L17. | Henry |

@@ -4,12 +4,12 @@ Run it:  py exercise.py     The lines at the bottom try your functions. Behind e
 """
 
 
-def mail_address(name, domain):
+def mail_address(name: str, domain: str) -> str:
     """mail_address("Ada", "Example.com") gives back "ada@example.com": all in small letters."""
     raise NotImplementedError("FILLMEIN")
 
 
-def priority(people, stopped):
+def priority(people: int, stopped: bool) -> str:
     """How urgent is a ticket? people is the number of people who have the problem. stopped is True when they can't work at all.
 
     10 people or more, and they can't work  ->  "high"
@@ -19,7 +19,7 @@ def priority(people, stopped):
     raise NotImplementedError("FILLMEIN")
 
 
-def average(minutes):
+def average(minutes: list[int]) -> float:
     """The average of a list of numbers: average([10, 20]) gives back 15.0. For an empty list, give back 0."""
     # FILLMEIN hint: take care of the empty list first, with a return of its own
     raise NotImplementedError("FILLMEIN")

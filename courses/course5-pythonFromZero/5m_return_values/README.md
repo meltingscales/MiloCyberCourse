@@ -23,6 +23,7 @@ A function that always does the same is of little use. "Is this port well known?
 - give a function values to work with
 - get an answer back, and use it
 - explain the difference between `return` and `print`
+- read the type hints in the first line of a function
 
 ## New words
 - **[parameter](../../course0-computerFoundations/GLOSSARY.md#parameter)**: a name in the brackets of a `def`. It stands for a value that the caller gives.
@@ -64,13 +65,27 @@ def ticket_price(age):
 
 For a child of 4, the function ends at the first `return`. Everybody else gets to the second one. You don't need an `else`.
 
-**4. Notes for the reader.** In some files, you'll see this:
+**4. Type hints: what goes in, and what comes out?** `left_over(minutes, size)` doesn't tell you what it wants. Whole numbers? Texts? So most functions in this course say it in their first line, from here on:
 
 ```python
 def left_over(minutes: int, size: int) -> int:
+    return minutes % size
 ```
 
-It says: both parameters should be whole numbers, and a whole number comes back. These are type hints. They're only notes for people and for your editor. Python doesn't check them, and you don't have to write any.
+Read it like this: `minutes` should be an `int`, `size` too, and after the arrow `->` stands what comes back: an `int`. These notes are called [type hints](../../course0-computerFoundations/GLOSSARY.md#type-hint). You know most of the words from 5f:
+
+| Hint | It means |
+|---|---|
+| `name: str` | a text |
+| `seconds: float` | a number with decimals. A whole number is fine, too |
+| `stopped: bool` | `True` or `False` |
+| `sizes: list[int]` | a list with whole numbers in it |
+| `-> None` | nothing comes back. The function only does something, like printing |
+| `-> int \| None` | a whole number, or `None` if there's no answer |
+
+They help you in three ways. You see what a function wants before you write it. You see what you must `return`. And VS Code reads them, too: rest the mouse on the name of a function, and it shows you this line.
+
+Python itself **doesn't check them**. `left_over("a", 5)` still starts, and stops with an error in the middle. They're promises, not guards. Your own functions work without them, but writing them is a good habit: before you write the lines, you have to know what goes in and what comes out.
 
 ## Demo
 Read [`demo.py`](demo.py), and then run it with `py demo.py`:
@@ -86,6 +101,7 @@ show gave back: None
 
 Line by line:
 
+* `def to_hours(minutes: int) -> str:` says: a whole number goes in, and a text comes back. `show` has `-> None`, because it only prints.
 * `shift = to_hours(465)` calls the function with 465. `//` and `%` are from 5d: 465 minutes are 7 times 60, and 45 are left. The text comes back, and lands in `shift`. Nothing has been printed yet.
 * `print("The meeting:", to_hours(95))` puts the call directly into a `print`. The function runs first, and its answer is what `print` gets.
 * `is_well_known(port)` gives back True or False, so it can stand behind an `if`. For 22, the function ends at `return True`. For 8080, it goes on to `return False`.
@@ -229,7 +245,7 @@ py guided.py
 It says `[ok]` or `[not yet]` for each step, with a hint. At the end it says `All done.` It isn't graded.
 
 ## Your turn
-Open [`exercise.py`](exercise.py). The help desk needs three functions: one makes a mail address, one says how urgent a ticket is, and one calculates an average. Each one gives its answer back. The lines at the bottom do the printing.
+Open [`exercise.py`](exercise.py). The help desk needs three functions: one makes a mail address, one says how urgent a ticket is, and one calculates an average. Each one gives its answer back. The type hints tell you what kind of answer. The lines at the bottom do the printing.
 
 ```
 py exercise.py

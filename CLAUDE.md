@@ -179,6 +179,10 @@ Learners merge upstream into their forks (`guide/GETTING-UPDATES.md`), so avoid 
 * Changes to `grader/`, `.github/`, `scripts/`, `guide/`, `docs/` and READMEs are fine: learners don't edit those, and `guide/GETTING-UPDATES.md` tells them to take upstream's version on a conflict.
 
 ## Conventions
+* **Type hints everywhere.** Every function that a learner sees has them (parameters and `-> ...`, also `-> None`): skeletons, solutions, demos, `guided.py`, workbenches, and the code on the pages. They're taught in 5m, so nothing before
+  that has them (5a–5l, and 5m's page up to its part 4). A skeleton and its solution have the same `def` lines. Write what a beginner can read: `list[int]`, `dict[str, int]`, `str | None`, `tuple[int, int]`; a named type
+  (`Cell = tuple[int, int]`, with a comment) when it comes back often; `Callable` from `collections.abc`; no `Any`, `TypeVar`, `# type: ignore` or `from __future__`. Hint a variable only when its kind isn't clear, like an empty list. Explain a new kind of hint where it first appears.
+  Must run on Python 3.12, which reads hints at once: put a class's own name in quotes inside it. `tests/test_type_hints.py` finds missing ones, and `python3 scripts/check_types.py [trackL]` (needs `pip install mypy`) finds hints that aren't true.
 * Python 3.12, stdlib only inside course items unless the item is *about* a library.
 * C: `-std=c11 -Wall`; Linux/WSL assumed. The grader uses AddressSanitizer where leaks or overflows matter.
 * Output specs must be exact and stated in the skeleton, because tests compare output to the reference.

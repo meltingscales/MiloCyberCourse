@@ -1408,7 +1408,7 @@ Python's word for "no value here". A function without a `return` gives back None
 ### type hint
 A note in Python code that says what kind of value something should be. Python itself doesn't check it.
 
-*Example:* `def add(a: int, b: int) -> int:`  *See also:* [parameter](#parameter).  *Lesson:* [5m](../course5-pythonFromZero/5m_return_values/README.md).
+*Example:* `def add(a: int, b: int) -> int:` says that two whole numbers go in, and one comes out.  *See also:* [parameter](#parameter).  *Lesson:* [5m](../course5-pythonFromZero/5m_return_values/README.md).
 
 ### dictionary
 A collection of pairs in Python: you give a key, and get the value that belongs to it. Each key exists only once.
