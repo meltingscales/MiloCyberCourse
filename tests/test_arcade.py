@@ -4,6 +4,7 @@ import importlib.util
 import os
 import random
 import re
+import signal
 import subprocess
 import sys
 import threading
@@ -101,8 +102,10 @@ def test_an_error_becomes_one_line_and_goes_away_again():
     assert m.problem == ""
 
 
-def test_an_endless_loop_is_stopped(monkeypatch):
+@pytest.mark.parametrize("handler", [signal.default_int_handler, signal.SIG_IGN], ids=["normal", "in the background"])
+def test_an_endless_loop_is_stopped(monkeypatch, request, handler):
     monkeypatch.setattr(arcade, "TOO_LONG", 0.3)
+    request.addfinalizer(lambda old=signal.signal(signal.SIGINT, handler): signal.signal(signal.SIGINT, old))
 
     def forever():
         while True:

@@ -13,6 +13,7 @@ Three parts, for the curious:
 After you change your file, close the window and start play.py again: Python reads your file only once.
 """
 import importlib.util
+import signal
 import sys
 import threading
 import time
@@ -112,6 +113,8 @@ class Machine:
         self.game = game
         self.problems = {}      # what we were doing -> the line about it
         self.last_scene = Scene(game.width, game.height)
+        if signal.getsignal(signal.SIGINT) == signal.SIG_IGN:      # a program in the background ignores Ctrl+C, but _try needs it
+            signal.signal(signal.SIGINT, signal.default_int_handler)
 
     @property
     def problem(self) -> str:
