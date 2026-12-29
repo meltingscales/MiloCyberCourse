@@ -141,17 +141,17 @@ program isn't installed, or its folder isn't on the PATH yet. Closing and reopen
 ### source code
 The text of a program, written by a person in a programming language like Python or C. It's saved in ordinary text files (`.py`, `.c`).
 
-*See also:* [program](#program), [interpreter](#interpreter).  *Lesson:* course5 (being written).
+*See also:* [program](#program), [interpreter](#interpreter).  *Lesson:* [4a](../course4-devEnvironment/4a_source_code/README.md).
 
 ### comment
 A note inside code for people to read; the computer skips it. In Python and PowerShell, everything after a `#` on a line is a comment.
 
-*Example:* `# ask for a name` explains the next line, and doesn't do anything.  *See also:* [source code](#source-code).  *Lesson:* course5 (being written).
+*Example:* `# ask for a name` explains the next line, and doesn't do anything.  *See also:* [source code](#source-code).  *Lesson:* [4a](../course4-devEnvironment/4a_source_code/README.md).
 
 ### code editor
 A text editor made for source code: it colors the code, numbers the lines, and can run programs. This course uses **VS Code** (or Zed).
 
-*See also:* [source code](#source-code), [debugger](#debugger).  *Lesson:* course4 (being written).
+*See also:* [source code](#source-code), [debugger](#debugger).  *Lesson:* [4b](../course4-devEnvironment/4b_vs_code/README.md).
 
 ### Python
 The main programming language in this course. Python files end in `.py`.
@@ -189,23 +189,23 @@ The code isn't valid Python, so it can't run at all: a missing `)`, a missing `:
 ### bug
 A mistake that makes a program do the wrong thing. **Debugging** is finding and fixing it.
 
-*Example:* A shop that adds the discount in place of taking it off.  *See also:* [debugger](#debugger), [error message](#error-message).  *Lesson:* course5 (being written).
+*Example:* A shop that adds the discount in place of taking it off.  *See also:* [debugger](#debugger), [error message](#error-message).  *Lesson:* [4h](../course4-devEnvironment/4h_debugger/README.md).
 
 ### debugger
 A tool that runs your program one line at a time and shows the value of every variable as it goes. In VS Code, press `F5`.
 
-*See also:* [bug](#bug), [code editor](#code-editor).  *Lesson:* course4 (being written).
+*See also:* [bug](#bug), [code editor](#code-editor).  *Lesson:* [4h](../course4-devEnvironment/4h_debugger/README.md).
 
 ### package
 Code someone else wrote that you can install and use, like `pytest` or `pandas`. **pip** is the program that installs Python packages.
 
-*See also:* [virtual environment](#virtual-environment), [Python](#python).  *Lesson:* course4 (being written).
+*See also:* [virtual environment](#virtual-environment), [Python](#python).  *Lesson:* [4f](../course4-devEnvironment/4f_setup_check/README.md).
 
 ### virtual environment
 A private folder of Python packages for one project, so projects don't fight over package versions. Usually called `.venv`.
 "Activating" it makes the terminal use that folder's Python and packages.
 
-*See also:* [package](#package).  *Lesson:* course4 (being written).
+*See also:* [package](#package).  *Lesson:* [4f](../course4-devEnvironment/4f_setup_check/README.md).
 
 ## Scripts and data
 
@@ -1153,6 +1153,48 @@ A list of what's allowed. Everything that isn't on it is refused, so you can't f
 Several values under one name, next to each other in memory. The ancestor of the classes in Python.
 
 *Example:* a packet with an id, a size and a kind.  *See also:* [object](#object), [memory address](#memory-address).  *Lesson:* [B3f](../trackB-C/3f_structs/README.md).
+
+## Editor and tools
+
+### plain text
+A file with only letters, digits and signs in it: no fonts, no pictures, no layout. Any text editor can open it.
+
+*Example:* `notes.txt`, `demo.py` and `README.md` are plain text, and `letter.docx` isn't.  *See also:* [source code](#source-code), [file extension](#file-extension).  *Lesson:* [4a](../course4-devEnvironment/4a_source_code/README.md).
+
+### syntax highlighting
+The colors that an editor gives to source code: one for texts, one for numbers, one for comments. They're only on the screen, not in the file.
+
+*Example:* a missing quote gives half the program the color of a text.  *See also:* [code editor](#code-editor), [syntax error](#syntax-error).  *Lesson:* [4a](../course4-devEnvironment/4a_source_code/README.md).
+
+### panel
+The area at the bottom of VS Code, with tabs: the terminal, the problems that the editor found in your text, and messages from VS Code itself.
+
+*Example:* **Ctrl+\`** shows and hides the panel with the terminal.  *See also:* [terminal](#terminal), [code editor](#code-editor).  *Lesson:* [4b](../course4-devEnvironment/4b_vs_code/README.md).
+
+### command palette
+A search box for every command that VS Code has. **Ctrl+Shift+P** opens it.
+
+*Example:* type `zoom` to find the commands that make everything bigger or smaller.  *See also:* [code editor](#code-editor).  *Lesson:* [4b](../course4-devEnvironment/4b_vs_code/README.md).
+
+### extension (VS Code)
+An add-on that teaches VS Code something new, such as running Python. Anybody can publish one, and it runs with your rights.
+
+*Example:* **Python**, with the identifier `ms-python.python`, by Microsoft.  *See also:* [least privilege](#least-privilege), [attack surface](#attack-surface).  *Lesson:* [4e](../course4-devEnvironment/4e_interpreters/README.md).
+
+### requirements.txt
+A list of the Python packages that a project needs, one per line. pip can install them all with one command.
+
+*Example:* the line `pytest>=8` asks for pytest, version 8 or newer.  *See also:* [package](#package).  *Lesson:* [4f](../course4-devEnvironment/4f_setup_check/README.md).
+
+### traceback
+Python's report about an error: the file and the line where it happened, and in the last line what went wrong. Read it from the bottom.
+
+*Example:* the last line `NameError: name 'seats' is not defined`.  *See also:* [error message](#error-message), [syntax error](#syntax-error).  *Lesson:* [4g](../course4-devEnvironment/4g_error_messages/README.md).
+
+### breakpoint
+A mark on a line of a program that tells the debugger: pause here, before this line is done.
+
+*Example:* the red dot left of a line number in VS Code.  *See also:* [debugger](#debugger).  *Lesson:* [4h](../course4-devEnvironment/4h_debugger/README.md).
 
 ## How this course works
 

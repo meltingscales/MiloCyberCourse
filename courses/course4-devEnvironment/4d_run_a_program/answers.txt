@@ -1,0 +1,26 @@
+# 4d: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 4d
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. The terminal is in the main course folder, and you press the Run button on order.py. The program stops. What is the name of the error, in the last line?
+q1: FILLMEIN
+
+# q2. Which kind of problem is that? (setup / folder / typo / permission)
+q2: FILLMEIN
+
+# q3. You go to the lesson's folder with cd, and run order.py from there, before you change anything. What is the total?
+q3: FILLMEIN
+
+# q4. Run slow_backup.py, and stop it when nothing happens any more. What was the last line it printed before it hung?
+q4: FILLMEIN
+
+# q5. And what is the name of the error, after you stopped it?
+q5: FILLMEIN
+
+# q6. You change order.py, don't save it, and type   py order.py   in the terminal. What runs?
+#    a) the new version   b) the old version   c) nothing
+q6: FILLMEIN
+
+# q7. You ran a program with   > out\list.txt   at the end. Nothing shows in the terminal. Why?
+#    a) the program is broken   b) the output went into the file   c) the terminal is full
+q7: FILLMEIN

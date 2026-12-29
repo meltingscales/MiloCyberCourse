@@ -6,13 +6,13 @@ A [code editor](../courses/course0-computerFoundations/GLOSSARY.md#code-editor) 
 reading lessons, editing files, running programs and running the grader. This course uses **VS Code**.
 ([Zed](https://zed.dev/) works too; there's a short note for it at the end.)
 
-**Time:** about 20 minutes. Try each step as you read it. Course4 goes into all of this in more depth.
+**Time:** about 20 minutes. Try each step as you read it. This page is the quick reference. [course4](../courses/course4-devEnvironment/README.md) teaches the same things step by step.
 
 ## 1. Open the whole course folder, not single files
 
 **File → Open Folder…** and pick your `MiloCyberCourse` folder.
 On the left you'll see the **file explorer**: every folder and file in the course. Click a file to open it in a tab.
-Opening the folder (not just one file) is what lets VS Code, the terminal and the grader all find the course files.
+Opening the folder (not just one file) is what lets VS Code, the terminal and the grader all find the course files. (Why: [4b](../courses/course4-devEnvironment/4b_vs_code/README.md).)
 
 **Tip:** lesson pages are `.md` files. To read one nicely formatted, open it and press **Ctrl+Shift+V** (preview).
 
@@ -48,13 +48,13 @@ You can open several terminals at once with the **+** button.
 
 1. Install the **Python** extension: click the Extensions icon on the left (four squares), search "Python", and install the one by Microsoft.
    VS Code usually suggests it by itself when you open the course folder.
-2. Tell VS Code which Python to use: Command Palette → **Python: Select Interpreter** → pick the one that says **3.12**.
+2. Tell VS Code which Python to use: Command Palette → **Python: Select Interpreter** → pick the one that says **3.12** or newer.
 3. Open any `.py` file and click the **▶ Run Python File** button in the top-right corner.
-   It runs in the terminal panel, so if the program asks you to type something, type it there.
+   It runs in the terminal panel, so if the program asks you to type something, type it there. (It can't find its file? See [4d](../courses/course4-devEnvironment/4d_run_a_program/README.md).)
 4. Select a line or a few lines and press **Shift+Enter** to run just those, in a
    [REPL](../courses/course0-computerFoundations/GLOSSARY.md#repl).
 5. **F5** runs the file under the [debugger](../courses/course0-computerFoundations/GLOSSARY.md#debugger) instead,
-   so you can watch it one line at a time. A later lesson teaches this properly; it's worth it.
+   so you can watch it one line at a time. [Lesson 4h](../courses/course4-devEnvironment/4h_debugger/README.md) teaches this properly; it's worth it.
 
 ## 6. Running the grader from VS Code
 

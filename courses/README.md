@@ -17,7 +17,7 @@ One exception: course7-practicalSecurity can be started any time after course3.
 - ✅ **[course1-terminal](course1-terminal/README.md)**: the shell, the prompt, folders and paths, running programs, PATH, "command not found", an assessment
 - ✅ **[course2-networks](course2-networks/README.md)**: clients and servers, IP addresses, DNS, ports, TCP/UDP, HTTP and HTTPS, what happens when you open a website
 - ✅ **[course3-securityFoundations](course3-securityFoundations/README.md)**: what security protects, risk, controls and layers, who may do what, hashing vs encryption, passwords and MFA, phishing, updates and backups, logs, incidents, the law
-- 🚧 **course4-devEnvironment**: VS Code, source files, running a program, choosing the Python interpreter, reading error messages, the debugger, a setup check
+- ✅ **[course4-devEnvironment](course4-devEnvironment/README.md)**: source code, VS Code and the open folder, finding files, running and stopping programs, interpreters and extensions, the setup check, reading Python's errors, a first look at the debugger, an assessment
 - 🚧 **course5-pythonFromZero**: Python one concept at a time, with the old course1 projects as milestones
 - ✅ **[course6-git](course6-git/README.md)** (can start right after course3): history and commits, GitHub Desktop first and then the command line; undoing, branches, conflicts, forks, secrets, SSH keys, and an investigation in a webshop's history
 - ✅ **[course7-practicalSecurity](course7-practicalSecurity/README.md)** (can start right after course3): a security desk with tickets: links, email headers, passwords, certificates, changed files, permissions, login logs, DNS, updates, timelines, and a whole case

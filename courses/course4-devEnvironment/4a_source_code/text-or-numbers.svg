@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" font-family="Segoe UI, Arial, sans-serif" font-size="15" role="img" aria-labelledby="t d">
+  <title id="t">A program in Python is readable text, a program in an .exe file isn&#x27;t</title>
+  <desc id="d">Left: demo.py, opened as text, shows lines like name = Sam. Right: the start of an exe file, shown as numbers.</desc>
+  <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker></defs>
+  <rect width="760" height="250" rx="8" fill="#ffffff"/>
+  <text x="20" y="32" fill="#16232f" font-size="15" text-anchor="start" font-weight="bold" xml:space="preserve">demo.py</text>
+  <text x="110" y="32" fill="#5a6975" font-size="14" text-anchor="start" xml:space="preserve">text, for people and for Python</text>
+  <rect x="20" y="45" width="350" height="180" rx="0" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="45" y="78" fill="#5a6975" font-size="14" text-anchor="end" font-family="Consolas, Menlo, monospace" xml:space="preserve">1</text>
+  <text x="60" y="78" font-size="16" font-family="Consolas, Menlo, monospace" xml:space="preserve"><tspan fill="#4d7a3e"># This program greets ...</tspan></text>
+  <text x="45" y="108" fill="#5a6975" font-size="14" text-anchor="end" font-family="Consolas, Menlo, monospace" xml:space="preserve">2</text>
+  <text x="60" y="108" font-size="16" font-family="Consolas, Menlo, monospace" xml:space="preserve"><tspan fill="#16232f">name = </tspan><tspan fill="#a3420f">&quot;Sam&quot;</tspan></text>
+  <text x="45" y="138" fill="#5a6975" font-size="14" text-anchor="end" font-family="Consolas, Menlo, monospace" xml:space="preserve">3</text>
+  <text x="60" y="138" font-size="16" font-family="Consolas, Menlo, monospace" xml:space="preserve"><tspan fill="#16232f">desk = </tspan><tspan fill="#1f6f8b">12</tspan></text>
+  <text x="45" y="168" fill="#5a6975" font-size="14" text-anchor="end" font-family="Consolas, Menlo, monospace" xml:space="preserve">4</text>
+  <text x="60" y="168" font-size="16" font-family="Consolas, Menlo, monospace" xml:space="preserve"><tspan fill="#16232f">print(</tspan><tspan fill="#a3420f">&quot;Welcome,&quot;</tspan><tspan fill="#16232f">, name)</tspan></text>
+  <text x="60" y="205" fill="#5a6975" font-size="14" text-anchor="start" xml:space="preserve">You can read it. So can anybody else.</text>
+  <text x="400" y="32" fill="#16232f" font-size="15" text-anchor="start" font-weight="bold" xml:space="preserve">notepad.exe</text>
+  <text x="500" y="32" fill="#5a6975" font-size="14" text-anchor="start" xml:space="preserve">numbers, for the processor</text>
+  <rect x="400" y="45" width="340" height="180" rx="0" fill="#eef3f8" stroke="#33506b" stroke-width="1.5"/>
+  <text x="420" y="78" fill="#16232f" font-size="16" text-anchor="start" font-family="Consolas, Menlo, monospace" xml:space="preserve">4D 5A 90 00 03 00 00 00</text>
+  <text x="420" y="108" fill="#16232f" font-size="16" text-anchor="start" font-family="Consolas, Menlo, monospace" xml:space="preserve">04 00 00 00 FF FF 00 00</text>
+  <text x="420" y="138" fill="#16232f" font-size="16" text-anchor="start" font-family="Consolas, Menlo, monospace" xml:space="preserve">B8 00 00 00 00 00 00 00</text>
+  <text x="420" y="168" fill="#16232f" font-size="16" text-anchor="start" font-family="Consolas, Menlo, monospace" xml:space="preserve">40 00 00 00 00 00 00 00</text>
+  <text x="420" y="205" fill="#5a6975" font-size="14" text-anchor="start" xml:space="preserve">Notepad shows this as a mess of signs.</text>
+</svg>

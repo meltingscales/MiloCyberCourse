@@ -1,0 +1,36 @@
+# 4e: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 4e
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Run version_check.py. What is the code word?
+q1: FILLMEIN
+
+# q2. Look at pythons.txt. How many Pythons are on Ben's PC?
+q2: FILLMEIN
+
+# q3. Ben types   py order.py   . Which version runs it? (two numbers, like 3.10)
+q3: FILLMEIN
+
+# q4. Ben presses the Run button. Which version runs it now?
+q4: FILLMEIN
+
+# q5. Which command of the Command Palette repairs that?
+#    a) Python: Select Interpreter   b) File: Save All   c) View: Zoom In
+q5: FILLMEIN
+
+# q6. Look at extensions.txt. Which one would you install to run Python? (the letter)
+q6: FILLMEIN
+
+# q7. Which one pretends to be another one? (the letter)
+q7: FILLMEIN
+
+# q8. Which one has a check mark, and now does something that its job doesn't need? (the letter)
+q8: FILLMEIN
+
+# q9. What does the blue check mark prove?
+#    a) Microsoft tested the extension   b) the publisher owns that domain name   c) the extension is safe
+q9: FILLMEIN
+
+# q10. An extension runs inside VS Code. What may it do with your files?
+#    a) nothing   b) only read .py files   c) whatever you may do
+q10: FILLMEIN

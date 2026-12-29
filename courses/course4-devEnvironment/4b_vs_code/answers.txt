@@ -1,0 +1,31 @@
+# 4b: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 4b
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Look at windows.txt. Who opened no folder at all, only a single file?
+q1: FILLMEIN
+
+# q2. Who opened a folder that's too high: the one that contains the course folder?
+q2: FILLMEIN
+
+# q3. And who opened a folder that's too low, inside the course folder?
+q3: FILLMEIN
+
+# q4. One colleague opened the right folder, and has another problem. Which kind is it? (setup / folder / typo / permission)
+q4: FILLMEIN
+
+# q5. Which menu entry do Ana, Ben and Dan need?
+#    a) File > Open File...   b) File > Open Folder...   c) File > New File...
+q5: FILLMEIN
+
+# q6. Open stock-list.txt and go to line 118 (Ctrl+G). What does that line say?
+q6: FILLMEIN
+
+# q7. Which tab of the panel shows mistakes that the editor sees in your text, before you run it? (Terminal / Problems / Output)
+q7: FILLMEIN
+
+# q8. Your program prints a line. In which tab do you see it? (Terminal / Problems / Output)
+q8: FILLMEIN
+
+# q9. You forgot the shortcut for zooming in. Which keys open the list with every command?
+q9: FILLMEIN

@@ -1,0 +1,25 @@
+# 4h: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 4h
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Put a breakpoint on line 5 of parcel.py (total = total + 16), and press F5. What is total while it's paused there?
+q1: FILLMEIN
+
+# q2. Press F10 once (step over). What is total now?
+q2: FILLMEIN
+
+# q3. Go on with F10 until line 9 (total = 0) is the marked one. What is boxes?
+q3: FILLMEIN
+
+# q4. And weight, at the same moment?
+q4: FILLMEIN
+
+# q5. When the program is over, how could you see that total was once more than 0?
+#    a) not at all, unless you pause it earlier   b) in the last line of the output   c) in the file parcel.py
+q5: FILLMEIN
+
+# q6. invoice.py: which value is the first one that isn't like on paper? (work / discount / after / tax / total)
+q6: FILLMEIN
+
+# q7. A yellow mark is on line 7. Is line 7 done already? (yes or no)
+q7: FILLMEIN
