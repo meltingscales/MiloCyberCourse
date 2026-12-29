@@ -766,9 +766,9 @@ Finding the [primes](#prime-number) that were multiplied to make a number. It's 
 *Example:* 15 is 3 × 5.  *See also:* [prime number](#prime-number).  *Lesson:* [E6](../trackE-crypto/E6_rsa_use_and_break/README.md).
 
 ### padding
-Extra data that's added to a message before it's encrypted. In RSA it's random, so that the same message never gives the same result twice.
+Extra data that's added to a message before it's encrypted. In RSA it's random, so that the same message never gives the same result twice. With a block cipher, it fills up the last block.
 
-*See also:* [public key and private key](#public-key-and-private-key), [block mode (ECB, CBC)](#block-mode-ecb-cbc).  *Lesson:* [E6](../trackE-crypto/E6_rsa_use_and_break/README.md).
+*See also:* [public key and private key](#public-key-and-private-key), [block mode (ECB, CBC)](#block-mode-ecb-cbc).  *Lesson:* [E6](../trackE-crypto/E6_rsa_use_and_break/README.md), [E17](../trackE-crypto/E17_padding_and_cbc/README.md).
 
 ### block cipher
 A [cipher](#cipher) that cuts the data into blocks of the same size, and encrypts them one by one. DES and AES are block ciphers.
@@ -804,6 +804,66 @@ How a block cipher goes from one block to the next. ECB encrypts every block by 
 Two different things that happen to give the same result, like two people with the same birthday, or two encrypted blocks that are equal.
 
 *See also:* [hash](#hash), [block mode (ECB, CBC)](#block-mode-ecb-cbc).  *Lesson:* [E10](../trackE-crypto/E10_blocks_and_patterns/README.md).
+
+### byte
+Eight [bits](#bit) together: a number from 0 to 255. Files, networks and ciphers work with bytes, not with letters.
+
+*Example:* The letter A is the byte 65. In UTF-8, the letter é needs two bytes.  *See also:* [bit](#bit), [hexadecimal (hex)](#hexadecimal-hex).  *Lesson:* [E12](../trackE-crypto/E12_bytes/README.md).
+
+### Base64
+A way to write any [bytes](#byte) with 64 harmless characters: letters, digits, `+` and `/`, and sometimes `=` at the end. Everybody can turn it back.
+
+*Example:* `Sun` becomes `U3Vu`.  *See also:* [encoding](#encoding).  *Lesson:* [E12](../trackE-crypto/E12_bytes/README.md).
+
+### repeating key
+A key that's shorter than the message, and starts again when it's used up. With [XOR](#xor) it can be broken, even without knowing the message.
+
+*See also:* [one-time pad](#one-time-pad), [known plaintext](#known-plaintext).  *Lesson:* [E13](../trackE-crypto/E13_xor_in_python/README.md), [E15](../trackE-crypto/E15_break_repeating_key/README.md).
+
+### known plaintext
+A piece of an encrypted message that the attacker already knows, or can guess, like "Dear" at the start of a letter.
+
+*See also:* [plaintext and ciphertext](#plaintext-and-ciphertext).  *Lesson:* [E13](../trackE-crypto/E13_xor_in_python/README.md).
+
+### score
+A number that says how well something fits, so that a program can pick the best one of many.
+
+*Example:* One point for each letter that's common in English.  *See also:* [frequency analysis](#frequency-analysis), [brute-force attack](#brute-force-attack).  *Lesson:* [E14](../trackE-crypto/E14_break_one_byte/README.md).
+
+### slice
+A piece of a row in Python: `data[0:16]` is place 0 up to, but not including, place 16. A third number jumps: `data[0::4]` is every fourth one.
+
+*Example:* `"abcdef"[1:3]` is `"bc"`.  *See also:* [byte](#byte).  *Lesson:* [E12](../trackE-crypto/E12_bytes/README.md), [E15](../trackE-crypto/E15_break_repeating_key/README.md).
+
+### start value (IV)
+Random bytes that are mixed into the first block of a message, so that the same message looks different every time. It's not secret. English texts call it IV, *initialization vector*.
+
+*See also:* [block mode (ECB, CBC)](#block-mode-ecb-cbc).  *Lesson:* [E17](../trackE-crypto/E17_padding_and_cbc/README.md).
+
+### oracle
+In cryptography: a program that answers every question you send it, and gives away a little bit about a secret with each answer.
+
+*Example:* A badge printer that encrypts your name together with a secret code.  *See also:* [block mode (ECB, CBC)](#block-mode-ecb-cbc).  *Lesson:* [E18](../trackE-crypto/E18_ecb_byte_by_byte/README.md).
+
+### HMAC
+A [hash](#hash) that's made with a key. It's put behind a message like a seal: without the key, nobody can change the message and make a new seal that fits.
+
+*See also:* [hash](#hash), [authenticated encryption](#authenticated-encryption).  *Lesson:* [E19](../trackE-crypto/E19_flipping_bits/README.md).
+
+### authenticated encryption
+Encryption and a seal in one step: nobody can read the message, and nobody can change it without being noticed. The best-known one is AES-GCM.
+
+*See also:* [HMAC](#hmac), [AES](#aes).  *Lesson:* [E19](../trackE-crypto/E19_flipping_bits/README.md).
+
+### TLS
+The rules for a safe connection between two programs: agree on a key, check who is at the other end, then encrypt and seal everything. [HTTPS](#https) is HTTP inside TLS. Its old name was SSL.
+
+*See also:* [handshake](#handshake), [certificate](#certificate).  *Lesson:* [E20](../trackE-crypto/E20_tls/README.md).
+
+### handshake
+The first messages of a connection, before the real data. In [TLS](#tls), both sides agree on keys, and the website shows its certificate.
+
+*See also:* [key exchange](#key-exchange), [TLS](#tls).  *Lesson:* [E20](../trackE-crypto/E20_tls/README.md).
 
 ## Git and GitHub
 

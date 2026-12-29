@@ -1,0 +1,23 @@
+# E17: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py E17
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. A message has 9 bytes. How many bytes of padding does it get?
+q1: FILLMEIN
+
+# q2. And a message with 48 bytes?
+q2: FILLMEIN
+
+# q3. A decrypted message ends with the bytes   9, 4, 4   . Is that correct padding? (yes or no)
+q3: FILLMEIN
+
+# q4. In CBC, what do you XOR the decrypted block 3 with?
+#    a) the encrypted block 2   b) the decrypted block 2   c) the key
+q4: FILLMEIN
+
+# q5. The start value should be
+#    a) secret   b) new and random for every message   c) always the same
+q5: FILLMEIN
+
+# q6. Run your exercise. Which badge did the first cleaner have? (a number)
+q6: FILLMEIN

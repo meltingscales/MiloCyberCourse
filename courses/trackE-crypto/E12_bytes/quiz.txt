@@ -1,0 +1,21 @@
+# E12: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py E12
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. A word has 10 letters, and two of them are é. How many bytes does it have in UTF-8?
+q1: FILLMEIN
+
+# q2. data = b"ABC"   What does   data[1]   give you?
+q2: FILLMEIN
+
+# q3. Which normal number is the byte   1f   in hex?
+q3: FILLMEIN
+
+# q4. How many characters does Base64 make from 9 bytes?
+q4: FILLMEIN
+
+# q5. A colleague says: "The password in this file is in Base64, so nobody can read it." Is that right? (yes or no)
+q5: FILLMEIN
+
+# q6. Run your exercise. In which cabinet are the disks? (a number)
+q6: FILLMEIN

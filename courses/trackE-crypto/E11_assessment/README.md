@@ -59,10 +59,10 @@ Which of these ideas surprised you most, and why?
 <details><summary>One good answer</summary>There's no single right answer. Good ones: making a secret in public (E4), a key you can give to everybody (E5), or a good cipher that still shows a picture (E10).</details>
 
 ## Stop point
-🎉 **That's the by-hand part of trackE.** You've done with a pencil what your browser does thousands of times a day. Tell your mentor which step took the longest. The next part of this track, in Python, is being written (🚧); it starts after course5.
+🎉 **That's the by-hand part of trackE.** You've done with a pencil what your browser does thousands of times a day. Tell your mentor which step took the longest. The second part of this track does it in Python, and breaks real AES (used badly). It starts with [E12](../E12_bytes/README.md), after course5.
 
 ## Optional challenge
 Explain RSA to someone who has never heard of it, with p = 3 and q = 11, in five minutes. (Not graded.)
 
 ---
-← [E10: blocks and patterns](../E10_blocks_and_patterns/README.md) · Back to **[trackE](../README.md)**
+← [E10: blocks and patterns](../E10_blocks_and_patterns/README.md) · Back to **[trackE](../README.md)**, or after course5: **[E12: bytes, hex and Base64 in Python →](../E12_bytes/README.md)**

@@ -124,7 +124,7 @@ Everything is built from scratch, and the grader counts operations to check Big-
 
 ### ✅ [trackE-crypto](trackE-crypto/README.md) (opens after course3)
 
-Cryptography with paper and a pencil: tiny numbers, every step visible. No programming needed.
+The first part is cryptography with paper and a pencil: tiny numbers, every step visible. No programming needed.
 
 - ✅ E1 [Counting on a clock](trackE-crypto/E1_clock/README.md): remainders, and powers in small steps
 - ✅ E2 [Caesar's cipher, and how it breaks](trackE-crypto/E2_caesar/README.md): trying all keys, and counting letters
@@ -137,7 +137,19 @@ Cryptography with paper and a pencil: tiny numbers, every step visible. No progr
 - ✅ E9 [Why DES died, and what came after](trackE-crypto/E9_why_des_died/README.md): 56 bits, trying every key, AES
 - ✅ E10 [Blocks and patterns](trackE-crypto/E10_blocks_and_patterns/README.md): ECB and CBC, the birthday problem, SWEET32
 - ✅ E11 [The assessment](trackE-crypto/E11_assessment/README.md): 15 calculations and 15 questions, in two versions
-- 🚧 Later, in Python (after course5): the cryptopals challenges, TLS and SSL basics (see the ideas below)
+
+The second part, in Python (opens after course5): break weak ciphers yourself, read a secret out of real AES, and look inside TLS.
+
+- ✅ E12 [Bytes, hex and Base64 in Python](trackE-crypto/E12_bytes/README.md): how a text becomes bytes, and how bytes travel
+- ✅ E13 [XOR in Python](trackE-crypto/E13_xor_in_python/README.md): a short key that repeats, and how to get it back
+- ✅ E14 [Break a key of one byte](trackE-crypto/E14_break_one_byte/README.md): trying 256 keys, and points for good English
+- ✅ E15 [Break a key that repeats](trackE-crypto/E15_break_repeating_key/README.md): finding the length of a key, and cutting a problem into columns
+- ✅ E16 [AES, block by block](trackE-crypto/E16_aes_blocks/README.md): real AES, ECB, and how to spot it without the key
+- ✅ E17 [Padding and CBC](trackE-crypto/E17_padding_and_cbc/README.md): whole blocks, and the start value
+- ✅ E18 [Read a secret without the key](trackE-crypto/E18_ecb_byte_by_byte/README.md): a printer that says too much
+- ✅ E19 [Change a message without the key](trackE-crypto/E19_flipping_bits/README.md): why encrypted isn't unchanged, and what a seal (HMAC) does
+- ✅ E20 [TLS: everything together](trackE-crypto/E20_tls/README.md): the handshake, and four certificates that are refused
+- ✅ E21 [The assessment of the Python part](trackE-crypto/E21_assessment/README.md): two programs and 18 questions, in two versions
 
 ### ✅ [trackG-sql](trackG-sql/README.md) (opens after course1)
 
@@ -172,9 +184,6 @@ Asking questions of a database with SQL. No Python needed, and nothing extra to 
   - apk code is used from a previous lesson
 - walkthrough of MITRE CWE
   - task: classify 20 different code snippets as either SQL injection, command injection, buffer overflow, or XML XXE
-- Tls and ssl basics
-  - c program: init handshake to webserver
-  - what are certs? self signed certs?
-  - why TLS is secure
+- a TLS handshake with a web server, in C (the basics are in trackE's E20)
 - Basic game rendering code- texture mapping to triangles on a cube
 - Basic DOOM engine - small parts that render or control movement

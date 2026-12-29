@@ -1,0 +1,19 @@
+# E13: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py E13
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What does Python give for   200 ^ 200 ?
+q1: FILLMEIN
+
+# q2. The key has 5 bytes. Which place of the key belongs to place 12 of the message? (Both start with place 0.)
+q2: FILLMEIN
+
+# q3. You have a message, and the same message encrypted with XOR. What does   message XOR encrypted   give you?
+q3: FILLMEIN
+
+# q4. Every byte of the key is 0. What does the encrypted message look like?
+#    a) like random signs   b) exactly like the message   c) only zeros
+q4: FILLMEIN
+
+# q5. Run your exercise. Behind what does the spare key hang now?
+q5: FILLMEIN

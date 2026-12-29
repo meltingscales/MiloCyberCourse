@@ -1,0 +1,23 @@
+# E19: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py E19
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. Somebody changes one byte in the encrypted block 2 (CBC). Which block of the text becomes garbage? (a number)
+q1: FILLMEIN
+
+# q2. And in which block of the text does only that one letter change? (a number)
+q2: FILLMEIN
+
+# q3. Why does a change in the start value make no garbage at all?
+#    a) the start value isn't decrypted, only mixed in   b) the start value is secret   c) the start value is too short
+q3: FILLMEIN
+
+# q4. A program puts a normal SHA-256 behind each message, without any key. Does that stop an attacker? (yes or no)
+q4: FILLMEIN
+
+# q5. What do you do first with a message that comes in?
+#    a) decrypt it   b) take the padding away   c) check the seal
+q5: FILLMEIN
+
+# q6. Which mode of AES encrypts and seals in one step?
+q6: FILLMEIN

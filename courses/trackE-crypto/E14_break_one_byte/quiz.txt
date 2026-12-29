@@ -1,0 +1,20 @@
+# E14: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py E14
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. How many different keys of one byte are there?
+q1: FILLMEIN
+
+# q2. With the points from this lesson, what is   score(b"tea 4") ?
+q2: FILLMEIN
+
+# q3. Why does a byte that nobody can type cost so many points?
+#    a) it takes longer to encrypt   b) one of them already shows that the key is wrong   c) it's a rule of Python
+q3: FILLMEIN
+
+# q4. The encrypted message has only two letters. Why does this attack fail then?
+#    a) two letters can't be encrypted   b) the key is longer than one byte   c) many keys give two letters that look fine
+q4: FILLMEIN
+
+# q5. Run your exercise. Which line of lines.txt is the message? (a number)
+q5: FILLMEIN
