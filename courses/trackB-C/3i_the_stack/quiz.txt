@@ -1,0 +1,25 @@
+# B3i: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py B3i
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. main calls greet. While greet is running, which frame is on top? (main or greet)
+q1: FILLMEIN
+
+# q2. A function returns. What happens to its stack frame?
+#    a) it stays for later   b) it pops off and is gone   c) it moves into main
+q2: FILLMEIN
+
+# q3. What does the CPU save so it knows where to carry on after a called function returns? (two words)
+q3: FILLMEIN
+
+# q4. The saved return address sits right next to a function's what?
+#    a) its local variables   b) the heap   c) the keyboard
+q4: FILLMEIN
+
+# q5. Which bug can overwrite the saved return address?
+#    a) a slow program   b) a buffer overflow in a local array   c) a missing printf
+q5: FILLMEIN
+
+# q6. From B3e: the ticket overflow overwrote what?
+#    a) a far-away file   b) the neighbouring byte in memory   c) nothing at all
+q6: FILLMEIN

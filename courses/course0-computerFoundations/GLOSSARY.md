@@ -2018,6 +2018,33 @@ A dull stand-in for a part of a program that isn't finished yet. It gives back s
 
 *Example:* a function `ground_height` that always answers 8, until somebody writes the real hills.  *See also:* [function](#function), [skeleton](#skeleton).  *Lesson:* [L16](../trackL-gamesAndGraphics/L16_milocraft/README.md).
 
+## The stack and its defenses
+
+### stack frame
+The slice of the stack that one running function gets, holding its local variables. A new frame appears on each call and disappears when the function returns.
+
+*Example:* `greet`'s frame holds its `char name[8]`.  *See also:* [call stack](#call-stack), [return address](#return-address).  *Lesson:* [B3i](../trackB-C/3i_the_stack/README.md).
+
+### return address
+The address a function returns to when it finishes. The CPU saves it on the stack, next to the called function's frame.
+
+*Example:* `main` calls `greet`; the spot in `main` to carry on from is the return address.  *See also:* [stack frame](#stack-frame), [buffer overflow](#buffer-overflow).  *Lesson:* [B3i](../trackB-C/3i_the_stack/README.md).
+
+### stack canary
+A secret value the compiler puts just before the saved return address and checks before a function returns. If an overflow changed it, the program aborts with "stack smashing detected".
+
+*Example:* `gcc -fstack-protector` turns it on; `-fno-stack-protector` turns it off.  *See also:* [return address](#return-address), [buffer overflow](#buffer-overflow).  *Lesson:* [B3j](../trackB-C/3j_protections/README.md).
+
+### ASLR
+Address space layout randomization: the operating system loads the stack, the program and the libraries at a different address each run, so an attacker can't predict where things are.
+
+*Example:* the same local variable has a different address every time you run the program.  *See also:* [memory address](#memory-address), [stack canary](#stack-canary).  *Lesson:* [B3j](../trackB-C/3j_protections/README.md).
+
+### NX bit
+A mark on memory that says "data here may not be run as code". Microsoft calls it DEP (Data Execution Prevention). It stops an attacker's bytes in a buffer from running as instructions.
+
+*Example:* the stack is marked no-execute.  *See also:* [buffer overflow](#buffer-overflow), [return address](#return-address).  *Lesson:* [B3j](../trackB-C/3j_protections/README.md).
+
 ## How this course works
 
 ### lesson

@@ -1,0 +1,18 @@
+# B3h: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py B3h
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. An int has the value 0x1234. Write its four bytes in memory order, in hex, with spaces.
+q1: FILLMEIN
+
+# q2. Which byte of the int 0x11223344 is stored first in memory? (two hex digits)
+q2: FILLMEIN
+
+# q3. How many bytes does one int take in C?
+q3: FILLMEIN
+
+# q4. Two hex digits stand for how many bytes?
+q4: FILLMEIN
+
+# q5. The number 7 is stored as an int. Write its four bytes in memory order, in hex, with spaces.
+q5: FILLMEIN
