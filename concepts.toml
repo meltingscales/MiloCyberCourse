@@ -240,7 +240,7 @@ returns = ["E7", "E8", "A2b", "A2c", "A2f", "B3a", "B3b", "B3c", "B3d", "B3e", "
 id = "pointers"
 idea = "Address or value?"
 taught = ["A2j", "A2k", "B1b"]
-returns = ["B3b", "B3d", "B3f", "C1a", "C6c", "L3", "L5", "L7", "L16"]
+returns = ["B3b", "B3d", "B3f", "C1a", "C6c", "L3", "L5", "L7", "L19", "L16"]
 
 [[concept]]
 id = "overflow"
@@ -330,7 +330,7 @@ returns = ["4f", "5q", "8f", "10b"]
 id = "trust-what-comes"
 idea = "Trust what comes in? Check it first"
 taught = ["5p"]
-returns = ["5u", "7b", "B3e", "9n", "L1", "L16"]
+returns = ["5u", "7b", "B3e", "9n", "L1", "L20", "L16"]
 
 [[concept]]
 id = "who-would-do"
@@ -396,19 +396,19 @@ returns = ["L2"]
 id = "speed-times-time"
 idea = "Speed times time, and angles (sine, cosine)"
 taught = ["L6"]
-returns = ["L10", "L13", "L14", "L16", "L17"]
+returns = ["L10", "L13", "L14", "L18", "L22", "L16", "L17"]
 
 [[concept]]
 id = "weights-that-make"
 idea = "Weights that make 1 (mixing)"
 taught = ["L11"]
-returns = ["L12", "L16", "L17"]
+returns = ["L12", "L21", "L16", "L17"]
 
 [[concept]]
 id = "which-side-and"
 idea = "Which side, and how much do two directions agree?"
 taught = ["L11"]
-returns = ["L12", "L14", "L15", "L16", "L17"]
+returns = ["L12", "L14", "L15", "L22", "L16", "L17"]
 
 [[concept]]
 id = "do-the-work"
@@ -419,5 +419,5 @@ returns = ["L15"]
 [[concept]]
 id = "all-or-nothing"
 idea = "All or nothing: a failure in the middle does no damage"
-taught = ["L16"]
-returns = []
+taught = ["L19"]
+returns = ["L20", "L16"]

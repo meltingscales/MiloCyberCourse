@@ -2,7 +2,7 @@
 
 [README](../../../README.md) › [Courses](../../README.md) › [trackL](../README.md) › **L16: MiloCraft**
 
-**Time:** 4–8 hours, in several sittings · **Before you start:** [L6: Bricks](../L6_bricks/README.md) and [L15: What DOOM did differently](../L15_doom/README.md)
+**Time:** 4–8 hours, in several sittings · **Before you start:** [L6: Bricks](../L6_bricks/README.md), [L15: What DOOM did differently](../L15_doom/README.md), and the five lessons that lead here: [L18](../L18_jump/README.md), [L19](../L19_backpack/README.md), [L20](../L20_save_file/README.md), [L21](../L21_hills/README.md) and [L22](../L22_digger/README.md)
 
 **Ready?** Can you say how `cast` in L13 finds the wall without tiny steps? If not, reread parts 2 and 3 of [L13](../L13_maze_rays/README.md) first.
 
@@ -17,6 +17,10 @@ Answer in your head first, then open the answer. Bringing an old idea back is wh
    <details><summary>Answer</summary>20 pixels: speed times time.</details>
 4. From 5n: you ask a dictionary for a key that isn't there. How do you get a value of your choice, and no error?
    <details><summary>Answer</summary>With <code>get</code>: <code>stock.get("pens", 0)</code> gives 0 if there are no pens in it.</details>
+5. From L22: a ray flies to the right, and comes into a block through an x line. Which place is directly in front of the block?
+   <details><summary>Answer</summary>The one to the left of it: x - 1. The ray came from there. Everything else stays the same.</details>
+6. From L20: why does a function that checks a line of a file raise an error, and not give back <code>None</code>?
+   <details><summary>Answer</summary>Something is wrong, and an error can't be forgotten. It also carries a message that says what's wrong.</details>
 
 ## Why it matters
 This is the project of the track. You build a world out of blocks that you can walk through, dig in, and build on. Nearly everything in it is something that you've written before, in a small form. The new part is that it all has to work together. That's how most real software is made, too: small parts with clear tasks, each tested by itself.
@@ -43,12 +47,12 @@ The window, the keys, the texts and the loop are given. Your work is 28 small fu
 
 ```mermaid
 flowchart TD
-    A["1 the world (L9, 5q)"] --> B["2 looking (L9, L12, L13)"] --> C["3 moving (L6, L14)"] --> D["4 digging and building (L6, L13)"]
-    D --> E["5 the bag (5n)"] --> F["6 the workshop (5m)"] --> G["7 saving (5p, 5r)"]
+    A["1 the world (L21)"] --> B["2 looking (L9, L13, L22)"] --> C["3 moving (L14, L18)"] --> D["4 digging and building (L22)"]
+    D --> E["5 the bag (L19)"] --> F["6 the workshop (L19)"] --> G["7 saving (L20)"]
     G -.-> H["extras (L3, L4)"]
 ```
 
-In words: the milestones in their order, and where you've seen their ideas before. The order is a suggestion. You can test each one alone, but you see more if you go from top to bottom.
+In words: the milestones in their order, and the lessons where you've written the same thing in a small form. If you're stuck, open your own file from that lesson next to this one. The order is a suggestion. You can test each one alone, but you see more if you go from top to bottom.
 
 **The game runs from the first minute.** For every function that's missing, a stand-in plays. It's dull, but it works: the world is flat, you see it as a map, and you glide over it. Each function that you finish takes the place of its stand-in, and you see the difference at once:
 
@@ -81,9 +85,9 @@ The terminal shows a list of the milestones, and which functions are missing. If
 
 ## The idea
 
-**1. A world out of one number.** Nobody draws the hills. They come from random numbers, and random numbers come from a seed (5q). The same seed always gives the same hills. So a whole world fits into one number, and `py play.py 1234` is another world than `py play.py 1235`. The world itself is a dictionary: the key is a place (x, y, z), the value is the name of the block. **y is the height** here, as in L10 and L12. Air isn't stored, so a place that isn't in the dictionary is air.
+**1. A world out of one number.** Nobody draws the hills. They come from random numbers, and random numbers come from a seed (L21). The same seed always gives the same hills. So a whole world fits into one number, and `py play.py 1234` is another world than `py play.py 1235`. The world itself is a dictionary: the key is a place (x, y, z), the value is the name of the block. **y is the height** here, as in L10 and L12. Air isn't stored, so a place that isn't in the dictionary is air.
 
-**2. Hills are mixed corners.** With a new random height for every column, you'd get a field of needles. So only every eighth place gets a random height. Between those corners, you mix.
+**2. Hills are mixed corners.** It's the map from L21, and the corners are its posts. With a new random height for every column, you'd get a field of needles. So only every eighth place gets a random height. Between those corners, you mix.
 
 ![A square of 8 by 8 blocks. The corners at the top are 10 and 6 high, the ones at the bottom 8 and 4. A place in the middle and a quarter of the way down has the height 7.5, so 7](corners.svg)
 
@@ -106,7 +110,7 @@ In words: the block that you hit is the one that you **dig**. The free place in 
 **5. A bag has rules.** Each slot holds one kind of block, and at most 25 of it. A new block first looks for a slot with its own kind that still has room, then for an empty one, and otherwise it stays outside. If a slot runs empty, it becomes `None`, and never "0 stones". And after the last slot comes the first one again: that's the clock with `%`.
 
 **6. All or nothing.** You make a lamp out of a crystal and two boards. The program takes the crystal and the boards out of the bag, and then sees that there's no room for the lamp. Now the crystal is gone, and there's no lamp. So work on a **copy**: take out, put in, and only if everything worked, the copy becomes the new bag. If anything fails, throw the copy away. The old bag never changed.
-One hint in this file is new: `add: Callable[[Bag, str], bool]`. A `Callable` is something that you can call, so a function goes in here. The square brackets say what *that* function gets (a bag and a text), and then what it gives back (`True` or `False`).
+The hint `add: Callable[[Bag, str], bool]` is the one from L19: a function goes in here. It gets a bag and a text, and gives back `True` or `False`.
 Banks work like this, too. If a transfer fails in the middle, the money must not be gone from one account without arriving in the other one. Databases have a word for it: *transaction*.
 
 **7. A saved file is a message from a stranger.** The file is text, so that you can read it. It holds the seed, and only the blocks that are *different* from the world at the start, because everything else can be calculated again. That's why it's so small.
@@ -241,27 +245,27 @@ At 7.0, it's from 6.7 to 7.3, so the columns <b>6 and 7</b>. At 7.5, it's from 7
 
 Work through one milestone, then start the game and look, then ask the grader from the main course folder: `py check.py L16`. It shows one line per milestone. The exact rules are under each `def`. **After each milestone is a good place to stop for the day.**
 
-**Milestone 1: the world** ([`m1_world.py`](m1_world.py), 45–75 min). Parts 1 and 2.
+**Milestone 1: the world** ([`m1_world.py`](m1_world.py), 45–75 min). Parts 1 and 2. In small: [L21](../L21_hills/README.md), and for the tree, example 4 in [L22](../L22_digger/README.md).
 Write `corner_heights`, `height_at`, `column`, `tree` and `set_block`.
 *You'll see:* the flat map gets hills, beaches, lakes and trees. Try other seeds.
 
-**Milestone 2: looking** ([`m2_look.py`](m2_look.py), 45–90 min). Part 4.
+**Milestone 2: looking** ([`m2_look.py`](m2_look.py), 45–90 min). Part 4. In small: `look`, `nearest` and `beam` in [L22](../L22_digger/README.md), and its example 7 for `face_uv`.
 Write `direction` and `cast` first. From then on, you stand *in* the world, in plain colors. `face_uv` puts the pictures on the blocks, and `light` makes the sides darker than the top.
 *You'll see:* textures, and edges that you can tell apart. Compare it with the pictures above.
 
-**Milestone 3: moving** ([`m3_move.py`](m3_move.py), 40–75 min). Part 3.
+**Milestone 3: moving** ([`m3_move.py`](m3_move.py), 40–75 min). Part 3. In small: [L18](../L18_jump/README.md). y grows up now, so look at the examples 5 and 6 in [L22](../L22_digger/README.md), too.
 Write `is_free`, `walk`, `is_standing` and `new_speed`. They only work together, so you glide until all four are there.
 *You'll see:* you have weight. Walk, jump up a hill, and swim in a lake.
 
-**Milestone 4: digging and building** ([`m4_dig.py`](m4_dig.py), 30–60 min). Part 4 again.
+**Milestone 4: digging and building** ([`m4_dig.py`](m4_dig.py), 30–60 min). Part 4 again. In small: `in_front` and `may_build` in [L22](../L22_digger/README.md).
 Write `place_in_front`, `dig`, `inside_you` and `can_build`.
 *You'll see:* F takes a block away, E puts a stone there. You have endless stones as long as there's no bag. Dig down and find a crystal: they're near the bottom.
 
-**Milestone 5: the bag** ([`m5_bag.py`](m5_bag.py), 25–45 min). Part 5.
+**Milestone 5: the bag** ([`m5_bag.py`](m5_bag.py), 25–45 min). Part 5. In small: `find_slot`, `put_in` and `take_away` in [L19](../L19_backpack/README.md). The round trip in `next_slot` is `around` from L7.
 Write `add`, `take`, `count` and `next_slot`.
 *You'll see:* the slots at the bottom. From now on, you can only build with what you've found.
 
-**Milestone 6: the workshop** ([`m6_craft.py`](m6_craft.py), 30–60 min). Part 6.
+**Milestone 6: the workshop** ([`m6_craft.py`](m6_craft.py), 30–60 min). Part 6. In small: `trade` in [L19](../L19_backpack/README.md). Here you may have to pay with several things.
 Write `missing`, `take_out` and `craft`. `craft` gets your function `add` handed over, as a button in 5v gets the function that it should call.
 *You'll see:* C opens the workshop. The first thing that you make will probably be boards.
 
@@ -269,7 +273,7 @@ Write `missing`, `take_out` and `craft`. `craft` gets your function `add` handed
 
 In words: the red lines are the answers of your `missing`.
 
-**Milestone 7: saving** ([`m7_save.py`](m7_save.py), 40–75 min). Part 7.
+**Milestone 7: saving** ([`m7_save.py`](m7_save.py), 40–75 min). Part 7. In small: [L20](../L20_save_file/README.md). New here: two kinds of lines both begin with `bag`.
 Write `changes`, `to_text`, `whole_number` and `read_line`.
 *You'll see:* K saves into `my_world.txt`. Open the file in VS Code and read it. Then change something in it, press L in the game, and try to break your own check. (If you change milestone 1 later, the same seed gives another world, and an old file doesn't fit any more.)
 
@@ -321,4 +325,4 @@ Three functions in [`m8_extras.py`](m8_extras.py) bring the world to life. They 
 More ideas of your own: paint a new block in Paint (16 x 16 pixels, in the folder `pictures`), and add it and a recipe in `block_kinds.py`. Let a lamp light up the blocks around it. Or build a bigger world, and find out which part of the program gets slow first. (Not graded.)
 
 ---
-← [L15: What DOOM did differently](../L15_doom/README.md) · Next: **[L17: The assessment →](../L17_assessment/README.md)**
+← [L22: Digger](../L22_digger/README.md) · Next: **[L17: The assessment →](../L17_assessment/README.md)**

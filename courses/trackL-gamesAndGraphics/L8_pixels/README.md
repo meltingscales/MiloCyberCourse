@@ -245,4 +245,4 @@ How can a screen show a slanted line, when it only has square dots in rows and c
 Hide a message in a picture. Change each red value to an even number (`red // 2 * 2`), and then add 1 where the next bit of your message is a 1. Nobody can see a difference of 1 in 255, but a program can read it back with `red % 2`. This is called *steganography*, and it's one reason why "it's only a picture" isn't an argument. (Not graded.)
 
 ---
-← [L7: Life](../L7_life/README.md) · Next: **[L9: Textures →](../L9_textures/README.md)**
+← [L20: A saved game that you can't trust](../L20_save_file/README.md) · Next: **[L9: Textures →](../L9_textures/README.md)**

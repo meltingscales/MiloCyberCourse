@@ -8,7 +8,7 @@ How does a game know that you've won? How does a ball bounce? How does a compute
 
 <img src="L1_tic_tac_toe/finished.svg" width="28%" alt="The board of tic-tac-toe, with three green squares"> <img src="L5_falling_blocks/finished.svg" width="23%" alt="Falling blocks"> <img src="L6_bricks/finished.svg" width="34%" alt="Bricks, ball and paddle">
 
-In words: three of the seven games from the first half. All pictures in these lessons come from the finished games.
+In words: three of the games from the first half. All pictures in these lessons come from the finished games.
 
 ## What you need first
 
@@ -17,7 +17,7 @@ In words: three of the seven games from the first half. All pictures in these le
 | [course5](../course5-pythonFromZero/README.md) (Python) | functions, lists, dictionaries, sets, loops. **You won't need classes** |
 | nothing else | no extra packages. The mathematics (an angle, a bit of space) is explained where you need it |
 
-**Total time:** about 7–11 hours for the seven games, over many sessions. The graphics are 11–18 hours more, the project 4–8, and the assessment about 2.
+**Total time:** about 10–16 hours for the games, over many sessions. The graphics are 13–22 hours more, the project 4–8, and the assessment about 2.
 
 ## The lessons
 
@@ -26,11 +26,13 @@ flowchart LR
     A["L1<br>who has won?"] --> C["L3, L4<br>movement and<br>neighbors"] --> D["L5, L6, L7<br>real-time games<br>and patterns"]
     A -.-> B["L2<br>never loses<br>(the hardest)"]
     P["L8, L9<br>pixels and textures"] --> Q["L10, L11, L12<br>cubes and a planet"] --> R["L13, L14, L15<br>a maze in 3D"]
-    D --> M["L16<br>MiloCraft"]
-    R --> M --> Z["L17<br>assessment"]
+    D --> J["L18, L19, L20<br>jump, backpack,<br>saved game"] --> M["L16<br>MiloCraft"]
+    R --> H["L21, L22<br>hills and digging"] --> M
+    J --> H
+    M --> Z["L17<br>assessment"]
 ```
 
-In words: there are two halves. L1 to L7 are games, and L8 to L15 are about drawing. L16 is a project that puts both together. It needs L6 and L15. Each half starts from course5, so if you'd rather begin with pictures, start with L8. L2 can wait: nothing after it needs it.
+In words: there are two halves. L1 to L7 and L18 to L20 are games, and L8 to L15 are about drawing. L21 and L22 bring them together, and L16 is the project at the end. L18 to L22 were added later. That's why their numbers are higher, although they come before L16. Each of them is a small part of the project, so don't skip them if you want to do L16. The assessment doesn't ask for them. Each half starts from course5, so if you'd rather begin with pictures, start with L8. L2 can wait: nothing after it needs it.
 
 **The games**
 
@@ -43,6 +45,9 @@ In words: there are two halves. L1 to L7 are games, and L8 to L15 are about draw
 | L5 | [Falling blocks: turn, fit, and clear the row](L5_falling_blocks/README.md) | tables, and turning a shape | 75–120 min |
 | L6 | [Bricks: speed, bouncing, and angles](L6_bricks/README.md) | speed times time, overlapping boxes, sine and cosine | 75–120 min |
 | L7 | [Life: four rules that make machines](L7_life/README.md) | new from old, and a board without an edge | 45–75 min |
+| L18 | [Jump: gravity and solid ground](L18_jump/README.md) | falling, landing, and which cells a body touches | 60–90 min |
+| L19 | [Backpack: slots, limits, all or nothing](L19_backpack/README.md) | lists in a list, a real copy, a function that goes into a function | 60–90 min |
+| L20 | [A saved game that you can't trust](L20_save_file/README.md) | raise your own errors, take a line apart, compare two dictionaries | 60–90 min |
 
 **The graphics**
 
@@ -56,6 +61,8 @@ In words: there are two halves. L1 to L7 are games, and L8 to L15 are about draw
 | L13 | [A maze in 3D, part 1](L13_maze_rays/README.md) | the method of *Wolfenstein 3D*: one ray for each column | 90–150 min |
 | L14 | [A maze in 3D, part 2](L14_maze_textures/README.md) | walls with pictures, and walking along them | 90–150 min |
 | L15 | [What *DOOM* did differently](L15_doom/README.md) | sorting a world, so that near things cover far ones | 90–150 min |
+| L21 | [Hills from one number](L21_hills/README.md) | a seed, what lies between two numbers, a world as a dictionary | 60–90 min |
+| L22 | [Digger: which block do you mean?](L22_digger/README.md) | aim, dig and build, and the first step to three directions | 75–120 min |
 | L16 | [Project: **MiloCraft**, a small world of blocks](L16_milocraft/README.md) | everything together: walk, dig, build, collect, save | 4–8 h |
 | L17 | [The assessment](L17_assessment/README.md) | two small games that you haven't seen, and 18 questions, in two versions | 90–150 min |
 
@@ -91,11 +98,12 @@ You can also ask the grader before everything is finished. It tests each functio
 
 ## How to work on the graphics
 
-It's the same: a file with a few functions for you, `demo.py`, `play.py` and `quiz.txt`. Four things are different:
+It's the same: a file with a few functions for you, `demo.py`, `play.py` and `quiz.txt`. Some things are different:
 
 * **Go in order.** A later lesson uses your functions from earlier ones. The maze in L14, for example, needs your files from L8, L9 and L13.
 * **P** saves what you see as `picture.png` in the lesson's folder, and **Esc** closes the window.
 * `py play.py --picture` makes the picture without opening a window.
+* L21 and L22 are games again, so they work like L1 to L7, with `arcade.py`.
 * The workbench is `canvas.py`. It shows 160 x 100 pixels, each of them four times as wide and high. The pictures for the walls are in `textures`, and you can paint your own.
 
 ## Your own games

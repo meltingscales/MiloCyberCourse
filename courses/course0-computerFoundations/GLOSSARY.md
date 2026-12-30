@@ -1258,7 +1258,7 @@ An attack where the input of a program ends up in a shell command, and brings it
 ### allowlist
 A list of what's allowed. Everything that isn't on it is refused, so you can't forget something dangerous.
 
-*Example:* letters and spaces only, in a name.  *See also:* [command injection](#command-injection), [control](#control).  *Lesson:* [B3e](../trackB-C/3e_dangerous/README.md).
+*Example:* letters and spaces only, in a name.  *See also:* [command injection](#command-injection), [control](#control).  *Lesson:* [B3e](../trackB-C/3e_dangerous/README.md), [L20](../trackL-gamesAndGraphics/L20_save_file/README.md).
 
 ### struct
 Several values under one name, next to each other in memory. The ancestor of the classes in Python.
@@ -1762,7 +1762,7 @@ Fields on a web page that a visitor fills in and sends to the server, such as a 
 ### input validation
 Checking on the server whether something that came in makes sense, before the program uses it.
 
-*Example:* a number of tickets has to be a whole number from 1 to 5.  *See also:* [allowlist](#allowlist), [form](#form).  *Lesson:* [D2](../trackD-webSecurity/D2_forms/README.md).
+*Example:* a number of tickets has to be a whole number from 1 to 5.  *See also:* [allowlist](#allowlist), [form](#form).  *Lesson:* [D2](../trackD-webSecurity/D2_forms/README.md), [L20](../trackL-gamesAndGraphics/L20_save_file/README.md).
 
 ### cookie
 A short text that a website gives your browser. The browser sends it back with every later request to that website, so the website can recognize you.
@@ -1895,6 +1895,41 @@ What goes out on one side comes in again on the other. In Python, `%` does it.
 A board of cells with a rule for each cell: it looks at its neighbors, and then all cells change at the same time.
 
 *Example:* Conway's Game of Life.  *See also:* [wrap-around](#wrap-around).  *Lesson:* [L7](../trackL-gamesAndGraphics/L7_life/README.md).
+
+### gravity (games)
+A number that a game adds to the speed all the time, so that things fall faster and faster.
+
+*Example:* the speed grows by 30 in each second. After half a second it has grown by 15.  *See also:* [velocity](#velocity), [frame (games)](#frame-games).  *Lesson:* [L18](../trackL-gamesAndGraphics/L18_jump/README.md).
+
+### tunneling (games)
+Something moves so fast that it's in front of a wall in one picture, and behind it in the next one. The program never saw it in the wall. The repair: cut the way into short pieces.
+
+*Example:* a step of 3 cells jumps over a floor that's 1 cell thick.  *See also:* [collision (games)](#collision-games), [frame (games)](#frame-games).  *Lesson:* [L18](../trackL-gamesAndGraphics/L18_jump/README.md).
+
+### interpolation
+Calculating what lies between two known numbers. The nearer one counts more.
+
+*Example:* 10 degrees at 6 o'clock and 16 degrees at 12 o'clock: at 9 o'clock it was probably about 13.  *See also:* [weights (in a triangle)](#weights-in-a-triangle).  *Lesson:* [L21](../trackL-gamesAndGraphics/L21_hills/README.md).
+
+### reach (games)
+How far a ray may fly before the program gives up and says that nothing is there.
+
+*Example:* you can only dig a block that's less than 5 blocks away.  *See also:* [ray](#ray), [ray casting](#ray-casting).  *Lesson:* [L22](../trackL-gamesAndGraphics/L22_digger/README.md).
+
+### shallow copy
+A copy of only the outer list. The lists inside aren't copied, so the old list and the new one still share them.
+
+*Example:* after `quick = pack.copy()`, a change to `quick[0][1]` is seen in `pack`, too.  *See also:* [list of lists](#list-of-lists), [snapshot](#snapshot).  *Lesson:* [L19](../trackL-gamesAndGraphics/L19_backpack/README.md).
+
+### transaction
+Several steps that count as one: either all of them happen, or none.
+
+*Example:* money leaves one account and arrives in another. If the second step fails, the first one doesn't count either.  *See also:* [database](#database), [shallow copy](#shallow-copy).  *Lesson:* [L19](../trackL-gamesAndGraphics/L19_backpack/README.md).
+
+### raise
+To report an error on purpose. The function ends at once, and Python goes back through the callers until one of them catches it.
+
+*Example:* `raise ValueError("4o isn't a number")`.  *See also:* [exception](#exception), [input validation](#input-validation).  *Lesson:* [L20](../trackL-gamesAndGraphics/L20_save_file/README.md), and catching: [5p](../course5-pythonFromZero/5p_exceptions/README.md).
 
 ## Graphics
 

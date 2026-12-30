@@ -218,10 +218,10 @@ How can walls be sorted once, and the order still be right wherever you stand?
 <details><summary>One good answer</summary>The tree doesn't store an order. It stores for each wall what's in front of it and what's behind it, and that never changes. When you stand somewhere, you go through the tree and ask at each wall on which side you are. What's on the other side gets painted first. So the same tree gives a different order for each place.</details>
 
 ## Stop point
-✅ You've built a 3D world, from a single pixel up to the idea behind a famous game. Take a picture with P, and show it to somebody. Next comes the project, [L16: MiloCraft](../L16_milocraft/README.md). It needs [L6](../L6_bricks/README.md), too.
+✅ You've built a 3D world, from a single pixel up to the idea behind a famous game. Take a picture with P, and show it to somebody. Next come two lessons that lead to the project, L16: [L21: Hills from one number](../L21_hills/README.md), and then L22.
 
 ## Optional challenge
 Build a level of your own: in `play.py`, look for the calls of `ring`. Each one is a list of corners. For the outer wall, the front has to be inside, and for a block it has to be outside, so the corners run the other way round. (Not graded.)
 
 ---
-← [L14: A maze in 3D, part 2](../L14_maze_textures/README.md) · Next: **[L16: MiloCraft, a small world of blocks →](../L16_milocraft/README.md)**
+← [L14: A maze in 3D, part 2](../L14_maze_textures/README.md) · Next: **[L21: Hills from one number →](../L21_hills/README.md)**

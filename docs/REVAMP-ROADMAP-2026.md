@@ -99,7 +99,7 @@ them after `course0`–`course9`.
 | `trackB-C`                    | `course3-C`                | ✅ B1a–B3g, rewritten to the lesson template (2026-12-28) |
 | `trackC-dataStructures`       | `course6-dataStructures`   | ✅ C1a–C6i, rewritten to the lesson template (2026-12-28) |
 | `trackD-webSecurity`          | README ideas: DjangoGirls, bWAPP | ✅ 11 lessons (D1–D11), opens after course5 |
-| `trackL-gamesAndGraphics`     | README idea: texture mapping, a basic DOOM engine | ✅ 17 lessons (L1–L17), opens after course5. L16 is a project, "MiloCraft" (2026-12-29) |
+| `trackL-gamesAndGraphics`     | README idea: texture mapping, a basic DOOM engine | ✅ 22 lessons (L1–L22), opens after course5. L18–L22 stand before L16 and prepare it (2026-12-30). L16 is a project, "MiloCraft" (2026-12-29) |
 | `trackE-crypto`               | Owner idea 2026-12-28 (by hand); README ideas: cryptopals, TLS/SSL basics | ✅ by-hand part (E1–E11), opens after course3. 🚧 Python part, after course5 |
 | `trackF-powershell`           | new (owner request 2026-12-19)  | ✅ F1–F9. Opens after course1, not course5: it needs no Python |
 | `trackG-sql`                  | new (owner request 2026-12-27)  | ✅ ready (G1–G12): see [Phase 6b](#phase-6b-trackg-sql). Opens after course1: it needs no Python |
@@ -511,6 +511,7 @@ It's Milo's **highest-priority learning feature**, so it is part of Phase 1b.
 
 | Date       | Decision | By |
 |------------|----------|----|
+| 2026-12-30 | An honest look at L16 showed gaps: gravity, the cells that a body touches, `raise`, a dictionary as a world, mixing between posts, and slots with limits came up there for the first time. Five small games now teach them before: L18 (Jump), L19 (Backpack) and L20 (A saved game) after L7, L21 (Hills) and L22 (Digger) before L16. They're new lessons, so no released exercise changed. L17 doesn't need them. | Henry (the request), Claude (the lessons) |
 | 2026-12-29 | Type hints on every function that learners see, from 5m on, where they're explained. This changes released skeletons once, only in their `def` lines, while nobody has reached Python yet. `tests/test_type_hints.py` and `scripts/check_types.py` keep it that way. | Henry |
 | 2026-12-29 | L16 "MiloCraft": 28 small functions in seven graded milestones, and ungraded extras. The game starts from the first minute: a dull stand-in plays for each function that's missing or broken. One ray per pixel at 96 x 60, in pure Python. Own pictures, nothing from Minecraft. Needs only L6 and L15 (and so course5); other tracks are links. | Henry (the idea), Claude |
 | 2026-12-29 | L17, the assessment: two games that no lesson shows, Bubbles (A) and Trails (B), and 18 questions. It needs neither L2 nor L16. | Claude |

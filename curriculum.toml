@@ -2108,6 +2108,15 @@ requires = ["course5"]
   certs = []
 
   [[course.item]]
+  id = "L18"
+  title = "Jump: gravity and solid ground"
+  requires = ["L6"]
+  minutes = [60, 90]
+  recalls = ["L6", "L3", "5j"]
+  added_after = "L17"
+  certs = []
+
+  [[course.item]]
   id = "L19"
   title = "Backpack: slots, limits, all or nothing"
   requires = ["L5"]
@@ -2189,11 +2198,29 @@ requires = ["course5"]
   certs = []
 
   [[course.item]]
+  id = "L21"
+  title = "Hills from one number"
+  requires = ["L15"]
+  minutes = [60, 90]
+  recalls = ["L15", "L11", "5q", "5n"]
+  added_after = "L17"
+  certs = []
+
+  [[course.item]]
+  id = "L22"
+  title = "Digger: which block do you mean?"
+  requires = ["L18", "L21"]
+  minutes = [75, 120]
+  recalls = ["L21", "L18", "L13", "L6"]
+  added_after = "L17"
+  certs = []
+
+  [[course.item]]
   id = "L16"
   title = "MiloCraft: a small world of blocks (project)"
-  requires = ["L6", "L15"]
+  requires = ["L6", "L15", "L18", "L19", "L20", "L21", "L22"]
   minutes = [240, 480]
-  recalls = ["L15", "L13", "L6", "5n"]
+  recalls = ["L15", "L13", "L6", "5n", "L22", "L20"]
   certs = []
 
   [[course.item]]

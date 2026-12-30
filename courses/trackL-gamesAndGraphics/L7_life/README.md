@@ -239,7 +239,7 @@ Why does the next generation need a set of its own?
 <details><summary>One good answer</summary>All cells change at the same time, so each one has to count the old neighbors. If I write into the old set, the next cell sees some that are already new. Then the result depends on where I start, and the rules don't hold any more.</details>
 
 ## Stop point
-✅ You've finished the games. Look back: a board, moves, chance, movement and rules, in seven programs that you can show to somebody.
+✅ Good place to stop. Look back: a board, moves, chance, movement and rules, in seven programs that you can show to somebody.
 
 The second half of this track is about pictures: how a computer draws a line, a sphere, and a world that you walk through. It starts with [L8](../L8_pixels/README.md).
 
@@ -247,4 +247,4 @@ The second half of this track is about pictures: how a computer draws a line, a 
 Most of the board is empty, and still your program looks at every cell. Which cells can be alive in the next generation at all? Only the living ones and their neighbors. Collect those first, and check only them. The result must stay the same. `py check.py L7` tells you if it does. (Not graded extra.)
 
 ---
-← [L6: bricks](../L6_bricks/README.md) · Next: **[L8: pixels →](../L8_pixels/README.md)**
+← [L6: bricks](../L6_bricks/README.md) · Next: **[L18: Jump →](../L18_jump/README.md)**
