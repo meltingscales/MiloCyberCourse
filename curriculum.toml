@@ -2108,6 +2108,24 @@ requires = ["course5"]
   certs = []
 
   [[course.item]]
+  id = "L19"
+  title = "Backpack: slots, limits, all or nothing"
+  requires = ["L5"]
+  minutes = [60, 90]
+  recalls = ["L5", "L3", "5m"]
+  added_after = "L17"
+  certs = []
+
+  [[course.item]]
+  id = "L20"
+  title = "A saved game that you can't trust"
+  requires = ["L19"]
+  minutes = [60, 90]
+  recalls = ["L19", "L4", "5p"]
+  added_after = "L17"
+  certs = []
+
+  [[course.item]]
   id = "L8"
   title = "Pixels: a picture, a line and a file"
   minutes = [75, 120]

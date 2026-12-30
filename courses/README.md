@@ -165,6 +165,8 @@ Write the few functions that make a game a game, and then play it.
 - ✅ L5 [Falling blocks: turn, fit, and clear the row](trackL-gamesAndGraphics/L5_falling_blocks/README.md): tables, and a quarter turn
 - ✅ L6 [Bricks: speed, bouncing, and angles](trackL-gamesAndGraphics/L6_bricks/README.md): speed times time, and what sine and cosine are good for
 - ✅ L7 [Life: four rules that make machines](trackL-gamesAndGraphics/L7_life/README.md): patterns that blink, walk, and build others
+- ✅ L19 [Backpack: slots, limits, all or nothing](trackL-gamesAndGraphics/L19_backpack/README.md): trade at a market, and never lose anything halfway
+- ✅ L20 [A saved game that you can't trust](trackL-gamesAndGraphics/L20_save_file/README.md): save a garden as a text, and refuse a file that somebody has changed
 - ✅ L8 [Pixels: a picture, a line and a file](trackL-gamesAndGraphics/L8_pixels/README.md): write a dot, a line and a whole picture file yourself
 - ✅ L9 [Textures: one small picture for a whole world](trackL-gamesAndGraphics/L9_textures/README.md): tiles without an end, bigger, smaller, darker
 - ✅ L10 [A cube of lines](trackL-gamesAndGraphics/L10_wire_cube/README.md): places in space, turning, and why far things look small

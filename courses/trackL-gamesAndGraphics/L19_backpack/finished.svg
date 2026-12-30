@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 430" width="560" height="430" font-family="Segoe UI, Arial, sans-serif">
+  <title>The market: five sellers with their offers, and under them a backpack with four slots</title>
+  <rect width="560" height="430" fill="#14202b"/>
+  <rect x="20" y="12" width="520" height="40" fill="#1f3140" stroke="none"/>
+  <text x="44" y="32" font-size="20" fill="#f2c14e" text-anchor="middle" dominant-baseline="central">1</text>
+  <text x="150" y="32" font-size="16" fill="#f4f6f8" text-anchor="middle" dominant-baseline="central">the baker</text>
+  <text x="270" y="32" font-size="18" fill="#f4f6f8" text-anchor="middle" dominant-baseline="central">2</text>
+  <circle cx="300" cy="32" r="13" fill="#f7dfc8" stroke="none"/>
+  <line x1="300" y1="42" x2="293" y2="24" stroke="#d99873" stroke-width="2" stroke-linecap="round"/>
+  <line x1="300" y1="42" x2="300" y2="24" stroke="#d99873" stroke-width="2" stroke-linecap="round"/>
+  <line x1="300" y1="42" x2="307" y2="24" stroke="#d99873" stroke-width="2" stroke-linecap="round"/>
+  <text x="365" y="32" font-size="15" fill="#8a99a6" text-anchor="middle" dominant-baseline="central">for</text>
+  <text x="420" y="32" font-size="18" fill="#f4f6f8" text-anchor="middle" dominant-baseline="central">1</text>
+  <line x1="442" y1="32" x2="458" y2="32" stroke="#c77f3a" stroke-width="18" stroke-linecap="round"/>
+  <line x1="442" y1="36" x2="446" y2="27" stroke="#f6dcae" stroke-width="2" stroke-linecap="round"/>
+  <line x1="449" y1="36" x2="453" y2="27" stroke="#f6dcae" stroke-width="2" stroke-linecap="round"/>
+  <line x1="456" y1="36" x2="460" y2="27" stroke="#f6dcae" stroke-width="2" stroke-linecap="round"/>
+  <rect x="20" y="58" width="520" height="40" fill="#1f3140" stroke="none"/>
+  <text x="44" y="78" font-size="20" fill="#f2c14e" text-anchor="middle" dominant-baseline="central">2</text>
+  <text x="150" y="78" font-size="16" fill="#f4f6f8" text-anchor="middle" dominant-baseline="central">the rope maker</text>
+  <text x="270" y="78" font-size="18" fill="#f4f6f8" text-anchor="middle" dominant-baseline="central">3</text>
+  <circle cx="300" cy="78" r="13" fill="#f7dfc8" stroke="none"/>
+  <line x1="300" y1="88" x2="293" y2="70" stroke="#d99873" stroke-width="2" stroke-linecap="round"/>
+  <line x1="300" y1="88" x2="300" y2="70" stroke="#d99873" stroke-width="2" stroke-linecap="round"/>
+  <line x1="300" y1="88" x2="307" y2="70" stroke="#d99873" stroke-width="2" stroke-linecap="round"/>
+  <text x="365" y="78" font-size="15" fill="#8a99a6" text-anchor="middle" dominant-baseline="central">for</text>
+  <text x="420" y="78" font-size="18" fill="#f4f6f8" text-anchor="middle" dominant-baseline="central">2</text>
+  <circle cx="450" cy="78" r="14" fill="#c9a15a" stroke="none"/>
+  <circle cx="450" cy="78" r="10" fill="#7d5f2c" stroke="none"/>
+  <circle cx="450" cy="78" r="8" fill="#c9a15a" stroke="none"/>
+  <circle cx="450" cy="78" r="4" fill="#7d5f2c" stroke="none"/>
+  <rect x="20" y="104" width="520" height="40" fill="#1f3140" stroke="none"/>
+  <text x="44" y="124" font-size="20" fill="#f2c14e" text-anchor="middle" dominant-baseline="central">3</text>
+  <text x="150" y="124" font-size="16" fill="#f4f6f8" text-anchor="middle" dominant-baseline="central">the hungry sailor</text>
+  <text x="270" y="124" font-size="18" fill="#f4f6f8" text-anchor="middle" dominant-baseline="central">1</text>
+  <circle cx="300" cy="124" r="14" fill="#c9a15a" stroke="none"/>
+  <circle cx="300" cy="124" r="10" fill="#7d5f2c" stroke="none"/>
+  <circle cx="300" cy="124" r="8" fill="#c9a15a" stroke="none"/>
+  <circle cx="300" cy="124" r="4" fill="#7d5f2c" stroke="none"/>
+  <text x="365" y="124" font-size="15" fill="#8a99a6" text-anchor="middle" dominant-baseline="central">for</text>
+  <text x="420" y="124" font-size="18" fill="#f4f6f8" text-anchor="middle" dominant-baseline="central">2</text>
+  <line x1="442" y1="124" x2="458" y2="124" stroke="#c77f3a" stroke-width="18" stroke-linecap="round"/>
+  <line x1="442" y1="128" x2="446" y2="119" stroke="#f6dcae" stroke-width="2" stroke-linecap="round"/>
+  <line x1="449" y1="128" x2="453" y2="119" stroke="#f6dcae" stroke-width="2" stroke-linecap="round"/>
+  <line x1="456" y1="128" x2="460" y2="119" stroke="#f6dcae" stroke-width="2" stroke-linecap="round"/>
+  <rect x="20" y="150" width="520" height="40" fill="#1f3140" stroke="none"/>
+  <text x="44" y="170" font-size="20" fill="#f2c14e" text-anchor="middle" dominant-baseline="central">4</text>
+  <text x="150" y="170" font-size="16" fill="#f4f6f8" text-anchor="middle" dominant-baseline="central">the carpenter</text>
+  <text x="270" y="170" font-size="18" fill="#f4f6f8" text-anchor="middle" dominant-baseline="central">4</text>
+  <circle cx="300" cy="170" r="14" fill="#c9a15a" stroke="none"/>
+  <circle cx="300" cy="170" r="10" fill="#7d5f2c" stroke="none"/>
+  <circle cx="300" cy="170" r="8" fill="#c9a15a" stroke="none"/>
+  <circle cx="300" cy="170" r="4" fill="#7d5f2c" stroke="none"/>
+  <text x="365" y="170" font-size="15" fill="#8a99a6" text-anchor="middle" dominant-baseline="central">for</text>
+  <text x="420" y="170" font-size="18" fill="#f4f6f8" text-anchor="middle" dominant-baseline="central">3</text>
+  <line x1="439" y1="161" x2="461" y2="161" stroke="#a4703f" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="462" cy="161" r="3" fill="#e8c79a" stroke="none"/>
+  <line x1="439" y1="170" x2="461" y2="170" stroke="#a4703f" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="462" cy="170" r="3" fill="#e8c79a" stroke="none"/>
+  <line x1="439" y1="179" x2="461" y2="179" stroke="#a4703f" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="462" cy="179" r="3" fill="#e8c79a" stroke="none"/>
+  <rect x="20" y="196" width="520" height="40" fill="#1f3140" stroke="none"/>
+  <text x="44" y="216" font-size="20" fill="#f2c14e" text-anchor="middle" dominant-baseline="central">5</text>
+  <text x="150" y="216" font-size="16" fill="#f4f6f8" text-anchor="middle" dominant-baseline="central">the boat builder</text>
+  <text x="270" y="216" font-size="18" fill="#f4f6f8" text-anchor="middle" dominant-baseline="central">6</text>
+  <line x1="289" y1="207" x2="311" y2="207" stroke="#a4703f" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="312" cy="207" r="3" fill="#e8c79a" stroke="none"/>
+  <line x1="289" y1="216" x2="311" y2="216" stroke="#a4703f" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="312" cy="216" r="3" fill="#e8c79a" stroke="none"/>
+  <line x1="289" y1="225" x2="311" y2="225" stroke="#a4703f" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="312" cy="225" r="3" fill="#e8c79a" stroke="none"/>
+  <text x="365" y="216" font-size="15" fill="#8a99a6" text-anchor="middle" dominant-baseline="central">for</text>
+  <text x="420" y="216" font-size="18" fill="#f4f6f8" text-anchor="middle" dominant-baseline="central">1</text>
+  <line x1="437" y1="226" x2="463" y2="226" stroke="#a4703f" stroke-width="6" stroke-linecap="round"/>
+  <line x1="450" y1="224" x2="450" y2="202" stroke="#e8c79a" stroke-width="2" stroke-linecap="round"/>
+  <rect x="452" y="203" width="12" height="14" fill="#f4f6f8" stroke="none"/>
+  <text x="280" y="263" font-size="15" fill="#f2c14e" text-anchor="middle" dominant-baseline="central">No deal: you have 3 rope, and it costs 4. Your backpack is as it was.</text>
+  <rect x="20" y="290" width="120" height="120" fill="#1f3140" stroke="#5a6975"/>
+  <text x="34" y="304" font-size="13" fill="#8a99a6" text-anchor="middle" dominant-baseline="central">0</text>
+  <line x1="72" y1="330" x2="88" y2="330" stroke="#c77f3a" stroke-width="18" stroke-linecap="round"/>
+  <line x1="72" y1="334" x2="76" y2="325" stroke="#f6dcae" stroke-width="2" stroke-linecap="round"/>
+  <line x1="79" y1="334" x2="83" y2="325" stroke="#f6dcae" stroke-width="2" stroke-linecap="round"/>
+  <line x1="86" y1="334" x2="90" y2="325" stroke="#f6dcae" stroke-width="2" stroke-linecap="round"/>
+  <text x="80" y="366" font-size="15" fill="#f4f6f8" text-anchor="middle" dominant-baseline="central">bread</text>
+  <text x="80" y="391" font-size="16" fill="#f4f6f8" text-anchor="middle" dominant-baseline="central">2 of 5</text>
+  <rect x="150" y="290" width="120" height="120" fill="#1f3140" stroke="#5a6975"/>
+  <text x="164" y="304" font-size="13" fill="#8a99a6" text-anchor="middle" dominant-baseline="central">1</text>
+  <circle cx="210" cy="330" r="13" fill="#f7dfc8" stroke="none"/>
+  <line x1="210" y1="340" x2="203" y2="322" stroke="#d99873" stroke-width="2" stroke-linecap="round"/>
+  <line x1="210" y1="340" x2="210" y2="322" stroke="#d99873" stroke-width="2" stroke-linecap="round"/>
+  <line x1="210" y1="340" x2="217" y2="322" stroke="#d99873" stroke-width="2" stroke-linecap="round"/>
+  <text x="210" y="366" font-size="15" fill="#f4f6f8" text-anchor="middle" dominant-baseline="central">shell</text>
+  <text x="210" y="391" font-size="16" fill="#f2c14e" text-anchor="middle" dominant-baseline="central">5 of 5</text>
+  <rect x="280" y="290" width="120" height="120" fill="#1f3140" stroke="#5a6975"/>
+  <text x="294" y="304" font-size="13" fill="#8a99a6" text-anchor="middle" dominant-baseline="central">2</text>
+  <circle cx="340" cy="330" r="14" fill="#c9a15a" stroke="none"/>
+  <circle cx="340" cy="330" r="10" fill="#7d5f2c" stroke="none"/>
+  <circle cx="340" cy="330" r="8" fill="#c9a15a" stroke="none"/>
+  <circle cx="340" cy="330" r="4" fill="#7d5f2c" stroke="none"/>
+  <text x="340" y="366" font-size="15" fill="#f4f6f8" text-anchor="middle" dominant-baseline="central">rope</text>
+  <text x="340" y="391" font-size="16" fill="#f4f6f8" text-anchor="middle" dominant-baseline="central">3 of 5</text>
+  <rect x="410" y="290" width="120" height="120" fill="#1f3140" stroke="#5a6975"/>
+  <text x="424" y="304" font-size="13" fill="#8a99a6" text-anchor="middle" dominant-baseline="central">3</text>
+</svg>

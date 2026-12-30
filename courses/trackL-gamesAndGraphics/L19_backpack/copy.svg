@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" width="800" height="330" font-family="Segoe UI, Arial, sans-serif">
+  <title>Left: the quick copy is a second list that leads to the same slot. Right: the real copy has a slot of its own</title>
+  <defs><marker id="blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#33506b"/></marker><marker id="red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker><marker id="green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2e7d4f"/></marker></defs>
+  <rect width="800" height="330" fill="#ffffff"/>
+  <text x="20" y="30" text-anchor="start" fill="#b3400e" font-size="17" font-weight="bold">quick = pack.copy()</text>
+  <text x="20" y="90" text-anchor="start" fill="#16232f" font-size="16" font-weight="bold">pack</text>
+  <rect x="80" y="62" width="62" height="44" rx="0" fill="#e3edf6" stroke="#33506b" stroke-width="1"/>
+  <text x="111" y="90" text-anchor="middle" fill="#5a6975" font-size="15"></text>
+  <rect x="142" y="62" width="62" height="44" rx="0" fill="#e3edf6" stroke="#33506b" stroke-width="1"/>
+  <text x="173" y="90" text-anchor="middle" fill="#5a6975" font-size="15">None</text>
+  <text x="20" y="240" text-anchor="start" fill="#16232f" font-size="16" font-weight="bold">quick</text>
+  <rect x="80" y="212" width="62" height="44" rx="0" fill="#e3edf6" stroke="#33506b" stroke-width="1"/>
+  <text x="111" y="240" text-anchor="middle" fill="#5a6975" font-size="15"></text>
+  <rect x="142" y="212" width="62" height="44" rx="0" fill="#e3edf6" stroke="#33506b" stroke-width="1"/>
+  <text x="173" y="240" text-anchor="middle" fill="#5a6975" font-size="15">None</text>
+  <circle cx="111" cy="84" r="4" fill="#33506b" stroke="none" stroke-width="1"/>
+  <path d="M111 84 L111 142" stroke="#33506b" stroke-width="2" fill="none"/>
+  <path d="M111 142 L242 150" stroke="#33506b" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+  <circle cx="111" cy="234" r="4" fill="#33506b" stroke="none" stroke-width="1"/>
+  <path d="M111 234 L111 176" stroke="#33506b" stroke-width="2" fill="none"/>
+  <path d="M111 176 L242 168" stroke="#33506b" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+  <rect x="246" y="137" width="92" height="44" rx="4" fill="#fde8dc" stroke="#b3400e" stroke-width="2"/>
+  <text x="292" y="165" text-anchor="middle" fill="#16232f" font-size="16">rope 99</text>
+  <text x="20" y="296" text-anchor="start" fill="#b3400e" font-size="15">one slot with two ways to it</text>
+  <text x="420" y="30" text-anchor="start" fill="#2e7d4f" font-size="17" font-weight="bold">a real copy</text>
+  <text x="420" y="90" text-anchor="start" fill="#16232f" font-size="16" font-weight="bold">pack</text>
+  <rect x="480" y="62" width="62" height="44" rx="0" fill="#e3edf6" stroke="#33506b" stroke-width="1"/>
+  <text x="511" y="90" text-anchor="middle" fill="#5a6975" font-size="15"></text>
+  <rect x="542" y="62" width="62" height="44" rx="0" fill="#e3edf6" stroke="#33506b" stroke-width="1"/>
+  <text x="573" y="90" text-anchor="middle" fill="#5a6975" font-size="15">None</text>
+  <text x="420" y="240" text-anchor="start" fill="#16232f" font-size="16" font-weight="bold">real</text>
+  <rect x="480" y="212" width="62" height="44" rx="0" fill="#e3edf6" stroke="#33506b" stroke-width="1"/>
+  <text x="511" y="240" text-anchor="middle" fill="#5a6975" font-size="15"></text>
+  <rect x="542" y="212" width="62" height="44" rx="0" fill="#e3edf6" stroke="#33506b" stroke-width="1"/>
+  <text x="573" y="240" text-anchor="middle" fill="#5a6975" font-size="15">None</text>
+  <circle cx="511" cy="84" r="4" fill="#33506b" stroke="none" stroke-width="1"/>
+  <path d="M511 84 L511 122" stroke="#33506b" stroke-width="2" fill="none"/>
+  <path d="M511 122 L642 122" stroke="#33506b" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+  <rect x="646" y="100" width="92" height="44" rx="4" fill="#ddf0e2" stroke="#2e7d4f" stroke-width="2"/>
+  <text x="692" y="128" text-anchor="middle" fill="#16232f" font-size="16">rope 3</text>
+  <circle cx="511" cy="234" r="4" fill="#33506b" stroke="none" stroke-width="1"/>
+  <path d="M511 234 L511 196" stroke="#33506b" stroke-width="2" fill="none"/>
+  <path d="M511 196 L642 196" stroke="#33506b" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+  <rect x="646" y="174" width="92" height="44" rx="4" fill="#ddf0e2" stroke="#2e7d4f" stroke-width="2"/>
+  <text x="692" y="202" text-anchor="middle" fill="#16232f" font-size="16">rope 99</text>
+  <text x="420" y="296" text-anchor="start" fill="#2e7d4f" font-size="15">two slots: 99 is only in the copy</text>
+</svg>

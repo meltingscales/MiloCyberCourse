@@ -1,0 +1,8 @@
+Garden 1
+day 31
+coins 4o
+bed A1 pumpkin 6
+bed B1 lettuce 2
+bed B2 pumpkni 3
+bed C3 radish
+bed D3 radish 1

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" font-family="Segoe UI, Arial, sans-serif">
+  <title>Two dictionaries with prices side by side: ink is gone, paper has another value, pens are the same, and tape is new</title>
+  <defs><marker id="blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#33506b"/></marker><marker id="red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker><marker id="green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2e7d4f"/></marker></defs>
+  <rect width="760" height="300" fill="#ffffff"/>
+  <text x="250" y="36" text-anchor="middle" fill="#16232f" font-size="17" font-weight="bold">before</text>
+  <text x="430" y="36" text-anchor="middle" fill="#16232f" font-size="17" font-weight="bold">after</text>
+  <text x="130" y="84" text-anchor="end" fill="#16232f" font-size="17" font-weight="bold">ink</text>
+  <rect x="175" y="56" width="150" height="44" rx="0" fill="#fde8dc" stroke="#5a6975" stroke-width="1"/>
+  <text x="250" y="84" text-anchor="middle" fill="#16232f" font-size="16">9</text>
+  <rect x="355" y="56" width="150" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1" stroke-dasharray="5 4"/>
+  <text x="430" y="84" text-anchor="middle" fill="#5a6975" font-size="14">not there</text>
+  <text x="530" y="84" text-anchor="start" fill="#b3400e" font-size="16" font-weight="bold">gone: only in before</text>
+  <text x="130" y="140" text-anchor="end" fill="#16232f" font-size="17" font-weight="bold">paper</text>
+  <rect x="175" y="112" width="150" height="44" rx="0" fill="#fdf3d0" stroke="#5a6975" stroke-width="1"/>
+  <text x="250" y="140" text-anchor="middle" fill="#16232f" font-size="16">4</text>
+  <rect x="355" y="112" width="150" height="44" rx="0" fill="#fdf3d0" stroke="#5a6975" stroke-width="1"/>
+  <text x="430" y="140" text-anchor="middle" fill="#16232f" font-size="16">5</text>
+  <text x="530" y="140" text-anchor="start" fill="#8a5a00" font-size="16" font-weight="bold">changed: another value</text>
+  <text x="130" y="196" text-anchor="end" fill="#16232f" font-size="17" font-weight="bold">pens</text>
+  <rect x="175" y="168" width="150" height="44" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="250" y="196" text-anchor="middle" fill="#16232f" font-size="16">2</text>
+  <rect x="355" y="168" width="150" height="44" rx="0" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="430" y="196" text-anchor="middle" fill="#16232f" font-size="16">2</text>
+  <text x="530" y="196" text-anchor="start" fill="#5a6975" font-size="16">the same: in no list</text>
+  <text x="130" y="252" text-anchor="end" fill="#16232f" font-size="17" font-weight="bold">tape</text>
+  <rect x="175" y="224" width="150" height="44" rx="0" fill="#ffffff" stroke="#c4ced8" stroke-width="1" stroke-dasharray="5 4"/>
+  <text x="250" y="252" text-anchor="middle" fill="#5a6975" font-size="14">not there</text>
+  <rect x="355" y="224" width="150" height="44" rx="0" fill="#ddf0e2" stroke="#5a6975" stroke-width="1"/>
+  <text x="430" y="252" text-anchor="middle" fill="#16232f" font-size="16">3</text>
+  <text x="530" y="252" text-anchor="start" fill="#2e7d4f" font-size="16" font-weight="bold">new: only in after</text>
+</svg>

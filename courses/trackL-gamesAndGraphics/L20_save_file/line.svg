@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 270" width="820" height="270" font-family="Segoe UI, Arial, sans-serif">
+  <title>The line lend atlas mia 14 becomes a first word and a list with three texts</title>
+  <defs><marker id="blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#33506b"/></marker><marker id="red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker><marker id="green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2e7d4f"/></marker></defs>
+  <rect width="820" height="270" fill="#ffffff"/>
+  <text x="20" y="34" text-anchor="start" fill="#16232f" font-size="17" font-weight="bold">word, *rest = &quot;lend atlas mia 14&quot;.split(&quot; &quot;)</text>
+  <rect x="60" y="70" width="110" height="44" rx="0" fill="#fdf3d0" stroke="#5a6975" stroke-width="1"/>
+  <text x="115" y="98" text-anchor="middle" fill="#16232f" font-size="17">&quot;lend&quot;</text>
+  <rect x="230" y="70" width="110" height="44" rx="0" fill="#e3edf6" stroke="#5a6975" stroke-width="1"/>
+  <text x="285" y="98" text-anchor="middle" fill="#16232f" font-size="17">&quot;atlas&quot;</text>
+  <text x="285" y="142" text-anchor="middle" fill="#5a6975" font-size="15">rest[0]</text>
+  <rect x="360" y="70" width="110" height="44" rx="0" fill="#e3edf6" stroke="#5a6975" stroke-width="1"/>
+  <text x="415" y="98" text-anchor="middle" fill="#16232f" font-size="17">&quot;mia&quot;</text>
+  <text x="415" y="142" text-anchor="middle" fill="#5a6975" font-size="15">rest[1]</text>
+  <rect x="490" y="70" width="110" height="44" rx="0" fill="#e3edf6" stroke="#5a6975" stroke-width="1"/>
+  <text x="545" y="98" text-anchor="middle" fill="#16232f" font-size="17">&quot;14&quot;</text>
+  <text x="545" y="142" text-anchor="middle" fill="#5a6975" font-size="15">rest[2]</text>
+  <text x="115" y="142" text-anchor="middle" fill="#5a6975" font-size="15">word</text>
+  <rect x="222" y="62" width="386" height="60" rx="0" fill="none" stroke="#33506b" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="630" y="98" text-anchor="start" fill="#33506b" font-size="16" font-weight="bold">len(rest) is 3</text>
+  <text x="20" y="186" text-anchor="start" fill="#16232f" font-size="16" font-weight="bold">Two questions before you use a part:</text>
+  <text x="20" y="214" text-anchor="start" fill="#16232f" font-size="16">Is this a word that I know?     Is len(rest) what this word needs?</text>
+  <text x="20" y="244" text-anchor="start" fill="#5a6975" font-size="16">And the parts are texts, also the 14.</text>
+</svg>

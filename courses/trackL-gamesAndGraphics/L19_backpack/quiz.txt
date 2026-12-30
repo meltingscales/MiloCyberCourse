@@ -1,0 +1,33 @@
+# L19: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py L19
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What does this print?
+#       box = [["tea", 2], None]
+#       other = box.copy()
+#       other[0][1] = 7
+#       other[1] = ["milk", 1]
+#       print(box[0][1], box[1])
+q1: FILLMEIN
+
+# q2. What does this print? (find_slot has just found slot number 0.)
+#       number = 0
+#       if number:
+#           print("there's room")
+#       else:
+#           print("full")
+q2: FILLMEIN
+
+# q3. A slot has room for 5.   pack = [["rope", 5], None, ["rope", 3], ["bread", 1]]   One more rope comes. Which number does its slot have?
+q3: FILLMEIN
+
+# q4. pack = [["wood", 5], ["rope", 1], ["wood", 4]]   You take away 7 wood, from the front. How much wood is left in the last slot?
+q4: FILLMEIN
+
+# q5. how_many wants to call your function is_food itself. What do you write?
+#    a) how_many(pack, is_food())   b) how_many(pack, is_food)   c) how_many(pack, "is_food")
+q5: FILLMEIN
+
+# q6. A trade gives you 3 wood. Two of them fit in, and then the backpack is full. What does trade give back?
+#    a) the copy with 2 wood   b) the old pack with 2 wood in it   c) None, and the old pack is as it was
+q6: FILLMEIN

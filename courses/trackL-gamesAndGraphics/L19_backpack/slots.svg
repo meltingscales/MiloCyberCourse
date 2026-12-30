@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" font-family="Segoe UI, Arial, sans-serif">
+  <title>Where does one more rope go? Three backpacks: into the slot with rope that has room, into the first empty slot, or nowhere</title>
+  <defs><marker id="blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#33506b"/></marker><marker id="red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker><marker id="green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2e7d4f"/></marker></defs>
+  <rect width="760" height="300" fill="#ffffff"/>
+  <text x="20" y="30" text-anchor="start" fill="#16232f" font-size="17" font-weight="bold">One more rope. A slot has room for 5.</text>
+  <rect x="20" y="74" width="92" height="44" rx="4" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="66" y="102" text-anchor="middle" fill="#16232f" font-size="16">rope 5</text>
+  <text x="66" y="67" text-anchor="middle" fill="#5a6975" font-size="13">0</text>
+  <rect x="124" y="74" width="92" height="44" rx="4" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="170" y="102" text-anchor="middle" fill="#5a6975" font-size="16">None</text>
+  <text x="170" y="67" text-anchor="middle" fill="#5a6975" font-size="13">1</text>
+  <rect x="228" y="74" width="92" height="44" rx="4" fill="#ddf0e2" stroke="#2e7d4f" stroke-width="3"/>
+  <text x="274" y="102" text-anchor="middle" fill="#16232f" font-size="16">rope 3</text>
+  <text x="274" y="67" text-anchor="middle" fill="#5a6975" font-size="13">2</text>
+  <rect x="332" y="74" width="92" height="44" rx="4" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="378" y="102" text-anchor="middle" fill="#5a6975" font-size="16">None</text>
+  <text x="378" y="67" text-anchor="middle" fill="#5a6975" font-size="13">3</text>
+  <text x="452" y="102" text-anchor="start" fill="#2e7d4f" font-size="16" font-weight="bold">slot 2: same thing, still room</text>
+  <rect x="20" y="152" width="92" height="44" rx="4" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="66" y="180" text-anchor="middle" fill="#16232f" font-size="16">rope 5</text>
+  <text x="66" y="145" text-anchor="middle" fill="#5a6975" font-size="13">0</text>
+  <rect x="124" y="152" width="92" height="44" rx="4" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="170" y="180" text-anchor="middle" fill="#16232f" font-size="16">bread 1</text>
+  <text x="170" y="145" text-anchor="middle" fill="#5a6975" font-size="13">1</text>
+  <rect x="228" y="152" width="92" height="44" rx="4" fill="#ddf0e2" stroke="#2e7d4f" stroke-width="3"/>
+  <text x="274" y="180" text-anchor="middle" fill="#5a6975" font-size="16">None</text>
+  <text x="274" y="145" text-anchor="middle" fill="#5a6975" font-size="13">2</text>
+  <rect x="332" y="152" width="92" height="44" rx="4" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="378" y="180" text-anchor="middle" fill="#5a6975" font-size="16">None</text>
+  <text x="378" y="145" text-anchor="middle" fill="#5a6975" font-size="13">3</text>
+  <text x="452" y="180" text-anchor="start" fill="#2e7d4f" font-size="16" font-weight="bold">slot 2: the first empty one</text>
+  <rect x="20" y="230" width="92" height="44" rx="4" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="66" y="258" text-anchor="middle" fill="#16232f" font-size="16">rope 5</text>
+  <text x="66" y="223" text-anchor="middle" fill="#5a6975" font-size="13">0</text>
+  <rect x="124" y="230" width="92" height="44" rx="4" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="170" y="258" text-anchor="middle" fill="#16232f" font-size="16">bread 1</text>
+  <text x="170" y="223" text-anchor="middle" fill="#5a6975" font-size="13">1</text>
+  <rect x="228" y="230" width="92" height="44" rx="4" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="274" y="258" text-anchor="middle" fill="#16232f" font-size="16">wood 2</text>
+  <text x="274" y="223" text-anchor="middle" fill="#5a6975" font-size="13">2</text>
+  <rect x="332" y="230" width="92" height="44" rx="4" fill="#ffffff" stroke="#5a6975" stroke-width="1"/>
+  <text x="378" y="258" text-anchor="middle" fill="#16232f" font-size="16">rope 5</text>
+  <text x="378" y="223" text-anchor="middle" fill="#5a6975" font-size="13">3</text>
+  <text x="452" y="258" text-anchor="start" fill="#b3400e" font-size="16" font-weight="bold">no room: None</text>
+</svg>
