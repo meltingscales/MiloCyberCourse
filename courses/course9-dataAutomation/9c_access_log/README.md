@@ -34,6 +34,8 @@ Every web server on the internet is scanned by programs that look for weak spots
 
 Parts 1 and 2 are for the first sitting: from lines to dictionaries. Parts 3 and 4 are for the second one: counting and rules.
 
+You practised the pattern and the time in [9p](../9p_patterns_and_times/README.md) on a friendly log; here they're on a real one, and the new work is parts 3 and 4.
+
 **1. A pattern takes the line apart.** `split()` isn't enough here: the time has a space in it, and so does the last piece. A [regular expression](../../course0-computerFoundations/GLOSSARY.md#regular-expression) ("regex") describes the form of the whole line, and gives names to the pieces that you want:
 
 ![A line of a web server's log. Under each piece stands its name, like ip, time, path and status, and the part of the pattern that catches it](log-line.svg)

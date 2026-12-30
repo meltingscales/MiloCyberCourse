@@ -615,8 +615,54 @@ def test_9l_main():
     check_main(PHISHING)
 
 
+# ---------------- 9p patterns and times ----------------
+DOOR = f"{P}/9p_patterns_and_times/door.py"
+DOOR_LOG = f"{P}/9p_patterns_and_times/door.log"
+
+
+def door_variant(tmp_path, seed):
+    """A different day at the library: fresh IN/OUT taps, plus a couple of broken lines."""
+    rng = random.Random(seed)
+    day = datetime(2026, 3, 10)
+    rows = []
+    for _ in range(rng.randint(40, 70)):
+        t = day + timedelta(seconds=rng.randint(8 * 3600, 19 * 3600))
+        rows.append((t, f"[{t:%d %b %Y %H:%M}] {rng.choice(['IN', 'IN', 'OUT'])} member=M{rng.randint(1000, 1099)} gate={rng.choice(['north', 'south'])}"))
+    rows.sort(key=lambda p: p[0])
+    out = [text for _, text in rows]
+    out.insert(3, "[10 Mar 2026 08:0")          # cut off
+    out.insert(12, "--- turnstile reset ---")    # a maintenance marker, not an event
+    path = tmp_path / "door.log"
+    path.write_text("\n".join(out) + "\n", encoding="utf-8")
+    return path
+
+
+@pytest.mark.item(C, "9p", "parse_line", files=[DOOR])
+def test_9p_parse():
+    mine, ref = both(DOOR)
+    lines = learner(DOOR_LOG).read_text(encoding="utf-8").splitlines()
+    for line in lines + ["", "garbage", "[09 Mar 2026 08:0", "[09 Mar 2026 08:04] GO member=M1 gate=north"]:
+        expected, got = ref.parse_line(line), mine.parse_line(line)
+        assert got == expected, f"parse_line({line[:70]!r})\n  should be {expected}\n  got       {got}"
+
+
+@pytest.mark.item(C, "9p", "load + arrivals_by_hour", files=[DOOR, DOOR_LOG])
+@pytest.mark.parametrize("seed", [None, 1, 2])
+def test_9p_analysis(tmp_path, seed):
+    mine, ref = both(DOOR)
+    path = learner(DOOR_LOG) if seed is None else door_variant(tmp_path, seed)
+    entries = ref.load(path)
+    assert mine.load(path) == entries, "load() should keep every line that parse_line() accepts, in order"
+    assert mine.arrivals_by_hour(entries) == ref.arrivals_by_hour(entries), "arrivals_by_hour() counts are wrong (count only IN, key = strftime('%H:00'))"
+
+
+@pytest.mark.item(C, "9p", "door.py output", files=[DOOR])
+def test_9p_main():
+    check_main(DOOR)
+
+
 # ---------- the quick quizzes ----------
-LESSONS = ["9a_apples", "9b_grades", "9c_access_log", "9d_auth_log", "9e_passwords", "9f_benford", "9g_pandas", "9h_charts", "9i_excel",
+LESSONS = ["9a_apples", "9b_grades", "9p_patterns_and_times", "9c_access_log", "9d_auth_log", "9e_passwords", "9f_benford", "9g_pandas", "9h_charts", "9i_excel",
            "9j_cleanup", "9k_my_data", "9l_phishing", "9m_timeline", "9n_monthly_report"]
 
 
