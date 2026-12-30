@@ -27,6 +27,7 @@ PINS = f"{P}/1a_from_python/pins.c"
 ARRAYS = f"{P}/1b_addresses/arrays.c"
 PHONEBOOK = f"{P}/3e_dangerous/phonebook.txt"
 STUDENT = f"{P}/3f_structs/student.c"
+HEX_BYTES = f"{P}/3h_hex_and_bytes/hex_bytes.c"
 
 ASAN = ("-fsanitize=address", "-fno-omit-frame-pointer")
 UNSAFE = ("-O0", "-fno-stack-protector", "-U_FORTIFY_SOURCE")
@@ -72,7 +73,8 @@ def compare_runs(rel, tmp_path, cases):
 
 
 # ---------- quick quizzes ----------
-LESSONS = ["1a_from_python", "1b_addresses", "3a_hello", "3b_alloc", "3c_memcpy", "3d_speed", "3e_dangerous", "3f_structs"]
+LESSONS = ["1a_from_python", "1b_addresses", "3a_hello", "3b_alloc", "3c_memcpy", "3d_speed", "3e_dangerous", "3f_structs",
+           "3h_hex_and_bytes"]
 
 
 @pytest.mark.parametrize("rel", [
@@ -80,6 +82,17 @@ LESSONS = ["1a_from_python", "1b_addresses", "3a_hello", "3b_alloc", "3c_memcpy"
     for lesson in LESSONS])
 def test_B_quiz(note, rel):
     note(f"{check_answers(rel)} answers correct")
+
+
+# B3i and B3j are concept lessons: no exercise, graded by their quiz only (literal markers so check_curriculum sees them).
+@pytest.mark.item(C, "B3i", "quick quiz", files=[f"{P}/3i_the_stack/quiz.txt"])
+def test_B3i_quiz(note):
+    note(f"{check_answers(f'{P}/3i_the_stack/quiz.txt')} answers correct")
+
+
+@pytest.mark.item(C, "B3j", "quick quiz", files=[f"{P}/3j_protections/quiz.txt"])
+def test_B3j_quiz(note):
+    note(f"{check_answers(f'{P}/3j_protections/quiz.txt')} answers correct")
 
 
 # ---------- 1a-1b ----------
@@ -203,6 +216,13 @@ def test_B3e_injection_fixed(tmp_path):
         assert flag not in out(got), f"still injectable with {line!r}"
         assert (out(got), got.returncode) == (out(expected), expected.returncode), \
             f"input {line!r}: expected {out(expected)!r} (exit {expected.returncode}), got {out(got)!r} (exit {got.returncode})"
+
+
+# ---------- 3h: hex and bytes ----------
+@pytest.mark.item(C, "B3h", "bytes of an int", files=[HEX_BYTES])
+def test_B3h_hex_bytes(tmp_path):
+    compare_runs(HEX_BYTES, tmp_path, [["443"], ["0"], ["255"], ["2130706432"], ["-1"], ["-2"], ["287454020"],
+                                       ["5", "256", "65536"], ["1", "-1", "255"]])
 
 
 # ---------- 3f ----------

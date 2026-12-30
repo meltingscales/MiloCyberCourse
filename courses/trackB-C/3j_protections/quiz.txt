@@ -1,0 +1,25 @@
+# B3j: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py B3j
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What does a stack canary do when an overflow changes it?
+#    a) it quietly fixes the bug   b) the program aborts   c) it makes the program faster
+q1: FILLMEIN
+
+# q2. B3e compiled the vulnerable program with -fno-stack-protector. What did that switch off?
+#    a) the stack canary   b) the network   c) printf
+q2: FILLMEIN
+
+# q3. What does ASLR change between runs?
+#    a) the program's output   b) the addresses of the stack and libraries   c) the source code
+q3: FILLMEIN
+
+# q4. NX / DEP stops memory that holds data from being used as what?
+q4: FILLMEIN
+
+# q5. Do the canary, ASLR and NX together FIX the buffer overflow bug? (yes or no)
+q5: FILLMEIN
+
+# q6. What is the real fix for the overflow?
+#    a) a stronger password   b) checking the length before copying   c) a faster CPU
+q6: FILLMEIN

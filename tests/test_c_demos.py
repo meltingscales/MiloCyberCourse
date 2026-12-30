@@ -24,6 +24,9 @@ pytestmark = pytest.mark.skipif(sys.platform != "linux", reason="trackB runs on 
     ("3e_dangerous", [], "12A\n", UNSAFE, ["class: 2"]),
     ("3e_dangerous", [], "12345678F\n", UNSAFE, ["class: F"]),
     ("3f_structs", [], "", ASAN, ["first: 160 bytes, copy: 60 bytes", "a packet needs 16 bytes", "kind: broadca"]),
+    ("3h_hex_and_bytes", [], "", ASAN, ["decimal  hex   two digits", "the four bytes of 1000 (0x3e8): e8 03 00 00"]),
+    ("3i_the_stack", [], "", ASAN, ["main: starting, depth = 1", "helper: my frame is on top now, depth = 3", "main: all done, depth = 1"]),
+    ("3j_protections", ["Milo"], "", ("-O0", "-fstack-protector-all", "-Werror"), ["Hello, Milo!", "still running"]),
 ])
 def test_demo(tmp_path, folder, args, typed, flags, shown):
     proc = run_bin(compile_c(TRACK / folder / "demo.c", tmp_path, "demo", flags), stdin=typed, args=args)

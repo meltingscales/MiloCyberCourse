@@ -1424,6 +1424,15 @@ requires = ["course5"]          # decision 2026-12-17: on Windows, the track REA
   certs = ["sec 1.3 R", "cc 5.1 R"]
 
   [[course.item]]
+  id = "B3h"
+  title = "Hex and bytes"
+  requires = ["B3a"]
+  minutes = [30, 45]
+  recalls = ["B3a", "B1b", "3f"]
+  added_after = "B3g"
+  certs = []
+
+  [[course.item]]
   id = "B3d"
   title = "Sorting 1M numbers: C vs Python"
   requires = ["B3b"]
@@ -1438,6 +1447,24 @@ requires = ["course5"]          # decision 2026-12-17: on Windows, the track REA
   minutes = [90, 150]
   recalls = ["B3c", "B3b", "0e"]
   certs = ["sec 1.1 R", "sec 2.5 IP", "sec 4.1 IP", "cc 3.2 R"]
+
+  [[course.item]]
+  id = "B3i"
+  title = "How the stack works"
+  requires = ["B3e"]
+  minutes = [35, 50]
+  recalls = ["B3e", "B1b", "5t"]
+  added_after = "B3g"
+  certs = []
+
+  [[course.item]]
+  id = "B3j"
+  title = "The protections, and why B3e turned them off"
+  requires = ["B3i"]
+  minutes = [35, 50]
+  recalls = ["B3i", "B3e", "0e"]
+  added_after = "B3g"
+  certs = ["sec 4.1 I"]
 
   [[course.item]]
   id = "B3f"

@@ -16,12 +16,14 @@ from writing past the end of an array. Most of the history of exploitation start
 ```mermaid
 flowchart LR
     B["B1a, B1b<br>C for Python people"] --> P["B3a<br>printf"] --> M["B3b<br>memory"]
+    P --> H["B3h<br>hex and bytes"] --> X
     M --> S["B3d<br>speed"] --> Z["B3g<br>assessment"]
     M --> T["B3c<br>text"] --> X["B3e<br>attack and fix"] --> Z
+    X --> I["B3i<br>the stack"] --> J["B3j<br>protections"]
     T --> F["B3f<br>structs"] --> Z
 ```
 
-In words: the first five lessons build on each other, up to memory and text. After that, you can do speed, the attacks and structs in the order you like. The assessment needs them all.
+In words: the first five lessons build on each other, up to memory and text. After that, you can do speed, the attacks and structs in the order you like. The assessment needs them all. Three optional lessons go deeper: **B3h** (hex and bytes) prepares the payload in B3e, and **B3i** and **B3j** explain the stack and the protections behind the flags B3e uses. They are not needed for the assessment.
 
 ## The lessons
 
@@ -32,8 +34,11 @@ In words: the first five lessons build on each other, up to memory and text. Aft
 | B3a | [printf and its placeholders](3a_hello/README.md) | print every kind of value | 20–35 min |
 | B3b | [Asking for memory](3b_alloc/README.md) | `malloc`, `calloc`, `free`, and how to find a leak | 40–60 min |
 | B3c | [Copying text](3c_memcpy/README.md) | `strcpy`, `memcpy`, and the `\0` at the end (a finished example) | 20–30 min |
+| B3h | [Hex and bytes](3h_hex_and_bytes/README.md) | reading hex, and the bytes of an `int` in memory (little-endian) | 30–45 min |
 | B3d | [Speed](3d_speed/README.md) | `qsort` with your own order, C against Python | 40–70 min |
 | B3e | [Why C is dangerous](3e_dangerous/README.md) | a buffer overflow and a command injection: use them, then fix them | 90–150 min |
+| B3i | [How the stack works](3i_the_stack/README.md) | stack frames, the saved return address, why an overflow is serious (reading only) | 35–50 min |
+| B3j | [The protections](3j_protections/README.md) | stack canary, ASLR, NX/DEP, and why B3e turned them off | 35–50 min |
 | B3f | [Structs](3f_structs/README.md) | values that belong together, and `->` | 40–70 min |
 | B3g | [The assessment](3g_assessment/README.md) | a program to write, one to repair, and 18 questions, in two versions | 75–120 min |
 
@@ -97,6 +102,7 @@ VS Code's terminal is then an Ubuntu terminal, and you can debug C the same way 
 
 ## Connects to
 
+* B3h gives the hex and little-endian bytes that B3e's payload needs; B3i and B3j explain the call stack and the compiler/OS protections behind the flags B3e disables (`-fno-stack-protector`, `-U_FORTIFY_SOURCE`). B3i's stack frames are [5t](../course5-pythonFromZero/5t_debugging/README.md)'s call stack, now seen in memory.
 * B3b (`malloc`) and B3e (buffer overflow) explain how the dynamic array in [trackC](../trackC-dataStructures/README.md) works underneath, and what goes wrong.
 * [trackA](../trackA-architecture/README.md) shows the same ideas one level down: pointers (A2k), the 0 at the end of a string (A2j), and overflow (A2e).
 * B3e's command injection runs with the program's rights: course0's [0e (least privilege)](../course0-computerFoundations/0e_users_and_admin/README.md) explains why that matters.

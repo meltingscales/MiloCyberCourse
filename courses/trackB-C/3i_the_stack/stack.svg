@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430" width="680" height="430" font-family="Segoe UI, Arial, sans-serif" font-size="15" role="img" aria-labelledby="t d">
+  <title id="t">Two stack frames, with the saved return address between greet's buffer and main</title>
+  <desc id="d">main's frame is on top. Below it is the saved return address that leads back into main. Below that is greet's frame, which holds the buffer name[8]. Writing past the end of name[8] goes upward and can reach the saved return address.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="680" height="430" rx="8" fill="#ffffff"/>
+
+  <text x="40" y="34" fill="#16232f" font-size="16" font-weight="bold">The call stack while greet() is running</text>
+
+  <!-- main's frame -->
+  <rect x="60" y="60" width="330" height="64" fill="#eef2f6" stroke="#33506b" stroke-width="1.5"/>
+  <text x="225" y="88" text-anchor="middle" fill="#16232f">main's frame</text>
+  <text x="225" y="110" text-anchor="middle" fill="#5a6975" font-size="13">(main's own local variables)</text>
+
+  <!-- saved return address -->
+  <rect x="60" y="124" width="330" height="48" fill="#fde8dc" stroke="#b3400e" stroke-width="2"/>
+  <text x="225" y="153" text-anchor="middle" fill="#16232f" font-weight="bold">saved return address  →  back into main</text>
+
+  <!-- greet's frame -->
+  <rect x="60" y="172" width="330" height="150" fill="#f1f6f1" stroke="#33506b" stroke-width="1.5"/>
+  <text x="76" y="196" text-anchor="start" fill="#16232f">greet's frame</text>
+  <text x="225" y="300" text-anchor="middle" fill="#5a6975" font-size="13">char name[8]  (a local buffer)</text>
+  <!-- buffer cells -->
+  <g font-family="Consolas, Menlo, monospace" font-size="13">
+    <rect x="78" y="252" width="38" height="34" fill="#ffffff" stroke="#33506b"/>
+    <rect x="116" y="252" width="38" height="34" fill="#ffffff" stroke="#33506b"/>
+    <rect x="154" y="252" width="38" height="34" fill="#ffffff" stroke="#33506b"/>
+    <rect x="192" y="252" width="38" height="34" fill="#ffffff" stroke="#33506b"/>
+    <rect x="230" y="252" width="38" height="34" fill="#ffffff" stroke="#33506b"/>
+    <rect x="268" y="252" width="38" height="34" fill="#ffffff" stroke="#33506b"/>
+    <rect x="306" y="252" width="38" height="34" fill="#ffffff" stroke="#33506b"/>
+    <rect x="344" y="252" width="28" height="34" fill="#ffffff" stroke="#33506b"/>
+  </g>
+
+  <!-- overflow arrow: from buffer upward into the return address -->
+  <path d="M225 250 L225 176" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+
+  <!-- side labels -->
+  <text x="410" y="88" fill="#5a6975" font-size="13">called greet, now waiting</text>
+  <text x="410" y="150" fill="#b3400e" font-size="13">the one byte-group</text>
+  <text x="410" y="167" fill="#b3400e" font-size="13">an overflow aims for</text>
+  <text x="410" y="268" fill="#5a6975" font-size="13">writing past name[8]</text>
+  <text x="410" y="285" fill="#5a6975" font-size="13">grows upward…</text>
+
+  <!-- stack growth note -->
+  <text x="40" y="360" fill="#16232f" font-size="13">Each call adds a frame on the bottom; it pops off again when the function returns.</text>
+  <text x="40" y="382" fill="#16232f" font-size="13">The saved return address sits just past greet's locals — so an unchecked copy that</text>
+  <text x="40" y="404" fill="#16232f" font-size="13">runs off the end of name[8] can overwrite it. That is why the bug is serious, not cosmetic.</text>
+</svg>

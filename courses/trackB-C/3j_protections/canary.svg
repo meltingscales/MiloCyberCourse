@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 440" width="680" height="440" font-family="Segoe UI, Arial, sans-serif" font-size="15" role="img" aria-labelledby="t d">
+  <title id="t">A stack canary sits between the buffer and the saved return address</title>
+  <desc id="d">From top: main's frame, the saved return address, a secret canary value, then greet's buffer name[8]. An overflow growing up from the buffer hits the canary first, and the program checks the canary before it returns.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/>
+    </marker>
+  </defs>
+  <rect width="680" height="440" rx="8" fill="#ffffff"/>
+
+  <text x="40" y="34" fill="#16232f" font-size="16" font-weight="bold">The same stack, now with a canary</text>
+
+  <!-- main's frame -->
+  <rect x="60" y="56" width="330" height="54" fill="#eef2f6" stroke="#33506b" stroke-width="1.5"/>
+  <text x="225" y="88" text-anchor="middle" fill="#16232f">main's frame</text>
+
+  <!-- saved return address -->
+  <rect x="60" y="110" width="330" height="46" fill="#fde8dc" stroke="#b3400e" stroke-width="2"/>
+  <text x="225" y="138" text-anchor="middle" fill="#16232f" font-weight="bold">saved return address</text>
+
+  <!-- canary -->
+  <rect x="60" y="156" width="330" height="46" fill="#fff4cc" stroke="#b38f00" stroke-width="2"/>
+  <text x="225" y="184" text-anchor="middle" fill="#16232f" font-weight="bold">canary  (a secret value)</text>
+
+  <!-- greet's frame / buffer -->
+  <rect x="60" y="202" width="330" height="120" fill="#f1f6f1" stroke="#33506b" stroke-width="1.5"/>
+  <text x="76" y="226" text-anchor="start" fill="#16232f">greet's frame</text>
+  <text x="225" y="300" text-anchor="middle" fill="#5a6975" font-size="13">char name[8]</text>
+  <g font-family="Consolas, Menlo, monospace" font-size="13">
+    <rect x="86" y="254" width="34" height="32" fill="#ffffff" stroke="#33506b"/>
+    <rect x="120" y="254" width="34" height="32" fill="#ffffff" stroke="#33506b"/>
+    <rect x="154" y="254" width="34" height="32" fill="#ffffff" stroke="#33506b"/>
+    <rect x="188" y="254" width="34" height="32" fill="#ffffff" stroke="#33506b"/>
+    <rect x="222" y="254" width="34" height="32" fill="#ffffff" stroke="#33506b"/>
+    <rect x="256" y="254" width="34" height="32" fill="#ffffff" stroke="#33506b"/>
+    <rect x="290" y="254" width="34" height="32" fill="#ffffff" stroke="#33506b"/>
+    <rect x="324" y="254" width="34" height="32" fill="#ffffff" stroke="#33506b"/>
+  </g>
+
+  <!-- overflow arrow from buffer up to canary -->
+  <path d="M225 252 L225 206" stroke="#b3400e" stroke-width="2.5" fill="none" marker-end="url(#head)"/>
+
+  <text x="410" y="138" fill="#b3400e" font-size="13">the attacker wants this…</text>
+  <text x="410" y="178" fill="#b38f00" font-size="13">…but must cross the canary</text>
+  <text x="410" y="282" fill="#5a6975" font-size="13">overflow grows up</text>
+
+  <text x="40" y="358" fill="#16232f" font-size="13">On the way to the return address, an overflow overwrites the canary first.</text>
+  <text x="40" y="380" fill="#16232f" font-size="13">Before it returns, the function checks the canary. If it changed, the program aborts:</text>
+  <text x="40" y="402" fill="#16232f" font-size="13" font-family="Consolas, Menlo, monospace">*** stack smashing detected ***</text>
+  <text x="40" y="424" fill="#5a6975" font-size="13">The canary makes the bug harder to exploit. It does not remove the bug.</text>
+</svg>

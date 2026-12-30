@@ -70,8 +70,11 @@ Everyday Windows automation, one useful script per lesson. No Python needed.
 - **B3a.** `printf` and its placeholders
 - **B3b.** `malloc`, `calloc` and `free`: uninitialized memory and leaks
 - **B3c.** `strcpy`, `memcpy` and the null byte (a finished example to read)
+- **B3h.** Hex and bytes: reading hex, and the bytes of an `int` in memory (little-endian)
 - **B3d.** Why people use C: sorting 1 million numbers, C vs Python
 - **B3e.** Why C is dangerous: a buffer overflow and a `popen` command injection, each exploited and then fixed
+- **B3i.** How the stack works: frames, the saved return address, why an overflow is serious (reading only)
+- **B3j.** The protections: stack canary, ASLR, NX/DEP, and why B3e turned them off
 - **B3f.** Structs, the precursor to objects (`student.id`, `student.grade`, `student.class_name`)
 - **B3g.** The assessment: a program to write, one to repair, and 18 questions, in two versions
 
