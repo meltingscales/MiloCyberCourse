@@ -8,7 +8,9 @@
 Every program you've written runs on billions of transistors arranged into **logic gates**.
 In this track you build the gates yourself, combine them into circuits that add numbers,
 then program the **LC-3**: a small, complete computer that universities use to teach how CPUs work ([what is the LC-3?](#what-is-the-lc-3)).
-Once you know what the machine does, reverse engineering, exploits, and C pointers stop being magic.
+
+**Who this is for.** This is a track *for the curious*: it's the most "computer-science" of the tracks, and nothing on the core path needs it. Do it because you want to see what's under every program you run. When you've finished it, a register, a memory address, a pointer and a jump are familiar things, not magic, and ideas like binary, hex and two's complement (A2f) come back everywhere.
+It is **not** a shortcut to hacking. The track stops before subroutines and the stack (`JSR`/`RET`), which is the part that exploits lean on most, and it uses a teaching CPU, not the x86-64 in your PC. If it's the security side that draws you — how a real program is attacked and defended — [trackB](../trackB-C/README.md) (C, memory, and the buffer overflow in B3e) is the track that does that hands-on, and it doesn't need this one first.
 
 **Before you start:** [course3](../course3-securityFoundations/README.md) for the "Remember?" questions, and course5 (Python) for loops and `if`, which come back here one level down.
 **Total time:** about 8–14 hours, over several sessions.
