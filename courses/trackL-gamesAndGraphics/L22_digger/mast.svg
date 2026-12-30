@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 340" width="740" height="340" font-family="Segoe UI, Arial, sans-serif">
+  <title>First the lift shares the beam into up and ground, then the turn shares the ground into east and north</title>
+  <defs><marker id="blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#33506b"/></marker><marker id="red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker><marker id="green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2e7d4f"/></marker></defs>
+  <rect width="740" height="340" fill="#ffffff"/>
+  <text x="180" y="28" text-anchor="middle" fill="#16232f" font-size="17" font-weight="bold">1. from the side: lift</text>
+  <path d="M70 270 L230.697 78.4889" stroke="#16232f" stroke-width="4" fill="none"/>
+  <path d="M70 270 L230.697 270" stroke="#2e7d4f" stroke-width="4" fill="none"/>
+  <path d="M230.697 270 L230.697 78.4889" stroke="#b3400e" stroke-width="4" fill="none"/>
+  <circle cx="70" cy="270" r="8" fill="#f2c14e" stroke="#16232f" stroke-width="2"/>
+  <text x="128" y="256" text-anchor="middle" fill="#16232f" font-size="15">50°</text>
+  <text x="120" y="146" text-anchor="middle" fill="#16232f" font-size="16" font-weight="bold">10 long</text>
+  <text x="240.697" y="174.244" text-anchor="start" fill="#b3400e" font-size="16" font-weight="bold">up: 7.7</text>
+  <text x="150.348" y="296" text-anchor="middle" fill="#2e7d4f" font-size="16" font-weight="bold">ground: 6.4</text>
+  <text x="180" y="322" text-anchor="middle" fill="#5a6975" font-size="15">10 x sin(50) and 10 x cos(50)</text>
+  <text x="550" y="28" text-anchor="middle" fill="#16232f" font-size="17" font-weight="bold">2. from above: turn</text>
+  <path d="M440 270 L613.959 169.564" stroke="#2e7d4f" stroke-width="4" fill="none"/>
+  <path d="M440 270 L613.959 270" stroke="#33506b" stroke-width="4" fill="none"/>
+  <path d="M613.959 270 L613.959 169.564" stroke="#33506b" stroke-width="4" fill="none"/>
+  <circle cx="440" cy="270" r="8" fill="#f2c14e" stroke="#16232f" stroke-width="2"/>
+  <text x="506" y="258" text-anchor="middle" fill="#16232f" font-size="15">30°</text>
+  <text x="506" y="202" text-anchor="middle" fill="#2e7d4f" font-size="16" font-weight="bold">ground: 6.4</text>
+  <text x="623.959" y="224.782" text-anchor="start" fill="#33506b" font-size="16" font-weight="bold">north: 3.2</text>
+  <text x="526.98" y="296" text-anchor="middle" fill="#33506b" font-size="16" font-weight="bold">east: 5.6</text>
+  <text x="550" y="322" text-anchor="middle" fill="#5a6975" font-size="15">6.4 x cos(30) and 6.4 x sin(30)</text>
+</svg>

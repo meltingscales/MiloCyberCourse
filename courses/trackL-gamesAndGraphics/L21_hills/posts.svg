@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" font-family="Segoe UI, Arial, sans-serif">
+  <title>Random heights only at the posts, and mixed heights between them</title>
+  <defs><marker id="blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#33506b"/></marker><marker id="red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3400e"/></marker><marker id="green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2e7d4f"/></marker></defs>
+  <rect width="720" height="340" fill="#ffffff"/>
+  <rect x="36" y="184" width="34" height="96" rx="0" fill="#f2c14e" stroke="#2e7d4f" stroke-width="1"/>
+  <text x="53" y="300" text-anchor="middle" fill="#16232f" font-size="13" font-weight="bold">0</text>
+  <rect x="74" y="184" width="34" height="96" rx="0" fill="#ddf0e2" stroke="#2e7d4f" stroke-width="1"/>
+  <text x="91" y="300" text-anchor="middle" fill="#5a6975" font-size="13">1</text>
+  <rect x="112" y="160" width="34" height="120" rx="0" fill="#ddf0e2" stroke="#2e7d4f" stroke-width="1"/>
+  <text x="129" y="300" text-anchor="middle" fill="#5a6975" font-size="13">2</text>
+  <rect x="150" y="160" width="34" height="120" rx="0" fill="#ddf0e2" stroke="#2e7d4f" stroke-width="1"/>
+  <text x="167" y="300" text-anchor="middle" fill="#5a6975" font-size="13">3</text>
+  <rect x="188" y="136" width="34" height="144" rx="0" fill="#ddf0e2" stroke="#2e7d4f" stroke-width="1"/>
+  <text x="205" y="300" text-anchor="middle" fill="#5a6975" font-size="13">4</text>
+  <rect x="226" y="112" width="34" height="168" rx="0" fill="#ddf0e2" stroke="#2e7d4f" stroke-width="1"/>
+  <text x="243" y="300" text-anchor="middle" fill="#5a6975" font-size="13">5</text>
+  <rect x="264" y="112" width="34" height="168" rx="0" fill="#ddf0e2" stroke="#2e7d4f" stroke-width="1"/>
+  <text x="281" y="300" text-anchor="middle" fill="#5a6975" font-size="13">6</text>
+  <rect x="302" y="88" width="34" height="192" rx="0" fill="#ddf0e2" stroke="#2e7d4f" stroke-width="1"/>
+  <text x="319" y="300" text-anchor="middle" fill="#5a6975" font-size="13">7</text>
+  <rect x="340" y="64" width="34" height="216" rx="0" fill="#f2c14e" stroke="#2e7d4f" stroke-width="1"/>
+  <text x="357" y="300" text-anchor="middle" fill="#16232f" font-size="13" font-weight="bold">8</text>
+  <rect x="378" y="88" width="34" height="192" rx="0" fill="#ddf0e2" stroke="#2e7d4f" stroke-width="1"/>
+  <text x="395" y="300" text-anchor="middle" fill="#5a6975" font-size="13">9</text>
+  <rect x="416" y="112" width="34" height="168" rx="0" fill="#ddf0e2" stroke="#2e7d4f" stroke-width="1"/>
+  <text x="433" y="300" text-anchor="middle" fill="#5a6975" font-size="13">10</text>
+  <rect x="454" y="136" width="34" height="144" rx="0" fill="#ddf0e2" stroke="#2e7d4f" stroke-width="1"/>
+  <text x="471" y="300" text-anchor="middle" fill="#5a6975" font-size="13">11</text>
+  <rect x="492" y="136" width="34" height="144" rx="0" fill="#ddf0e2" stroke="#2e7d4f" stroke-width="1"/>
+  <text x="509" y="300" text-anchor="middle" fill="#5a6975" font-size="13">12</text>
+  <rect x="530" y="160" width="34" height="120" rx="0" fill="#ddf0e2" stroke="#2e7d4f" stroke-width="1"/>
+  <text x="547" y="300" text-anchor="middle" fill="#5a6975" font-size="13">13</text>
+  <rect x="568" y="184" width="34" height="96" rx="0" fill="#ddf0e2" stroke="#2e7d4f" stroke-width="1"/>
+  <text x="585" y="300" text-anchor="middle" fill="#5a6975" font-size="13">14</text>
+  <rect x="606" y="208" width="34" height="72" rx="0" fill="#ddf0e2" stroke="#2e7d4f" stroke-width="1"/>
+  <text x="623" y="300" text-anchor="middle" fill="#5a6975" font-size="13">15</text>
+  <rect x="644" y="208" width="34" height="72" rx="0" fill="#f2c14e" stroke="#2e7d4f" stroke-width="1"/>
+  <text x="661" y="300" text-anchor="middle" fill="#16232f" font-size="13" font-weight="bold">16</text>
+  <text x="53" y="174" text-anchor="middle" fill="#16232f" font-size="14" font-weight="bold">post 0</text>
+  <text x="53" y="266" text-anchor="middle" fill="#16232f" font-size="17" font-weight="bold">4</text>
+  <text x="357" y="54" text-anchor="middle" fill="#16232f" font-size="14" font-weight="bold">post 1</text>
+  <text x="357" y="266" text-anchor="middle" fill="#16232f" font-size="17" font-weight="bold">9</text>
+  <text x="661" y="198" text-anchor="middle" fill="#16232f" font-size="14" font-weight="bold">post 2</text>
+  <text x="661" y="266" text-anchor="middle" fill="#16232f" font-size="17" font-weight="bold">3</text>
+  <text x="30" y="40" text-anchor="start" fill="#b3400e" font-size="15" font-weight="bold">column 2: a quarter of the way</text>
+  <text x="30" y="62" text-anchor="start" fill="#b3400e" font-size="15">0.75 x 4 + 0.25 x 9 = 5.25</text>
+  <path d="M129 72 L129 154" stroke="#b3400e" stroke-width="2" fill="none" marker-end="url(#red)"/>
+  <text x="360" y="326" text-anchor="middle" fill="#5a6975" font-size="15">Yellow: random. Green: mixed from the two posts next to it, and int cuts off the decimals</text>
+</svg>

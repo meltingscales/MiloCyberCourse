@@ -1,0 +1,26 @@
+# L21: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py L21
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What does this print? (two things, with a space between them)
+#       world = {(2, 1): "rock"}
+#       world.pop((2, 1), None)
+#       world.pop((5, 5), None)
+#       print(len(world), world.get((2, 1), "air"))
+q1: FILLMEIN
+
+# q2. The post on the left is 8 high, the one on the right 16. How high is the ground a quarter of the way to the right?
+q2: FILLMEIN
+
+# q3. There's a post every 8 blocks, and the first one (number 0) is at column 0. Which number does the post to the left of column 19 have?
+q3: FILLMEIN
+
+# q4. On a map, the two posts above you are 4 and 8 high, and the two below you 12 and 16. You're exactly in the middle of the four. How high is it?
+q4: FILLMEIN
+
+# q5. A friend has the same program, and should see the same hills. What's the least that you have to send?
+#    a) a picture   b) the dictionary with all blocks   c) the seed
+q5: FILLMEIN
+
+# q6. How often is "rock" in layers(9)?
+q6: FILLMEIN

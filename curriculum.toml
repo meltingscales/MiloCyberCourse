@@ -2108,6 +2108,15 @@ requires = ["course5"]
   certs = []
 
   [[course.item]]
+  id = "L18"
+  title = "Jump: gravity and solid ground"
+  requires = ["L6"]
+  minutes = [60, 90]
+  recalls = ["L6", "L3", "5j"]
+  added_after = "L17"
+  certs = []
+
+  [[course.item]]
   id = "L8"
   title = "Pixels: a picture, a line and a file"
   minutes = [75, 120]
@@ -2168,6 +2177,24 @@ requires = ["course5"]
   requires = ["L14"]
   minutes = [90, 150]
   recalls = ["L14", "L11", "5s"]
+  certs = []
+
+  [[course.item]]
+  id = "L21"
+  title = "Hills from one number"
+  requires = ["L15"]
+  minutes = [60, 90]
+  recalls = ["L15", "L11", "5q", "5n"]
+  added_after = "L17"
+  certs = []
+
+  [[course.item]]
+  id = "L22"
+  title = "Digger: which block do you mean?"
+  requires = ["L18", "L21"]
+  minutes = [75, 120]
+  recalls = ["L21", "L18", "L13", "L6"]
+  added_after = "L17"
   certs = []
 
   [[course.item]]

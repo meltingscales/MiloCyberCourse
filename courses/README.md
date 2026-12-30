@@ -165,6 +165,7 @@ Write the few functions that make a game a game, and then play it.
 - ✅ L5 [Falling blocks: turn, fit, and clear the row](trackL-gamesAndGraphics/L5_falling_blocks/README.md): tables, and a quarter turn
 - ✅ L6 [Bricks: speed, bouncing, and angles](trackL-gamesAndGraphics/L6_bricks/README.md): speed times time, and what sine and cosine are good for
 - ✅ L7 [Life: four rules that make machines](trackL-gamesAndGraphics/L7_life/README.md): patterns that blink, walk, and build others
+- ✅ L18 [Jump: gravity and solid ground](trackL-gamesAndGraphics/L18_jump/README.md): run, jump and land, without falling through the floor
 - ✅ L8 [Pixels: a picture, a line and a file](trackL-gamesAndGraphics/L8_pixels/README.md): write a dot, a line and a whole picture file yourself
 - ✅ L9 [Textures: one small picture for a whole world](trackL-gamesAndGraphics/L9_textures/README.md): tiles without an end, bigger, smaller, darker
 - ✅ L10 [A cube of lines](trackL-gamesAndGraphics/L10_wire_cube/README.md): places in space, turning, and why far things look small
@@ -173,6 +174,8 @@ Write the few functions that make a game a game, and then play it.
 - ✅ L13 [A maze in 3D, part 1: rays](trackL-gamesAndGraphics/L13_maze_rays/README.md): walk through your own map, with one ray per column
 - ✅ L14 [A maze in 3D, part 2: textures and things](trackL-gamesAndGraphics/L14_maze_textures/README.md): pictures on the walls, sliding along them, and six crystals
 - ✅ L15 [What DOOM did differently](trackL-gamesAndGraphics/L15_doom/README.md): walls at any angle, and a tree that knows the right order
+- ✅ L21 [Hills from one number](trackL-gamesAndGraphics/L21_hills/README.md): a landscape and a map that a seed calculates, stored in a dictionary
+- ✅ L22 [Digger: which block do you mean?](trackL-gamesAndGraphics/L22_digger/README.md): aim, dig and build in a small world, and get ready for three directions
 - ✅ L16 [MiloCraft: a small world of blocks](trackL-gamesAndGraphics/L16_milocraft/README.md) (project): walk, dig, build, make things and save them, in seven milestones
 - ✅ L17 [The assessment](trackL-gamesAndGraphics/L17_assessment/README.md): the rules and the drawing of a small game, and 18 questions, in two versions
 
