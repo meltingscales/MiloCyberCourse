@@ -1,0 +1,25 @@
+# 9p: write your answer after each colon, in place of the placeholder, then save (Ctrl+S).
+# Check your answers from the main course folder:  py check.py 9p
+# Multiple choice: write just the letter, like  q1: b
+
+# q1. What does this print?   datetime.strptime("07 Aug 2026 14:30", "%d %b %Y %H:%M").strftime("%Y-%m")
+q1: FILLMEIN
+
+# q2. Two taps come at 09:58 and 09:59. After   when.strftime("%H")   what text do BOTH of them become?
+q2: FILLMEIN
+
+# q3. DOOR_PATTERN.match(line) gave you something that isn't None. How do you read the member piece, as text?
+#    a) m.member   b) m["member"]   c) m(member)
+q3: FILLMEIN
+
+# q4. Which sign stands for the month as a WORD, like Mar?
+#    a) %m   b) %b   c) %M
+q4: FILLMEIN
+
+# q5. You have a datetime, and you want the text   "08:00"   . Which one?
+#    a) strptime   b) strftime
+q5: FILLMEIN
+
+# q6. PATTERN.match(line) gave None. What does that mean?
+#    a) the line is empty   b) the line doesn't look like the pattern   c) the pattern is broken
+q6: FILLMEIN

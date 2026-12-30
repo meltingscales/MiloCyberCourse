@@ -20,6 +20,7 @@ In words: first tables and logs with plain Python, then the tools that everybody
 |---|--------|--------------|------|
 | 9a | [Reading a CSV, and some statistics](9a_apples/README.md) | `csv`, mean and median, a loop in one line | 45–75 min |
 | 9b | [Average and rank](9b_grades/README.md) | groups with a dictionary, sorting by anything | 40–70 min |
+| 9p | [Patterns and times](9p_patterns_and_times/README.md) | a given pattern, and times you can sort and group | 45–70 min |
 | 9c | [Who's attacking my server?](9c_access_log/README.md) | patterns, times, counting, a threshold | 90–150 min |
 | 9d | [The SSH break-in detector](9d_auth_log/README.md) | what was known *before* the login? | 60–100 min |
 | 9e | [Leaked passwords](9e_passwords/README.md) | bits, and why a dictionary attack doesn't care | 75–120 min |

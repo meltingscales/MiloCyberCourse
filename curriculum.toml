@@ -1101,6 +1101,15 @@ requires = ["course5", "course8"]
   certs = ["sec 4.8 R", "cc 5.2 R"]
 
   [[course.item]]
+  id = "9p"
+  title = "Patterns and times"
+  requires = ["9b"]
+  added_after = "9o"
+  minutes = [45, 70]
+  recalls = ["9b", "9a", "5n"]
+  certs = []
+
+  [[course.item]]
   id = "9c"
   title = "Who's attacking my server? (web access log)"
   requires = ["9b"]
